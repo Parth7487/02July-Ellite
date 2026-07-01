@@ -1,0 +1,691 @@
+# ELITE TI — SHOPIFY DEVELOPMENT PROPOSAL
+## Complete Scope of Work · Pricing Breakdown · Delivery Plan
+
+**Prepared by:** Studio Dev Team  
+**Client:** Elite Titanium (ETi)  
+**Base Theme:** Shopify Dawn — Custom Liquid + Schema Architecture  
+**Mockup Reference:** Fully built React prototype (live preview available)  
+**Date:** June 2026
+
+---
+
+> **A Note on Pricing Transparency**
+>
+> Every line item in this document reflects real engineering hours — design thinking, Liquid schema architecture, animation engineering, mobile QA, and custom interactivity. Unlike generic theme shops that reskin a template, every section here is built from scratch on top of Dawn, converted from our production-ready React prototype, and schema-wired so your team can edit every word, image, and metric directly from the Shopify theme editor — forever, without touching a single line of code.
+>
+> We've surveyed 25+ competitor sites in the JDM/automotive aftermarket industry. Nothing at this level of interactivity, visual depth, or editorial control exists anywhere in this space. This is not a website refresh. This is a market-defining eCommerce experience.
+
+---
+
+# PART 01 — HOMEPAGE
+
+*The homepage is your storefront window. Every section below has been purpose-built to capture attention, communicate premium quality, and guide the visitor deeper into your catalog — without them ever feeling lost.*
+
+---
+
+## 01 · Pre-loader — "Mechanical Entry Sequence"
+
+**What it is:**  
+A 0.5–1.0 second branded loading animation that fires before the homepage appears. It plays a tight mechanical/titanium themed reveal — keeping the user engaged during the initial page render instead of staring at a blank screen.
+
+**Why it matters:**  
+First impressions take 50ms. A branded pre-loader signals premium quality before a single product is seen. It also masks any CLS (Cumulative Layout Shift) that can make a page feel janky on slower connections.
+
+**Technical scope:**
+- Custom SVG/canvas animation (ETi logo reveal with mechanical sweep)
+- Fires only on first load, dismissed on repeat visits (sessionStorage flag)
+- Completely responsive across all devices
+- Schema option: toggle on/off from theme editor
+
+**Estimate: $350**
+
+---
+
+## 02 · Navigation & Header System
+
+**What it is:**  
+A completely custom header built on top of Dawn's header section — redesigned to match the ETi brand identity, extended with intelligent dropdowns, vehicle-specific navigation, and a custom announcement bar.
+
+### 02-A · Custom Announcement Bar
+- Fully editable text, background colour, and link from the theme editor
+- Supports multiple rotating messages (ticker-style)
+- Can be used for active promotions, shipping notices, or new launches
+
+### 02-B · Logo Integration
+- Both logo variants (White + Green / Black + Green) supported
+- Automatic switching based on scroll position or page background
+- Responsive sizing across mobile, tablet, and desktop
+
+### 02-C · Complete Mega-Menu with Vehicle Dropdowns
+- Two dropdown types: **Shop by Make** and **Shop by Vehicle**
+- Each vehicle entry is a schema-editable card (image, name, link)
+- Custom JDM icon pack integrated for vehicle categories (Supra, RX-7, GT-R, NSX, etc.)
+- Fully keyboard-accessible and mobile-drawer friendly
+
+**Technical scope:**
+- Full Liquid schema conversion of all nav items
+- Custom CSS/JS dropdown animation
+- Mobile hamburger drawer with smooth open/close transitions
+- Sticky header with intelligent hide-on-scroll behaviour
+
+**Estimate: $1,200**
+
+---
+
+## 03 · Hero Banner System
+
+*The first visual impact on the page. Two flagship banner modes are included — each schema-editable.*
+
+### 03-A · Video Background Banner
+- Full-width video hero with overlay text and CTA
+- Schema options: video file, poster image, headline, subline, button label, button link
+- Responsive: video hidden on mobile, replaced with a static poster image for performance
+- Supports Shopify-hosted or external video URL
+
+### 03-B · Animated Car Switching Banner (Framer + GSAP)
+- 7–8 cars cycle through in a cinematic reveal sequence
+- Custom frame animation built with GSAP timelines + Framer Motion
+- Each car card shows: make badge, model name, chassis code
+- All text, images, and car data are fully editable from the theme editor schema
+- Smooth transitions between cars (slide, crossfade, or mechanical wipe)
+- Fully responsive — mobile shows a condensed vertical format
+
+**Technical scope:**
+- Full GSAP + vanilla JS animation (converted from React prototype)
+- Liquid `{% schema %}` blocks for each car entry (add/remove cars via theme editor)
+- No third-party animation apps required — fully self-contained
+
+**Estimate: $1,800**
+
+---
+
+## 04 · Responsive Marquee Strip
+
+**What it is:**  
+An infinite-scroll horizontal brand/make ticker that sits below the hero. Displays logos and names of the vehicle makes ETi supports (Toyota, Mazda, Nissan, Honda, etc.).
+
+**Schema options:**
+- Add or remove any make directly from the theme editor
+- Logo image + name for each entry
+- Control scroll speed
+- Toggle visibility
+
+**Technical scope:**
+- Pure CSS infinite scroll animation (no app dependencies)
+- Duplicated item set to prevent gap on loop
+- Fully responsive — speed and size adjust per breakpoint
+
+**Estimate: $300**
+
+---
+
+## 05 · Shop by Vehicle — Interactive Card Stack
+
+**What it is:**  
+7 chassis cards in a horizontal expand-on-hover layout. The active card expands to reveal the full car image, model title, chassis code, and "Explore Chassis" CTA. On mobile, a two-tap interaction is used (first tap expands, second tap navigates).
+
+**Schema options:**
+- Each card: car image, make label, model name, chassis code, link URL
+- All 7 slots fully editable and reorderable from theme editor
+
+**Technical scope:**
+- CSS flex animation for expand/collapse
+- Custom mobile touch interaction (two-stage tap, already built in prototype)
+- All content pulled from Liquid schema blocks
+
+**Estimate: $700**
+
+---
+
+## 06 · Configurable Car Showcase with Telemetry Metrics
+
+**What it is:**  
+Top 7–8 featured cars displayed in a spec card format — showing real performance metrics: power, torque, weight reduction, boost pressure, etc. Styled like a motorsport telemetry readout.
+
+**Schema options:**
+- Car image, name, spec metrics (label + value) — all editable per card
+- Add/remove metric rows per car entry
+- CTA link per card
+
+**Technical scope:**
+- Animated metric counters (count-up on scroll enter)
+- Horizontal scroll on mobile
+- Liquid blocks for each car + each metric entry
+
+**Estimate: $800**
+
+---
+
+## 07 · Forza-Style Live Spec Configurator
+
+**What it is:**  
+An interactive section where users select a car (up to 10 supported) and a body kit configuration. Specs update live on screen — simulating a "before/after upgrade" readout. Modelled after the Forza Motorsport tuning UI aesthetic.
+
+**Schema options:**
+- All 10 cars fully editable (name, image, baseline specs)
+- Each body kit configuration: name, image, modified specs
+- Spec labels and values editable
+
+**Technical scope:**
+- State machine in vanilla JS (no React in Shopify)
+- Liquid schema for car and config data
+- Animated spec line transitions on selection change
+- Fully responsive across all breakpoints
+
+**Estimate: $1,400**
+
+---
+
+## 08 · Interactive Hotspot Layout Explorer
+
+**What it is:**  
+A drag-scrollable car image with floating hotspot pins. Hovering or tapping a hotspot (e.g. front bumper, side skirt, hood) shows a zoomed image of that specific part alongside a title and short description. Built for visitors to visually explore the car before clicking through to the product.
+
+**Schema options:**
+- Main car image
+- Up to 8 hotspot positions (x/y coordinates editable)
+- Per-hotspot: label, hover image, description, link
+
+**Technical scope:**
+- Custom JS hotspot rendering
+- Pointer-aware positioning system
+- Mobile tap-to-reveal interaction
+- All content Liquid schema driven
+
+**Estimate: $1,600**
+
+---
+
+## 09 · JDM Bespoke Cabin Configurator
+
+**What it is:**  
+The interior configurator section. Users select a chassis (Supra / RX-7), then use a drag-pannable interior cockpit image to click on zones — steering wheel, dashboard, glove boxes. Each zone opens a material selection drawer showing upgrade options (Dry Carbon, Alcantara, etc.) with weight savings and price displayed in real time.
+
+**Schema options:**
+- Two chassis configurations with individual interior images
+- Per-zone: title, description, options list
+- Per-option: name, image, price, weight
+
+> *Note: This section can be swapped out for another section in future if the page feels too lengthy. The Liquid schema structure will remain flexible.*
+
+**Technical scope:**
+- GSAP camera pan on zone select
+- Accordion options drawer per zone
+- Live price + weight total calculator
+- Cart integration — adds selected parts to Shopify cart
+- Full Liquid schema with metafield support
+
+**Estimate: $1,500**
+
+---
+
+## 10 · ETi Standard Section — Polish & Schema
+
+**What it is:**  
+A premium brand values section showcasing ETi's manufacturing philosophy. Currently built in the prototype — will be polished, mobile-optimised, and fully schema-coded for the Shopify theme editor.
+
+**Improvements:**
+- Mobile spacing and layout corrections (currently too much whitespace)
+- Typography refinement
+- All body text, icons, and section title editable from theme editor
+- Add/remove brand value cards via schema blocks
+
+**Estimate: $400**
+
+---
+
+## 11 · Carbon Catalog Preview Section
+
+**What it is:**  
+A curated product showcase on the homepage — featuring 30–40 products with part-image switching on hover/selection. When a user hovers/taps a product card and selects a material variant, the product image switches dynamically to show that finish.
+
+**Schema options:**
+- All product images and variant images editable
+- Support for hover image swap
+- CTA links per card
+
+**Technical scope:**
+- Image swap on variant hover/tap (JS + CSS)
+- Theme editor blocks for each product entry
+- Image organisation and naming convention setup for 30–40 products (included as complimentary — see Complimentary section)
+
+**Estimate: $900**
+
+---
+
+## 12 · Story Split Reveal Section (004-B)
+
+**What it is:**  
+A two-column split presentation section with a scroll-triggered reveal animation. Left side: editorial image. Right side: headline, body copy, and CTA. Used to tell the ETi brand story or highlight a campaign.
+
+**Schema options:**
+- Image (left panel)
+- Headline, subheading, body text, CTA button — all editable
+- Layout direction toggle (image left / image right)
+- Mobile stacks vertically
+
+**Estimate: $450**
+
+---
+
+## 13 · Our Locations — Interactive Globe
+
+**What it is:**  
+A custom-built interactive globe showing ETi's global presence. Locations are highlighted with colour-coded markers. Hovering a marker shows a tooltip with the location name and status (Active / Dealer Coming Soon).
+
+**Schema options:**
+- Add/remove location markers
+- Per-location: name, coordinates, status label, colour
+- Dealer coming soon badge support
+
+**Technical scope:**
+- WebGL globe (Three.js or Globe.gl — no app subscription)
+- Marker tooltips with smooth animation
+- Fully responsive — switches to a styled list on mobile
+
+**Estimate: $1,200**
+
+---
+
+## 14 · WebGL Newsletter Section
+
+**What it is:**  
+A visually striking email capture section with a WebGL particle or fluid background animation behind the signup form. Connected to Shopify's native email/Klaviyo integration.
+
+**Schema options:**
+- Headline, subheadline, button label — all editable
+- Background animation type (static fallback on mobile)
+- Connects to Shopify Customer email list or Klaviyo
+
+**Estimate: $600**
+
+---
+
+## 15 · Footer — Polish & Rebuild
+
+A full footer rebuild — more editorial, better organised, and more on-brand than the current Dawn default.
+
+**Includes:**
+- Navigation columns (editable links)
+- Social media icons (editable)
+- Logo variants
+- Copyright line + policy links
+- Newsletter embed option
+- Mobile accordion columns
+
+**Estimate: $400**
+
+---
+
+# PART 02 — CATALOG / COLLECTION PAGE
+
+*Think of this as your physical store floor. The goal: every visitor knows exactly where they are, what's available, and how to find it — without any friction.*
+
+---
+
+## 16 · Complete Catalog Architecture & Filter System
+
+**What it is:**  
+A fully reorganised collection page built around three primary product categories:
+
+1. **Aero & Body Panels** — Front Bumper, Rear Bumper, Side Skirts, Fender Flares, Diffusers
+2. **Hoods, Trunks & Closures** — Carbon Hoods, Trunk Lids, Engine Covers
+3. **Interior** — Steering Wheels, Dashboards, Door Cards, Console Trims
+
+**Filter system:**
+- Filter by Category, Material, Make, Price
+- Faceted filtering using Shopify native filters (no app required)
+- Active filter pills displayed above results
+- Count of results shown per filter
+
+**Backend organisation:**
+- Manual curation and tagging of the current product catalogue to match the filter structure
+- Every product correctly tagged, placed in the right collection, and given consistent naming so the filter system works flawlessly
+
+**Technical scope:**
+- Full Liquid collection template rebuild
+- AJAX filter updates (no page reload)
+- Product card redesign with material badge, make compatibility tag, hover image swap
+- Responsive grid (4 columns desktop → 2 columns mobile)
+
+> *This is the Walmart floor plan of the build — getting everything in its correct aisle, at the right shelf, clearly labelled. Done right, it directly increases average session duration and conversion rate.*
+
+**Estimate: $3,200**
+
+---
+
+# PART 03 — ABOUT US PAGE
+
+---
+
+## 17 · About Us — Hero Banner Revamp
+Cinematic editorial layout — full-bleed image, large display typography, animated reveal on load. Schema: background image/video, headline, subline, CTA.
+
+**Estimate: $400**
+
+---
+
+## 18 · Car Animation Section
+Enhanced animated side-car showcase — smoother, more cinematic, all content fully editable via schema. Improved GSAP animation curve and mobile-optimised layout.
+
+**Estimate: $600**
+
+---
+
+## 19 · Team Showcase Section
+Clean editorial team grid. Add unlimited team members via schema blocks. Per card: photo, name, role, bio text. Responsive — 3 columns desktop, 2 tablet, 1 mobile.
+
+**Estimate: $350**
+
+---
+
+## 20 · Driver Section — Pro Card Stack
+
+Professional animated driver cards — infinite entries. Per driver: photo, name, discipline/series, car, stats (up to 6 metric fields), Instagram, and other socials. Schema-driven, fully editable.
+
+**Estimate: $700**
+
+---
+
+## 21 · Sponsorship & Collaboration Form — Titanium Pass UI
+
+**What it is:**  
+A game-inspired sponsorship application form. As applicants fill in their details (vehicle info, social reach, platform), a live "Collab Pass" card with a titanium glare effect updates in real time with their data.
+
+**Technical scope:**
+- Custom Shopify contact form integration (no third-party app)
+- Live pass card update via JS
+- Titanium glare card animation (converted from prototype)
+- Mobile responsive
+
+**Estimate: $900**
+
+---
+
+# PART 04 — RESOURCES PAGE
+
+## 22 · Resources Page — Modern Layout Revamp
+
+FAQ · GUIDES · BLOG POSTS · QUICK LINKS — all in one editorial layout.
+
+**Structure:**
+- Accordion FAQ section (unlimited entries via schema)
+- Guide cards grid (downloadable PDFs or linked articles)
+- Blog preview (auto-fetches latest 3 posts via Liquid)
+- Quick Links panel
+
+**Estimate: $700**
+
+---
+
+# PART 05 — CONTACT US PAGE
+
+## 23 · Contact Page — Dual Form Architecture
+
+**Form A — General Enquiry**
+- Name, Email, Subject, Message
+- Shopify native contact form
+- Instant confirmation email to customer
+
+**Form B — Bespoke Fitment Request**
+- Chassis Make, Model, Year
+- Part(s) of interest (dropdown), material preference, finish, quantity, fitment notes
+- Custom-built (no app) — routes to a dedicated inbox with formatted data
+- Speaks directly to the serious, genuine buyer
+
+**Estimate: $800**
+
+---
+
+# PART 06 — BLOG PAGE
+
+## 24 · Blog — Interactive Layout Rebuild
+
+**Features:**
+- Hero featured post (large editorial card)
+- Masonry or editorial grid for remaining posts
+- Category filter tabs (Tech, Builds, Events, Guides)
+- Reading time estimate per post
+- Interactive hover states — image zoom, colour shift
+
+**Auto-capture system:**
+- Auto-detects newly published posts — no manual backend work required each time
+
+**Existing blog post updates:**
+- All currently published posts audited, reformatted, and correctly tagged to match the new layout
+
+**Estimate: $1,100**
+
+---
+
+# PART 07 — PRODUCT PAGE
+
+*This is the most technically complex and commercially important page of the entire build.*
+
+---
+
+## 25 · Bundle Builder — One-Page Kit Configuration
+
+**What it is:**  
+Previously, buying a body kit meant: add one part → go back → scroll → find next part → add → repeat. That friction kills conversions.
+
+The new bundle builder: configure a complete body kit on a single page — select each component, choose material per part, watch a live running total update, add the entire bundle to cart in one click.
+
+**Payment options (schema-configurable):**
+- One-time payment
+- Instalment option (via Shopify Payments / Shop Pay)
+- Monthly subscription plan ($500–$800/mo — configurable via Shopify Subscriptions native or Seal Subscriptions free tier)
+
+**Technical scope:**
+- Custom Liquid section with vanilla JS state machine
+- Cart AJAX integration (no page reload)
+- Bundle line item grouping with custom cart attributes
+- Mobile responsive
+
+**Estimate: $2,800**
+
+---
+
+## 26 · Colour Visualiser — Paid Feature Unlock
+
+**What it is:**  
+Users click a colour from a palette and the product image updates to show the part in that colour — powered by PhotoRoom's background-removal + recolour API.
+
+**Monetisation model:**
+- Feature locked by default — unlocked when the customer pays a small fee (e.g. $5–$10/mo)
+- Capped at 50–60 colour previews per billing period to protect API margin
+- We will research exact PhotoRoom API pricing and present a cost model before activation
+
+**Technical scope:**
+- PhotoRoom API integration
+- Colour swatch UI
+- Feature gating via Shopify customer tags or metafields
+- Micro-payment trigger
+
+**Estimate: $1,500** *(PhotoRoom API costs separate — full cost analysis provided before activation)*
+
+---
+
+## 27 · Add-On / Upsell Feature
+
+Recommended product add-ons (hardware kits, primer, accessories) displayed below the main product — one-click add to cart. Configurable via Shopify metafields.
+
+**Estimate: $400**
+
+---
+
+## 28 · Product Descriptions — 1,400+ Product Refresh
+
+**What it is:**  
+One of the highest-impact SEO and conversion improvements in the entire project.
+
+**Scope:**
+- Master description template designed to match new product page layout
+- Sections per product: Overview, Key Features, Material Specs, Vehicle Compatibility, Quick Install Guide
+- Template applied across 1,400+ products using AI-assisted generation + manual QA
+- All descriptions formatted in the new rich-text layout
+- Shopify CSV bulk import used for efficiency
+
+**Estimate: $2,200**
+
+---
+
+## 29 · Hood / Part Material Visualiser
+
+Interactive swatch switcher — users select a material finish (Matte Carbon, Gloss Carbon, Forged Carbon, Fiberglass) and the product image updates to show that exact finish.
+
+**Initial scope:** Hood section (flagship showcase)  
+**Expandable to:** Roof panels, Spoilers, Bumpers (future phases)
+
+Schema: Up to 6 material swatches per product, per swatch: label, preview image, price modifier.
+
+**Estimate: $700**
+
+---
+
+## 30 · Review Section Improvement
+
+Improved review display — star rating with visual bar charts per tier, verified purchase badges, filter by rating. Works with existing Shopify reviews or Judge.me.
+
+**Estimate: $400**
+
+---
+
+## 31 · Recommended Chassis Upgrades Section
+
+Polished cross-sell cards at the bottom of the product page — showing related parts for the same chassis, prompting users to complete their build. Configurable via metafields (3–5 related products per product).
+
+**Estimate: $350**
+
+---
+
+# PART 08 — PLATFORM & INFRASTRUCTURE
+
+## 33 · Notion Content Dashboard — $500
+
+Structured Notion workspace for the ETi team to manage ongoing content — blog drafts, product copy, campaign assets, and section content. Pre-built with page-by-page templates matching the Shopify section schema.
+
+## 34 · Google Drive Catalog Integration — $300
+
+Structured Drive folder system for all product images, campaign assets, and blog headers. Organised and named to match Shopify file naming conventions — so uploading is always clean and consistent.
+
+---
+
+# COMPLIMENTARY DELIVERABLES
+*(Included at no extra charge)*
+
+**✦ Professional Installation Guide (1–2 Products)**  
+Clean, designed quick install guide PDF for 1–2 flagship products (Hood, Widebody Kit) — for digital download or product page link.
+
+**✦ Product Image Organisation (30–40 Showcase Products)**  
+All existing images for homepage-featured products are organised, renamed, and structured to support the hover-swap interaction.
+
+**✦ Recommended Chassis Upgrades (Product Page)**  
+Cross-sell section is included at no charge for homepage-featured products.
+
+**✦ Before / After Section Setup**  
+Image comparison slider module (slider format). *We'll need 2–3 high-quality before/after photos from the ETi team to activate this.*
+
+**✦ 5%–10% Referral Discount**  
+For every genuine business referral that converts — applied to your next invoice.
+
+---
+
+---
+
+# COMPLETE PRICING SUMMARY
+
+| Section | Deliverable | USD |
+|---------|-------------|-----|
+| **HOMEPAGE** | | |
+| 01 | Pre-loader Animation | $350 |
+| 02 | Navigation & Header System | $1,200 |
+| 03 | Hero Banner (Video + Animated Car Switcher) | $1,800 |
+| 04 | Responsive Marquee Strip | $300 |
+| 05 | Shop by Vehicle Card Stack | $700 |
+| 06 | Telemetry Metrics Car Showcase | $800 |
+| 07 | Forza-Style Live Spec Configurator | $1,400 |
+| 08 | Interactive Hotspot Explorer | $1,600 |
+| 09 | JDM Cabin Configurator | $1,500 |
+| 10 | ETi Standard Section Polish | $400 |
+| 11 | Carbon Catalog Preview + Image Swap | $900 |
+| 12 | Story Split Reveal Section | $450 |
+| 13 | Interactive Globe — Our Locations | $1,200 |
+| 14 | WebGL Newsletter | $600 |
+| 15 | Footer Rebuild | $400 |
+| | **Homepage Subtotal** | **$13,600** |
+| **CATALOG PAGE** | | |
+| 16 | Collection Architecture + Filter System + Backend Org | $3,200 |
+| **ABOUT US PAGE** | | |
+| 17 | Hero Banner Revamp | $400 |
+| 18 | Car Animation Section | $600 |
+| 19 | Team Showcase | $350 |
+| 20 | Driver Section Pro Cards | $700 |
+| 21 | Sponsorship Form + Titanium Pass UI | $900 |
+| | **About Us Subtotal** | **$2,950** |
+| **RESOURCES PAGE** | | |
+| 22 | Full Layout Rebuild | $700 |
+| **CONTACT PAGE** | | |
+| 23 | Dual Form Architecture | $800 |
+| **BLOG PAGE** | | |
+| 24 | Interactive Layout + Post Fixes + Auto-capture | $1,100 |
+| **PRODUCT PAGE** | | |
+| 25 | Bundle Builder | $2,800 |
+| 26 | Colour Visualiser (Paid Feature Unlock) | $1,500 |
+| 27 | Add-On / Upsell Module | $400 |
+| 28 | 1,400+ Product Descriptions | $2,200 |
+| 29 | Hood Material Visualiser | $700 |
+| 30 | Review Section Improvement | $400 |
+| 31 | Recommended Chassis Upgrades | $350 |
+| | **Product Page Subtotal** | **$8,350** |
+| **INFRASTRUCTURE** | | |
+| 33 | Notion Content Dashboard | $500 |
+| 34 | Google Drive Catalog Integration | $300 |
+| | **Infrastructure Subtotal** | **$800** |
+| | | |
+| | **TOTAL PROJECT INVESTMENT** | **~$31,500 USD** |
+
+---
+
+## Payment Structure
+
+| Milestone | % | Amount |
+|-----------|---|--------|
+| Kickoff Deposit (on contract sign) | 30% | ~$9,450 |
+| Mid-Point Delivery (homepage + catalog on staging) | 40% | ~$12,600 |
+| Final Delivery (all pages QA'd and live) | 30% | ~$9,450 |
+
+---
+
+## Optional Ongoing Retainer (Post Launch)
+
+| Plan | Monthly | Includes |
+|------|---------|---------|
+| Basic | $500/mo | Bug fixes, minor content updates, 5 hrs support |
+| Standard | $800/mo | Above + one new feature/section per month, priority response |
+| Growth | Custom | Full dev partnership, feature roadmap management |
+
+*We retain full code ownership and are always available for future customisation. No lock-in.*
+
+---
+
+## Why This Investment Pays For Itself
+
+We surveyed **25+ competitor sites** in the JDM and performance aftermarket industry. Not a single one comes close to what we're building here:
+
+- No competitor has an interactive hotspot part explorer
+- No competitor has a live spec configurator on the homepage
+- No competitor has a one-page bundle builder for a full body kit
+- No competitor has a colour visualiser connected to real product images
+
+This site won't just look better. It will **convert at a measurably higher rate**, **reduce customer support load** (buyers know exactly what they're getting before they order), and **position ETi as the premium choice** across every segment they compete in.
+
+The product descriptions alone — 1,400+ items reformatted with SEO-structured content — will generate compounding organic traffic growth that pays back this investment within months.
+
+> *Think of it like a real store upgrade. When people walk in, they see it, feel it, experience it at every step. Their trust is built. Their decision is made before they even reach the checkout. We're giving them a reason to choose ETi over everyone else — and nothing like this currently exists in the car parts industry.*
+
+---
+
+*This proposal is ready to present. We're waiting on the Dawn theme file to begin Liquid conversion. All components are production-ready in the React prototype.*
+
+**— Dev Team**

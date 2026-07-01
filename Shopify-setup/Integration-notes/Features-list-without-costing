@@ -1,0 +1,716 @@
+# ELITE TI — COMPLETE SHOPIFY FEATURE & SERVICE LIST
+
+## Full Scope of Work · All Deliverables · No Pricing
+
+**Prepared by:** Studio Dev Team  
+**Client:** Elite Titanium (ETi)  
+**Base Theme:** Shopify Dawn — Custom Liquid + Schema Architecture  
+**Mockup Reference:** Fully built React prototype (live preview available)  
+**Date:** June 2026
+
+---
+
+> **How to use this document:**
+>
+> This is the complete, unabridged list of every feature, section, and service included in the ETi Shopify build. Every item is described in full technical and functional detail so you can independently verify the scope and complexity with any developer, agency, or AI tool (Claude, ChatGPT, etc.) and confirm what a fair market rate for each item would be.
+>
+> Nothing has been omitted. Nothing has been inflated. This is exactly what we are building.
+
+---
+
+# PART 01 — HOMEPAGE
+
+*The homepage is your storefront window. Every section below has been purpose-built to capture attention, communicate premium quality, and guide the visitor deeper into your catalog — without them ever feeling lost.*
+
+---
+
+## 01 · Pre-loader — "Mechanical Entry Sequence"
+
+**What it is:**  
+A 0.5–1.0 second branded loading animation that fires before the homepage appears. It plays a tight mechanical/titanium themed reveal — keeping the user engaged during the initial page render instead of staring at a blank screen.
+
+**Why it matters:**  
+First impressions take 50ms. A branded pre-loader signals premium quality before a single product is seen. It also masks any CLS (Cumulative Layout Shift) that can make a page feel janky on slower connections.
+
+**Technical scope:**
+
+- Custom SVG/canvas animation (ETi logo reveal with mechanical sweep)
+- Fires only on first load, dismissed on repeat visits (sessionStorage flag)
+- Completely responsive across all devices
+- Schema option: toggle on/off from the Shopify theme editor
+
+---
+
+## 02 · Navigation & Header System
+
+**What it is:**  
+A completely custom header built on top of Dawn's header section — redesigned to match the ETi brand identity, extended with intelligent dropdowns, vehicle-specific navigation, and a custom announcement bar.
+
+### 02-A · Custom Announcement Bar
+
+- Fully editable text, background colour, and link from the theme editor
+- Supports multiple rotating messages (ticker-style)
+- Used for active promotions, shipping notices, or new launches
+
+### 02-B · Logo Integration
+
+- Both logo variants (White + Green / Black + Green) supported, in addition to a complete icon upgrade for the menu options — search, profile, and cart — styled to match the automotive store layout, plus updated car make logos throughout
+- Automatic switching based on scroll position or page background
+- Responsive sizing across mobile, tablet, and desktop
+
+### 02-C · Complete Mega-Menu with Vehicle Dropdowns
+
+- Two dropdown types: **Shop by Make** and **Shop by Vehicle**
+- Each vehicle entry is a schema-editable card (image, name, link)
+- Custom JDM icon pack integrated for vehicle categories (Toyota, Nissan, BMW, Mercedes-Benz, etc.)
+- Fully keyboard-accessible and mobile-drawer friendly
+
+**Technical scope:**
+
+- Full Liquid schema conversion of all nav items
+- Custom CSS/JS dropdown animation
+- Mobile hamburger drawer with smooth open/close transitions
+- Sticky header with intelligent hide-on-scroll behaviour
+
+---
+
+## 03 · Hero Banner System
+
+*The first visual impact on the page. Two flagship banner modes are included — each fully schema-editable.*
+
+### 03-A · Video Background Banner
+
+- Full-width video hero with overlay text and CTA button
+- Schema options: video file, poster image, headline, subline, button label, button link
+- Responsive: fitted to the mobile screen with multiple layout options
+- Supports Shopify-hosted or external video URL
+
+### 03-B · Animated Car Switching Banner (Framer + GSAP)
+
+- 7–8 cars cycle through in a cinematic reveal sequence
+- Custom frame animation built with GSAP timelines and Framer Motion
+- Each car card shows: make badge, model name, chassis code
+- All text, images, and car data are fully editable from the theme editor schema
+- Smooth transitions between cars (slide, crossfade, or mechanical wipe)
+- Fully responsive — mobile shows a condensed vertical format
+
+**Technical scope:**
+
+- Full GSAP + vanilla JS animation (converted from the React prototype)
+- Liquid `{% schema %}` blocks for each car entry (add/remove cars directly via theme editor)
+- No third-party animation apps required — fully self-contained in the theme codebase
+
+---
+
+## 04 · Responsive Marquee Strip
+
+**What it is:**  
+An infinite-scroll horizontal brand/make ticker that sits below the hero. Displays logos and names of the vehicle makes ETi supports (Toyota, Mazda, Nissan, Honda, etc.).
+
+**Schema options:**
+
+- Add or remove any make directly from the theme editor
+- Logo image + name for each entry
+- Control scroll speed
+- Toggle visibility on/off
+
+**Technical scope:**
+
+- Pure CSS infinite scroll animation (no app dependencies or subscriptions)
+- Duplicated item set to prevent gaps on loop
+- Fully responsive — speed and size adjust per breakpoint
+
+---
+
+## 05 · Shop by Vehicle — Interactive Card Stack
+
+**What it is:**  
+7 chassis cards in a horizontal expand-on-hover layout. The active card expands to reveal the full car image, model title, chassis code, and "Explore Chassis" CTA. On mobile, a two-tap interaction is used — first tap expands the card to preview, second tap navigates to the collection.
+
+**Schema options:**
+
+- Each card: car image, make label, model name, chassis code, link URL
+- All 7 slots fully editable and reorderable from the theme editor
+- Separate schema option for mobile view for better visuals
+
+**Technical scope:**
+
+- CSS flex animation for expand/collapse
+- Custom mobile two-stage tap interaction (already engineered in prototype)
+- All content pulled from Liquid schema blocks — no hardcoding
+
+---
+
+## 06 · Configurable Car Showcase with Telemetry Metrics
+
+**What it is:**  
+Top 7–8 featured cars displayed in a spec card format — showing real performance metrics: power output, torque, weight reduction, boost pressure, etc. Styled like a motorsport telemetry data readout.
+
+**Schema options:**
+
+- Car image, name, spec metrics (label + value) — all editable per card
+- Add or remove metric rows per car entry
+- CTA link per card
+
+**Technical scope:**
+
+- Animated metric counters (count-up effect on scroll entry)
+- Horizontal scroll on mobile
+- Liquid schema blocks for each car and each metric entry
+- When a specific part is selected (e.g. bumper), a pop-up image of that individual part appears — giving users a focused, detailed view and an improved shopping experience
+
+---
+
+## 07 · Forza-Style Live Spec Configurator
+
+**What it is:**  
+An interactive section where users select a car (6–7 supported) and a body kit configuration. Specs update live on screen — simulating a "before/after upgrade" readout. The aesthetic is modelled after the Forza Motorsport tuning interface.
+
+**Schema options:**
+
+- Up to 8 cars, all fully changeable (note: spec updates will require manual input per configuration) — name, image, baseline specs
+- Each body kit configuration: name, image, modified specs
+- Spec labels and values all editable from the theme editor
+
+**Technical scope:**
+
+- State machine built in vanilla JS (no React dependency in Shopify)
+- All car and configuration data sourced from Liquid schema
+- Animated spec line transitions on selection change
+- Fully responsive across all breakpoints
+
+This section will appeal to genuine car enthusiasts — a gamer-style interface that any true JDM fan will love. Top-selling products will be featured prominently within it.
+
+---
+
+## 08 · Interactive Hotspot Layout Explorer
+
+**What it is:**  
+A drag-scrollable car image with floating hotspot pins positioned over specific parts of the car. Hovering or tapping a hotspot (e.g. front bumper, side skirt, hood) reveals a zoomed image of that specific part alongside a title and short description. Designed to let visitors visually explore a car's available upgrades before clicking through to the product.
+
+**Schema options:**
+
+- Main car image
+- Up to 8 hotspot positions — x/y coordinates fully editable from theme editor
+- Per hotspot: label, hover image, description text, product link
+
+**Technical scope:**
+
+- Custom JS hotspot rendering engine
+- Pointer-aware positioning system (works on mouse and touch)
+- Mobile tap-to-reveal interaction pattern
+- All content fully Liquid schema driven
+
+This is particularly effective for cars with multiple individual parts available — users can select a specific part and view it in isolation from the full car, creating a much more intuitive shopping experience.
+
+---
+
+## 09 · JDM Bespoke Cabin Configurator
+
+**What it is:**  
+An interior configurator section. Users select a chassis (Supra / RX-7), then use a drag-pannable interior cockpit image to click on zones — steering wheel, dashboard, upper and lower glove boxes. Each zone opens a material selection drawer showing upgrade options (Dry Carbon, Alcantara, Gloss Carbon, etc.) with weight savings and pricing shown in real time. A running total updates as selections are made.
+
+**Schema options:**
+
+- Two chassis configurations with individual interior images
+- Per zone: title, description, options list
+- Per option: name, image, price, weight saving value
+
+> *Note: This section can be swapped or replaced by any other section in future if the page feels too lengthy. The Liquid schema structure remains flexible.*
+
+**Technical scope:**
+
+- GSAP-powered camera pan on zone select
+- Accordion options drawer per zone
+- Live price + weight total calculator
+- Direct cart integration — adds selected parts to the Shopify cart
+- Full Liquid schema with metafield support
+- A full 360° view will be added to enhance the user experience — users will feel as though they are sitting inside the car, giving the site a distinctly premium feel
+
+---
+
+## 10 · ETi Standard Section — Polish & Schema
+
+**What it is:**  
+A premium brand values section showcasing ETi's manufacturing philosophy and quality standards. Currently built in the prototype — to be polished, mobile-optimised, and fully schema-coded for ongoing theme editor control.
+
+**Improvements included:**
+
+- Mobile spacing and layout corrections (current prototype has excess whitespace)
+- Typography refinement across all breakpoints
+- All body text, icons, and section title editable directly from the theme editor
+- Add/remove brand value cards via schema blocks
+
+---
+
+## 11 · Carbon Catalog Preview Section
+
+**What it is:**  
+A curated product showcase on the homepage featuring 30–40 products. When a user hovers or taps a product card and selects a material variant, the product image switches dynamically to show that finish. Users see the product in their preferred material before ever visiting the product page.
+
+**Schema options:**
+
+- All product images and variant images fully replaceable
+- Hover image swap support
+- CTA link per card
+- Hover-to-zoom support so users can closely examine what the material will actually look like
+
+**Technical scope:**
+
+- Image swap on variant hover/tap (JS + CSS, no app required)
+- Theme editor blocks for each product entry
+
+---
+
+## 12 · Story Split Reveal Section (004-B)
+
+**What it is:**  
+A two-column split presentation section with a scroll-triggered reveal animation. Left panel: editorial image. Right panel: headline, body copy, and CTA. Used to tell the ETi brand story or highlight a campaign or milestone.
+
+**Schema options:**
+
+- Image (left panel) — fully replaceable
+- Headline, subheading, body text, CTA button — all editable
+- Layout direction toggle (image left / image right)
+- Mobile layout stacks vertically automatically
+
+---
+
+## 13 · Our Locations — Interactive Globe
+
+**What it is:**  
+A custom-built interactive globe showing ETi's global retail and dealer presence. Locations are highlighted with colour-coded markers. Hovering a marker shows a tooltip with the location name and current status (Active / Dealer Coming Soon).
+
+**Schema options:**
+
+- Add/remove location markers from the theme editor
+- Per location: name, coordinates, status label, colour
+- Dealer coming soon badge support
+
+**Technical scope:**
+
+- WebGL globe rendered via Three.js or Globe.gl — no app subscription required
+- Marker tooltips with smooth animation
+- Fully responsive — switches to a clean styled location list on mobile
+
+---
+
+## 14 · WebGL Newsletter Section
+
+**What it is:**  
+A visually striking email capture section with a WebGL particle or fluid background animation behind the signup form. Connected to Shopify's native email list or Klaviyo.
+
+**Schema options:**
+
+- Headline, subheadline, and button label — all editable
+- Background animation type selectable (static fallback on mobile for performance)
+- Connects to Shopify Customer email list or existing Klaviyo account
+
+---
+
+## 15 · Footer — Polish & Full Rebuild
+
+A complete footer rebuild — more editorial, better organised, and more on-brand than the current Dawn default footer.
+
+**Includes:**
+
+- Navigation link columns (editable from theme editor)
+- Social media icons with links (editable)
+- Both logo variants supported
+- Copyright line and policy links
+- Newsletter embed option
+- Mobile accordion columns (tap to expand)
+
+You will have more control over your footer than ever before — with additional improvements to layout, content structure, and visual presentation.
+
+---
+
+---
+
+# PART 02 — CATALOG / COLLECTION PAGE
+
+*Think of this as your physical store floor. The goal: every visitor immediately knows where they are, what categories exist, and how to find exactly what they're looking for — without any friction or confusion.*
+
+---
+
+## 16 · Complete Catalog Architecture & Filter System
+
+**What it is:**  
+A fully reorganised collection page built around three primary product categories, with a working filter system that lets customers drill down to exactly what they need.
+
+**Category structure:**
+
+1. **Aero & Body Panels** — Front Bumper, Rear Bumper, Side Skirts, Fender Flares, Diffusers
+2. **Hoods, Trunks & Closures** — Carbon Hoods, Trunk Lids, Engine Covers
+3. **Interior** — Steering Wheels, Dashboards, Door Cards, Console Trims
+
+**Filter system:**
+
+- Filter by Category, Material, Make, Price range
+- Faceted filtering using Shopify's native filter system — no third-party app required
+- Active filter pills displayed above results for clarity
+- Live result count per filter option
+
+**Backend product organisation:**
+
+- Manual curation and tagging of the full product catalogue to align with the filter structure
+- Every product correctly tagged, placed in the right collection, and given consistent naming conventions so the filter system works flawlessly
+- This is substantial backend work — it is the foundation that makes everything else function correctly
+
+**Technical scope:**
+
+- Full Liquid collection template rebuild from scratch
+- AJAX filter updates — results reload without a full page refresh
+- Product card redesign with material badge, make compatibility tag, hover image swap
+- Responsive grid: 4 columns desktop → 2 columns mobile
+
+> *Think of this as setting up the entire floor plan of a physical store. Every product in the right aisle, on the right shelf, clearly labelled. Done correctly, this directly increases the time customers spend on the site and their likelihood of completing a purchase.*
+
+---
+
+---
+
+# PART 03 — ABOUT US PAGE
+
+---
+
+## 17 · About Us — Hero Banner Revamp
+
+**What it is:**  
+The current banner is functional but visually average. We're rebuilding it as a cinematic editorial layout — full-bleed image or video, large display typography, and an animated reveal on load.
+
+**Schema options:**
+
+- Background image or video (fully replaceable)
+- Headline, subline, CTA button — all editable
+- Overlay opacity control
+
+---
+
+## 18 · Car Animation Section
+
+**What it is:**  
+The animated side-car showcase on the About Us page. The car animation will be enhanced — smoother, more cinematic motion curves — with all content (images, text, stats) fully editable via theme editor schema.
+
+**Technical scope:**
+
+- Improved GSAP animation curve for the car entry/exit motion
+- All images, captions, and stats are Liquid schema driven
+- Mobile-optimised layout with adjusted animation behaviour
+
+---
+
+## 19 · Team Showcase Section
+
+**What it is:**  
+A clean editorial team grid. Each team member card shows a photo, name, role, and short bio. Layout is fully responsive.
+
+**Schema options:**
+
+- Add unlimited team members via schema blocks
+- Per card: photo, name, role, bio text
+- Responsive: 3 columns desktop, 2 columns tablet, 1 column mobile
+
+---
+
+## 20 · Driver Section — Professional Card Stack
+
+**What it is:**  
+A premium animated driver showcase. Supports an unlimited number of driver entries. Each card shows: photo, name, racing discipline/series, car, performance stats, and social media links.
+
+**Schema options:**
+
+- Add unlimited driver entries via theme editor blocks
+- Per driver: photo, name, discipline, car, up to 6 stat fields (e.g. Best Lap, Power, Boost), Instagram link, and additional social links
+- Professional card animation style (converted from the prototype)
+
+---
+
+## 21 · Sponsorship & Collaboration Form — Titanium Pass UI
+
+**What it is:**  
+A game-inspired sponsorship and collaboration application form. As applicants fill in their details (vehicle info, social following, platform presence), a live "Collab Pass" card with a titanium glare effect updates in real time to reflect what they've typed — making the experience feel exclusive and premium.
+
+**Technical scope:**
+
+- Custom Shopify contact form integration (no third-party app required)
+- Live pass card update via JavaScript as the user types
+- Titanium glare card animation (converted from the prototype)
+- Fully mobile responsive, transitioning from a two-column to a single-column layout
+
+---
+
+---
+
+# PART 04 — RESOURCES PAGE
+
+---
+
+## 22 · Resources Page — Modern Layout Revamp
+
+**What it is:**  
+A single, well-organised page covering everything a customer needs to make a confident purchase decision: FAQ · GUIDES · BLOG POSTS · QUICK LINKS.
+
+**Structure:**
+
+- Accordion FAQ section — unlimited question/answer entries via schema blocks
+- Guide cards grid — downloadable PDF guides or linked articles, all editable
+- Blog preview panel — automatically fetches and displays the latest 3 blog posts via Liquid (no manual update needed)
+- Quick Links panel — editable link list for fast navigation
+
+---
+
+---
+
+# PART 05 — CONTACT US PAGE
+
+---
+
+## 23 · Contact Page — Dual Form Architecture
+
+**What it is:**  
+Two purpose-built contact forms on one page, clearly separated. One for general enquiries, one for genuine buyers who need specific fitment information.
+
+**Form A — General Enquiry**
+
+- Fields: Name, Email, Subject, Message
+- Uses Shopify's native contact form — no third-party app or subscription required
+- Instant confirmation email sent to the customer on submission
+
+**Form B — Bespoke Fitment Request**
+
+- Fields: Chassis Make, Model, Year, Part(s) of Interest (dropdown), Material Preference, Finish, Quantity, Additional Fitment Notes
+- Custom-built form — no app required
+- Submissions route to a dedicated inbox with fully formatted data
+- Designed specifically for the serious, informed buyer who knows what they want and needs precise answers
+
+---
+
+---
+
+# PART 06 — BLOG PAGE
+
+---
+
+## 24 · Blog Page — Interactive Layout Rebuild
+
+**What it is:**  
+A complete blog redesign that makes editorial content feel as premium as the products. Reading an ETi blog post should feel like reading a curated motoring publication — not a generic Shopify blog template.
+
+**Features:**
+
+- Hero featured post (large editorial card with image, title, category, and read time)
+- Masonry or editorial grid layout for remaining posts
+- Category filter tabs (Tech, Builds, Events, Guides)
+- Reading time estimate displayed per post
+- Interactive hover states — image zoom, colour shift on card hover
+
+**Auto-capture system:**
+
+- The page automatically detects and displays newly published blog posts from any category
+- No manual backend work required each time a new post is published
+- Metafield support for category, reading time, and featured post flag
+
+**Existing blog post updates:**
+
+- All currently published posts are audited and reformatted to match the new layout
+- Consistent header images, properly formatted body text, and correct category tags applied across all existing posts so no legacy content is left looking outdated
+
+---
+
+---
+
+# PART 07 — PRODUCT PAGE
+
+*The most technically complex and commercially important page of the entire build. Every decision here directly impacts conversion rate.*
+
+---
+
+## 25 · Bundle Builder — One-Page Kit Configuration
+
+**What it is:**  
+Previously, buying a complete body kit meant: add one part to cart → go back → scroll → find the next part → add it → repeat for each component. That friction is a direct cause of abandoned carts and lost sales.
+
+The new bundle builder solves this entirely. On a single page, customers can:
+
+- Select each component of a body kit (Front Bumper, Rear Bumper, Side Skirts, Hood, etc.)
+- Choose the material for each component individually (Fiberglass, Carbon Fibre, Forged Carbon, Kevlar, etc.)
+- Watch a live running total update in real time as they build
+- Add the entire configured bundle to the cart in a single click
+
+**Payment options (schema-configurable):**
+
+- Standard one-time bundle payment
+- Instalment option via Shopify Payments or Shop Pay
+- Monthly subscription plan for returning customers — configurable via Shopify's native subscriptions or Seal Subscriptions (free tier available)
+
+**Technical scope:**
+
+- Custom Liquid section with a vanilla JS state machine managing component and material selections
+- AJAX cart integration — bundle adds to cart without any page reload
+- Bundle line items grouped with custom cart attributes for clear order fulfilment
+- Fully mobile responsive — vertical stacked layout on small screens
+
+---
+
+## 26 · Colour Visualiser — Premium Paid Feature
+
+**What it is:**  
+An interactive feature on the product page that lets customers click through a colour palette and see the product image update to reflect that colour — showing them exactly how the part will look on their car in any finish. Powered by PhotoRoom's background-removal and recolour API.
+
+**Monetisation model:**
+
+- Feature is locked by default
+- Customers unlock access by paying a small fee (specific pricing to be confirmed post API cost research)
+- Usage is capped at 50–60 colour previews per billing cycle to protect API cost margins
+- A full PhotoRoom API cost analysis will be presented before feature activation
+- Significant backend work is involved to ensure usage limits are enforced per user and that the subscription model activates correctly only after payment — this is a complete subscription flow, not a simple toggle
+
+**Technical scope:**
+
+- PhotoRoom API integration for background removal and recolour
+- Custom colour swatch palette UI on the product page
+- Feature gating via Shopify customer tags or metafields
+- Micro-payment trigger to unlock access per customer
+
+---
+
+## 27 · Add-On / Upsell Module
+
+**What it is:**  
+Relevant add-on products displayed below the main product — hardware kits, primer, installation accessories. Customers can add any of these to their cart with a single click without leaving the product page.
+
+**Schema options:**
+
+- Up to 3 add-on products configurable per product page
+- Configured via Shopify metafields — no hardcoding required
+
+---
+
+## 28 · Product Descriptions — 1,400+ Product Refresh
+
+**What it is:**  
+One of the highest-impact SEO and conversion improvements in the entire project. Well-formatted product descriptions directly improve search ranking and buyer confidence.
+
+**Scope:**
+
+- A master description template is designed to match the new product page layout precisely
+- Template sections per product: Overview, Key Features, Material Specifications, Vehicle Compatibility Guide, Quick Installation Summary
+- Template is applied across all 1,400+ products
+- All descriptions are formatted to display correctly within the new rich-text product description section
+- Shopify CSV bulk import used for efficient deployment
+
+---
+
+## 29 · Hood / Part Material Visualiser
+
+**What it is:**  
+An interactive material swatch switcher on the product page. Customers select a material finish (Matte Carbon, Gloss Carbon, Forged Carbon, Fiberglass) and the main product image updates to show exactly that finish — so they know precisely what they're buying before they add to cart.
+
+**Initial scope:** Hood section as the flagship showcase  
+**Expandable to:** Roof panels, Spoilers, Bumpers in future phases
+
+**Schema options:**
+
+- Up to 6 material swatches per product
+- Per swatch: label, preview image, price modifier
+- Zoom-in support on swatch selection
+
+---
+
+## 30 · Review Section Improvement
+
+**What it is:**  
+The current review display is standard and easy to overlook. We'll improve it to prominently display the overall rating score, show a visual rating distribution bar chart (5-star → 1-star breakdown), and display verified purchase badges — all at the most critical moment of the purchase decision.
+
+**Technical scope:**
+
+- Custom review section template (compatible with existing Shopify Reviews or Judge.me)
+- Visual star rating with distribution bar charts per tier
+- Verified purchase badge display
+
+---
+
+## 31 · Recommended Chassis Upgrades Section
+
+**What it is:**  
+Polished product cross-sell cards displayed at the bottom of every product page. Shows related parts specifically for the same chassis — encouraging customers to complete their build in one session rather than coming back multiple times.
+
+**Schema options:**
+
+- 3–5 related products configurable per product via Shopify metafields
+- Card style: image, product name, price, "Add to Build" CTA
+
+---
+
+## 32 · Product Page Footer Polish
+
+Matching the global footer improvements — ensuring the product page footer is consistent, clean, and on-brand. Covered within the global footer build.
+
+---
+
+---
+
+---
+
+# PART 08 — PLATFORM & INFRASTRUCTURE
+
+---
+
+## 34 · Google Drive Catalog Integration
+
+**What it is:**  
+A structured Google Drive folder architecture for all ETi product images, campaign creative, blog header images, and marketing materials. Organised and named to match Shopify file naming conventions — so every upload to Shopify is consistent and assets are always easy to locate.
+
+---
+
+# COMPLIMENTARY DELIVERABLES
+
+*(Included at no additional charge — part of our long-term partnership)*
+
+---
+
+**✦ Professional Installation Guide (1–2 Products)**  
+A clean, professionally designed quick installation guide PDF for 1–2 flagship products (e.g. Hood, Widebody Kit). Suitable for digital download from the product page or inclusion with physical orders.
+
+**✦ Product Image Organisation — 20–25 Showcase Products**  
+For products that have multiple variants (e.g. a kit with bumper, lip, canards, wing, and spoiler as individual options), we will organise the images so that when a user selects a specific variant, the image for that exact variant is displayed — not the full kit shot. This directly improves the buying experience and removes purchase ambiguity.
+
+**✦ Recommended Chassis Upgrades Setup (Product Page)**  
+Initial setup and configuration of the cross-sell section for all homepage-featured products — included at no charge.
+
+**✦ Before / After Section**  
+A polished image comparison slider module (before/after format) for the product page or homepage. Ready to activate once 2–3 high-quality before/after photography sets are provided by the ETi team.
+
+**✦ 5%–10% Referral Discount**  
+For every genuine business referral that converts — a 5%–10% discount is applied to the current and future invoices. No limit on referrals.
+
+---
+
+---
+
+we are providing seprate schema option for mobiel view cause this is where many of the site lags having same layout pushed and squeed inside the mobile screen which is umprofessioanl to much cluttered we are expert in this we make sure your mobile layout will have it's own identity
+
+# WHAT MAKES THIS BUILD DIFFERENT
+
+We surveyed **25+ competitor websites** across the JDM and performance automotive aftermarket industry — globally. This is what we found:
+
+- No competitor has an interactive hotspot part explorer on their homepage
+- No competitor has a live spec configurator that shows before/after upgrade data
+- No competitor offers a one-page bundle builder for configuring a complete body kit
+- No competitor has a colour visualiser connected to real product images
+- No competitor has an interior cockpit configurator with real-time pricing
+
+This is not a website upgrade. This is a category-defining eCommerce experience. Every interaction — from the animated banner to the bundle builder to the fitment request form — is designed to build trust, reduce purchase friction, and make ETi the obvious choice over every competitor in the space.
+
+The product description refresh alone — 1,400+ items restructured with SEO-optimised, technically accurate content — will drive compounding organic search traffic that continues to grow long after launch.
+
+> *Think of it like a flagship physical showroom. When you walk in, you immediately feel the quality. At every step, confidence in the purchase grows. By the time a customer reaches checkout, the decision has already been made. That's what we're building — digitally.*
+
+You are the best in this space — your store should say that. It should not look average.
+
+---
+
+*All components listed above are production-ready in the React prototype. Liquid conversion begins immediately upon receipt of the Dawn theme file.*
+
+**— Dev Team**

@@ -1,0 +1,54 @@
+# WHATSAPP CLIENT MESSAGE & CONTENT COLLECTION STRATEGY
+
+To collect this much structured content (specs, copy, and images) over WhatsApp, you should **never** paste the raw questions in the chat. It will look like a wall of text and the client will feel overwhelmed.
+
+Instead, use one of the two methods below and send them the professional introduction message template.
+
+---
+
+## METHOD 1: Google Forms (Highly Recommended)
+This is the easiest way for the client. They can open it on their phone, type specs, and upload image files directly into the form.
+
+1. Go to [Google Forms](https://forms.google.com) (free).
+2. Create a form named: **Elite Ti — Homepage Content Collection**.
+3. Create sections matching the questionnaire:
+   * **Text Questions:** Megamenu chassis models, Announcement bar copy, Telemetry specs (HP, Torque, etc.).
+   * **File Upload Questions:** (Set the question type to "File Upload" in Google Forms) for:
+     * Hero Video / Car Transparent PNGs
+     * Hotspot explorer main car image
+     * Hotspot close-up parts shots
+     * 360° Cabin cockpit renders (if any)
+4. Google Forms will automatically organize all their answers into a Google Sheet and save all uploaded images in a structured Google Drive folder for you.
+
+---
+
+## METHOD 2: Shared Google Doc / Notion Page
+1. Create a Google Doc or a public Notion page.
+2. Copy and paste the contents of **[Homepage-questions](file:///Users/parth/Downloads/Projects/Elite%20ti/latesh-elite0ti/Shopify-setup/Integration-notes/Homepage-questions)** into it.
+3. Set the sharing settings to **"Anyone with the link can edit"**.
+4. Share the link with the client so they can type their specs and drag-and-drop their images directly into the document.
+
+---
+
+## THE WHATSAPP MESSAGE TEMPLATE
+Copy and paste this message directly to your client on WhatsApp, inserting your shared Google Form, Google Doc, or Notion link at the bottom:
+
+```text
+Hey [Client Name]! 👋 
+
+I hope you're doing well. 
+
+The custom React configurator prototype is fully prepared, and we are gearing up to convert it into your live Shopify Dawn theme. To make sure the homepage features your exact flagship builds, specs, and media assets, I’ve put together a structured, easy-to-fill-out content questionnaire.
+
+It covers:
+- The 7-8 JDM cars for the animated hero switcher (model, chassis, transparent PNGs)
+- Telemetry specs (HP, Torque, weight savings) for the spec configs
+- Part hotspots & close-up carbon shots
+- Interior cockpit details & 360° assets
+
+To make this as simple as possible for you to upload files and fill out on your phone or desktop, I set it up as a shared form/document here:
+
+👉 [INSERT YOUR GOOGLE FORM / GOOGLE DOC LINK HERE]
+
+No rush on this, but the sooner we have these assets locked in, the faster we can get the configurator live on your staging store. Let me know if you have any questions about the formats! 🏎️🔥
+```

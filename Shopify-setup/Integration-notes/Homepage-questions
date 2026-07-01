@@ -1,0 +1,126 @@
+# ELITE TI — HOMEPAGE CONTENT COLLECTION QUESTIONNAIRE
+## Essential Assets, Specs & Media Required from Client
+
+This questionnaire is organized section-by-section to gather the exact images, product specifications, and copy needed to configure your custom Shopify homepage sections. 
+
+---
+
+### SECTION 01: HEADER & MEGA-MENU NAVIGATION
+
+To set up the custom navigation mega-menu:
+1. **Shop by Vehicle Categories:** Which 6–8 flagship JDM vehicles should be displayed as cards in the mega-menu? (e.g., Toyota Supra MK4, Mazda RX-7 FD, Nissan GT-R R34, Honda NSX, etc.)
+2. **Shop by Make Logos:** Which vehicle manufacturer logos do you want highlighted in the menu? (e.g., Toyota, Nissan, Honda, Mazda, Mitsubishi, Subaru, BMW, Porsche, Mercedes-Benz).
+3. **Announcement Bar Ticker:** What promo text or shipping notifications should rotate in the header announcement bar? (e.g., *"Free Worldwide Shipping on Aero Bundles"* / *"ETi Custom Carbon — In Stock & Ready to Ship"*).
+
+---
+
+### SECTION 02: HERO BANNER SYSTEMS
+
+We have two options for your main hero section. We can set up both so you can toggle them:
+
+#### Option A: Video Background Hero
+1. **Hero Video Asset:** Can you provide a high-quality, wide-angle cinematic video (16:9 ratio, 10–15 seconds, under 20MB for loading speed)?
+2. **Headline & CTA Copy:** What headline text, sub-text, and call-to-action button copy would you like? (e.g., Headline: *"The Titanium Standard"*, Sub-text: *"Precision engineered JDM aero panels and bespoke carbon fiber upgrades"*, Button: *"Explore Custom Kits"*).
+
+#### Option B: Animated Car-Switching Showcase
+1. **Car Selections (7–8 Cars):** Which 7–8 JDM cars should cycle in the hero switcher? 
+2. **Details Per Car:** For each selected car, please provide:
+   * **Make & Model:** (e.g., Toyota Supra)
+   * **Chassis Code:** (e.g., JZA80)
+   * **High-Res Cutout Image:** Clean car photo with background removed (PNG transparent format).
+
+---
+
+### SECTION 03: SHOP BY VEHICLE CARD STACK (7 Slots)
+
+This is the interactive horizontal card stack where hover/tap expands a vehicle card to reveal its details.
+1. **Chassis Selection:** Which 7 chassis models do you want to highlight here? (e.g., Supra A90, RX-7 FD, Skyline R34, etc.)
+2. **Assets Per Slot:** For each of the 7 slots, please provide:
+   * **Car Image:** High-quality image of the car (preferably in a front/side three-quarter profile).
+   * **Text details:** Vehicle Make, Model Name, and Chassis Code.
+   * **Destination Link:** Which collection or search page should this card link to?
+
+---
+
+### SECTION 04: TELEMETRY SHIELD CAR SHOWCASE (7–8 Slots)
+
+This section displays your featured cars inside a motorsport telemetry readout layout.
+1. **Chassis Selection:** Which 7–8 vehicles do you want featured?
+2. **Specs Per Car:** For each vehicle, please provide the performance metrics you want displayed:
+   * **Horsepower (HP):** (e.g., 680 HP)
+   * **Torque (Nm):** (e.g., 720 Nm)
+   * **Weight Reduction:** (e.g., -45kg)
+   * **Boost Pressure:** (e.g., 1.8 Bar)
+3. **Interactive Pop-up Part Image:** When a user taps a specific upgrade zone on these cards (like the front bumper or rear wing), a zoom-in image pops up. Do you have high-res close-up photos of your specific carbon parts for these models?
+
+---
+
+### SECTION 05: FORZA-STYLE LIVE SPEC CONFIGURATOR
+
+This is the interactive spec comparison section styled like a video game tuning screen.
+1. **Car Selections (6–7 Cars):** Which JDM models will be selectable in the configurator? (e.g., BMW M3, Porsche 911, Nissan Silvia S15).
+2. **Body Kit Configurations:** For each car, what are the upgrade configurations? (e.g., Base vs. ETi Carbon Stage 1 vs. ETi Carbon Stage 2).
+3. **Telemetry Spec Changes:** For each configuration, please provide:
+   * **Baseline Specs:** HP, Torque, Weight, Drag Coefficient, Downforce.
+   * **Upgraded Specs:** HP, Torque, Weight (reflecting weight savings), Drag Coefficient, Downforce (reflecting aerodynamics improvements).
+   * **Images:** Transparent PNGs showing the car before the upgrade and after the body kit is fitted.
+
+---
+
+### SECTION 06: INTERACTIVE HOTSPOT EXPLORER
+
+This is the drag-scrollable image with interactive hotspot pins pointing to upgrade parts.
+1. **Featured Vehicle:** Which flagship car should be used as the main background image? (e.g., Supra JZA80 or RX-7 FD).
+2. **Main Image Asset:** A high-resolution, clean side-profile or three-quarter view photo of this car.
+3. **Hotspot Part Details (Up to 8 Parts):** For each hotspot pin (e.g., Front Splitter, Hood, Side Skirts, Rear Wing, Diffuser):
+   * **Exact Pin Location:** Where on the car does it sit?
+   * **Part Title & Link:** Product name and the Shopify product URL it should link to.
+   * **Hover Pop-up Image:** A clean close-up shot of the specific dry carbon part.
+   * **Short Description:** A 1–2 sentence description of the part's benefit (e.g., *"Dry Carbon Venting Hood: Reduces front-end weight by 12kg and improves engine bay heat dissipation"*).
+
+---
+
+### SECTION 07: JDM COCKPIT CABIN CONFIGURATOR
+
+This is the flagship interior customizer section with drag-panning views of the cockpit.
+1. **Chassis Options:** Which two JDM interiors will users be customizing? (e.g., Option 1: Supra MK4 JZA80, Option 2: Mazda RX-7 FD3S).
+2. **Cockpit Base Images:** A wide-angle, clean interior view image for both vehicles.
+3. **Interactive Zones (Steering Wheel, Dashboard, Console, glove boxes):** For each zone, please list:
+   * **Selectable Materials:** What materials can a user choose from? (e.g., Dry Carbon Fiber, Alcantara Leather, Gloss Carbon, Forged Carbon).
+   * **Options List Data:** For each material option:
+     * **Price Change:** (e.g., +$350)
+     * **Weight Saving:** (e.g., -1.2 kg)
+     * **Product Link:** Which product page/material variant does this map to in your Shopify inventory?
+4. **360° Interior Renders (Optional):** Do you have high-quality panorama or 360-degree inside-the-cabin images for these models? If so, please provide them.
+
+---
+
+### SECTION 08: GLOBAL LOCATIONS MAP & GLOBE
+
+This custom WebGL interactive globe displays your worldwide retail and dealer presence.
+1. **Location Coordinates:** Please provide a list of your current retail shops, warehouses, or partner dealers:
+   * **City / Country**
+   * **Latitude & Longitude** (or we can lookup the coordinates for you if you provide the address)
+2. **Status Label:** What is the status of each location?
+   * **Active / Flagship Store**
+   * **Official Dealer**
+   * **Dealer Coming Soon**
+
+---
+
+### SECTION 09: STORY SPLIT REVEAL & VALUES SECTION
+
+1. **Brand Values Copy (3-4 Cards):** What are the 3–4 core values or engineering standards that define ETi? (e.g., *1. Autoclave Vacuum Curing*, *2. CAD Structural Testing*, *3. Aerospace Grade Prepreg Carbon*). Please provide a title, icon preference, and a short 2-sentence description for each.
+2. **Editorial Story Image:** A premium, vertical portrait-style image of carbon weaving, autoclave machines, or finished carbon product for the brand split layout.
+3. **Editorial Story Copy:** Headline and 1–2 paragraphs detailing the ETi manufacturing philosophy (e.g., *"Autoclave Cured Performance. We do not use standard wet carbon..."*).
+
+---
+
+### SECTION 10: COMPLIMENTARY BEFORE / AFTER COMPARISON SLIDER
+
+We are building a custom before/after image comparison slider module.
+1. **Product Selections (2–3 Products):** Which products do you want to feature on this slider? (e.g., OEM hood vs. ETi Carbon Hood).
+2. **Image Assets:** For each featured product, please provide:
+   * **Image A (Before):** The stock car component or bare car body.
+   * **Image B (After):** The car with the ETi carbon component installed.
+   * *Note: Both photos must be taken from the exact same camera angle, lighting, and position for the slider to look perfect.*
