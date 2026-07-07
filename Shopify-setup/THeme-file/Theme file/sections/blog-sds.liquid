@@ -45,6 +45,19 @@
   assign filter_mar_bottom_d = section.settings.filter_margin_bottom | default: 40
   assign filter_mar_top_m    = section.settings.filter_margin_top_mobile | default: 0
   assign filter_mar_bottom_m = section.settings.filter_margin_bottom_mobile | default: 32
+
+  assign feat_img_height_d = section.settings.featured_image_height_desktop | default: 500
+  assign feat_img_height_m = section.settings.featured_image_height_mobile | default: 300
+  assign feat_card_max_w   = section.settings.featured_card_max_width | default: 1400
+
+  assign feat_bg_color     = section.settings.featured_bg_color | default: '#0c0c0d'
+  assign feat_border_color = section.settings.featured_border_color | default: '#141416'
+
+  assign feat_img_op       = section.settings.featured_image_opacity | default: 40 | times: 0.01
+  assign feat_img_hov_op   = section.settings.featured_image_hover_opacity | default: 60 | times: 0.01
+
+  assign cols_d = section.settings.grid_columns_desktop | default: 3
+  assign cols_m = section.settings.grid_columns_mobile | default: 1
 -%}
 
 {%- assign blog_obj = blogs[blog_handle] -%}
@@ -108,17 +121,28 @@
     }
   }
 
-  {%- if section.settings.show_image_overlay == false -%}
+  {%- unless section.settings.show_image_overlay -%}
     #BlogListSDS-{{ section.id }} .blog-sds-featured__gradient,
     #BlogListSDS-{{ section.id }} .blog-sds-card__gradient {
       display: none !important;
+    }
+    #BlogListSDS-{{ section.id }} .blog-sds-featured__img,
+    #BlogListSDS-{{ section.id }} .blog-sds-card__img {
+      opacity: 1 !important;
+      filter: none !important;
     }
   {%- else -%}
     #BlogListSDS-{{ section.id }} .blog-sds-featured__gradient,
     #BlogListSDS-{{ section.id }} .blog-sds-card__gradient {
       opacity: {{ section.settings.overlay_opacity | default: 100 | times: 0.01 }} !important;
     }
-  {%- endif -%}
+    #BlogListSDS-{{ section.id }} .blog-sds-featured__img {
+      opacity: {{ feat_img_op }} !important;
+    }
+    #BlogListSDS-{{ section.id }} .blog-sds-featured__wrap:hover .blog-sds-featured__img {
+      opacity: {{ feat_img_hov_op }} !important;
+    }
+  {%- endunless -%}
 
   #BlogListSDS-{{ section.id }} .blog-sds-filters {
     margin-top: {{ filter_mar_top_d }}px !important;
@@ -128,6 +152,35 @@
     font-size: {{ filter_size_d }}px !important;
   }
 
+  #BlogListSDS-{{ section.id }} .blog-sds-featured {
+    max-width: {{ feat_card_max_w }}px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  #BlogListSDS-{{ section.id }} .blog-sds-featured__img-box {
+    height: {{ feat_img_height_d }}px !important;
+    background-color: {{ feat_bg_color }} !important;
+  }
+  #BlogListSDS-{{ section.id }} .blog-sds-featured__wrap {
+    border-color: {{ feat_border_color }} !important;
+  }
+
+  #BlogListSDS-{{ section.id }} .blog-sds-grid-wrap {
+    grid-template-columns: repeat({{ cols_m }}, 1fr) !important;
+  }
+
+  @media (min-width: 768px) {
+    #BlogListSDS-{{ section.id }} .blog-sds-grid-wrap {
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    #BlogListSDS-{{ section.id }} .blog-sds-grid-wrap {
+      grid-template-columns: repeat({{ cols_d }}, 1fr) !important;
+    }
+  }
+
   @media (max-width: 767px) {
     #BlogListSDS-{{ section.id }} .blog-sds-filters {
       margin-top: {{ filter_mar_top_m }}px !important;
@@ -135,6 +188,9 @@
     }
     #BlogListSDS-{{ section.id }} .blog-sds-filter-btn {
       font-size: {{ filter_size_m }}px !important;
+    }
+    #BlogListSDS-{{ section.id }} .blog-sds-featured__img-box {
+      height: {{ feat_img_height_m }}px !important;
     }
   }
 </style>
@@ -711,6 +767,98 @@
       "step": 4,
       "default": 32,
       "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Featured Card"
+    },
+    {
+      "type": "range",
+      "id": "featured_image_height_desktop",
+      "label": "Featured Image Height — Desktop (px)",
+      "min": 200,
+      "max": 800,
+      "step": 10,
+      "default": 500,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "featured_image_height_mobile",
+      "label": "Featured Image Height — Mobile (px)",
+      "min": 150,
+      "max": 600,
+      "step": 10,
+      "default": 300,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "featured_card_max_width",
+      "label": "Featured Card Max Width (px)",
+      "min": 600,
+      "max": 1400,
+      "step": 50,
+      "default": 1400,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "featured_bg_color",
+      "label": "Featured Card Background Color",
+      "default": "#0c0c0d"
+    },
+    {
+      "type": "color",
+      "id": "featured_border_color",
+      "label": "Featured Card Border Color",
+      "default": "#141416"
+    },
+    {
+      "type": "range",
+      "id": "featured_image_opacity",
+      "label": "Featured Image Default Opacity (%)",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 40,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "featured_image_hover_opacity",
+      "label": "Featured Image Hover Opacity (%)",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 60,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Grid Columns"
+    },
+    {
+      "type": "select",
+      "id": "grid_columns_desktop",
+      "label": "Grid Columns — Desktop",
+      "options": [
+        { "value": "3", "label": "3 Columns" },
+        { "value": "4", "label": "4 Columns" },
+        { "value": "5", "label": "5 Columns" },
+        { "value": "6", "label": "6 Columns" }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "grid_columns_mobile",
+      "label": "Grid Columns — Mobile",
+      "options": [
+        { "value": "1", "label": "1 Column" },
+        { "value": "2", "label": "2 Columns" }
+      ],
+      "default": "1"
     }
   ],
   "presets": [
