@@ -1,0 +1,33 @@
+# Session Memory - 08 July 2026
+
+## 📌 Project Context
+*   **Active Shopify Theme**: `Shopifydevstudio (#189773447449)`
+*   **GSD Version**: Updated to `1.5.0` (Workflows in `.agent/` and Skills in `.agents/`)
+
+---
+
+## 🛠️ Work Completed in Last Session
+
+### 1. Locations Globe SDS
+*   **Mobile Visibility Fix**: Resolved the mobile height collapse where the canvas container collapsed to `0px` in stacked layout. The globe initialization now dynamically sets pixel heights/widths on both the parent element and the `<canvas>`.
+*   **White / Black Theme Toggle**: Replaced `globe_dark_mode` checkbox with a dropdown option `globe_color_theme` (`white` / `black`).
+    *   `white`: Glowing off-white crystal ball atmosphere glow (`#f4f4f6`).
+    *   `black`: Dark/black charcoal base background (`#18181b`).
+
+### 2. ETi Standard SDS
+*   **Full Width Breakout**: Targeted `#shopify-section-{{ section.id }}` when `full_width` is checked, resolving parent padding constraints to make the section span edge-to-edge.
+*   **Meta Label (Right Side) translation**: Added `display: inline-block` to `.std-meta` to enable X/Y translations (`transform: translate`) which were ignored when it was an inline span.
+*   **Lede Paragraph translation**: Added `lede_offset_y_desktop` and `lede_offset_y_mobile` sliders to move it vertically.
+*   **Individual Glyph sizing**: Added separate sizing sliders for all 4 glyph icons (Material, Aero, Finish, and Fitment) for Desktop and Mobile viewports individually.
+
+### 3. Newsletter SDS
+*   Added customizer settings for desktop/mobile input box maximum width.
+*   Added customizer settings for input text font sizes and letter spacings.
+
+### 4. Split Reveal SDS
+*   Added desktop/mobile column heights, text sizes, letter spacing, and overlay color gradients.
+
+---
+
+## 🚀 Next Steps in New Chat
+Read this memory file to understand current theme changes. When beginning, prompt the user for the next section to customize or modify.
