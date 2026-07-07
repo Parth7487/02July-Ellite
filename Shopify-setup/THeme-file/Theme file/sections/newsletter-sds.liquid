@@ -34,6 +34,10 @@
     transform: translate(var(--nl-desc-offset-x, 0px), var(--nl-desc-offset-y, 0px));
     display: block;
   }
+  #Newsletter-{{ section.id }} .newsletter-sds__form-wrapper {
+    max-width: {{ section.settings.form_max_width_desktop | default: 480 }}px !important;
+    width: 100% !important;
+  }
   #Newsletter-{{ section.id }} .newsletter-sds__form {
     transform: translate(var(--nl-input-offset-x, 0px), var(--nl-input-offset-y, 0px));
   }
@@ -42,6 +46,8 @@
     padding-bottom: var(--nl-input-pad-bottom, 0px) !important;
     padding-left: var(--nl-input-pad-left, 0px) !important;
     padding-right: var(--nl-input-pad-right, 0px) !important;
+    font-size: {{ section.settings.input_font_size_desktop | default: 12 }}px !important;
+    letter-spacing: {{ section.settings.input_letter_spacing_desktop | default: 8 | divided_by: 100.0 }}em !important;
   }
   #Newsletter-{{ section.id }} .newsletter-sds__input::placeholder {
     position: relative;
@@ -76,6 +82,13 @@
     #Newsletter-{{ section.id }} .nl-one-line-mobile .newsletter-sds__title-line-2 {
       display: inline;
       white-space: nowrap;
+    }
+    #Newsletter-{{ section.id }} .newsletter-sds__form-wrapper {
+      max-width: {{ section.settings.form_max_width_mobile | default: 320 }}px !important;
+    }
+    #Newsletter-{{ section.id }} .newsletter-sds__input {
+      font-size: {{ section.settings.input_font_size_mobile | default: 12 }}px !important;
+      letter-spacing: {{ section.settings.input_letter_spacing_mobile | default: 8 | divided_by: 100.0 }}em !important;
     }
   }
 </style>
@@ -582,6 +595,66 @@
     {
       "type": "header",
       "content": "Input Field — Padding & Position"
+    },
+    {
+      "type": "range",
+      "id": "form_max_width_desktop",
+      "label": "Form Box Max Width — Desktop (px)",
+      "min": 200,
+      "max": 800,
+      "step": 10,
+      "default": 480,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "form_max_width_mobile",
+      "label": "Form Box Max Width — Mobile (px)",
+      "min": 150,
+      "max": 500,
+      "step": 10,
+      "default": 320,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "input_font_size_desktop",
+      "label": "Input Text Font Size — Desktop (px)",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "input_font_size_mobile",
+      "label": "Input Text Font Size — Mobile (px)",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "input_letter_spacing_desktop",
+      "label": "Input Text Letter Spacing — Desktop (em x 100)",
+      "min": -5,
+      "max": 30,
+      "step": 1,
+      "default": 8,
+      "unit": "x10"
+    },
+    {
+      "type": "range",
+      "id": "input_letter_spacing_mobile",
+      "label": "Input Text Letter Spacing — Mobile (em x 100)",
+      "min": -5,
+      "max": 30,
+      "step": 1,
+      "default": 8,
+      "unit": "x10"
     },
     {
       "type": "range",
