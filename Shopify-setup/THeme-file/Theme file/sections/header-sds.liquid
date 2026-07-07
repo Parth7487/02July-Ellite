@@ -578,6 +578,58 @@ predictive-search[loading] .predictive-search {
   margin: 0 !important;
   border-left: 1px solid #1f1f22 !important;
 }
+.header-sds-drawer-subitem {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.header-sds-drawer-sublink-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 10px 0 !important;
+  color: #a3a3a3 !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  font-weight: bold !important;
+  letter-spacing: 0.08em !important;
+  text-align: left !important;
+  cursor: pointer !important;
+}
+.header-sds-drawer-sublink-btn .sub-submenu-chevron {
+  transition: transform 250ms ease !important;
+  color: #525252 !important;
+}
+.header-sds-drawer-sublink-btn:hover,
+.header-sds-drawer-sublink-btn[aria-expanded="true"] {
+  color: #fff !important;
+}
+.header-sds-drawer-sublink-btn:hover .sub-submenu-chevron,
+.header-sds-drawer-sublink-btn[aria-expanded="true"] .sub-submenu-chevron {
+  color: #fff !important;
+}
+.header-sds-drawer-grandchild-list {
+  list-style: none !important;
+  padding: 0 0 10px 16px !important;
+  margin: 0 !important;
+  border-left: 1px solid #141416 !important;
+}
+.header-sds-drawer-grandchild-link {
+  display: block !important;
+  padding: 8px 0 !important;
+  color: #76767c !important;
+  font-size: 12px !important;
+  text-decoration: none !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  transition: color 200ms ease !important;
+}
+.header-sds-drawer-grandchild-link:hover {
+  color: #fff !important;
+}
 .header-sds-search-bar-input {
   width: 100% !important;
   height: 40px !important;
@@ -1096,8 +1148,24 @@ predictive-search[loading] .predictive-search {
             </button>
             <ul class="header-sds-drawer-sublist" style="display: none;">
               {%- for childlink in link.links -%}
-                <li>
-                  <a href="{{ childlink.url }}" class="header-sds-drawer-sublink">{{ childlink.title | upcase }}</a>
+                <li class="header-sds-drawer-subitem {% if childlink.links != empty %}has-sub-submenu{% endif %}">
+                  {%- if childlink.links != empty -%}
+                    <button type="button" class="header-sds-drawer-sublink-btn" aria-expanded="false">
+                      <span>{{ childlink.title | upcase }}</span>
+                      <svg viewBox="0 0 24 24" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" class="sub-submenu-chevron">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </button>
+                    <ul class="header-sds-drawer-grandchild-list" style="display: none;">
+                      {%- for grandchildlink in childlink.links -%}
+                        <li>
+                          <a href="{{ grandchildlink.url }}" class="header-sds-drawer-grandchild-link">{{ grandchildlink.title | upcase }}</a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- else -%}
+                    <a href="{{ childlink.url }}" class="header-sds-drawer-sublink">{{ childlink.title | upcase }}</a>
+                  {%- endif -%}
                 </li>
               {%- endfor -%}
             </ul>
@@ -1288,10 +1356,9 @@ function initHeaderSDS() {
     window.addEventListener('scroll', window.headerScrollHandler);
   }
 
-  // Mobile drawer submenu accordions
+  // Mobile drawer submenu accordions (Level 1)
   const submenuButtons = document.querySelectorAll('.header-sds-drawer-link-btn');
   submenuButtons.forEach((btn) => {
-    // Clone and replace to prevent duplicate listeners
     const newBtn = btn.cloneNode(true);
     btn.parentNode.replaceChild(newBtn, btn);
 
@@ -1306,6 +1373,29 @@ function initHeaderSDS() {
       }
       
       const chevron = newBtn.querySelector('.submenu-chevron');
+      if (chevron) {
+        chevron.style.transform = expanded ? 'rotate(0deg)' : 'rotate(180deg)';
+      }
+    });
+  });
+
+  // Mobile drawer submenu accordions (Level 2)
+  const subSubmenuButtons = document.querySelectorAll('.header-sds-drawer-sublink-btn');
+  subSubmenuButtons.forEach((btn) => {
+    const newBtn = btn.cloneNode(true);
+    btn.parentNode.replaceChild(newBtn, btn);
+
+    newBtn.addEventListener('click', (e) => {
+      const parent = newBtn.closest('.header-sds-drawer-subitem');
+      const grandlist = parent.querySelector('.header-sds-drawer-grandchild-list');
+      const expanded = newBtn.getAttribute('aria-expanded') === 'true';
+      
+      newBtn.setAttribute('aria-expanded', !expanded);
+      if (grandlist) {
+        grandlist.style.display = expanded ? 'none' : 'block';
+      }
+      
+      const chevron = newBtn.querySelector('.sub-submenu-chevron');
       if (chevron) {
         chevron.style.transform = expanded ? 'rotate(0deg)' : 'rotate(180deg)';
       }
