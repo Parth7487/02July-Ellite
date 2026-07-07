@@ -33,6 +33,11 @@
 
   assign grid_opacity_setting = section.settings.grid_opacity | default: 2
   assign grid_op = grid_opacity_setting | times: 0.01
+
+  assign header_pad_top_d    = section.settings.header_padding_top | default: 40
+  assign header_pad_bottom_d = section.settings.header_padding_bottom | default: 32
+  assign header_pad_top_m    = section.settings.header_padding_top_mobile | default: 24
+  assign header_pad_bottom_m = section.settings.header_padding_bottom_mobile | default: 20
 -%}
 
 {%- assign blog_obj = blogs[blog_handle] -%}
@@ -68,6 +73,11 @@
     color: {{ section.settings.subheading_color | default: '#525252' }} !important;
   }
 
+  #BlogListSDS-{{ section.id }} .blog-sds-header {
+    padding-top: {{ header_pad_top_d }}px !important;
+    padding-bottom: {{ header_pad_bottom_d }}px !important;
+  }
+
   @media (min-width: 768px) {
     #BlogListSDS-{{ section.id }} .blog-sds-header__title {
       font-size: {{ heading_d }}px !important;
@@ -78,6 +88,10 @@
     #BlogListSDS-{{ section.id }} .blog-sds-inner {
       padding-top: {{ pad_top_m }}px !important;
       padding-bottom: {{ pad_bottom_m }}px !important;
+    }
+    #BlogListSDS-{{ section.id }} .blog-sds-header {
+      padding-top: {{ header_pad_top_m }}px !important;
+      padding-bottom: {{ header_pad_bottom_m }}px !important;
     }
     #BlogListSDS-{{ section.id }} .blog-sds-header__title {
       {%- if force_one %}
@@ -126,22 +140,24 @@
       </div>
 
       <!-- Status widget -->
-      <div class="blog-sds-status" aria-label="System status">
-        <div class="blog-sds-status__col">
-          <span class="blog-sds-status__line">
-            <span class="blog-sds-status__dot" aria-hidden="true"></span>
-            STREAMS: <span class="blog-sds-status__val">ONLINE</span>
-          </span>
-          <span class="blog-sds-status__line">
-            ARCHIVES: <span class="blog-sds-status__val--white">{{ all_articles.size }}</span>
-          </span>
+      {%- if section.settings.show_status_widget -%}
+        <div class="blog-sds-status" aria-label="System status">
+          <div class="blog-sds-status__col">
+            <span class="blog-sds-status__line">
+              <span class="blog-sds-status__dot" aria-hidden="true"></span>
+              STREAMS: <span class="blog-sds-status__val">ONLINE</span>
+            </span>
+            <span class="blog-sds-status__line">
+              ARCHIVES: <span class="blog-sds-status__val--white">{{ all_articles.size }}</span>
+            </span>
+          </div>
+          <div class="blog-sds-status__divider" aria-hidden="true"></div>
+          <div class="blog-sds-status__col">
+            <span class="blog-sds-status__line">SYS: <span class="blog-sds-status__val--cyan">STABLE</span></span>
+            <span class="blog-sds-status__line">FREQ: <span class="blog-sds-status__val--white">5.82 GHz</span></span>
+          </div>
         </div>
-        <div class="blog-sds-status__divider" aria-hidden="true"></div>
-        <div class="blog-sds-status__col">
-          <span class="blog-sds-status__line">SYS: <span class="blog-sds-status__val--cyan">STABLE</span></span>
-          <span class="blog-sds-status__line">FREQ: <span class="blog-sds-status__val--white">5.82 GHz</span></span>
-        </div>
-      </div>
+      {%- endif -%}
     </header>
 
     <!-- ── CATEGORY FILTERS ── -->
@@ -552,6 +568,60 @@
       "step": 5,
       "default": 100,
       "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Status Widget"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_status_widget",
+      "label": "Show System Status Widget",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Banner Padding (Header)"
+    },
+    {
+      "type": "range",
+      "id": "header_padding_top",
+      "label": "Banner Padding Top — Desktop (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "header_padding_bottom",
+      "label": "Banner Padding Bottom — Desktop (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "header_padding_top_mobile",
+      "label": "Banner Padding Top — Mobile (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "header_padding_bottom_mobile",
+      "label": "Banner Padding Bottom — Mobile (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 20,
+      "unit": "px"
     }
   ],
   "presets": [
