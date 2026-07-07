@@ -399,7 +399,7 @@ predictive-search[loading] .predictive-search {
   display: block !important;
 }
 .header-sds-search-bar .predictive-search__heading {
-  color: #525252 !important;
+  color: #8a8a8f !important;
   font-family: inherit !important;
   font-size: 8px !important;
   font-weight: bold !important;
@@ -430,6 +430,11 @@ predictive-search[loading] .predictive-search {
   gap: 12px !important;
 }
 .header-sds-search-bar .predictive-search__item-heading {
+  color: #ffffff !important;
+  font-size: 11px !important;
+  font-weight: bold !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
   margin: 0 !important;
 }
 .header-sds-search-bar .predictive-search__item-query-result,
@@ -446,7 +451,7 @@ predictive-search[loading] .predictive-search {
   color: #c0f20c !important;
 }
 .header-sds-search-bar .predictive-search__item-vendor {
-  color: #525252 !important;
+  color: #8a8a8f !important;
   font-size: 8px !important;
   text-transform: uppercase !important;
   letter-spacing: 0.1em !important;
@@ -512,6 +517,38 @@ predictive-search[loading] .predictive-search {
   padding: 16px !important;
   display: flex !important;
   justify-content: center !important;
+}
+
+/* Mobile drawer accordion submenu styles */
+.header-sds-drawer-link-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 12px 0 !important;
+  color: #fff !important;
+  font-family: inherit !important;
+  font-size: 16px !important;
+  font-weight: bold !important;
+  letter-spacing: 0.1em !important;
+  text-align: left !important;
+  cursor: pointer !important;
+}
+.header-sds-drawer-link-btn .submenu-chevron {
+  transition: transform 250ms ease !important;
+  color: #525252 !important;
+}
+.header-sds-drawer-link-btn:hover .submenu-chevron,
+.header-sds-drawer-link-btn[aria-expanded="true"] .submenu-chevron {
+  color: #fff !important;
+}
+.header-sds-drawer-sublist {
+  list-style: none !important;
+  padding: 0 0 12px 16px !important;
+  margin: 0 !important;
+  border-left: 1px solid #1f1f22 !important;
 }
 .header-sds-search-bar-input {
   width: 100% !important;
@@ -801,6 +838,11 @@ predictive-search[loading] .predictive-search {
       display: none !important;
     }
   {%- endunless -%}
+  {%- unless section.settings.show_shop_by_car_mobile -%}
+    .header__shop-by-car-wrapper {
+      display: none !important;
+    }
+  {%- endunless -%}
 }
 </style>
 
@@ -1011,16 +1053,23 @@ predictive-search[loading] .predictive-search {
     </div>
     <ul class="header-sds-drawer-list">
       {%- for link in linklists[section.settings.menu].links -%}
-        <li class="header-sds-drawer-item">
-          <a href="{{ link.url }}" class="header-sds-drawer-link">{{ link.title | upcase }}</a>
+        <li class="header-sds-drawer-item {% if link.links != empty %}has-submenu{% endif %}">
           {%- if link.links != empty -%}
-            <ul class="header-sds-drawer-sublist">
+            <button type="button" class="header-sds-drawer-link-btn" aria-expanded="false">
+              <span>{{ link.title | upcase }}</span>
+              <svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" class="submenu-chevron">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <ul class="header-sds-drawer-sublist" style="display: none;">
               {%- for childlink in link.links -%}
                 <li>
                   <a href="{{ childlink.url }}" class="header-sds-drawer-sublink">{{ childlink.title | upcase }}</a>
                 </li>
               {%- endfor -%}
             </ul>
+          {%- else -%}
+            <a href="{{ link.url }}" class="header-sds-drawer-link">{{ link.title | upcase }}</a>
           {%- endif -%}
         </li>
       {%- endfor -%}
@@ -1210,6 +1259,30 @@ function initHeaderSDS() {
     };
     window.addEventListener('scroll', window.headerScrollHandler);
   }
+
+  // Mobile drawer submenu accordions
+  const submenuButtons = document.querySelectorAll('.header-sds-drawer-link-btn');
+  submenuButtons.forEach((btn) => {
+    // Clone and replace to prevent duplicate listeners
+    const newBtn = btn.cloneNode(true);
+    btn.parentNode.replaceChild(newBtn, btn);
+
+    newBtn.addEventListener('click', (e) => {
+      const parent = newBtn.closest('.header-sds-drawer-item');
+      const sublist = parent.querySelector('.header-sds-drawer-sublist');
+      const expanded = newBtn.getAttribute('aria-expanded') === 'true';
+      
+      newBtn.setAttribute('aria-expanded', !expanded);
+      if (sublist) {
+        sublist.style.display = expanded ? 'none' : 'block';
+      }
+      
+      const chevron = newBtn.querySelector('.submenu-chevron');
+      if (chevron) {
+        chevron.style.transform = expanded ? 'rotate(0deg)' : 'rotate(180deg)';
+      }
+    });
+  });
 }
 
 // Run header initialization
@@ -1437,6 +1510,12 @@ document.addEventListener('shopify:section:load', (event) => {
       "type": "checkbox",
       "id": "show_cart_mobile",
       "label": "Show Cart Icon on Mobile",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_shop_by_car_mobile",
+      "label": "Show Shop By Car on Mobile",
       "default": true
     },
     {
