@@ -1,0 +1,315 @@
+{% comment %}
+  Renders the SHOP BY CAR dropdown chassis selector panel.
+  Accepts:
+  - menu: {Linklist} The menu object containing the car makes and chassis models.
+{% endcomment %}
+
+<div id="HeaderShopByCarPanel" class="header__shop-by-car-panel" style="display: none;">
+  <div class="header__shop-by-car-container page-width">
+    <div class="header__shop-by-car-header">
+      <div>
+        <h3 class="header__shop-by-car-title">SELECT YOUR CHASSIS</h3>
+        <span class="header__shop-by-car-subtitle">30+ CHASSIS &nbsp;/&nbsp; MADE-TO-ORDER FITMENT</span>
+      </div>
+      <button type="button" class="header__shop-by-car-close" id="HeaderShopByCarClose" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="header__shop-by-car-grid">
+      {%- for link in linklists[menu].links -%}
+        <div class="header__shop-by-car-col">
+          <div class="header__shop-by-car-make-title-wrapper">
+            {%- assign make_name_upper = link.title | upcase -%}
+            {%- assign make_handle = make_name_upper | downcase | replace: ' ', '-' | replace: 'motorsport', '' | replace: 'motors', '' | replace: 'racing', '' | strip -%}
+            {%- if make_handle == 'benz' or make_handle == 'mercedes' -%}
+              {%- assign make_handle = 'mercedes-benz' -%}
+            {%- elsif make_handle == 'vw' -%}
+              {%- assign make_handle = 'volkswagen' -%}
+            {%- elsif make_handle == 'rr' -%}
+              {%- assign make_handle = 'rolls-royce' -%}
+            {%- endif -%}
+            <div class="header__shop-by-car-logo-wrapper">
+              <img 
+                src="https://raw.githubusercontent.com/filippofilip95/car-logos-dataset/master/logos/thumb/{{ make_handle }}.png" 
+                class="header__shop-by-car-logo"
+                alt="{{ link.title }} logo"
+                loading="lazy"
+                width="20"
+                height="20"
+                onerror="this.parentNode.style.display='none';" 
+              />
+            </div>
+            <a href="{{ link.url }}" class="header__shop-by-car-make-title">{{ link.title | escape }}</a>
+          </div>
+          <ul class="header__shop-by-car-list">
+            {%- for childlink in link.links -%}
+              <li>
+                <a href="{{ childlink.url }}" class="header__shop-by-car-item">
+                  <span class="header__shop-by-car-model">{{ childlink.title | escape }}</span>
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Header icons adjustments for shop-by-car placement */
+  .header__icons {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+  
+  .header__shop-by-car-wrapper {
+    margin-right: 0.5rem;
+  }
+
+  /* Shop By Car Trigger Button */
+  .header__shop-by-car-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 16px;
+    background-color: #111112;
+    border: 1px solid #262626;
+    border-radius: 9999px;
+    font-family: var(--font-heading-family), monospace;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #a3a3a3;
+    cursor: pointer;
+    transition: all 0.22s ease;
+  }
+  
+  .header__shop-by-car-trigger:hover {
+    border-color: #525252;
+    color: #fff;
+  }
+  
+  .header__shop-by-car-trigger.is-active {
+    background-color: #9cce00;
+    border-color: #9cce00;
+    color: #000;
+  }
+
+  /* Shop By Car Panel Layout */
+  .header__shop-by-car-panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background-color: rgba(10, 10, 11, 0.98);
+    border-top: 1px solid #1c1c1e;
+    border-bottom: 1px solid #1c1c1e;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+    z-index: 99;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+  }
+
+  .header__shop-by-car-container {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .header__shop-by-car-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #1c1c1e;
+    padding-bottom: 16px;
+    margin-bottom: 32px;
+  }
+
+  .header__shop-by-car-title {
+    font-family: var(--font-heading-family);
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #fafaf7;
+    margin: 0;
+  }
+
+  .header__shop-by-car-subtitle {
+    font-family: monospace;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #737373;
+    margin-top: 6px;
+    display: block;
+  }
+
+  .header__shop-by-car-close {
+    background: transparent;
+    border: 0;
+    color: #a3a3a3;
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s;
+  }
+
+  .header__shop-by-car-close:hover {
+    color: #fff;
+  }
+
+  .header__shop-by-car-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+    text-align: left;
+  }
+
+  @media screen and (min-width: 750px) {
+    .header__shop-by-car-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .header__shop-by-car-grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+
+  .header__shop-by-car-make-title-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid rgba(156, 206, 0, 0.45);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+
+  .header__shop-by-car-logo-wrapper {
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    border-radius: 6px;
+    padding: 3px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .header__shop-by-car-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .header__shop-by-car-make-title {
+    font-family: var(--font-heading-family);
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fafaf7;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .header__shop-by-car-make-title:hover {
+    color: #9cce00;
+  }
+
+  .header__shop-by-car-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .header__shop-by-car-list li {
+    margin-bottom: 10px;
+  }
+
+  .header__shop-by-car-item {
+    font-size: 12px;
+    color: #a3a3a3;
+    text-decoration: none;
+    transition: color 0.2s;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .header__shop-by-car-item:hover {
+    color: #9cce00;
+  }
+
+  .header__shop-by-car-model {
+    font-family: var(--font-body-family);
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const trigger = document.getElementById('HeaderShopByCarTrigger');
+    const panel = document.getElementById('HeaderShopByCarPanel');
+    const closeBtn = document.getElementById('HeaderShopByCarClose');
+
+    if (trigger && panel) {
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = panel.style.display !== 'none';
+        if (isOpen) {
+          closePanel();
+        } else {
+          openPanel();
+        }
+      });
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closePanel();
+      });
+    }
+
+    if (panel) {
+      panel.addEventListener('click', (e) => {
+        e.stopPropagation(); // Prevent clicks inside the panel from closing
+      });
+    }
+
+    document.addEventListener('click', () => {
+      closePanel();
+    });
+
+    function openPanel() {
+      panel.style.display = 'block';
+      trigger.classList.add('is-active');
+      trigger.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('shop-by-car-open');
+    }
+
+    function closePanel() {
+      if (panel) panel.style.display = 'none';
+      if (trigger) {
+        trigger.classList.remove('is-active');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+      document.body.classList.remove('shop-by-car-open');
+    }
+  });
+</script>
