@@ -739,18 +739,22 @@
 
     /* Parse colors for WebGL */
     var parseColor = function(hex) {
+      if (!hex || typeof hex !== 'string') return [1, 1, 1];
       hex = hex.replace('#','');
       if (hex.length === 3) hex = hex[0]+hex[0]+hex[1]+hex[1]+hex[2]+hex[2];
-      return [
-        parseInt(hex.substring(0,2), 16) / 255,
-        parseInt(hex.substring(2,4), 16) / 255,
-        parseInt(hex.substring(4,6), 16) / 255
-      ];
+      if (hex.length !== 6) return [1, 1, 1];
+      var r = parseInt(hex.substring(0,2), 16) / 255;
+      var g = parseInt(hex.substring(2,4), 16) / 255;
+      var b = parseInt(hex.substring(4,6), 16) / 255;
+      if (isNaN(r) || isNaN(g) || isNaN(b)) {
+        return [1, 1, 1];
+      }
+      return [r, g, b];
     };
 
-    var baseCol = [1, 1, 1];
+    var baseCol = parseColor('{{ section.settings.globe_base_color | default: "#ffffff" }}');
     var markerCol = parseColor('{{ section.settings.atelier_color | default: "#c0f20c" }}');
-    var glowCol = [0.94, 0.93, 0.91];
+    var glowCol = parseColor('{{ section.settings.globe_glow_color | default: "#18181b" }}');
 
     globe = window.createGlobe(canvas, {
       devicePixelRatio: dpr,
@@ -758,7 +762,7 @@
       height: size * dpr,
       phi: phi + phiOffset,
       theta: thetaBase + thetaOffset,
-      dark: 0,
+      dark: {% if section.settings.globe_dark_mode %}1{% else %}0{% endif %},
       diffuse: 1.5,
       mapSamples: 16000,
       mapBrightness: 10,
@@ -870,6 +874,24 @@
     {
       "type": "header",
       "content": "Globe Controls"
+    },
+    {
+      "type": "checkbox",
+      "id": "globe_dark_mode",
+      "label": "Use Globe Dark Mode (Light dots on dark bg)",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "globe_base_color",
+      "label": "Globe Land Dots Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "globe_glow_color",
+      "label": "Globe Glow / Atmosphere Color",
+      "default": "#18181b"
     },
     {
       "type": "range",
