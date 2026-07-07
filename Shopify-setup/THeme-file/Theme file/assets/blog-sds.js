@@ -14,17 +14,6 @@
       var page = document.querySelector('.blog-article-sds-page');
       if (!page) return;
 
-      var fill = document.querySelector('.blog-article-progress-bar__fill');
-      var sidebarFill = document.querySelector('.blog-sidebar-progress-bar-fill');
-      var pctEl = document.querySelector('.blog-sidebar-progress-pct');
-
-      // Debug log to trace progress bar updates
-      console.log('[Blog Progress Debug]', {
-        fillElement: fill,
-        sidebarFillElement: sidebarFill,
-        pctElement: pctEl
-      });
-
       var pct = 0;
       var cards = page.querySelectorAll('.blog-stacked-card');
       if (cards.length) {
@@ -49,21 +38,26 @@
         }
       }
       
-      if (fill) {
+      var fills = document.querySelectorAll('.blog-article-progress-bar__fill');
+      var sidebarFills = document.querySelectorAll('.blog-sidebar-progress-bar-fill');
+      var pctEls = document.querySelectorAll('.blog-sidebar-progress-pct');
+      
+      fills.forEach(function (fill) {
         fill.style.setProperty('width', pct + '%', 'important');
-      }
-      if (sidebarFill) {
+      });
+      sidebarFills.forEach(function (sidebarFill) {
         sidebarFill.style.setProperty('width', pct + '%', 'important');
         sidebarFill.style.setProperty('background-color', 'var(--accent, #c0f20c)', 'important');
-      }
-      if (pctEl) {
+      });
+      pctEls.forEach(function (pctEl) {
         pctEl.textContent = Math.round(pct) + '%';
-      }
+      });
 
       console.log('[Blog Progress Applied]', {
         pctValue: pct,
-        fillWidth: fill ? fill.style.width : 'N/A',
-        sidebarWidth: sidebarFill ? sidebarFill.style.width : 'N/A'
+        fillsFound: fills.length,
+        sidebarFillsFound: sidebarFills.length,
+        pctElsFound: pctEls.length
       });
 
       // 2. Table of Contents (TOC) Active Indicator Update
