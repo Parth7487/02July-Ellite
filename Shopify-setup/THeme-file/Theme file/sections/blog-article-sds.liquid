@@ -1,0 +1,915 @@
+{%- comment -%}
+  Blog Article Reader SDS Section
+  — Hero image with dual gradients
+  — Stacked pinned scroll cards based on article <h2> tags
+  — Sidebar with Reading Progress, ToC, Author, and Related Articles
+{%- endcomment -%}
+
+{{ 'component-blog-sds.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sds-scroll-reveal.js' | asset_url }}" defer></script>
+<script src="{{ 'blog-sds.js' | asset_url }}" defer></script>
+
+{%- comment -%} Determine category and accent colour {%- endcomment -%}
+{%- assign article_cat = '' -%}
+{%- assign article_accent = '#c0f20c' -%}
+{%- assign article_platform = '' -%}
+{%- for tag in article.tags -%}
+  {%- assign tag_up = tag | upcase -%}
+  {%- if tag_up == 'MOTORSPORTS' or tag_up == 'TECH GUIDES' or tag_up == 'DESIGN STUDIES' -%}
+    {%- assign article_cat = tag_up -%}
+    {%- if tag_up == 'MOTORSPORTS' -%}{%- assign article_accent = '#c0f20c' -%}{%- endif -%}
+    {%- if tag_up == 'TECH GUIDES' -%}{%- assign article_accent = '#00f0ff' -%}{%- endif -%}
+    {%- if tag_up == 'DESIGN STUDIES' -%}{%- assign article_accent = '#ff6b35' -%}{%- endif -%}
+  {%- else -%}
+    {%- if article_platform == '' -%}{%- assign article_platform = tag -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- comment -%} Parse article content by <h2 to create stacked cards {%- endcomment -%}
+{%- assign content_parts = article.content | replace: '<h2 ', '<h2>' | split: '<h2>' -%}
+{%- assign num_headings = content_parts.size | minus: 1 -%}
+{%- if content_parts.first == blank -%}
+  {%- assign num_headings = num_headings | minus: 1 -%}
+{%- endif -%}
+
+{%- liquid
+  assign pad_top_d     = section.settings.padding_top | default: 64
+  assign pad_bottom_d  = section.settings.padding_bottom | default: 96
+  assign pad_left_d    = section.settings.padding_left | default: 24
+  assign pad_right_d   = section.settings.padding_right | default: 24
+  assign pad_top_m     = section.settings.padding_top_mobile | default: 32
+  assign pad_bottom_m  = section.settings.padding_bottom_mobile | default: 64
+  assign pad_left_m    = section.settings.padding_left_mobile | default: 16
+  assign pad_right_m   = section.settings.padding_right_mobile | default: 16
+  assign sec_bg        = section.settings.section_bg_color | default: '#070708'
+
+  assign hero_pad_top_d    = section.settings.hero_padding_top | default: 80
+  assign hero_pad_bottom_d = section.settings.hero_padding_bottom | default: 80
+  assign hero_pad_top_m    = section.settings.hero_padding_top_mobile | default: 48
+  assign hero_pad_bottom_m = section.settings.hero_padding_bottom_mobile | default: 48
+  assign hero_img_op       = section.settings.hero_image_opacity | default: 45 | times: 0.01
+  assign hero_overlay_clr  = section.settings.hero_overlay_color | default: '#070708'
+  assign hero_overlay_op   = section.settings.hero_overlay_opacity | default: 80 | times: 0.01
+
+  assign hero_title_sz_d   = section.settings.hero_title_size_desktop | default: 44
+  assign hero_title_sz_m   = section.settings.hero_title_size_mobile | default: 28
+  assign hero_title_clr    = section.settings.hero_title_color | default: '#ffffff'
+  assign hero_meta_sz_d    = section.settings.hero_meta_size_desktop | default: 10
+  assign hero_meta_sz_m    = section.settings.hero_meta_size_mobile | default: 9
+  assign hero_meta_clr     = section.settings.hero_meta_color | default: '#737373'
+
+  assign card_bg           = section.settings.card_bg_color | default: '#0c0c0d'
+  assign card_border       = section.settings.card_border_color | default: '#141416'
+  assign card_pad_d        = section.settings.card_padding_desktop | default: 32
+  assign card_pad_m        = section.settings.card_padding_mobile | default: 24
+  assign card_title_sz_d   = section.settings.card_title_size_desktop | default: 20
+  assign card_title_sz_m   = section.settings.card_title_size_mobile | default: 16
+  assign card_title_clr    = section.settings.card_title_color | default: '#ffffff'
+  assign card_body_sz_d    = section.settings.card_body_size_desktop | default: 12
+  assign card_body_sz_m    = section.settings.card_body_size_mobile | default: 11
+  assign card_body_clr     = section.settings.card_body_color | default: '#e4e4e7'
+
+  assign side_bg           = section.settings.sidebar_bg_color | default: '#0c0c0d'
+  assign side_border       = section.settings.sidebar_border_color | default: '#141416'
+  assign side_title_sz_d   = section.settings.sidebar_title_size_desktop | default: 10
+  assign side_title_sz_m   = section.settings.sidebar_title_size_mobile | default: 9
+  assign side_title_clr    = section.settings.sidebar_title_color | default: '#737373'
+  assign side_text_sz_d    = section.settings.sidebar_text_size_desktop | default: 10
+  assign side_text_sz_m    = section.settings.sidebar_text_size_mobile | default: 9
+  assign side_text_clr     = section.settings.sidebar_text_color | default: '#e4e4e7'
+-%}
+
+<style>
+  #BlogArticle-{{ section.id }} {
+    background-color: {{ sec_bg }} !important;
+  }
+  #BlogArticle-{{ section.id }} .blog-article-body {
+    max-width: {{ section.settings.content_width | default: '1400px' }} !important;
+    padding-top: {{ pad_top_d }}px !important;
+    padding-bottom: {{ pad_bottom_d }}px !important;
+    padding-left: {{ pad_left_d }}px !important;
+    padding-right: {{ pad_right_d }}px !important;
+  }
+
+  /* Hero adjustments */
+  #BlogArticle-{{ section.id }} .blog-article-hero {
+    {%- if section.settings.hero_layout == '16-9' -%}
+      height: auto !important;
+      min-height: unset !important;
+      aspect-ratio: 16 / 9;
+    {%- elsif section.settings.hero_layout == '4-3' -%}
+      height: auto !important;
+      min-height: unset !important;
+      aspect-ratio: 4 / 3;
+    {%- endif -%}
+    padding-top: {{ hero_pad_top_d }}px !important;
+    padding-bottom: {{ hero_pad_bottom_d }}px !important;
+  }
+  #BlogArticle-{{ section.id }} .blog-article-hero__img {
+    object-fit: {{ section.settings.hero_image_fit | default: 'cover' }} !important;
+    opacity: {{ hero_img_op }} !important;
+  }
+  #BlogArticle-{{ section.id }} .blog-article-hero__grad-v {
+    background: linear-gradient(to top, {{ hero_overlay_clr }} 0%, rgba(7,7,8,0.4) 50%, transparent 100%) !important;
+    opacity: {{ hero_overlay_op }} !important;
+  }
+  #BlogArticle-{{ section.id }} .blog-article-hero__title {
+    font-size: {{ hero_title_sz_d }}px !important;
+    color: {{ hero_title_clr }} !important;
+  }
+  #BlogArticle-{{ section.id }} .blog-article-hero__meta-item {
+    font-size: {{ hero_meta_sz_d }}px !important;
+    color: {{ hero_meta_clr }} !important;
+  }
+
+  /* Stacked card overrides */
+  #BlogArticle-{{ section.id }} .blog-stacked-card {
+    background-color: {{ card_bg }} !important;
+    border-color: {{ card_border }} !important;
+    padding: {{ card_pad_d }}px !important;
+  }
+  #BlogArticle-{{ section.id }} .blog-stacked-card__heading {
+    font-size: {{ card_title_sz_d }}px !important;
+    color: {{ card_title_clr }} !important;
+  }
+  #BlogArticle-{{ section.id }} .blog-stacked-card .rte,
+  #BlogArticle-{{ section.id }} .blog-stacked-card p {
+    font-size: {{ card_body_sz_d }}px !important;
+    color: {{ card_body_clr }} !important;
+  }
+
+  /* Sidebar overrides */
+  #BlogArticle-{{ section.id }} .blog-sidebar-card {
+    background-color: {{ side_bg }} !important;
+    border-color: {{ side_border }} !important;
+  }
+  #BlogArticle-{{ section.id }} .blog-sidebar-card__title,
+  #BlogArticle-{{ section.id }} .blog-sidebar-progress-label {
+    font-size: {{ side_title_sz_d }}px !important;
+    color: {{ side_title_clr }} !important;
+  }
+  #BlogArticle-{{ section.id }} .blog-sidebar-toc-label,
+  #BlogArticle-{{ section.id }} .blog-sidebar-author-name,
+  #BlogArticle-{{ section.id }} .blog-sidebar-author-role,
+  #BlogArticle-{{ section.id }} .blog-sidebar-author-bio,
+  #BlogArticle-{{ section.id }} .blog-sidebar-detail-label,
+  #BlogArticle-{{ section.id }} .blog-sidebar-detail-val,
+  #BlogArticle-{{ section.id }} .blog-sidebar-related-title,
+  #BlogArticle-{{ section.id }} .blog-sidebar-related-cat {
+    font-size: {{ side_text_sz_d }}px !important;
+  }
+  #BlogArticle-{{ section.id }} .blog-sidebar-author-bio,
+  #BlogArticle-{{ section.id }} .blog-sidebar-detail-label {
+    color: {{ side_text_clr }} !important;
+  }
+
+  @media (max-width: 767px) {
+    #BlogArticle-{{ section.id }} .blog-article-body {
+      padding-top: {{ pad_top_m }}px !important;
+      padding-bottom: {{ pad_bottom_m }}px !important;
+      padding-left: {{ pad_left_m }}px !important;
+      padding-right: {{ pad_right_m }}px !important;
+    }
+    #BlogArticle-{{ section.id }} .blog-article-hero {
+      padding-top: {{ hero_pad_top_m }}px !important;
+      padding-bottom: {{ hero_pad_bottom_m }}px !important;
+    }
+    #BlogArticle-{{ section.id }} .blog-article-hero__title {
+      font-size: {{ hero_title_sz_m }}px !important;
+    }
+    #BlogArticle-{{ section.id }} .blog-article-hero__meta-item {
+      font-size: {{ hero_meta_sz_m }}px !important;
+    }
+    #BlogArticle-{{ section.id }} .blog-stacked-card {
+      padding: {{ card_pad_m }}px !important;
+    }
+    #BlogArticle-{{ section.id }} .blog-stacked-card__heading {
+      font-size: {{ card_title_sz_m }}px !important;
+    }
+    #BlogArticle-{{ section.id }} .blog-stacked-card .rte,
+    #BlogArticle-{{ section.id }} .blog-stacked-card p {
+      font-size: {{ card_body_sz_m }}px !important;
+    }
+    #BlogArticle-{{ section.id }} .blog-sidebar-card__title,
+    #BlogArticle-{{ section.id }} .blog-sidebar-progress-label {
+      font-size: {{ side_title_sz_m }}px !important;
+    }
+    #BlogArticle-{{ section.id }} .blog-sidebar-toc-label,
+    #BlogArticle-{{ section.id }} .blog-sidebar-author-name,
+    #BlogArticle-{{ section.id }} .blog-sidebar-author-role,
+    #BlogArticle-{{ section.id }} .blog-sidebar-author-bio,
+    #BlogArticle-{{ section.id }} .blog-sidebar-detail-label,
+    #BlogArticle-{{ section.id }} .blog-sidebar-detail-val,
+    #BlogArticle-{{ section.id }} .blog-sidebar-related-title,
+    #BlogArticle-{{ section.id }} .blog-sidebar-related-cat {
+      font-size: {{ side_text_sz_m }}px !important;
+    }
+  }
+</style>
+
+<blog-article-sds id="BlogArticle-{{ section.id }}" class="blog-article-sds-page" style="--accent: {{ article_accent }};">
+  
+  <!-- Ambient grid -->
+  <div class="blog-sds-grid" aria-hidden="true"></div>
+  <!-- Nav line -->
+  <div class="blog-sds-nav-line" aria-hidden="true"></div>
+
+  <!-- Sticky progress bar -->
+  <div class="blog-article-progress-bar" aria-hidden="true">
+    <div class="blog-article-progress-bar__fill" style="background-color: {{ article_accent }};"></div>
+  </div>
+
+  <!-- ── HERO ── -->
+  <header class="blog-article-hero is-visible">
+    {%- if article.image -%}
+      <img
+        src="{{ article.image | img_url: '2000x' }}"
+        alt="{{ article.image.alt | default: article.title | escape }}"
+        class="blog-article-hero__img"
+        loading="eager"
+        width="2000"
+        height="1000"
+      >
+    {%- else -%}
+      <div class="blog-article-hero__img" style="background: linear-gradient(135deg,#0c0c0d,#141416);"></div>
+    {%- endif -%}
+    
+    <div class="blog-article-hero__grad-v" aria-hidden="true"></div>
+    <div class="blog-article-hero__grad-h" aria-hidden="true"></div>
+
+    <div class="blog-article-hero__top-bar">
+      <div class="blog-article-hero__badges">
+        {%- if article_cat != '' -%}
+          <span class="blog-sds-cat-badge" style="background:{{ article_accent }}18;color:{{ article_accent }};border-color:{{ article_accent }}35;">
+            {{ article_cat }}
+          </span>
+        {%- endif -%}
+        {%- if article_platform != '' -%}
+          <span class="blog-article-hero__tag-label">{{ article_platform }}</span>
+        {%- endif -%}
+      </div>
+      <a href="{{ blog.url }}" class="blog-article-hero__back-btn">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        BACK TO LOGS
+      </a>
+    </div>
+
+    <div class="blog-article-hero__content">
+      <h1 class="blog-article-hero__title">{{ article.title }}</h1>
+      <div class="blog-article-hero__meta">
+        <span class="blog-article-hero__meta-item">
+          <svg fill="none" stroke="{{ article_accent }}" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          {{ article.published_at | date: '%B %Y' | upcase }}
+        </span>
+        <span class="blog-article-hero__meta-item">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          {{ article.metafields.custom.read_time | default: '5 MIN' }} READ
+        </span>
+        <span class="blog-article-hero__meta-item">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          {{ article.author }}
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── BODY LAYOUT ── -->
+  <div class="blog-article-body">
+    <div class="blog-article-layout">
+      
+      <!-- MAIN CONTENT (Stacked Cards) -->
+      <div class="blog-article-content">
+        
+        {%- assign card_index = 1 -%}
+        {%- assign heading_index = 0 -%}
+
+        {%- for part in content_parts -%}
+          {%- assign is_intro = false -%}
+          {%- if forloop.first -%}
+            {%- assign is_intro = true -%}
+          {%- endif -%}
+
+          {%- comment -%} Skip if first part is completely empty (happens if post starts exactly with <h2>) {%- endcomment -%}
+          {%- assign stripped_part = part | strip_html | strip -%}
+          {%- if is_intro and stripped_part == blank -%}
+            {%- continue -%}
+          {%- endif -%}
+
+          {%- assign heading_text = '' -%}
+          {%- assign body_html = part -%}
+
+          {%- if is_intro == false -%}
+            {%- assign part_split = part | split: '</h2>' -%}
+            {%- assign heading_text = part_split[0] | split: '>' | last | strip_html -%}
+            {%- assign body_html = part_split[1] -%}
+          {%- endif -%}
+
+          <div class="blog-stacked-card" data-card-group-idx="{{ card_index }}">
+            <div class="blog-stacked-card__corner" aria-hidden="true">
+              <span class="blog-stacked-card__dot" style="background-color: {{ article_accent }};"></span>
+              <span class="blog-stacked-card__dot" style="background-color: #2a2a2d;"></span>
+            </div>
+            
+            <div class="blog-stacked-card__section-label">
+              {%- if is_intro -%}
+                SECTION {{ 1 | prepend: '0' | slice: -2, 2 }} // {{ article_cat | default: 'INTRO' }}
+              {%- else -%}
+                {%- assign display_index = card_index -%}
+                SECTION {{ display_index | prepend: '0' | slice: -2, 2 }} // {{ article_cat | default: 'BODY' }}
+              {%- endif -%}
+            </div>
+
+            {%- if is_intro == false and heading_text != '' -%}
+              <h2 id="heading-{{ heading_index }}" class="blog-stacked-card__heading">{{ heading_text }}</h2>
+              {%- assign heading_index = heading_index | plus: 1 -%}
+            {%- endif -%}
+
+            <div class="rte">
+              {{ body_html }}
+            </div>
+          </div>
+          {%- assign card_index = card_index | plus: 1 -%}
+        {%- endfor -%}
+
+        <div class="blog-article-bottom-nav">
+          <a href="{{ blog.url }}" class="blog-article-bottom-nav__back">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+            BACK TO LOGS
+          </a>
+          <span class="blog-article-bottom-nav__end">END OF TRANSMISSION</span>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="blog-article-sidebar">
+        
+        <!-- Progress -->
+        <div class="blog-sidebar-card">
+          <div class="blog-sidebar-progress-top">
+            <span class="blog-sidebar-progress-label">READING PROGRESS</span>
+            <span class="blog-sidebar-progress-pct" style="color: {{ article_accent }};">0%</span>
+          </div>
+          <div class="blog-sidebar-card__body">
+            <div class="blog-sidebar-progress-bar-wrap">
+              <div class="blog-sidebar-progress-bar-fill" style="background-color: {{ article_accent }};"></div>
+            </div>
+            <div class="blog-sidebar-progress-labels">
+              <span>START</span>
+              <span style="display:flex;align-items:center;gap:4px;"><svg fill="none" stroke="currentColor" stroke-width="2" style="width:10px;height:10px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> {{ article.metafields.custom.read_time | default: '5 MIN' }} READ</span>
+              <span>END</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ToC -->
+        {%- if num_headings > 0 -%}
+        <div class="blog-sidebar-card">
+          <div class="blog-sidebar-card__header">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span class="blog-sidebar-card__title">IN THIS ARTICLE</span>
+          </div>
+          <div class="blog-sidebar-card__body" style="padding: 12px;">
+            {%- assign toc_index = 0 -%}
+            {%- for part in content_parts -%}
+              {%- if forloop.first -%}{%- continue -%}{%- endif -%}
+              {%- assign part_split = part | split: '</h2>' -%}
+              {%- assign h_text = part_split[0] | split: '>' | last | strip_html -%}
+              {%- if h_text != '' -%}
+                <a href="#heading-{{ toc_index }}" class="blog-sidebar-toc-item {% if toc_index == 0 %}active{% endif %}">
+                  <div class="blog-sidebar-toc-indicator"></div>
+                  <svg class="blog-sidebar-toc-check" style="display:none;color:{{ article_accent }}" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span class="blog-sidebar-toc-label">{{ h_text }}</span>
+                </a>
+                {%- assign toc_index = toc_index | plus: 1 -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+        {%- endif -%}
+
+        <!-- Author -->
+        <div class="blog-sidebar-card">
+          <div class="blog-sidebar-card__header">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span class="blog-sidebar-card__title">AUTHOR</span>
+          </div>
+          <div class="blog-sidebar-card__body">
+            <div class="blog-sidebar-author-row">
+              <div class="blog-sidebar-author-avatar">
+                <img src="{{ '350z-hero-0.jpg' | asset_url }}" alt="{{ article.author }}" loading="lazy">
+              </div>
+              <div>
+                <span class="blog-sidebar-author-name">{{ article.author }}</span>
+                <span class="blog-sidebar-author-role">FOUNDER · ELITE TI</span>
+              </div>
+            </div>
+            <p class="blog-sidebar-author-bio">SEMA builder, composite specialist, and the mind behind Elite Ti. Wrenching on JDM platforms since before it was cool.</p>
+            <a href="#" class="blog-sidebar-author-link" style="color: {{ article_accent }};">
+              <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              VIEW FULL PROFILE
+            </a>
+          </div>
+        </div>
+
+        <!-- Meta info -->
+        <div class="blog-sidebar-card">
+          <div class="blog-sidebar-card__header">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+            <span class="blog-sidebar-card__title">ARTICLE DETAILS</span>
+          </div>
+          <div class="blog-sidebar-card__body" style="padding-top: 12px; padding-bottom: 12px;">
+            <div class="blog-sidebar-detail-row">
+              <span class="blog-sidebar-detail-label">CATEGORY</span>
+              <span class="blog-sidebar-detail-val" style="color: {{ article_accent }};">{{ article_cat | default: 'UNCATEGORIZED' }}</span>
+            </div>
+            {%- if article_platform != '' -%}
+            <div class="blog-sidebar-detail-row">
+              <span class="blog-sidebar-detail-label">PLATFORM</span>
+              <span class="blog-sidebar-detail-val">{{ article_platform }}</span>
+            </div>
+            {%- endif -%}
+            <div class="blog-sidebar-detail-row">
+              <span class="blog-sidebar-detail-label">PUBLISHED</span>
+              <span class="blog-sidebar-detail-val">{{ article.published_at | date: '%b %Y' | upcase }}</span>
+            </div>
+            <div class="blog-sidebar-detail-row">
+              <span class="blog-sidebar-detail-label">EST. READ</span>
+              <span class="blog-sidebar-detail-val">{{ article.metafields.custom.read_time | default: '5 MIN' }} READ</span>
+            </div>
+            <div class="blog-sidebar-detail-row">
+              <span class="blog-sidebar-detail-label">SECTIONS</span>
+              <span class="blog-sidebar-detail-val">{{ num_headings | default: 1 }} CHAPTERS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Related (More from this blog) -->
+        {%- assign related_articles = blog.articles | where: "id", "!=", article.id -%}
+        {%- if related_articles.size > 0 -%}
+        <div class="blog-sidebar-card">
+          <div class="blog-sidebar-card__header">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            <span class="blog-sidebar-card__title">MORE FROM ETI</span>
+          </div>
+          <div class="blog-sidebar-card__body" style="padding: 0;">
+            {%- for rel in related_articles limit: 2 -%}
+              
+              {%- assign rel_cat = '' -%}
+              {%- assign rel_accent = '#c0f20c' -%}
+              {%- for tag in rel.tags -%}
+                {%- assign tag_up = tag | upcase -%}
+                {%- if tag_up == 'MOTORSPORTS' or tag_up == 'TECH GUIDES' or tag_up == 'DESIGN STUDIES' -%}
+                  {%- assign rel_cat = tag_up -%}
+                  {%- if tag_up == 'MOTORSPORTS' -%}{%- assign rel_accent = '#c0f20c' -%}{%- endif -%}
+                  {%- if tag_up == 'TECH GUIDES' -%}{%- assign rel_accent = '#00f0ff' -%}{%- endif -%}
+                  {%- if tag_up == 'DESIGN STUDIES' -%}{%- assign rel_accent = '#ff6b35' -%}{%- endif -%}
+                  {%- break -%}
+                {%- endif -%}
+              {%- endfor -%}
+
+              <a href="{{ rel.url }}" class="blog-sidebar-related-item">
+                <div class="blog-sidebar-related-thumb">
+                  {%- if rel.image -%}
+                    <img src="{{ rel.image | img_url: '150x' }}" alt="{{ rel.title | escape }}" loading="lazy">
+                  {%- endif -%}
+                </div>
+                <div>
+                  <span class="blog-sidebar-related-cat" style="color: {{ rel_accent }};">{{ rel_cat | default: 'ARTICLE' }}</span>
+                  <span class="blog-sidebar-related-title">{{ rel.title }}</span>
+                  <span class="blog-sidebar-related-read">{{ rel.metafields.custom.read_time | default: '5 MIN' }} READ</span>
+                </div>
+              </a>
+            {%- endfor -%}
+          </div>
+        </div>
+        {%- endif -%}
+
+      </aside>
+    </div>
+  </div>
+
+</blog-article-sds>
+
+{% schema %}
+{
+  "name": "Blog Article SDS",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero Banner Layout"
+    },
+    {
+      "type": "select",
+      "id": "hero_layout",
+      "label": "Hero Height / Aspect Ratio",
+      "default": "default",
+      "options": [
+        { "value": "default", "label": "Default (Viewport-based 50vh/58vh)" },
+        { "value": "16-9", "label": "16:9 Landscape Aspect Ratio" },
+        { "value": "4-3", "label": "4:3 Standard Aspect Ratio" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "hero_image_fit",
+      "label": "Hero Image Fit",
+      "default": "cover",
+      "options": [
+        { "value": "cover", "label": "Cover (Fill & Crop)" },
+        { "value": "contain", "label": "Contain (Show Full Image)" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Article Section Layout"
+    },
+    {
+      "type": "select",
+      "id": "content_width",
+      "label": "Article Content/Cards Max Width",
+      "default": "1400px",
+      "options": [
+        { "value": "1600px", "label": "Wide (1600px)" },
+        { "value": "1400px", "label": "Default (1400px)" },
+        { "value": "1200px", "label": "Medium (1200px)" },
+        { "value": "1000px", "label": "Narrow (1000px)" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Section Outer Spacing & Colors"
+    },
+    {
+      "type": "color",
+      "id": "section_bg_color",
+      "label": "Section Background Color",
+      "default": "#070708"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Section Padding Top — Desktop (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Section Padding Bottom — Desktop (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 96,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "Section Padding Left — Desktop (px)",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "label": "Section Padding Right — Desktop (px)",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Section Padding Top — Mobile (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Section Padding Bottom — Mobile (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_left_mobile",
+      "label": "Section Padding Left — Mobile (px)",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_right_mobile",
+      "label": "Section Padding Right — Mobile (px)",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Hero Banner Customization"
+    },
+    {
+      "type": "range",
+      "id": "hero_padding_top",
+      "label": "Hero Padding Top — Desktop (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 80,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "hero_padding_bottom",
+      "label": "Hero Padding Bottom — Desktop (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 80,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "hero_padding_top_mobile",
+      "label": "Hero Padding Top — Mobile (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "hero_padding_bottom_mobile",
+      "label": "Hero Padding Bottom — Mobile (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "hero_image_opacity",
+      "label": "Hero Image Opacity (%)",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "default": 45,
+      "unit": "%"
+    },
+    {
+      "type": "color",
+      "id": "hero_overlay_color",
+      "label": "Hero Dark Overlay Color",
+      "default": "#070708"
+    },
+    {
+      "type": "range",
+      "id": "hero_overlay_opacity",
+      "label": "Hero Dark Overlay Opacity (%)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 80,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "hero_title_size_desktop",
+      "label": "Hero Title Font Size — Desktop (px)",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "default": 44,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "hero_title_size_mobile",
+      "label": "Hero Title Font Size — Mobile (px)",
+      "min": 16,
+      "max": 48,
+      "step": 1,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "hero_title_color",
+      "label": "Hero Title Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "hero_meta_size_desktop",
+      "label": "Hero Meta Font Size — Desktop (px)",
+      "min": 8,
+      "max": 18,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "hero_meta_size_mobile",
+      "label": "Hero Meta Font Size — Mobile (px)",
+      "min": 6,
+      "max": 14,
+      "step": 1,
+      "default": 9,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "hero_meta_color",
+      "label": "Hero Meta Text Color",
+      "default": "#737373"
+    },
+    {
+      "type": "header",
+      "content": "Stacked Article Cards"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background Color",
+      "default": "#0c0c0d"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card Border Color",
+      "default": "#141416"
+    },
+    {
+      "type": "range",
+      "id": "card_padding_desktop",
+      "label": "Card Inner Padding — Desktop (px)",
+      "min": 8,
+      "max": 64,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_padding_mobile",
+      "label": "Card Inner Padding — Mobile (px)",
+      "min": 4,
+      "max": 48,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_title_size_desktop",
+      "label": "Card Title Font Size — Desktop (px)",
+      "min": 12,
+      "max": 40,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_title_size_mobile",
+      "label": "Card Title Font Size — Mobile (px)",
+      "min": 10,
+      "max": 28,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "card_title_color",
+      "label": "Card Title Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "card_body_size_desktop",
+      "label": "Card Body Font Size — Desktop (px)",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_body_size_mobile",
+      "label": "Card Body Font Size — Mobile (px)",
+      "min": 8,
+      "max": 16,
+      "step": 1,
+      "default": 11,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "card_body_color",
+      "label": "Card Body Text Color",
+      "default": "#e4e4e7"
+    },
+    {
+      "type": "header",
+      "content": "Sidebar Panels"
+    },
+    {
+      "type": "color",
+      "id": "sidebar_bg_color",
+      "label": "Sidebar Card Background Color",
+      "default": "#0c0c0d"
+    },
+    {
+      "type": "color",
+      "id": "sidebar_border_color",
+      "label": "Sidebar Card Border Color",
+      "default": "#141416"
+    },
+    {
+      "type": "range",
+      "id": "sidebar_title_size_desktop",
+      "label": "Sidebar Title Font Size — Desktop (px)",
+      "min": 8,
+      "max": 18,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "sidebar_title_size_mobile",
+      "label": "Sidebar Title Font Size — Mobile (px)",
+      "min": 6,
+      "max": 14,
+      "step": 1,
+      "default": 9,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "sidebar_title_color",
+      "label": "Sidebar Title Color",
+      "default": "#737373"
+    },
+    {
+      "type": "range",
+      "id": "sidebar_text_size_desktop",
+      "label": "Sidebar Content Text Size — Desktop (px)",
+      "min": 8,
+      "max": 16,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "sidebar_text_size_mobile",
+      "label": "Sidebar Content Text Size — Mobile (px)",
+      "min": 6,
+      "max": 14,
+      "step": 1,
+      "default": 9,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "sidebar_text_color",
+      "label": "Sidebar Secondary Text Color",
+      "default": "#e4e4e7"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blog Article SDS"
+    }
+  ]
+}
+{% endschema %}
