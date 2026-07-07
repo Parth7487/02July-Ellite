@@ -83,6 +83,12 @@
       display: inline;
       white-space: nowrap;
     }
+    #Newsletter-{{ section.id }} .newsletter-sds-container {
+      gap: {{ section.settings.mobile_container_gap | default: 32 }}px !important;
+    }
+    #Newsletter-{{ section.id }} .newsletter-sds__subtext {
+      padding-top: {{ section.settings.mobile_desc_padding_top | default: 0 }}px !important;
+    }
     #Newsletter-{{ section.id }} .newsletter-sds__form-wrapper {
       max-width: {{ section.settings.form_max_width_mobile | default: 320 }}px !important;
     }
@@ -529,6 +535,16 @@
       "unit": "px"
     },
     {
+      "type": "range",
+      "id": "mobile_container_gap",
+      "label": "Heading to Description Gap — Mobile (px)",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
+    },
+    {
       "type": "header",
       "content": "Description Text — Padding & Position"
     },
@@ -538,6 +554,16 @@
       "label": "Padding Top",
       "min": -60,
       "max": 120,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_desc_padding_top",
+      "label": "Padding Top — Mobile (px)",
+      "min": -100,
+      "max": 100,
       "step": 2,
       "default": 0,
       "unit": "px"
