@@ -29,6 +29,18 @@
     {%- endif -%}
   }
 
+  /* Outer Section Breakout for Full Width */
+  {%- if section.settings.full_width -%}
+    #shopify-section-{{ section.id }} {
+      width: 100% !important;
+      max-width: 100% !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+  {%- endif -%}
+
   /* Background Tint Overlay for Image */
   {%- if section.settings.bg_image != blank or section.settings.bg_image_url != blank -%}
     {%- if section.settings.bg_overlay_opacity > 0 -%}
@@ -149,6 +161,7 @@
     margin: 0 16px;
   }
   #eti-standard-{{ section.id }} .std-meta {
+    display: inline-block;
     font-family: 'IBM Plex Mono', monospace, var(--font-body-family);
     font-size: {{ section.settings.meta_font_size_desktop }}px;
     text-transform: uppercase;
@@ -169,6 +182,7 @@
     margin-bottom: {{ section.settings.lede_margin_bottom }}px;
     font-family: var(--font-body-family, sans-serif);
     letter-spacing: {{ section.settings.lede_letter_spacing | divided_by: 100.0 }}em;
+    transform: translateY({{ section.settings.lede_offset_y_desktop | default: 0 }}px);
   }
   #eti-standard-{{ section.id }} .std-lede strong {
     color: {{ section.settings.lede_strong_color }};
@@ -226,6 +240,22 @@
     margin-bottom: 20px;
     color: {{ section.settings.icon_color }};
     transition: color 300ms ease;
+  }
+  #eti-standard-{{ section.id }} .std-item__glyph--material {
+    width: {{ section.settings.glyph_material_size_desktop | default: section.settings.glyph_size_desktop }}px !important;
+    height: {{ section.settings.glyph_material_size_desktop | default: section.settings.glyph_size_desktop }}px !important;
+  }
+  #eti-standard-{{ section.id }} .std-item__glyph--aero {
+    width: {{ section.settings.glyph_aero_size_desktop | default: section.settings.glyph_size_desktop }}px !important;
+    height: {{ section.settings.glyph_aero_size_desktop | default: section.settings.glyph_size_desktop }}px !important;
+  }
+  #eti-standard-{{ section.id }} .std-item__glyph--finish {
+    width: {{ section.settings.glyph_finish_size_desktop | default: section.settings.glyph_size_desktop }}px !important;
+    height: {{ section.settings.glyph_finish_size_desktop | default: section.settings.glyph_size_desktop }}px !important;
+  }
+  #eti-standard-{{ section.id }} .std-item__glyph--fitment {
+    width: {{ section.settings.glyph_fitment_size_desktop | default: section.settings.glyph_size_desktop }}px !important;
+    height: {{ section.settings.glyph_fitment_size_desktop | default: section.settings.glyph_size_desktop }}px !important;
   }
   #eti-standard-{{ section.id }} .std-item:hover .std-item__glyph {
     color: {{ section.settings.accent_color }};
@@ -349,6 +379,7 @@
       margin-top: {{ section.settings.lede_margin_top_mobile }}px;
       margin-bottom: {{ section.settings.lede_margin_bottom_mobile }}px;
       letter-spacing: {{ section.settings.lede_letter_spacing_mobile | divided_by: 100.0 }}em;
+      transform: translateY({{ section.settings.lede_offset_y_mobile | default: 0 }}px);
     }
     #eti-standard-{{ section.id }} .std-item__val {
       font-size: {{ section.settings.val_font_size_mobile }}px;
@@ -359,6 +390,22 @@
     #eti-standard-{{ section.id }} .std-item__glyph {
       width: {{ section.settings.glyph_size_mobile }}px;
       height: {{ section.settings.glyph_size_mobile }}px;
+    }
+    #eti-standard-{{ section.id }} .std-item__glyph--material {
+      width: {{ section.settings.glyph_material_size_mobile | default: section.settings.glyph_size_mobile }}px !important;
+      height: {{ section.settings.glyph_material_size_mobile | default: section.settings.glyph_size_mobile }}px !important;
+    }
+    #eti-standard-{{ section.id }} .std-item__glyph--aero {
+      width: {{ section.settings.glyph_aero_size_mobile | default: section.settings.glyph_size_mobile }}px !important;
+      height: {{ section.settings.glyph_aero_size_mobile | default: section.settings.glyph_size_mobile }}px !important;
+    }
+    #eti-standard-{{ section.id }} .std-item__glyph--finish {
+      width: {{ section.settings.glyph_finish_size_mobile | default: section.settings.glyph_size_mobile }}px !important;
+      height: {{ section.settings.glyph_finish_size_mobile | default: section.settings.glyph_size_mobile }}px !important;
+    }
+    #eti-standard-{{ section.id }} .std-item__glyph--fitment {
+      width: {{ section.settings.glyph_fitment_size_mobile | default: section.settings.glyph_size_mobile }}px !important;
+      height: {{ section.settings.glyph_fitment_size_mobile | default: section.settings.glyph_size_mobile }}px !important;
     }
     #eti-standard-{{ section.id }} .std-item__h3 {
       font-size: {{ section.settings.card_title_font_size_mobile }}px;
@@ -448,17 +495,17 @@
 
           <div class="std-item__header-wrap{% if section.settings.counter_beside_icon_desktop %} beside-icon-desktop{% endif %}{% if section.settings.counter_beside_icon_mobile %} beside-icon-mobile{% endif %}">
             {%- comment -%} Glyph SVG Selection {%- endcomment -%}
-            <div class="std-item__glyph" aria-hidden="true">
-              {%- assign icon_type = block.settings.icon_type | default: 'auto' -%}
-              {%- if icon_type == 'auto' -%}
-                {%- case forloop.index -%}
-                  {%- when 1 -%}{%- assign icon_type = 'material' -%}
-                  {%- when 2 -%}{%- assign icon_type = 'aero' -%}
-                  {%- when 3 -%}{%- assign icon_type = 'finish' -%}
-                  {%- else -%}{%- assign icon_type = 'fitment' -%}
-                {%- endcase -%}
-              {%- endif -%}
+            {%- assign icon_type = block.settings.icon_type | default: 'auto' -%}
+            {%- if icon_type == 'auto' -%}
+              {%- case forloop.index -%}
+                {%- when 1 -%}{%- assign icon_type = 'material' -%}
+                {%- when 2 -%}{%- assign icon_type = 'aero' -%}
+                {%- when 3 -%}{%- assign icon_type = 'finish' -%}
+                {%- else -%}{%- assign icon_type = 'fitment' -%}
+              {%- endcase -%}
+            {%- endif -%}
 
+            <div class="std-item__glyph std-item__glyph--{{ icon_type }}" aria-hidden="true">
               {%- case icon_type -%}
                 {%- when 'material' -%}
                   <svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -693,6 +740,16 @@
     },
     {
       "type": "range",
+      "id": "lede_offset_y_desktop",
+      "label": "Lede Y Offset — Desktop (px)",
+      "min": -100,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
       "id": "lede_margin_top_mobile",
       "label": "Lede Margin Top — Mobile (px)",
       "min": 0,
@@ -709,6 +766,16 @@
       "max": 100,
       "step": 2,
       "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "lede_offset_y_mobile",
+      "label": "Lede Y Offset — Mobile (px)",
+      "min": -60,
+      "max": 60,
+      "step": 2,
+      "default": 0,
       "unit": "px"
     },
     {
@@ -1064,7 +1131,47 @@
     {
       "type": "range",
       "id": "glyph_size_desktop",
-      "label": "Glyph Icon Size — Desktop (px)",
+      "label": "Glyph Icon Size — General Desktop (px)",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "default": 38,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "glyph_material_size_desktop",
+      "label": "Material Icon Size — Desktop (px)",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "default": 38,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "glyph_aero_size_desktop",
+      "label": "Aero Icon Size — Desktop (px)",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "default": 38,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "glyph_finish_size_desktop",
+      "label": "Finish Icon Size — Desktop (px)",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "default": 38,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "glyph_fitment_size_desktop",
+      "label": "Fitment Icon Size — Desktop (px)",
       "min": 16,
       "max": 80,
       "step": 2,
@@ -1148,7 +1255,47 @@
     {
       "type": "range",
       "id": "glyph_size_mobile",
-      "label": "Glyph Icon Size — Mobile (px)",
+      "label": "Glyph Icon Size — General Mobile (px)",
+      "min": 16,
+      "max": 60,
+      "step": 2,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "glyph_material_size_mobile",
+      "label": "Material Icon Size — Mobile (px)",
+      "min": 16,
+      "max": 60,
+      "step": 2,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "glyph_aero_size_mobile",
+      "label": "Aero Icon Size — Mobile (px)",
+      "min": 16,
+      "max": 60,
+      "step": 2,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "glyph_finish_size_mobile",
+      "label": "Finish Icon Size — Mobile (px)",
+      "min": 16,
+      "max": 60,
+      "step": 2,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "glyph_fitment_size_mobile",
+      "label": "Fitment Icon Size — Mobile (px)",
       "min": 16,
       "max": 60,
       "step": 2,
