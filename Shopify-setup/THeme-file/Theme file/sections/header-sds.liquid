@@ -1001,6 +1001,38 @@ predictive-search[loading] .predictive-search {
     }
   {%- endunless -%}
 }
+
+/* ─── DROPDOWN LOGO STYLING ─── */
+.header-sds-dropdown-link-left,
+.header-sds-drawer-sublink-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+.header-sds-drawer-sublink {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+.header-sds-dropdown-logo-wrapper {
+  width: 22px !important;
+  height: 22px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: #ffffff !important;
+  border-radius: 4px !important;
+  padding: 3px !important;
+  flex-shrink: 0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+.header-sds-dropdown-logo {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  display: block !important;
+}
 </style>
 
 <script src="{{ 'localization-form.js' | asset_url }}" defer="defer"></script>
@@ -1053,11 +1085,42 @@ predictive-search[loading] .predictive-search {
               {%- endif -%}
             </a>
             {%- if link.links != empty -%}
+              {%- assign parent_title_down = link.title | downcase -%}
+              {%- assign is_car_menu = false -%}
+              {%- if parent_title_down contains 'vehicle' or parent_title_down contains 'car' or parent_title_down contains 'chassis' or parent_title_down contains 'brand' or parent_title_down contains 'make' -%}
+                {%- assign is_car_menu = true -%}
+              {%- endif -%}
               <ul class="header-sds-dropdown">
                 {%- for childlink in link.links -%}
+                  {%- if is_car_menu -%}
+                    {%- assign child_make_upper = childlink.title | upcase -%}
+                    {%- assign child_make_handle = child_make_upper | downcase | replace: ' ', '-' | replace: 'motorsport', '' | replace: 'motors', '' | replace: 'racing', '' | strip -%}
+                    {%- if child_make_handle == 'benz' or child_make_handle == 'mercedes' -%}
+                      {%- assign child_make_handle = 'mercedes-benz' -%}
+                    {%- elsif child_make_handle == 'vw' -%}
+                      {%- assign child_make_handle = 'volkswagen' -%}
+                    {%- elsif child_make_handle == 'rr' -%}
+                      {%- assign child_make_handle = 'rolls-royce' -%}
+                    {%- endif -%}
+                  {%- endif -%}
                   <li class="header-sds-dropdown-item {% if childlink.links != empty %}has-flyout{% endif %}">
                     <a href="{{ childlink.url }}" class="header-sds-dropdown-link">
-                      <span>{{ childlink.title | upcase }}</span>
+                      <div class="header-sds-dropdown-link-left">
+                        {%- if is_car_menu -%}
+                          <div class="header-sds-dropdown-logo-wrapper">
+                            <img 
+                              src="https://raw.githubusercontent.com/filippofilip95/car-logos-dataset/master/logos/thumb/{{ child_make_handle }}.png" 
+                              class="header-sds-dropdown-logo"
+                              alt="{{ childlink.title }} logo"
+                              loading="lazy"
+                              width="16"
+                              height="16"
+                              onerror="this.parentNode.style.display='none';" 
+                            />
+                          </div>
+                        {%- endif -%}
+                        <span>{{ childlink.title | upcase }}</span>
+                      </div>
                       {%- if childlink.links != empty -%}
                         <svg class="chevron-right" viewBox="0 0 24 24" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2">
                           <polyline points="9 18 15 12 9 6"></polyline>
@@ -1230,11 +1293,42 @@ predictive-search[loading] .predictive-search {
               </svg>
             </button>
             <ul class="header-sds-drawer-sublist" style="display: none;">
+              {%- assign parent_title_down = link.title | downcase -%}
+              {%- assign is_car_menu = false -%}
+              {%- if parent_title_down contains 'vehicle' or parent_title_down contains 'car' or parent_title_down contains 'chassis' or parent_title_down contains 'brand' or parent_title_down contains 'make' -%}
+                {%- assign is_car_menu = true -%}
+              {%- endif -%}
               {%- for childlink in link.links -%}
+                {%- if is_car_menu -%}
+                  {%- assign child_make_upper = childlink.title | upcase -%}
+                  {%- assign child_make_handle = child_make_upper | downcase | replace: ' ', '-' | replace: 'motorsport', '' | replace: 'motors', '' | replace: 'racing', '' | strip -%}
+                  {%- if child_make_handle == 'benz' or child_make_handle == 'mercedes' -%}
+                    {%- assign child_make_handle = 'mercedes-benz' -%}
+                  {%- elsif child_make_handle == 'vw' -%}
+                    {%- assign child_make_handle = 'volkswagen' -%}
+                  {%- elsif child_make_handle == 'rr' -%}
+                    {%- assign child_make_handle = 'rolls-royce' -%}
+                  {%- endif -%}
+                {%- endif -%}
                 <li class="header-sds-drawer-subitem {% if childlink.links != empty %}has-sub-submenu{% endif %}">
                   {%- if childlink.links != empty -%}
                     <button type="button" class="header-sds-drawer-sublink-btn" aria-expanded="false">
-                      <span>{{ childlink.title | upcase }}</span>
+                      <div class="header-sds-drawer-sublink-left">
+                        {%- if is_car_menu -%}
+                          <div class="header-sds-dropdown-logo-wrapper">
+                            <img 
+                              src="https://raw.githubusercontent.com/filippofilip95/car-logos-dataset/master/logos/thumb/{{ child_make_handle }}.png" 
+                              class="header-sds-dropdown-logo"
+                              alt="{{ childlink.title }} logo"
+                              loading="lazy"
+                              width="16"
+                              height="16"
+                              onerror="this.parentNode.style.display='none';" 
+                            />
+                          </div>
+                        {%- endif -%}
+                        <span>{{ childlink.title | upcase }}</span>
+                      </div>
                       <svg viewBox="0 0 24 24" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2" class="sub-submenu-chevron">
                         <polyline points="6 9 12 15 18 9"></polyline>
                       </svg>
@@ -1247,7 +1341,22 @@ predictive-search[loading] .predictive-search {
                       {%- endfor -%}
                     </ul>
                   {%- else -%}
-                    <a href="{{ childlink.url }}" class="header-sds-drawer-sublink">{{ childlink.title | upcase }}</a>
+                    <a href="{{ childlink.url }}" class="header-sds-drawer-sublink">
+                      {%- if is_car_menu -%}
+                        <div class="header-sds-dropdown-logo-wrapper">
+                          <img 
+                            src="https://raw.githubusercontent.com/filippofilip95/car-logos-dataset/master/logos/thumb/{{ child_make_handle }}.png" 
+                            class="header-sds-dropdown-logo"
+                            alt="{{ childlink.title }} logo"
+                            loading="lazy"
+                            width="16"
+                            height="16"
+                            onerror="this.parentNode.style.display='none';" 
+                          />
+                        </div>
+                      {%- endif -%}
+                      <span>{{ childlink.title | upcase }}</span>
+                    </a>
                   {%- endif -%}
                 </li>
               {%- endfor -%}
