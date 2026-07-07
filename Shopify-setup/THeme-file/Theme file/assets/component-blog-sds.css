@@ -604,7 +604,7 @@ blog-article-sds {
 
 .blog-article-progress-bar__fill {
   height: 100%;
-  width: 0%;
+  width: var(--progress, 0%) !important;
   transition: width 0.1s linear;
   background-color: var(--accent, #c0f20c);
 }
@@ -1107,7 +1107,7 @@ blog-article-sds {
 .blog-sidebar-progress-bar-fill {
   height: 100%;
   border-radius: 9999px;
-  width: 0%;
+  width: var(--progress, 0%) !important;
   transition: width 0.15s linear;
   background-color: var(--accent, #c0f20c);
 }

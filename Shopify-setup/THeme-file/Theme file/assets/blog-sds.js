@@ -38,25 +38,16 @@
         }
       }
       
-      var fills = document.querySelectorAll('.blog-article-progress-bar__fill');
-      var sidebarFills = document.querySelectorAll('.blog-sidebar-progress-bar-fill');
+      // Update global CSS custom property
+      document.documentElement.style.setProperty('--progress', pct + '%');
+
       var pctEls = document.querySelectorAll('.blog-sidebar-progress-pct');
-      
-      fills.forEach(function (fill) {
-        fill.style.setProperty('width', pct + '%', 'important');
-      });
-      sidebarFills.forEach(function (sidebarFill) {
-        sidebarFill.style.setProperty('width', pct + '%', 'important');
-        sidebarFill.style.setProperty('background-color', 'var(--accent, #c0f20c)', 'important');
-      });
       pctEls.forEach(function (pctEl) {
         pctEl.textContent = Math.round(pct) + '%';
       });
 
-      console.log('[Blog Progress Applied]', {
+      console.log('[Blog Progress Applied via CSS Var]', {
         pctValue: pct,
-        fillsFound: fills.length,
-        sidebarFillsFound: sidebarFills.length,
         pctElsFound: pctEls.length
       });
 
