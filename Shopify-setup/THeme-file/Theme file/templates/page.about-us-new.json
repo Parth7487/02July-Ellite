@@ -1,0 +1,839 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "video_autoplay_NfrNim": {
+      "type": "video-autoplay",
+      "blocks": {
+        "fancy_heading_aCryza": {
+          "type": "fancy_heading",
+          "settings": {
+            "title": "who we are..",
+            "highlight_text_color": "#ffffff",
+            "highlight_background_color": "#000000",
+            "padding-left-fancy": 15,
+            "padding-fancy": 5,
+            "border-fancy": 0,
+            "highlight_heading_size": "",
+            "highlight_enable_custom_font": true,
+            "highlight_custom_font": "abel_n4",
+            "heading_level": "h2",
+            "custom_css": ""
+          }
+        },
+        "text_hNF9CL": {
+          "type": "text",
+          "settings": {
+            "text": "<h5>Elite Ti is more than a brand—it’s a passion-driven pursuit of performance. Founded by a veteran and car enthusiast, we specialize in top-tier carbon fiber, dry carbon, and titanium upgrades for race cars, drift machines, and JDM builds. </h5><h5>Our commitment to excellence ensures that every product is designed for maximum strength, weight reduction, and precision engineering. Whether you're chasing podium finishes or crafting a head-turning street build, Elite Ti delivers the innovation and quality you need to push limits and dominate the track.</h5>"
+          }
+        },
+        "heading_gGVhHK": {
+          "type": "heading",
+          "settings": {
+            "title": "Mission",
+            "block_heading_color": "",
+            "block_heading_size": "",
+            "enable_custom_font": false,
+            "custom_font": "abel_n4",
+            "heading_level": "h2"
+          }
+        },
+        "text_yWVkKN": {
+          "type": "text",
+          "settings": {
+            "text": "<h5>At <em>Elite TI</em>, our mission is to transform vehicles into personalized masterpieces through precision craftsmanship, cutting-edge technology, and the discipline of veteran leadership. We are committed to delivering exceptional quality and custom solutions that exceed expectations, tailoring every build to our clients' unique tastes while ensuring performance, style, and reliability. Our focus is on providing top-tier automotive experiences for all types of vehicles, from daily drivers to high-performance machines.</h5>"
+          }
+        },
+        "heading_w8nfUR": {
+          "type": "heading",
+          "settings": {
+            "title": "Vission",
+            "block_heading_color": "",
+            "block_heading_size": "",
+            "enable_custom_font": false,
+            "custom_font": "abel_n4",
+            "heading_level": "h2"
+          }
+        },
+        "text_byhVrb": {
+          "type": "text",
+          "settings": {
+            "text": "<h5>Our vision is to be the leading name in custom vehicle design and performance enhancement, known for our dedication to excellence, innovation, and unparalleled craftsmanship. We aim to continually push the boundaries of automotive artistry, combining our military discipline with a passion for perfection to redefine what’s possible in the world of vehicle customization. Through our work, we strive to empower car enthusiasts to express their individuality, while setting new standards in the automotive industry.</h5>"
+          }
+        }
+      },
+      "block_order": [
+        "fancy_heading_aCryza",
+        "text_hNF9CL",
+        "heading_gGVhHK",
+        "text_yWVkKN",
+        "heading_w8nfUR",
+        "text_byhVrb"
+      ],
+      "disabled": true,
+      "settings": {
+        "video": "shopify://files/videos/AQPedyr0VPi5I2pC2ln0RwlVnsLb5OT7pH25Gx1uFjYR8TEPOVbJ1dnogkr6oUgl_rfyFAYjC7SgExcKlQ9_iOjI.mp4",
+        "loop": true,
+        "image_crop": "1200:400",
+        "aspect_ratio": "16:9",
+        "text_size": 120,
+        "text_alignment": "left",
+        "text_position": "center center",
+        "text_width": 1000,
+        "text_color": "#ffffff",
+        "text_background_color": "",
+        "image_overlay_color": "radial-gradient(rgba(251, 51, 166, 0), rgba(48, 145, 211, 0.4) 10%, rgba(0, 0, 0, 0.8) 100%)",
+        "animation": "none",
+        "max_width": "",
+        "outer_margin_top": 0,
+        "outer_margin_bottom": 0,
+        "custom_css": "",
+        "mobile_custom_css": "",
+        "override_theme_font": false,
+        "heading_font": "playball_n4",
+        "main_font": "domine_n4"
+      }
+    },
+    "rich_text_cyGJBm": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_pgewf9": {
+          "type": "heading",
+          "settings": {
+            "heading": "We Believe in Pushing Boundaries",
+            "heading_size": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "heading_pgewf9"
+      ],
+      "disabled": true,
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "accent-1",
+        "full_width": true,
+        "padding_top": 28,
+        "padding_bottom": 0
+      }
+    },
+    "image_banner_apEVKr": {
+      "type": "image-banner",
+      "disabled": true,
+      "settings": {
+        "image": "shopify://shop_images/Untitled_1920_x_1080_px.jpg",
+        "image_overlay_opacity": 0,
+        "image_height": "adapt",
+        "image_behavior": "none",
+        "desktop_content_position": "middle-center",
+        "desktop_content_alignment": "center",
+        "show_text_box": true,
+        "color_scheme": "",
+        "stack_images_on_mobile": true,
+        "mobile_content_alignment": "center",
+        "show_text_below": true
+      }
+    },
+    "rich_text_Nk94cj": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_pp7PLg": {
+          "type": "heading",
+          "settings": {
+            "heading": "Trusted by Legends",
+            "heading_size": "h2"
+          }
+        }
+      },
+      "block_order": [
+        "heading_pp7PLg"
+      ],
+      "disabled": true,
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "accent-1",
+        "full_width": true,
+        "padding_top": 28,
+        "padding_bottom": 0
+      }
+    },
+    "slideshow_har4MR": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_zeDnKD": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/2_459477c1-f8c8-49d0-93b0-fa9ad1224467.jpg",
+            "image_overlay_opacity": 0,
+            "heading": "",
+            "heading_size": "h1",
+            "subheading": "",
+            "button_label": "",
+            "link": "",
+            "button_style_secondary": false,
+            "show_text_box": false,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": ""
+          }
+        },
+        "slide_ytdNGA": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Elite_Ti_is_more_than_a_brand_it_s_a_passion-driven_pursuit_of_performance._Founded_by_a_veteran_and_car_enthusiast_we_specialize_in_top-tier_carbon_fiber_dry_carbon_and_titanium_upgr_0bfc8e9f-2afb-4af9-a1fd-9a0af6254163.jpg",
+            "image_overlay_opacity": 0,
+            "heading": "",
+            "heading_size": "h1",
+            "subheading": "",
+            "button_label": "",
+            "link": "",
+            "button_style_secondary": false,
+            "show_text_box": false,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1"
+          }
+        },
+        "slide_7nJJ6x": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/4_134d99e8-f9dc-4561-bb09-235b25862a8d.jpg",
+            "image_overlay_opacity": 0,
+            "heading": "",
+            "heading_size": "h1",
+            "subheading": "",
+            "button_label": "",
+            "link": "",
+            "button_style_secondary": false,
+            "show_text_box": false,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1"
+          }
+        },
+        "slide_BY8U3F": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/6_d3ef032b-6bb9-4464-ab0b-a483b9dc4140.jpg",
+            "image_overlay_opacity": 0,
+            "heading": "",
+            "heading_size": "h1",
+            "subheading": "",
+            "button_label": "",
+            "link": "",
+            "button_style_secondary": false,
+            "show_text_box": false,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1"
+          }
+        },
+        "slide_DGg3qa": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Elite_Ti_is_more_than_a_brand_it_s_a_passion-driven_pursuit_of_performance._Founded_by_a_veteran_and_car_enthusiast_we_specialize_in_top-tier_carbon_fiber_dry_carbon_and_titanium_upgr_beaa1dc5-4832-4de5-92ed-4219c2dec726.jpg",
+            "image_overlay_opacity": 0,
+            "heading": "",
+            "heading_size": "h1",
+            "subheading": "",
+            "button_label": "",
+            "link": "",
+            "button_style_secondary": false,
+            "show_text_box": false,
+            "box_align": "middle-center",
+            "text_alignment": "center",
+            "text_alignment_mobile": "center",
+            "color_scheme": "scheme-1"
+          }
+        }
+      },
+      "block_order": [
+        "slide_zeDnKD",
+        "slide_ytdNGA",
+        "slide_7nJJ6x",
+        "slide_BY8U3F",
+        "slide_DGg3qa"
+      ],
+      "disabled": true,
+      "settings": {
+        "layout": "full_bleed",
+        "slide_height": "large",
+        "slider_visual": "dots",
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "image_behavior": "none",
+        "show_text_below": true,
+        "accessibility_info": "Slideshow about our brand"
+      }
+    },
+    "sponsor_form_FdVAM9": {
+      "type": "sponsor-form",
+      "blocks": {
+        "textfield_JygtXP": {
+          "type": "textfield",
+          "settings": {
+            "title": "First name",
+            "placeholder": "",
+            "required": false,
+            "width": "half"
+          }
+        },
+        "textfield_r7kAaf": {
+          "type": "textfield",
+          "settings": {
+            "title": "Last name",
+            "placeholder": "",
+            "required": false,
+            "width": "half"
+          }
+        },
+        "email_c99HJL": {
+          "type": "email",
+          "settings": {
+            "title": "Email address",
+            "placeholder": "",
+            "width": "full"
+          }
+        },
+        "url_FDke3m": {
+          "type": "url",
+          "settings": {
+            "title": "Social Media / Youtube Link",
+            "placeholder": "",
+            "required": true,
+            "width": "full"
+          }
+        },
+        "textfield_VWJD4F": {
+          "type": "textfield",
+          "settings": {
+            "title": "Total Followers or Subscribers",
+            "placeholder": "",
+            "required": true,
+            "width": "full"
+          }
+        },
+        "textfield_NLh8Fg": {
+          "type": "textfield",
+          "settings": {
+            "title": "What Car(s) Do You Drive or Feature?",
+            "placeholder": "",
+            "required": true,
+            "width": "full"
+          }
+        },
+        "checkboxes_xEbMMy": {
+          "type": "checkboxes",
+          "settings": {
+            "title": "What Kind of Content Do You Create?",
+            "required": false,
+            "width": "full",
+            "per_row": 1,
+            "option_list": "Youtube Vlogs, Shorts/Reels Video, Build and Install, Product Reviews, Show/Car Meets, Others"
+          }
+        },
+        "checkboxes_LwJxTw": {
+          "type": "checkboxes",
+          "settings": {
+            "title": "Where Do You Usually Post Your Content?",
+            "required": true,
+            "width": "full",
+            "per_row": 1,
+            "option_list": "Youtube, Facebook, Instagram, Tiktok, Threads, Others"
+          }
+        },
+        "textarea_EMeU3P": {
+          "type": "textarea",
+          "settings": {
+            "title": "Tell Us Briefly Why You Want to Collab with Elite Ti",
+            "placeholder": "",
+            "required": true,
+            "width": "full"
+          }
+        }
+      },
+      "block_order": [
+        "textfield_JygtXP",
+        "textfield_r7kAaf",
+        "email_c99HJL",
+        "url_FDke3m",
+        "textfield_VWJD4F",
+        "textfield_NLh8Fg",
+        "checkboxes_xEbMMy",
+        "checkboxes_LwJxTw",
+        "textarea_EMeU3P"
+      ],
+      "disabled": true,
+      "name": "Contact form with text",
+      "settings": {
+        "form_position": "center",
+        "heading": "Elite Ti Sponsorship / Collaboration Form",
+        "text": "<p><br/>We’re excited to work with passionate creators, racers, and builders who live and breathe car culture. If you’ve got a strong fan base and want to rep Elite Ti, fill out this form to get a 30% discount as part of our collab program.<br/><br/></p>",
+        "text_position": "left center",
+        "text_size": 100,
+        "text_color": "#666666",
+        "button_label_color": "#ffffff",
+        "button_background_color": "#609b0c",
+        "background_color": "",
+        "button_radius": 0,
+        "base_width": 75,
+        "max_width": "",
+        "inner_padding": 0,
+        "outer_margin": 0,
+        "custom_css": "",
+        "mobile_custom_css": "",
+        "override_theme_font": false,
+        "heading_font": "serif",
+        "main_font": "system_ui_n4"
+      }
+    },
+    "custom_slider_pLWzwY": {
+      "type": "custom-slider",
+      "blocks": {
+        "slide_atHXtp": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/571358377_10161486980150684_4356990159724431223_n.jpg",
+            "pretitle": "about us",
+            "title": "",
+            "subtitle": "Elite Ti started with a simple goal: build parts we would trust on our own cars. What began in a small garage has evolved into a global brand known for uncompromising carbon fiber and titanium craftsmanship. Founded by a Marine veteran and lifelong automotive enthusiast, Elite Ti blends discipline, engineering, and artistry to push the limits of performance and design.\nWe specialize in custom carbon fiber and titanium upgrades for JDM, time attack, and high-performance builds. From concept to final fitment, every piece is designed with one mindset: make it lighter, make it stronger, make it perfect.",
+            "button_label": "Shop now",
+            "button_link": "",
+            "tx": 55,
+            "ty": 80,
+            "align": "left"
+          }
+        }
+      },
+      "block_order": [
+        "slide_atHXtp"
+      ],
+      "custom_css": [
+        "@media screen and (min-width: 1480px) {.hero-slide__content {width: 100%; max-width: 100%; } .hero-subtitle {width: 100%; max-width: 75%; }}"
+      ],
+      "name": "Hero – Fade Slider",
+      "settings": {
+        "height_desktop": 100,
+        "height_mobile": 60,
+        "text_color": "#ffffff",
+        "button_bg": "#ffffff",
+        "hero-btn-border": "#ffffff",
+        "button_text": "#111111",
+        "button_hoverbg": "#ffffff",
+        "button_hoverborder": "#ffffff",
+        "button_hovertext": "#111111",
+        "show_arrows": false,
+        "arrow_bg": "#141414",
+        "arrow_bg_opacity": 0,
+        "arrow_icon": "#ffffff",
+        "show_dots": false,
+        "dot_color": "#9aa0a6",
+        "dot_active_color": "#ffffff",
+        "autoplay": false,
+        "delay": 4500,
+        "speed": 600,
+        "loop": false,
+        "allow_touch": false,
+        "overlay_bg": "#000000",
+        "overlay_opacity": 0.3
+      }
+    },
+    "rich_text_K93whm": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_NmcPq8": {
+          "type": "heading",
+          "settings": {
+            "heading": "Our Story",
+            "heading_size": "h1"
+          }
+        },
+        "text_KgCeMG": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Elite Ti started with a simple goal: build parts we would trust on our own cars. What began in a small garage has evolved into a global brand known for uncompromising carbon fiber and titanium craftsmanship. Founded by a Marine veteran and lifelong automotive enthusiast, Elite Ti blends discipline, engineering, and artistry to push the limits of performance and design.</p><p>We specialize in custom carbon fiber and titanium upgrades for JDM, time attack, and high-performance builds. From concept to final fitment, every piece is designed with one mindset: make it lighter, make it stronger, make it perfect.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "heading_NmcPq8",
+        "text_KgCeMG"
+      ],
+      "disabled": true,
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-a494d9b4-15f4-49e8-ad99-23b28eb7fe8b",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "image_with_text_CkYWYG": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_T8GzFN": {
+          "type": "heading",
+          "settings": {
+            "heading": "who we are..",
+            "heading_size": "h1"
+          }
+        },
+        "text_p6cGpm": {
+          "type": "text",
+          "settings": {
+            "text": "<h2></h2><h5>Elite Ti is more than a brand—it’s a passion-driven pursuit of performance. Founded by a veteran and car enthusiast, we specialize in top-tier carbon fiber, dry carbon, and titanium upgrades for race cars, drift machines, and JDM builds.</h5><h5>Our commitment to excellence ensures that every product is designed for maximum strength, weight reduction, and precision engineering. Whether you're chasing podium finishes or crafting a head-turning street build, Elite Ti delivers the innovation and quality you need to push limits and dominate the track.</h5><h5></h5>",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "heading_T8GzFN",
+        "text_p6cGpm"
+      ],
+      "disabled": true,
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "image": "shopify://shop_images/WhatsApp_Image_2025-10-29_at_8.03.55_PM_6.jpg",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "center",
+        "section_color_scheme": "accent-1",
+        "color_scheme": "accent-1",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "image_with_text_JfMRmg": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_bPbkNg": {
+          "type": "heading",
+          "settings": {
+            "heading": "Mission",
+            "heading_size": "h1"
+          }
+        },
+        "text_eftghd": {
+          "type": "text",
+          "settings": {
+            "text": "<h2></h2><h5>At <em>Elite TI</em>, our mission is to transform vehicles into personalized masterpieces through precision craftsmanship, cutting-edge technology, and the discipline of veteran leadership. We are committed to delivering exceptional quality and custom solutions that exceed expectations, tailoring every build to our clients' unique tastes while ensuring performance, style, and reliability. Our focus is on providing top-tier automotive experiences for all types of vehicles, from daily drivers to high-performance machines.</h5><h5></h5>",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "heading_bPbkNg",
+        "text_eftghd"
+      ],
+      "disabled": true,
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "image": "shopify://shop_images/WhatsApp_Image_2025-10-29_at_8.03.55_PM_2.jpg",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "text_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "center",
+        "section_color_scheme": "accent-1",
+        "color_scheme": "accent-1",
+        "padding_top": 0,
+        "padding_bottom": 60
+      }
+    },
+    "image_with_text_aqE4gU": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_MNLtME": {
+          "type": "heading",
+          "settings": {
+            "heading": "Vision",
+            "heading_size": "h1"
+          }
+        },
+        "text_T8WXpK": {
+          "type": "text",
+          "settings": {
+            "text": "<h2></h2><h5>Our vision is to be the leading name in custom vehicle design and performance enhancement, known for our dedication to excellence, innovation, and unparalleled craftsmanship. We aim to continually push the boundaries of automotive artistry, combining our military discipline with a passion for perfection to redefine what’s possible in the world of vehicle customization. Through our work, we strive to empower car enthusiasts to express their individuality, while setting new standards in the automotive industry.</h5>",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "heading_MNLtME",
+        "text_T8WXpK"
+      ],
+      "disabled": true,
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "image": "shopify://shop_images/WhatsApp_Image_2025-10-29_at_8.07.09_PM_ec06d64c-9f08-4c38-b3c6-922b8a7552d8.jpg",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "center",
+        "section_color_scheme": "scheme-a494d9b4-15f4-49e8-ad99-23b28eb7fe8b",
+        "color_scheme": "scheme-a494d9b4-15f4-49e8-ad99-23b28eb7fe8b",
+        "padding_top": 0,
+        "padding_bottom": 60
+      }
+    },
+    "multirow_qhXgT7": {
+      "type": "multirow",
+      "blocks": {
+        "row_bVUFwg": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/Gemini_Generated_Image_4luxtr4luxtr4lux.png",
+            "caption": "",
+            "heading": "<strong>Our Philosophy</strong>",
+            "text": "<p>Every weave, curve, and bolt we create reflects our pursuit of functional beauty. Performance parts should not only look right but fit right, feel right, and perform under pressure. We work closely with fabricators, tuners, and sponsored drivers who share the same passion. Their input drives our innovation and keeps our standards relentless.</p>",
+            "button_label": "Button label",
+            "button_link": ""
+          }
+        },
+        "row_CmmAgp": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/9_a3293c81-c0e9-4567-8f49-a269000daba6.png",
+            "caption": "",
+            "heading": "<strong>Mission</strong>",
+            "text": "<p></p><p>To deliver personalized, high-quality performance components through expert craftsmanship and advanced technology. Every customer should experience exceptional fitment, function, and finish.</p>",
+            "button_label": "Button label",
+            "button_link": ""
+          }
+        },
+        "row_ERy9pU": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/19_0f5095c1-3a32-4745-97ba-2f9ccd979a70.png",
+            "caption": "",
+            "heading": "<strong>Vision</strong>",
+            "text": "<p>To lead the global stage in custom automotive design by staying true to innovation, precision, and individuality. We don't follow trends. We create them.</p>",
+            "button_label": "Button label",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "row_bVUFwg",
+        "row_CmmAgp",
+        "row_ERy9pU"
+      ],
+      "name": "t:sections.multirow.presets.name",
+      "settings": {
+        "image_height": "medium",
+        "desktop_image_width": "medium",
+        "image_layout": "alternate-left",
+        "heading_size": "h1",
+        "text_style": "body",
+        "button_style": "secondary",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "scheme-a494d9b4-15f4-49e8-ad99-23b28eb7fe8b",
+        "row_color_scheme": "scheme-a494d9b4-15f4-49e8-ad99-23b28eb7fe8b",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "multicolumn_TdaDMT": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_N7EXtA": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_920_x_720_px_920_x_720_px_720_x_720_px_6.jpg",
+            "title": "<strong>Nate</strong> –",
+            "text": "<p>I’m Nate. Before ETi was a company, it was just me wrenching on SEMA builds, FDs, a Supra, and whatever else I could get my hands on. One project turned into five, five turned into a garage full of carbon and titanium parts, and eventually this brand took on a life of its own.</p><p>I’ve always cared about clean fitment, real performance, and building things the right way. That mindset shaped ETi from day one. It’s been a wild ride going from late-night projects to running a full operation, but I wouldn’t trade it for anything. This is the life I always wanted to build.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_b3FKGh": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/488582008_2116432635462724_4988972868626204832_n.jpg",
+            "title": "<strong>Peter</strong> –",
+            "text": "<p>I’m Peter. I’ve been in the fabrication and motorsports world for a long time, building custom cars, race setups, and composite parts for just about every platform that matters. When Nate and I linked up, the workflow clicked immediately.</p><p>My role is keeping production tight, making sure every piece is consistent, and making sure the final fit and finish is something we’re proud to put our name on. I’ve seen a lot of shops and builds over the years, and ETi is the kind of project that keeps things exciting.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_B3TiWX": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/598165143_1534383627830966_1382805036797804322_n.jpg",
+            "title": "<strong>Lita</strong> –",
+            "text": "<p>Hi, I’m Lita. I take care of the brand’s visuals and media. Photos, videos, campaigns, the look and feel of ETi. That’s my world. I’ve always had a good eye for aesthetics, and working with carbon and high-performance builds makes it even more fun.</p><p>I make sure everything looks clean, sharp, and consistent. Sometimes I’m behind the camera, sometimes in front of it, but always making sure the brand shows up the way it should.<br/><br/><br/></p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_j7akeR": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Profile_1.1.png",
+            "title": "Aldwin",
+            "text": "<p>I'm Aldwin, and I help handle sales and customer support here at Elite Ti. If you ever have any questions, concerns, need updates on an order, or want to learn more about any of our products, feel free to reach out anytime. I'm always happy to help and do my best to get you the information you need. Whether you're planning a build, looking for a specific part, or just want to bounce around some ideas, don't hesitate to send me a message. Looking forward to helping more fellow enthusiasts along the way! </p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_N7EXtA",
+        "column_b3FKGh",
+        "column_B3TiWX",
+        "column_j7akeR"
+      ],
+      "custom_css": [
+        ".multicolumn .title-wrapper-with-link {text-align: center; justify-content: center;}"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "text_text": "<strong>Our Team</strong>",
+        "title": "<strong>Meet the Crew Behind the Carbon</strong>",
+        "multicolumn_decription": "The Elite Ti team is a collective of builders, designers, and racers who share one belief: quality without compromise.",
+        "heading_size": "h1",
+        "image_width": "half",
+        "image_ratio": "adapt",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "background_style": "none",
+        "color_scheme": "scheme-a494d9b4-15f4-49e8-ad99-23b28eb7fe8b",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "custom_liquid_Y63HUz": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "name": "t:sections.custom-liquid.presets.name",
+      "settings": {
+        "custom_liquid": "<div class=\"map-container\" style=\"max-width: 100%; text-align: center;\">\n  <iframe \n    src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3691.873375420612!2d114.15248447565105!3d22.28278594352942!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3404007c6df42c3f%3A0x2924dc4a4d256a14!2sGet%20Started%20HK%20Limited!5e0!3m2!1sen!2sin!4v1762155870381!5m2!1sen!2sin\"\n    width=\"100%\" \n    height=\"450\" \n    style=\"border:0;\" \n    allowfullscreen=\"\" \n    loading=\"lazy\" \n    referrerpolicy=\"no-referrer-when-downgrade\">\n  </iframe>\n</div>",
+        "color_scheme": "scheme-a494d9b4-15f4-49e8-ad99-23b28eb7fe8b",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "sponsored_drivers_sds": {
+      "type": "sponsored-drivers-sds",
+      "settings": {
+        "kicker": "SPONSORED DRIVERS",
+        "title": "Our sponsored drivers represent the best in JDM, drift, and time attack culture.",
+        "description": "They test, push, and prove the quality of every Elite Ti product.",
+        "footer_text": "Every partnership reflects our dedication to performance, craftsmanship, and authenticity.",
+        "accent_color": "#c0f20c"
+      },
+      "blocks": {
+        "driver_1": {
+          "type": "driver",
+          "settings": {
+            "title": "MAD MIKE WHIDDETT",
+            "designation": "Formula Drift Icon",
+            "quote": "Mad Mike needs no introduction. Drift icon, rotary fanatic, and the mind behind some of the wildest RX-7 builds on the planet. We support his Formula Drift program with the same mindset he brings to every car, which is to go harder than anyone else and make it look effortless.",
+            "stat_1_label": "CHASSIS",
+            "stat_1_val": "MAZDA RX-7",
+            "stat_2_label": "CLASS",
+            "stat_2_val": "FORMULA DRIFT"
+          }
+        },
+        "driver_2": {
+          "type": "driver",
+          "settings": {
+            "title": "ROB DAHM",
+            "designation": "Rotary Legend",
+            "quote": "Rob is a legend in the rotary world and the creator of one of the most extreme RX-7s ever built. His Pikes Peak program is all about pushing boundaries in a way only he can. Working with him lets us test our parts in real abuse conditions and be part of a build that represents pure innovation.",
+            "stat_1_label": "CHASSIS",
+            "stat_1_val": "4-ROTOR RX-7",
+            "stat_2_label": "CLASS",
+            "stat_2_val": "PIKES PEAK"
+          }
+        },
+        "driver_3": {
+          "type": "driver",
+          "settings": {
+            "title": "JON WONG",
+            "designation": "High-End Builder",
+            "quote": "Jon is a high-end builder, enthusiast, and long-time supporter of precision JDM culture. His FD RX-7, MK4 Supra, MR2, and other show cars reflect the exact values we care about. Clean work, thoughtful mods, and builds that stand out without trying too hard.",
+            "stat_1_label": "CHASSIS",
+            "stat_1_val": "MULTIPLE JDM",
+            "stat_2_label": "CLASS",
+            "stat_2_val": "SHOW / STREET"
+          }
+        }
+      },
+      "block_order": [
+        "driver_1",
+        "driver_2",
+        "driver_3"
+      ]
+    },
+    "sponsorship_form_sds": {
+      "type": "sponsorship-form-sds",
+      "settings": {
+        "kicker": "COLLABORATION PROGRAM",
+        "title": "ELITE TI SPONSORSHIP / COLLABORATION FORM",
+        "description": "WE'RE EXCITED TO WORK WITH PASSIONATE CREATORS, RACERS, AND BUILDERS WHO LIVE AND BREATHE CAR CULTURE. IF YOU'VE GOT A STRONG FAN BASE AND WANT TO REP ELITE TI, FILL OUT THIS FORM TO GET A 30% DISCOUNT AS PART OF OUR COLLAB PROGRAM.",
+        "accent_color": "#c0f20c"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "video_autoplay_NfrNim",
+    "rich_text_cyGJBm",
+    "image_banner_apEVKr",
+    "rich_text_Nk94cj",
+    "slideshow_har4MR",
+    "sponsor_form_FdVAM9",
+    "custom_slider_pLWzwY",
+    "rich_text_K93whm",
+    "image_with_text_CkYWYG",
+    "image_with_text_JfMRmg",
+    "image_with_text_aqE4gU",
+    "multirow_qhXgT7",
+    "multicolumn_TdaDMT",
+    "sponsored_drivers_sds",
+    "sponsorship_form_sds",
+    "custom_liquid_Y63HUz"
+  ]
+}

@@ -1,0 +1,97 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 0
+      }
+    },
+    "collection_list_QiBrUc": {
+      "type": "collection-list",
+      "blocks": {
+        "featured_collection_z99EkU": {
+          "type": "featured_collection",
+          "disabled": true,
+          "settings": {
+            "collection": "universal-titanium-products"
+          }
+        },
+        "featured_collection_KEiNnA": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "aero"
+          }
+        },
+        "featured_collection_WnzXyd": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "titanium-hardware"
+          }
+        },
+        "featured_collection_M7JAMN": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "carbon-sheets"
+          }
+        },
+        "featured_collection_GVNwtq": {
+          "type": "featured_collection",
+          "disabled": true,
+          "settings": {
+            "collection": "shift-knobs-1"
+          }
+        },
+        "featured_collection_VFNB4U": {
+          "type": "featured_collection",
+          "disabled": true,
+          "settings": {
+            "collection": "hardware"
+          }
+        },
+        "featured_collection_9KHwLm": {
+          "type": "featured_collection",
+          "disabled": true,
+          "settings": {
+            "collection": "carbon-fiber-racing-seats-lightweight-performance-ultimate-support"
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection_z99EkU",
+        "featured_collection_KEiNnA",
+        "featured_collection_WnzXyd",
+        "featured_collection_M7JAMN",
+        "featured_collection_GVNwtq",
+        "featured_collection_VFNB4U",
+        "featured_collection_9KHwLm"
+      ],
+      "name": "t:sections.collection-list.presets.name",
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_ratio": "square",
+        "columns_desktop": 3,
+        "color_scheme": "",
+        "show_view_all": false,
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 20,
+        "padding_bottom": 56
+      }
+    }
+  },
+  "order": [
+    "main",
+    "collection_list_QiBrUc"
+  ]
+}

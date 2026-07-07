@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-catalog-sds",
+      "settings": {
+        "kicker": "MADE TO ORDER · BESPOKE CARBON · TITANIUM",
+        "heading": "ALL PRODUCTS",
+        "subheading": "Precision fit. Real carbon & exotic titanium. Built for high performance standards."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

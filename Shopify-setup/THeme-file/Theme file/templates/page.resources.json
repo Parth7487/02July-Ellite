@@ -1,0 +1,214 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-resources-sds",
+      "settings": {
+        "subtitle": "ETI RESOURCES — KNOWLEDGE BASE",
+        "title": "RESOURCES",
+        "description": "FAQ · GUIDES · BLOG POSTS · QUICK LINKS — EVERYTHING YOU NEED"
+      }
+    },
+    "faq": {
+      "type": "faq-resources-sds",
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "icon": "globe",
+            "question": "Where is Elite Ti based?",
+            "answer": "We're based in Thailand and ship globally — heavy volume goes to the U.S. We have partnerships with logistics hubs in both regions to keep lead times tight and costs predictable."
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "icon": "package",
+            "question": "Are your kits real dry carbon?",
+            "answer": "If it says dry carbon, it's pre-preg, autoclave-cured, zero filler. No wet lay. No games. If it's fiberglass or wet carbon, we say so up front. We don't mix materials and call it the same thing."
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "icon": "clock",
+            "question": "How long does shipping take to the U.S.?",
+            "answer": "Standard air: 5–8 business days. Express available. We're also migrating large items (kits, fenders, bumpers) to ocean freight for the U.S. — this keeps prices low and reduces the tariff hit. Transit time is longer, but landed cost is cleaner."
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "icon": "shield",
+            "question": "Are duties or tariffs included?",
+            "answer": "Yes — all U.S. orders include duties and export tariffs. We handle customs clearance on our side. You won't get hit with surprise import fees at the door."
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "icon": "package",
+            "question": "How much is shipping?",
+            "answer": "It depends on item size and weight. See our Shipping Rates or Pricing Policy for full breakdowns. We'll give you exact costs before you commit — no checkout surprises."
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "icon": "zap",
+            "question": "How do I install your kits?",
+            "answer": "All parts are bolt-on or light prep. If you're not cool with trimming, sanding, or adjusting brackets, take it to a shop that knows JDM installs — not a window tint place. We include fitment notes with every order."
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "settings": {
+            "icon": "users",
+            "question": "Do you offer discounts for shops or bulk orders?",
+            "answer": "Yep. We've got tiered wholesale pricing. If you're a shop or reseller, hit us up to open an account. Volume pricing kicks in fast and the margins are solid."
+          }
+        },
+        "faq_8": {
+          "type": "faq",
+          "settings": {
+            "icon": "shield",
+            "question": "Can I return parts if they don't fit?",
+            "answer": "Only if it's our fault. Everything is pre-fit verified before shipping. If your chassis is bent or your shop botches install, we're not covering it. But if we sent the wrong part or there's a defect — we sort it immediately."
+          }
+        },
+        "faq_9": {
+          "type": "faq",
+          "settings": {
+            "icon": "shield",
+            "question": "What's the warranty?",
+            "answer": "We inspect every part before it ships. If it arrives damaged, send photos within 48 hours. We'll sort it fast. Structural issues on titanium hardware carry a lifetime warranty against fatigue cracks and heat failure."
+          }
+        },
+        "faq_10": {
+          "type": "faq",
+          "settings": {
+            "icon": "zap",
+            "question": "Can I customize a kit?",
+            "answer": "Yes. We do custom builds, widebody conversions, and one-offs. Send us your specs and let's build something wild. Lead times vary but we've done full bespoke builds in under 10 weeks."
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_7",
+        "faq_8",
+        "faq_9",
+        "faq_10"
+      ],
+      "settings": {
+        "kicker": "KNOWLEDGE BASE",
+        "title_part1": "FREQUENTLY ASKED",
+        "title_part2": "QUESTIONS"
+      }
+    },
+    "blogs": {
+      "type": "blogs-resources-sds",
+      "settings": {
+        "kicker": "FROM THE ARCHIVES",
+        "title_part1": "BLOG",
+        "title_part2": "POSTS"
+      }
+    },
+    "quick_links": {
+      "type": "quick-links-resources-sds",
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "icon": "📷",
+            "label": "Checkout Our All Images",
+            "description": "Showcase & gallery",
+            "url": "/"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "icon": "📖",
+            "label": "Story",
+            "description": "About Elite Ti & team",
+            "url": "/pages/about-us"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "icon": "✍️",
+            "label": "Blog",
+            "description": "Build guides & aero deep dives",
+            "url": "/blogs/news"
+          }
+        },
+        "link_4": {
+          "type": "link",
+          "settings": {
+            "icon": "📬",
+            "label": "Contact",
+            "description": "Get in touch or collab",
+            "url": "/pages/contact"
+          }
+        },
+        "link_5": {
+          "type": "link",
+          "settings": {
+            "icon": "🗂️",
+            "label": "Catalog",
+            "description": "Full carbon & aero catalog",
+            "url": "/collections/all"
+          }
+        },
+        "link_6": {
+          "type": "link",
+          "settings": {
+            "icon": "⚙️",
+            "label": "Titanium",
+            "description": "Titanium hardware range",
+            "url": "/collections/titanium"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3",
+        "link_4",
+        "link_5",
+        "link_6"
+      ],
+      "settings": {
+        "kicker": "NAVIGATE",
+        "title_part1": "QUICK",
+        "title_part2": "LINKS"
+      }
+    },
+    "cta": {
+      "type": "cta-resources-sds",
+      "settings": {
+        "kicker": "DIRECT LINE",
+        "title_part1": "READY TO",
+        "title_part2": "BUILD?",
+        "description": "Custom builds, wholesale accounts, sponsorship, or just a question — we reply fast.",
+        "primary_btn_label": "GET IN TOUCH",
+        "primary_btn_url": "/pages/contact",
+        "secondary_btn_label": "ABOUT US",
+        "secondary_btn_url": "/pages/about-us"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "faq",
+    "blogs",
+    "quick_links",
+    "cta"
+  ]
+}

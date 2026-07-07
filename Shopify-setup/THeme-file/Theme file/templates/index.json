@@ -1,0 +1,768 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "custom_slider_CcC4EL": {
+      "type": "custom-slider",
+      "blocks": {
+        "slide_MBgCei": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/1710565799395.jpg",
+            "pretitle": "Precision. Power. Performance.",
+            "title": "Let’s Talk Builds!",
+            "subtitle": "Happy 2026, expect to see some major updates from ETi soon inlduding more product availability locally in the USA, New Zealand, and Australia. Message us for more details.",
+            "button_label": "Shop now",
+            "button_link": "shopify://collections",
+            "tx": 25,
+            "ty": 80,
+            "align": "left"
+          }
+        },
+        "slide_LPAAKT": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Mask_group.png",
+            "pretitle": "FULL AERO KITS FOR EVERY BUILD",
+            "title": "Track, Street, Drift, or Show",
+            "subtitle": "We’ve got the style and performance to match your vision.",
+            "button_label": "Shop now",
+            "button_link": "shopify://collections",
+            "tx": 25,
+            "ty": 80,
+            "align": "left"
+          }
+        }
+      },
+      "block_order": [
+        "slide_MBgCei",
+        "slide_LPAAKT"
+      ],
+      "name": "Hero – Fade Slider",
+      "settings": {
+        "height_desktop": 80,
+        "height_mobile": 60,
+        "text_color": "#ffffff",
+        "button_bg": "rgba(0,0,0,0)",
+        "hero-btn-border": "#ffffff",
+        "button_text": "#ffffff",
+        "button_hoverbg": "#9cce00",
+        "button_hoverborder": "#9cce00",
+        "button_hovertext": "#000000",
+        "show_arrows": false,
+        "arrow_bg": "#141414",
+        "arrow_bg_opacity": 0,
+        "arrow_icon": "#ffffff",
+        "show_dots": false,
+        "dot_color": "#ffffff",
+        "dot_active_color": "#ffffff",
+        "autoplay": false,
+        "delay": 4500,
+        "speed": 600,
+        "loop": true,
+        "allow_touch": true,
+        "overlay_bg": "#000000",
+        "overlay_opacity": 0.1
+      }
+    },
+    "custom_collection_jGXYWV": {
+      "type": "custom-collection",
+      "blocks": {
+        "collection_Bc4H6i": {
+          "type": "collection",
+          "settings": {
+            "collection": "rx7",
+            "custom_image": "shopify://shop_images/image_5_54d9e9d7-6d02-48d3-ba35-1e57f6c8ff99.png",
+            "custom_title": "RX7"
+          }
+        },
+        "collection_wnc7r8": {
+          "type": "collection",
+          "settings": {
+            "collection": "toyota-supra-mkiv",
+            "custom_image": "shopify://shop_images/image_7.png",
+            "custom_title": "MK4 Supra"
+          }
+        },
+        "collection_htdUNx": {
+          "type": "collection",
+          "settings": {
+            "collection": "toyota-supra-mkv-a90",
+            "custom_image": "shopify://shop_images/image_10.png",
+            "custom_title": "MK5"
+          }
+        },
+        "collection_LHzYYP": {
+          "type": "collection",
+          "settings": {
+            "collection": "nissan-r34-gtr",
+            "custom_image": "shopify://shop_images/image_4.png",
+            "custom_title": "R34"
+          }
+        },
+        "collection_PciNJx": {
+          "type": "collection",
+          "settings": {
+            "collection": "nissan-r35-gtr",
+            "custom_image": "shopify://shop_images/Untitled_920_x_720_px_920_x_720_px.jpg",
+            "custom_title": "R35"
+          }
+        },
+        "collection_cUUwz9": {
+          "type": "collection",
+          "settings": {
+            "collection": "nissan-370z",
+            "custom_image": "shopify://shop_images/image_6.png",
+            "custom_title": "370Z"
+          }
+        }
+      },
+      "block_order": [
+        "collection_Bc4H6i",
+        "collection_wnc7r8",
+        "collection_htdUNx",
+        "collection_LHzYYP",
+        "collection_PciNJx",
+        "collection_cUUwz9"
+      ],
+      "name": "Shop by Collection Grid",
+      "settings": {
+        "heading": "SHOP BY COLLECTION",
+        "bg": "#000000",
+        "text_color": "#ffffff",
+        "gap": 30,
+        "radius": 0,
+        "pad_block": 48,
+        "aspect_ratio": "3 / 2",
+        "columns_mobile": 2,
+        "columns_tablet": 2,
+        "columns_desktop": 3,
+        "cta_label": "View All",
+        "cta_link": "shopify://collections/all",
+        "cta_new_tab": false,
+        "max_width": 1800,
+        "scroll_mobile": true
+      }
+    },
+    "brand_model_EWgHXn": {
+      "type": "brand-model",
+      "blocks": {
+        "brand_RDrNqe": {
+          "type": "brand",
+          "settings": {
+            "brand": "MAZDA",
+            "model_1": "RX7",
+            "model_1_link": "shopify://collections/rx7",
+            "model_2": "RX8",
+            "model_2_link": "shopify://collections/mazda-rx8",
+            "model_3": "",
+            "model_3_link": "",
+            "model_4": "",
+            "model_4_link": "",
+            "model_5": "",
+            "model_5_link": "",
+            "model_6": "",
+            "model_6_link": "",
+            "model_7": "",
+            "model_7_link": "",
+            "model_8": "",
+            "model_8_link": "",
+            "model_9": "",
+            "model_9_link": "",
+            "model_10": "",
+            "model_10_link": ""
+          }
+        },
+        "brand_TLr4gq": {
+          "type": "brand",
+          "settings": {
+            "brand": "MITSUBISHI",
+            "model_1": "EVO 8/9",
+            "model_1_link": "shopify://collections/unleash-the-true-potential-of-your-evo-8-9",
+            "model_2": "EVO X",
+            "model_2_link": "shopify://collections/evo-x",
+            "model_3": "",
+            "model_3_link": "",
+            "model_4": "",
+            "model_4_link": "",
+            "model_5": "",
+            "model_5_link": "",
+            "model_6": "",
+            "model_6_link": "",
+            "model_7": "",
+            "model_7_link": "",
+            "model_8": "",
+            "model_8_link": "",
+            "model_9": "",
+            "model_9_link": "",
+            "model_10": "",
+            "model_10_link": ""
+          }
+        },
+        "brand_xn44JV": {
+          "type": "brand",
+          "settings": {
+            "brand": "TOYOTA",
+            "model_1": "MR2 SW20",
+            "model_1_link": "shopify://collections/mr2-sw20",
+            "model_2": "Supra MKIV",
+            "model_2_link": "shopify://collections/toyota-supra-mkiv",
+            "model_3": "Supra MKV",
+            "model_3_link": "shopify://collections/toyota-supra-mkv-a90",
+            "model_4": "GT86",
+            "model_4_link": "shopify://collections/gt86-ft86",
+            "model_5": "GR86",
+            "model_5_link": "shopify://collections/toyota-gr86",
+            "model_6": "",
+            "model_6_link": "",
+            "model_7": "",
+            "model_7_link": "",
+            "model_8": "",
+            "model_8_link": "",
+            "model_9": "",
+            "model_9_link": "",
+            "model_10": "",
+            "model_10_link": ""
+          }
+        },
+        "brand_HCxaxk": {
+          "type": "brand",
+          "settings": {
+            "brand": "NISSAN",
+            "model_1": "R32",
+            "model_1_link": "shopify://collections/r32-gtr",
+            "model_2": "R33",
+            "model_2_link": "shopify://collections/r33-gtr",
+            "model_3": "R34",
+            "model_3_link": "shopify://collections/nissan-r34-gtr",
+            "model_4": "R35 GTR",
+            "model_4_link": "shopify://collections/nissan-r35-gtr",
+            "model_5": "350Z",
+            "model_5_link": "shopify://collections/350z",
+            "model_6": "370Z",
+            "model_6_link": "shopify://collections/nissan-370z",
+            "model_7": "G35",
+            "model_7_link": "shopify://collections/g35",
+            "model_8": "",
+            "model_8_link": "",
+            "model_9": "Nissan S15",
+            "model_9_link": "shopify://collections/nissan-s-series",
+            "model_10": "Nissan S14",
+            "model_10_link": "shopify://collections/nissan-s14"
+          }
+        },
+        "brand_Re4PcL": {
+          "type": "brand",
+          "settings": {
+            "brand": "TESLA",
+            "model_1": "Model Y",
+            "model_1_link": "shopify://collections/tesla-model-y",
+            "model_2": "Model S",
+            "model_2_link": "shopify://collections/tesla-model-s",
+            "model_3": "Model X",
+            "model_3_link": "shopify://collections/tesla-model-x",
+            "model_4": "Model 3",
+            "model_4_link": "shopify://collections/tesla-model-3",
+            "model_5": "",
+            "model_5_link": "",
+            "model_6": "",
+            "model_6_link": "",
+            "model_7": "",
+            "model_7_link": "",
+            "model_8": "",
+            "model_8_link": "",
+            "model_9": "",
+            "model_9_link": "",
+            "model_10": "",
+            "model_10_link": ""
+          }
+        },
+        "brand_G8n4xa": {
+          "type": "brand",
+          "settings": {
+            "brand": "HONDA",
+            "model_1": "Civic FC/FK",
+            "model_1_link": "shopify://collections/honda",
+            "model_2": "Civic EG/EK",
+            "model_2_link": "shopify://collections/eg-ek-honda-civic",
+            "model_3": "Honda Jazz/Fit",
+            "model_3_link": "shopify://collections/honda-jazz-fit",
+            "model_4": "",
+            "model_4_link": "",
+            "model_5": "",
+            "model_5_link": "",
+            "model_6": "",
+            "model_6_link": "",
+            "model_7": "",
+            "model_7_link": "",
+            "model_8": "",
+            "model_8_link": "",
+            "model_9": "",
+            "model_9_link": "",
+            "model_10": "",
+            "model_10_link": ""
+          }
+        },
+        "brand_hLEzVE": {
+          "type": "brand",
+          "disabled": true,
+          "settings": {
+            "brand": "BMW",
+            "model_1": "RX7",
+            "model_1_link": "",
+            "model_2": "RX8",
+            "model_2_link": "",
+            "model_3": "MX-5",
+            "model_3_link": "",
+            "model_4": "CX-5",
+            "model_4_link": "",
+            "model_5": "CX-30",
+            "model_5_link": "",
+            "model_6": "CX-90",
+            "model_6_link": "",
+            "model_7": "Mazda3",
+            "model_7_link": "",
+            "model_8": "Mazda6",
+            "model_8_link": "",
+            "model_9": "BT-50",
+            "model_9_link": "",
+            "model_10": "Mazda2",
+            "model_10_link": ""
+          }
+        },
+        "brand_KrYTDM": {
+          "type": "brand",
+          "disabled": true,
+          "settings": {
+            "brand": "Subaru",
+            "model_1": "RX7",
+            "model_1_link": "",
+            "model_2": "RX8",
+            "model_2_link": "",
+            "model_3": "MX-5",
+            "model_3_link": "",
+            "model_4": "CX-5",
+            "model_4_link": "",
+            "model_5": "CX-30",
+            "model_5_link": "",
+            "model_6": "CX-90",
+            "model_6_link": "",
+            "model_7": "Mazda3",
+            "model_7_link": "",
+            "model_8": "Mazda6",
+            "model_8_link": "",
+            "model_9": "BT-50",
+            "model_9_link": "",
+            "model_10": "Mazda2",
+            "model_10_link": ""
+          }
+        },
+        "brand_TtGamw": {
+          "type": "brand",
+          "disabled": true,
+          "settings": {
+            "brand": "Porsche",
+            "model_1": "RX7",
+            "model_1_link": "",
+            "model_2": "RX8",
+            "model_2_link": "",
+            "model_3": "MX-5",
+            "model_3_link": "",
+            "model_4": "CX-5",
+            "model_4_link": "",
+            "model_5": "CX-30",
+            "model_5_link": "",
+            "model_6": "CX-90",
+            "model_6_link": "",
+            "model_7": "Mazda3",
+            "model_7_link": "",
+            "model_8": "Mazda6",
+            "model_8_link": "",
+            "model_9": "BT-50",
+            "model_9_link": "",
+            "model_10": "Mazda2",
+            "model_10_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "brand_RDrNqe",
+        "brand_TLr4gq",
+        "brand_xn44JV",
+        "brand_HCxaxk",
+        "brand_Re4PcL",
+        "brand_G8n4xa",
+        "brand_hLEzVE",
+        "brand_KrYTDM",
+        "brand_TtGamw"
+      ],
+      "disabled": true,
+      "name": "Brand & Models Table",
+      "settings": {
+        "heading": "Shop by Vehicle",
+        "subheading": "",
+        "bg_image": "shopify://shop_images/f84ad6d75c01f5865641dba32416e817dee06ff5.png",
+        "overlay_color": "#000000",
+        "overlay_opacity": 60,
+        "bg_color": "#0a0a0a",
+        "text_color": "#ffffff",
+        "muted_color": "#a3a3a3",
+        "accent_color": "#b8ff2d",
+        "divider_color": "#272727",
+        "pad_y": 60,
+        "container_width": 1680,
+        "brand_col_width": 23,
+        "row_gap": 0,
+        "col_gap": 36
+      }
+    },
+    "custom_featured_wKU4Va": {
+      "type": "custom-featured",
+      "custom_css": [
+        ".page-width {max-width: 100%;}"
+      ],
+      "name": "Custom featured",
+      "settings": {
+        "collection": "rx7",
+        "products_to_show": 4,
+        "title": "Mazda RX-7",
+        "heading_size": "h1",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 4,
+        "enable_desktop_slider": true,
+        "label": "VIEW ALL",
+        "link": "#",
+        "button_style_secondary": false,
+        "full_width": false,
+        "show_view_all": false,
+        "view_all_style": "solid",
+        "color_scheme": "scheme-d40bb014-98be-4484-8211-12e6d8a22ad3",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "standard",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "image_with_content_EGjCcT": {
+      "type": "image-with-content",
+      "name": "Image + Content (Combat)",
+      "settings": {
+        "image": "shopify://shop_images/Untitled_Website_10.jpg",
+        "image_position": "right",
+        "logo": "shopify://shop_images/Mask_group_1.png",
+        "kicker": "",
+        "heading": "OUR STORY",
+        "richtext": "<p>Elite Ti started in a garage with one goal: build parts we’d trust on our own cars. That same mindset scaled into a global carbon fiber and titanium brand for JDM and time attack builds. Everything we make follows the same rule. Make it lighter. Make it stronger. Make it perfect.</p><p><strong>WHAT DRIVES US</strong></p><p>We don’t chase shortcuts. We chase fitment, finish, and performance that actually delivers. Every weave, curve, and bracket is built with intent, tested on real cars, and refined until it looks right and works right.</p><p><strong>MISSION</strong></p><p>Create high quality parts with precision craftsmanship and give every customer a smooth experience from the first message to final install.</p><p><strong>VISION</strong></p><p>Lead the custom composite world by staying focused on innovation, precision, and individuality. We don’t follow trends. We build our own lane.</p>",
+        "button_label": "Read the full story",
+        "button_link": "shopify://pages/about_us",
+        "content_bg": "#0f1315",
+        "text_color": "#ffffff",
+        "button_bg": "#a7ff1e",
+        "button_text_color": "#111111",
+        "content_max": 820,
+        "desktop_min_height": 600,
+        "pad_top": 0,
+        "pad_bottom": 0
+      }
+    },
+    "custom_featured_37e8Pd": {
+      "type": "custom-featured",
+      "disabled": true,
+      "custom_css": [
+        ".page-width {max-width: 100%;}"
+      ],
+      "name": "Featured product section",
+      "settings": {
+        "collection": "evolution-8-9",
+        "products_to_show": 4,
+        "title": "Evolution 8/9: Full kit style",
+        "heading_size": "h1",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 4,
+        "enable_desktop_slider": false,
+        "label": "VIEW ALL",
+        "link": "#",
+        "button_style_secondary": false,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "color_scheme": "scheme-a494d9b4-15f4-49e8-ad99-23b28eb7fe8b",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "standard",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "image_banner_bYACic": {
+      "type": "image-banner",
+      "blocks": {
+        "heading_dj7BM7": {
+          "type": "heading",
+          "settings": {
+            "heading": "The '90s JDM Revival",
+            "heading_size": "h1"
+          }
+        },
+        "text_VaH8mD": {
+          "type": "text",
+          "settings": {
+            "text": "The Return of a Golden Era",
+            "text_style": "body"
+          }
+        },
+        "buttons_japPkX": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Explore More",
+            "button_link_1": "#",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_dj7BM7",
+        "text_VaH8mD",
+        "buttons_japPkX"
+      ],
+      "name": "t:sections.image-banner.presets.name",
+      "settings": {
+        "image": "shopify://shop_images/565312703_10161443462990684_2525092078171342042_n.jpg",
+        "image_overlay_opacity": 0,
+        "image_height": "adapt",
+        "image_behavior": "none",
+        "desktop_content_position": "bottom-left",
+        "desktop_content_alignment": "left",
+        "show_text_box": false,
+        "color_scheme": "scheme-4fea6675-e447-4e2e-a152-f889ad8c5bb7",
+        "stack_images_on_mobile": true,
+        "mobile_content_alignment": "left",
+        "show_text_below": true
+      }
+    },
+    "multicolumn_B8BaLR": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_TrMnQU": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Vector.png",
+            "title": "LIGHTWEIGHT STRENGTH",
+            "text": "<p>Carbon cuts weight while keeping serious rigidity. Better speed and sharper handling.</p>",
+            "link_label": "",
+            "link": "shopify://collections/bmw-e-series"
+          }
+        },
+        "column_XBF83z": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/x30_3.png",
+            "title": "ENHANCED AERODYNAMICS",
+            "text": "<p>Shaped to move air clean. Less drag, more downforce, more stability at speed.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_jfPC3h": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Group_5.png",
+            "title": "LONG LASTING DURABILITY",
+            "text": "<p>Carbon stands up to UV, heat, moisture, and daily abuse. Built to hold its finish and performance.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_qMzjP7": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/check.png",
+            "title": "EASY INSTALLATION",
+            "text": "<p>Designed for true fitment. Install ready upgrades that improve both function and style.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_TrMnQU",
+        "column_XBF83z",
+        "column_jfPC3h",
+        "column_qMzjP7"
+      ],
+      "custom_css": [
+        ".multicolumn-list__item.center .media--adapt img {width: 50px; height: 50px;}",
+        ".multicolumn-card__image-wrapper.multicolumn-card__image-wrapper--full-width.multicolumn-card-spacing {height: 50px;}",
+        "h2.title.inline-richtext.h1 {margin: 0 auto; padding-bottom: 60px;}"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "text_text": "Precision. Power. Performance",
+        "title": "Carbon for the Driven",
+        "multicolumn_decription": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 4,
+        "column_alignment": "center",
+        "background_style": "none",
+        "color_scheme": "accent-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "newsletter_X6NMzE": {
+      "type": "newsletter",
+      "blocks": {
+        "heading_T4N8Ww": {
+          "type": "heading",
+          "settings": {
+            "heading": "JOIN THE ELITES NOW!",
+            "heading_size": "h1"
+          }
+        },
+        "email_form_UjBGcr": {
+          "type": "email_form",
+          "settings": {}
+        },
+        "social_HPxTPX": {
+          "type": "social",
+          "settings": {
+            "show_social": true
+          }
+        }
+      },
+      "block_order": [
+        "heading_T4N8Ww",
+        "email_form_UjBGcr",
+        "social_HPxTPX"
+      ],
+      "custom_css": [
+        "@media screen and (min-width: 750px) {.newsletter__wrapper {height: 800px; }}"
+      ],
+      "name": "t:sections.newsletter.presets.name",
+      "settings": {
+        "color_scheme": "scheme-54eca5db-8195-4846-a1c0-d95fb7b02e57",
+        "bg_image": "shopify://shop_images/image_04-12-2025.png",
+        "bg_image_mobile": "shopify://shop_images/image_04-12-2025.png",
+        "full_width": true,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "custom_blogs_EaqzKi": {
+      "type": "custom-blogs",
+      "name": "Blog Posts",
+      "settings": {
+        "kicker": "Latest Blog",
+        "heading": "Blog Posts",
+        "blog": "news",
+        "post_limit": 3,
+        "show_date": true,
+        "show_excerpt": true,
+        "read_label": "Read more",
+        "viewall_label": "View all",
+        "viewall_link": "shopify://blogs/news",
+        "bg": "#07090b",
+        "text": "#ffffff",
+        "dim": "#9aa3ad",
+        "accent": "#b6ff00"
+      }
+    },
+    "marquee_nYxtVV": {
+      "type": "marquee",
+      "blocks": {
+        "item_wENHAt": {
+          "type": "item",
+          "settings": {
+            "text": "Top Quality",
+            "style": "outline",
+            "custom_color": "#ffffff"
+          }
+        },
+        "item_TXTqeB": {
+          "type": "item",
+          "settings": {
+            "text": "Trusted by Legends",
+            "style": "solid",
+            "custom_color": "#ffffff"
+          }
+        },
+        "item_qqih7Q": {
+          "type": "item",
+          "settings": {
+            "text": "Lifetime Warranty",
+            "style": "outline",
+            "custom_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "item_wENHAt",
+        "item_TXTqeB",
+        "item_qqih7Q"
+      ],
+      "name": "Marquee strip ⭐",
+      "settings": {
+        "bg": "#272727",
+        "text_color": "#ffffff",
+        "star_color": "#a6e22e",
+        "font_size_desktop": 28,
+        "font_size_mobile": 20,
+        "font_weight": 800,
+        "letter_spacing": 0,
+        "all_caps": true,
+        "outline_stroke": 2,
+        "star_size": 22,
+        "item_gap": 52,
+        "direction": "left",
+        "duration": 28,
+        "pause_on_hover": true,
+        "pad_y": 36
+      }
+    }
+  },
+  "order": [
+    "custom_slider_CcC4EL",
+    "custom_collection_jGXYWV",
+    "brand_model_EWgHXn",
+    "custom_featured_wKU4Va",
+    "image_with_content_EGjCcT",
+    "custom_featured_37e8Pd",
+    "image_banner_bYACic",
+    "multicolumn_B8BaLR",
+    "newsletter_X6NMzE",
+    "custom_blogs_EaqzKi",
+    "marquee_nYxtVV"
+  ]
+}

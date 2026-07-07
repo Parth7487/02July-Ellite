@@ -1,0 +1,388 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product-configurator-sds",
+      "blocks": {
+        "comp_1": {
+          "type": "component",
+          "settings": {
+            "title": "Front Bumper",
+            "price": 995
+          }
+        },
+        "comp_2": {
+          "type": "component",
+          "settings": {
+            "title": "Front Fender",
+            "price": 2225
+          }
+        },
+        "comp_3": {
+          "type": "component",
+          "settings": {
+            "title": "Side Skirt",
+            "price": 1395
+          }
+        },
+        "comp_4": {
+          "type": "component",
+          "settings": {
+            "title": "Rear Flares",
+            "price": 2195
+          }
+        },
+        "comp_5": {
+          "type": "component",
+          "settings": {
+            "title": "Rear Bumper",
+            "price": 1895
+          }
+        },
+        "comp_6": {
+          "type": "component",
+          "settings": {
+            "title": "GT Wing",
+            "price": 2495
+          }
+        },
+        "comp_7": {
+          "type": "component",
+          "settings": {
+            "title": "Ganador Mirrors",
+            "price": 895
+          }
+        }
+      },
+      "block_order": [
+        "comp_1",
+        "comp_2",
+        "comp_3",
+        "comp_4",
+        "comp_5",
+        "comp_6",
+        "comp_7"
+      ],
+      "settings": {
+        "titanium_upcharge": 100,
+        "show_custom_finish": true,
+        "quick_add": "standard",
+        "max_width": 1400,
+        "padding_top": 48,
+        "padding_bottom": 96,
+        "bg_color": "#0a0a0c"
+      }
+    },
+    "custom_liquid_H3aHfY": {
+      "type": "product-description-tabs-sds",
+      "settings": {
+        "kicker": "ATELIER ARCHIVES",
+        "inventory_bullets": "",
+        "max_width": 1400,
+        "padding_top": 64,
+        "padding_bottom": 96,
+        "bg_color": "#0a0a0c"
+      }
+    },
+    "17027831567d31f132": {
+      "type": "apps",
+      "blocks": {
+        "4de0ca05-76f1-4c7a-b1e0-2bcc744530ff": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "4de0ca05-76f1-4c7a-b1e0-2bcc744530ff"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "custom_liquid_3nYRKw": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "custom_liquid": "<!DOCTYPE html>\n\n<html lang=\"en\">\n\n<head>\n\n<meta charset=\"UTF-8\">\n\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\n<title>Responsive Slider</title>\n\n<style>\n\n.user-info {\n\ndisplay: flex;\n\nalign-items: center;\n\ngap: 10px;\n\n}\n\n\n\n.user-avatar {\n\nwidth: 40px;\n\nheight: 40px;\n\nbackground-color: #f05454;\n\ncolor: white;\n\nborder-radius: 50%;\n\ndisplay: flex;\n\nalign-items: center;\n\njustify-content: center;\n\nfont-weight: bold;\n\nfont-size: 18px;\n\n}\n\n\n\n.user-details {\n\ndisplay: flex;\n\nflex-direction: column;\n\n}\n\n\n\n.user-name {\n\nfont-weight: bold;\n\ncolor: #13152f;\n\nfont-size: 15px;\n\ndisplay: flex;\n\nalign-items: center;\n\ngap: 5px;\n\nline-height: 22px;\n\n}\n\n.reviewing {\n\nfont-size: 13px;\n\nline-height: 20px;\n\n}\n\n\n\n.rating-inline {\n\nfont-size: 16px;\n\ncolor: #f7d131;\n\n}\n\n\n\n.verified-badge {\n\ncolor: #42a5f5;\n\nfont-size: 10px;\n\ndisplay: flex;\n\nalign-items: center;\n\ngap: 4px;\n\nfont-weight: 600;\n\nline-height: 14px;\n\n}\n\n\n\n.verified-badge img {\n\nwidth: 13px;\n\nheight: 13px;\n\n}\n\n\n\n.product-review {\n\ndisplay: flex;\n\ngap: 10px;\n\nalign-items: center;\n\n}\n\n\n\n.product-image {\n\nwidth: 40px;\n\nheight: 40px;\n\nobject-fit: cover;\n\nborder: 2px dashed #e0e0e0;\n\nborder-radius: 5px;\n\n}\n\n\n\n.rating {\n\nfont-size: 24px;\n\ncolor: #f7d131;\n\nmargin-top: 10px;\n\n}\n\n\n\n.description {\n\nfont-size: 13px;\n\ncolor: #555;\n\ntext-align: left;\n\nline-height: 22px;\n\n}\n\n#v2-slider-container {\n\noverflow: hidden;\n\nposition: relative;\n\npadding: 20px 5px;\n\nmax-width: 1500px;\n\nmargin-right: auto;\n\nmargin-left: auto;\n\n}\n\n\n\n#v2-slider {\n\ndisplay: flex;\n\ntransition: transform 0.5s ease-in-out;\n\n}\n\n\n\n.v2-slider-card {\n\nflex: 0 0 80%;\n\nmax-width: 300px;\n\nheight: 180px;\n\nbox-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);\n\ndisplay: flex;\n\nflex-direction: column;\n\nbackground-color: #fff;\n\nborder: 1px solid #e0e0e0;\n\nborder-radius: 10px;\n\npadding: 10px;\n\nbox-sizing: border-box;\n\ngap: 10px;\n\ntransition: transform 0.3s ease;\n\njustify-content: space-around;\n\nmargin-right: 10px;\n\n}\n\n\n\n.v2-slider-card:hover{\n\ntransform: translateY(-5px);\n\n}\n\n\n\n#v2-pagination {\n\ndisplay: flex;\n\njustify-content: center;\n\nmargin-top: 10px;\n\n}\n\n\n\n.v2-pagination-dot {\n\nwidth: 18px;\n\nheight: 6px;\n\nbackground-color: #0d437d29;\n\ncursor: pointer;\n\n}\n\n\n\n.v2-pagination-dot.active {\n\nbackground-color: #f05454;\n\nwidth: 22px;\n\nborder-radius: 5px;\n\n\n\n}\n\n</style>\n\n</head>\n\n<body>\n\n<div id=\"v2-slider-container\">\n\n<div id=\"v2-slider\">\n\n<div class=\"v2-slider-card\">\n\n<div class=\"user-info\">\n\n<div class=\"user-avatar\">JH</div>\n\n<div class=\"user-details\">\n\n<div class=\"user-name\">Alex M. <span class=\"rating-inline\">★★★★★</span></div>\n\n<div class=\"verified-badge\">\n\nVerified Buyer <g\" alt=\"Verified\">\n\n</div>\n\n</div>\n\n</div>\n\n<div class=\"product-review\">\n\n<img class=\"https://cdn.shopify.com/s/files/1/0842/8362/1657/files/c2afe51d-d37e-45f1-be89-720c883ca75e632309.jpg?v=1739191626\">\n\n<div class=\"reviewing\">Reviewing <br> <strong>Titanium Manifold Stud</strong></div>\n\n</div>\n\n<div class=\"description\">I’m really impressed. The studs are lightweight, high-quality, and the burnt titanium finish looks amazing.</div>\n\n</div>\n\n<div class=\"v2-slider-card\">\n\n<div class=\"user-info\">\n\n<div class=\"user-avatar\">JH</div>\n\n<div class=\"user-details\">\n\n<div class=\"user-name\">Name here <span class=\"rating-inline\">★★★★★</span></div>\n\n<div class=\"verified-badge\">\n\nVerified Buyer <img src=\"https://cdn3.emoji.gg/emojis/9796-verified.png\" alt=\"Verified\">\n\n</div>\n\n</div>\n\n</div>\n\n<div class=\"product-review\">\n\n<img class=\"product-image\" src=\"https://via.placeholder.com/50\" alt=\"Product\">\n\n<div class=\"reviewing\">Reviewing <br> <strong>Product name goes here</strong></div>\n\n</div>\n\n<div class=\"description\">Review goes here for product name goes here</div>\n\n</div>\n\n<div class=\"v2-slider-card\">\n\n<div class=\"user-info\">\n\n<div class=\"user-avatar\">JH</div>\n\n<div class=\"user-details\">\n\n<div class=\"user-name\">Name here <span class=\"rating-inline\">★★★★★</span></div>\n\n<div class=\"verified-badge\">\n\nVerified Buyer <img src=\"https://cdn3.emoji.gg/emojis/9796-verified.png\" alt=\"Verified\">\n\n</div>\n\n</div>\n\n</div>\n\n<div class=\"product-review\">\n\n<img class=\"product-image\" src=\"https://via.placeholder.com/50\" alt=\"Product\">\n\n<div class=\"reviewing\">Reviewing <br> <strong>Product name goes here</strong></div>\n\n</div>\n\n<div class=\"description\">Review goes here for product name goes here</div>\n\n</div>\n\n<div class=\"v2-slider-card\">\n\n<div class=\"user-info\">\n\n<div class=\"user-avatar\">JH</div>\n\n<div class=\"user-details\">\n\n<div class=\"user-name\">Name here <span class=\"rating-inline\">★★★★★</span></div>\n\n<div class=\"verified-badge\">\n\nVerified Buyer <img src=\"https://cdn3.emoji.gg/emojis/9796-verified.png\" alt=\"Verified\">\n\n</div>\n\n</div>\n\n</div>\n\n<div class=\"product-review\">\n\n<img class=\"product-image\" src=\"https://via.placeholder.com/50\" alt=\"Product\">\n\n<div class=\"reviewing\">Reviewing <br> <strong>Product name goes here</strong></div>\n\n</div>\n\n<div class=\"description\">Review goes here for product name goes here</div>\n\n</div>\n\n<div class=\"v2-slider-card\">\n\n<div class=\"user-info\">\n\n<div class=\"user-avatar\">JH</div>\n\n<div class=\"user-details\">\n\n<div class=\"user-name\">Name here <span class=\"rating-inline\">★★★★★</span></div>\n\n<div class=\"verified-badge\">\n\nVerified Buyer <img src=\"https://cdn3.emoji.gg/emojis/9796-verified.png\" alt=\"Verified\">\n\n</div>\n\n</div>\n\n</div>\n\n<div class=\"product-review\">\n\n<img class=\"product-image\" src=\"https://via.placeholder.com/50\" alt=\"Product\">\n\n<div class=\"reviewing\">Reviewing <br> <strong>Product name goes here</strong></div>\n\n</div>\n\n<div class=\"description\">Review goes here for product name goes here</div>\n\n</div>\n\n<div class=\"v2-slider-card\">\n\n<div class=\"user-info\">\n\n<div class=\"user-avatar\">JH</div>\n\n<div class=\"user-details\">\n\n<div class=\"user-name\">Name here <span class=\"rating-inline\">★★★★★</span></div>\n\n<div class=\"verified-badge\">\n\nVerified Buyer <img src=\"https://cdn3.emoji.gg/emojis/9796-verified.png\" alt=\"Verified\">\n\n</div>\n\n</div>\n\n</div>\n\n<div class=\"product-review\">\n\n<img class=\"product-image\" src=\"https://via.placeholder.com/50\" alt=\"Product\">\n\n<div class=\"reviewing\">Reviewing <br> <strong>Product name goes here</strong></div>\n\n</div>\n\n<div class=\"description\">Review goes here for product name goes here</div>\n\n</div>\n\n<div class=\"v2-slider-card\">\n\n<div class=\"user-info\">\n\n<div class=\"user-avatar\">JH</div>\n\n<div class=\"user-details\">\n\n<div class=\"user-name\">Name here <span class=\"rating-inline\">★★★★★</span></div>\n\n<div class=\"verified-badge\">\n\nVerified Buyer <img src=\"https://cdn3.emoji.gg/emojis/9796-verified.png\" alt=\"Verified\">\n\n</div>\n\n</div>\n\n</div>\n\n<div class=\"product-review\">\n\n<img class=\"product-image\" src=\"https://via.placeholder.com/50\" alt=\"Product\">\n\n<div class=\"reviewing\">Reviewing <br> <strong>Product name goes here</strong></div>\n\n</div>\n\n<div class=\"description\">Review goes here for product name goes here</div>\n\n</div>\n\n<div class=\"v2-slider-card\">\n\n<div class=\"user-info\">\n\n<div class=\"user-avatar\">JH</div>\n\n<div class=\"user-details\">\n\n<div class=\"user-name\">Name here <span class=\"rating-inline\">★★★★★</span></div>\n\n<div class=\"verified-badge\">\n\nVerified Buyer <img src=\"https://cdn3.emoji.gg/emojis/9796-verified.png\" alt=\"Verified\">\n\n</div>\n\n</div>\n\n</div>\n\n<div class=\"product-review\">\n\n<img class=\"product-image\" src=\"https://via.placeholder.com/50\" alt=\"Product\">\n\n<div class=\"reviewing\">Reviewing <br> <strong>Product name goes here</strong></div>\n\n</div>\n\n<div class=\"description\">Review goes here for product name goes here</div>\n\n</div>\n\n</div>\n\n<div id=\"v2-pagination\"></div>\n\n</div>\n\n\n\n<script>\n\nclass ResponsiveSlider {\n\nconstructor(containerId, sliderId, paginationId) {\n\nthis.container = document.getElementById(containerId);\n\nthis.slider = document.getElementById(sliderId);\n\nthis.pagination = document.getElementById(paginationId);\n\nthis.cards = Array.from(this.slider.children);\n\nthis.cardWidth = this.cards[0].offsetWidth + 10; // Includes margin\n\nthis.totalWidth = this.cardWidth * this.cards.length - 10; // Adjust total width\n\nthis.containerWidth = this.slider.parentElement.offsetWidth;\n\nthis.currentIndex = 0;\n\nthis.isDragging = false;\n\nthis.startX = 0;\n\nthis.currentTranslate = 0;\n\nthis.prevTranslate = 0;\n\nthis.animationID = null;\n\n\n\nthis.init();\n\n}\n\n\n\ninit() {\n\nthis.createPagination();\n\nthis.addEventListeners();\n\nthis.startAutoplay();\n\n}\n\n\n\nupdatePagination() {\n\nthis.pagination.querySelectorAll('.v2-pagination-dot').forEach((dot, index) => {\n\ndot.classList.toggle('active', index === this.currentIndex);\n\n});\n\n}\n\n\n\ngoToSlide(index) {\n\nthis.currentIndex = index;\n\nconst maxOffset = Math.max(this.totalWidth - this.containerWidth, 0); // Prevent gaps\n\nconst offset = Math.min(this.currentIndex * this.cardWidth, maxOffset);\n\nthis.slider.style.transition = 'transform 0.5s ease';\n\nthis.slider.style.transform = `translateX(-${offset}px)`;\n\nthis.currentTranslate = -offset;\n\nthis.prevTranslate = this.currentTranslate;\n\nthis.updatePagination();\n\n}\n\n\n\ncreatePagination() {\n\nconst totalSlides = this.cards.length;\n\nthis.pagination.innerHTML = '';\n\nfor (let i = 0; i < totalSlides; i++) {\n\nconst dot = document.createElement('div');\n\ndot.classList.add('v2-pagination-dot');\n\ndot.innerHTML = '&#8203;'; // Add zero-width space to prevent being treated as empty\n\nif (i === 0) dot.classList.add('active');\n\ndot.addEventListener('click', () => this.goToSlide(i));\n\nthis.pagination.appendChild(dot);\n\n}\n\n}\n\n\n\nautoplay() {\n\nthis.currentIndex = (this.currentIndex + 1) % this.cards.length;\n\nthis.goToSlide(this.currentIndex);\n\n}\n\n\n\nstartAutoplay() {\n\nsetInterval(() => this.autoplay(), 3000);\n\n}\n\n\n\nstartDrag(event) {\n\nthis.isDragging = true;\n\nthis.startX = this.getPositionX(event);\n\nthis.slider.style.transition = 'none';\n\ncancelAnimationFrame(this.animationID);\n\n}\n\n\n\nendDrag() {\n\nthis.isDragging = false;\n\nconst movedBy = this.currentTranslate - this.prevTranslate;\n\nif (movedBy < -50 && this.currentIndex < this.cards.length - 1) {\n\nthis.currentIndex++;\n\n}\n\nif (movedBy > 50 && this.currentIndex > 0) {\n\nthis.currentIndex--;\n\n}\n\nthis.goToSlide(this.currentIndex);\n\n}\n\n\n\ndrag(event) {\n\nif (this.isDragging) {\n\nconst currentPosition = this.getPositionX(event);\n\nthis.currentTranslate = this.prevTranslate + currentPosition - this.startX;\n\nthis.slider.style.transform = `translateX(${this.currentTranslate}px)`;\n\n}\n\n}\n\n\n\ngetPositionX(event) {\n\nreturn event.type.includes('mouse') ? event.pageX : event.touches[0].clientX;\n\n}\n\n\n\naddEventListeners() {\n\nthis.slider.addEventListener('mousedown', (e) => this.startDrag(e));\n\nthis.slider.addEventListener('touchstart', (e) => this.startDrag(e));\n\nthis.slider.addEventListener('mouseup', () => this.endDrag());\n\nthis.slider.addEventListener('touchend', () => this.endDrag());\n\nthis.slider.addEventListener('mousemove', (e) => this.drag(e));\n\nthis.slider.addEventListener('touchmove', (e) => this.drag(e));\n\nwindow.addEventListener('resize', () => {\n\nthis.slider.style.transform = 'translateX(0)';\n\nthis.currentIndex = 0;\n\nthis.updatePagination();\n\n});\n\n}\n\n}\n\n\n\n// Initialize slider\n\nnew ResponsiveSlider('v2-slider-container', 'v2-slider', 'v2-pagination');\n\n</script>\n\n</body>\n\n</html>",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "color_scheme": "background-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "marquee_images_Bc7dXR": {
+      "type": "marquee-images",
+      "blocks": {
+        "image_picker_qT8kp8": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/597f4901cd0c7351930bdfbf219f012d.jpg"
+          }
+        },
+        "image_picker_iHqP6J": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/202405172023501.webp"
+          }
+        },
+        "image_picker_mftqh3": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/HD-wallpaper-mitshubishi-lancer-evo-evolution-logo-mishubishi-lancer.jpg"
+          }
+        },
+        "image_picker_9NAnWV": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/460843899_122162420804099606_3325698054951837526_n_1_bab481ee-9535-4412-8d83-65080c7aa073.jpg"
+          }
+        },
+        "image_picker_FHDdWr": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/mazda-logo-brand-car-symbol-white-design-japan-automobile-illustration-with-black-background-free-vector.jpg"
+          }
+        },
+        "image_picker_3Tq7RF": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/images_2.jpg"
+          }
+        },
+        "image_picker_tjCcfy": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/c82d5203b979cb9193902dc5a701cf35.jpg"
+          }
+        },
+        "image_picker_KkmYCh": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/porsche-brand-logo-car-symbol-with-name-red-design-german-automobile-illustration-with-black-background-free-vector.jpg"
+          }
+        },
+        "image_picker_XTf637": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/47964e79-97f9-4612-bb3f-e569a345ffeb.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_picker_qT8kp8",
+        "image_picker_iHqP6J",
+        "image_picker_mftqh3",
+        "image_picker_9NAnWV",
+        "image_picker_FHDdWr",
+        "image_picker_3Tq7RF",
+        "image_picker_tjCcfy",
+        "image_picker_KkmYCh",
+        "image_picker_XTf637"
+      ],
+      "settings": {
+        "colorBackground": "#000000",
+        "marquee_height": 100,
+        "marquee_padding": 44,
+        "image_width": 100
+      }
+    },
+    "hood_visualiser_sds": {
+      "type": "hood-visualiser-sds",
+      "settings": {
+        "heading": "Hood Material Visualiser",
+        "subheading": "Interactive transformations between 5 JDM spec carbon & weave hoods."
+      },
+      "blocks": {
+        "mat_1": {
+          "type": "material",
+          "settings": {
+            "title": "Fiberglass",
+            "badge": "OEM Prime",
+            "description": "White primer-coated aerodynamic hood. Represents the baseline composite body structure before carbon weaving. Ideal for custom body paint applications.",
+            "color": "#e4e5e7",
+            "weight": "Stock Equivalent",
+            "weave_code": "GFRP Composite",
+            "finish_spec": "Base Primer"
+          }
+        },
+        "mat_2": {
+          "type": "material",
+          "settings": {
+            "title": "Matte Carbon",
+            "badge": "Dry Carbon",
+            "description": "Dry carbon look with an autoclave-cured 2x2 twill weave. The matte clear coat reduces glare and reflections, focusing strictly on the raw carbon texture.",
+            "color": "#1d1d1f",
+            "weight": "-65% vs stock",
+            "weave_code": "Pre-preg 2x2",
+            "finish_spec": "Satin Matte"
+          }
+        },
+        "mat_3": {
+          "type": "material",
+          "settings": {
+            "title": "Gloss Carbon",
+            "badge": "Wet Carbon",
+            "description": "Wet-lay carbon look protected by a high-gloss, UV-resistant gel coat. Reflects the garage spotlights and horizon lines sharply for a deep, metallic shimmer.",
+            "color": "#09090b",
+            "weight": "-55% vs stock",
+            "weave_code": "3K Twill Weave",
+            "finish_spec": "High-Gloss UV"
+          }
+        },
+        "mat_4": {
+          "type": "material",
+          "settings": {
+            "title": "Forged Carbon",
+            "badge": "Compounded",
+            "description": "Constructed using chopped carbon fibers mixed with resin. Gives a randomized, marbled metallic flake aesthetic. Stronger than traditional weaves in complex curves.",
+            "color": "#3d3d44",
+            "weight": "-70% vs stock",
+            "weave_code": "Chopped Filament",
+            "finish_spec": "Marbled Polish"
+          }
+        },
+        "mat_5": {
+          "type": "material",
+          "settings": {
+            "title": "Carbon Kevlar",
+            "badge": "Aramid Weave",
+            "description": "Aramid-infused fiber hybrid woven with carbon. The distinctive yellow basket-weave pattern adds extreme impact resistance, high heat protection, and a classic JDM race-car accent.",
+            "color": "#d4af37",
+            "weight": "-60% vs stock",
+            "weave_code": "Aramid-Carbon",
+            "finish_spec": "Yellow Hybrid"
+          }
+        }
+      },
+      "block_order": [
+        "mat_1",
+        "mat_2",
+        "mat_3",
+        "mat_4",
+        "mat_5"
+      ]
+    },
+    "feedback_syndicate_sds": {
+      "type": "feedback-syndicate-sds",
+      "settings": {
+        "kicker": "ATELIER PROOFS",
+        "heading": "THE FEEDBACK SYNDICATE",
+        "subheading": "VERIFIED CHASSIS OWNERS"
+      },
+      "blocks": {
+        "rev_1": {
+          "type": "review",
+          "settings": {
+            "name": "MARCUS V. (JAPAN)",
+            "chassis": "NISSAN 350Z (Z33)",
+            "review": "The carbon weave alignment on the rear flares is absolute perfection. Bolted directly onto OEM mounts with 0.5mm tolerance. The gloss finish catches streetlights beautifully.",
+            "stars": 5
+          }
+        },
+        "rev_2": {
+          "type": "review",
+          "settings": {
+            "name": "NATE K. (UNITED STATES)",
+            "chassis": "TOYOTA SUPRA (A90)",
+            "review": "Tested at Road America at 240km/h. Downforce is real, chassis feels rock solid. The autoclave prepreg holds up under track heat.",
+            "stars": 5
+          }
+        },
+        "rev_3": {
+          "type": "review",
+          "settings": {
+            "name": "SOMCHAI P. (THAILAND)",
+            "chassis": "NISSAN 350Z (Z33)",
+            "review": "Wide fenders allowed me to run 11J -25 offsets in the back. Best widebody quality on the market, hands down. Forged carbon finish gets compliments everywhere.",
+            "stars": 5
+          }
+        }
+      },
+      "block_order": [
+        "rev_1",
+        "rev_2",
+        "rev_3"
+      ]
+    },
+    "chassis_upgrades_sds": {
+      "type": "chassis-upgrades-sds",
+      "settings": {
+        "kicker": "ATELIER PLUGS ",
+        "heading": "RECOMMENDED CHASSIS UPGRADES",
+        "subheading": "COMPATIBLE CHASSIS ADDITIONS"
+      },
+      "blocks": {
+        "upg_1": {
+          "type": "product_upgrade",
+          "settings": {
+            "chassis": "NISSAN 350Z / GENERAL",
+            "title_override": "AUTOCLAVE CARBON GANADOR STYLE MIRRORS",
+            "price_override": "$895"
+          }
+        },
+        "upg_2": {
+          "type": "product_upgrade",
+          "settings": {
+            "chassis": "NISSAN 350Z (Z33)",
+            "title_override": "ELITE TITANIUM EXHAUST CATBACK SYSTEM",
+            "price_override": "$2,495"
+          }
+        },
+        "upg_3": {
+          "type": "product_upgrade",
+          "settings": {
+            "chassis": "GENERAL JDM FITTINGS",
+            "title_override": "BURNT TITANIUM LOCK BOLTS SET (AEROSPACE GRADE 5)",
+            "price_override": "$185"
+          }
+        }
+      },
+      "block_order": [
+        "upg_1",
+        "upg_2",
+        "upg_3"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "custom_liquid_H3aHfY",
+    "17027831567d31f132",
+    "custom_liquid_3nYRKw",
+    "hood_visualiser_sds",
+    "feedback_syndicate_sds",
+    "chassis_upgrades_sds",
+    "related-products",
+    "marquee_images_Bc7dXR"
+  ]
+}

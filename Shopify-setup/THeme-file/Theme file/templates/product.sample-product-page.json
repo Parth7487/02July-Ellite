@@ -1,0 +1,420 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "dropdown",
+            "swatch_shape": "none"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "78a7f40f-8539-4ebb-8882-ec16d2563da5": {
+          "type": "shopify://apps/upload-lift/blocks/app-block/3c98bdcb-7587-4ade-bfe4-7d8af00d05ca",
+          "settings": {
+            "product": "{{product}}",
+            "field": ""
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        },
+        "64b23789-efc5-4c20-b7b1-84f52ad2edd7": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "78a7f40f-8539-4ebb-8882-ec16d2563da5",
+        "description",
+        "share",
+        "64b23789-efc5-4c20-b7b1-84f52ad2edd7"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "background-1",
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "gallery_layout": "thumbnail_slider",
+        "mobile_thumbnails": "hide",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 12
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "background-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "multirow_CGVV86": {
+      "type": "multirow",
+      "blocks": {
+        "row_6qYddk": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/CarbonFiberSeatGT-MaxserieswithRedAlcantaraPadding.png",
+            "caption": "",
+            "heading": "",
+            "text": "<h1><em>Red Alcantara Padding (Black Logo)</em></h1>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "row_p9BPCW": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/Honeycomb_2.png",
+            "caption": "",
+            "heading": "",
+            "text": "<h1><em>Red Alcantara Padding Honeycomb</em></h1>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "row_WYMhQi": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/Orange_Stripe_3.png",
+            "caption": "",
+            "heading": "",
+            "text": "<h1><em>Black Alcantara Padding Orange Stripe</em></h1>",
+            "button_label": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "row_6qYddk",
+        "row_p9BPCW",
+        "row_WYMhQi"
+      ],
+      "settings": {
+        "image_height": "medium",
+        "desktop_image_width": "medium",
+        "image_layout": "alternate-left",
+        "heading_size": "h1",
+        "text_style": "body",
+        "button_style": "secondary",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "",
+        "row_color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "multirow_cX4QCi": {
+      "type": "multirow",
+      "blocks": {
+        "row_zHanpg": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/Blue_Stripe_4.png",
+            "caption": "",
+            "heading": "",
+            "text": "<h1><em>Black Alcantara Padding Blue Stripe</em></h1>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "row_aFCKjD": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/Black_5.png",
+            "caption": "",
+            "heading": "",
+            "text": "<h1><em>Black Alcantara Padding</em></h1>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "row_BXjrVb": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/GTR_logo_headrest_6.png",
+            "caption": "",
+            "heading": "",
+            "text": "<h1><em>Black Alcantara Padding GTR Logo</em></h1>",
+            "button_label": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "row_zHanpg",
+        "row_aFCKjD",
+        "row_BXjrVb"
+      ],
+      "settings": {
+        "image_height": "medium",
+        "desktop_image_width": "medium",
+        "image_layout": "alternate-left",
+        "heading_size": "h1",
+        "text_style": "body",
+        "button_style": "secondary",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "",
+        "row_color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "multirow_7tVAqK": {
+      "type": "multirow",
+      "blocks": {
+        "row_GWczGx": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/HRC_logo_7.png",
+            "caption": "",
+            "heading": "",
+            "text": "<h1><em>Black Alcantara Padding HRC Logo</em></h1>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "row_qaJAdx": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/Orange_Alcantara_8.png",
+            "caption": "",
+            "heading": "",
+            "text": "<h1><em>Orange Alcantara Padding</em></h1>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "row_hq4peh": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/Red_Alcantara_white_logo_9.png",
+            "caption": "",
+            "heading": "",
+            "text": "<h1><em>Red Alcantara Padding (White Logo)</em></h1>",
+            "button_label": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "row_GWczGx",
+        "row_qaJAdx",
+        "row_hq4peh"
+      ],
+      "settings": {
+        "image_height": "medium",
+        "desktop_image_width": "medium",
+        "image_layout": "alternate-left",
+        "heading_size": "h1",
+        "text_style": "body",
+        "button_style": "secondary",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "",
+        "row_color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "multirow_z6BiFA": {
+      "type": "multirow",
+      "blocks": {
+        "row_qCBiiE": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/Black_Alcantara_Padding_Red_Stripe_10.png",
+            "caption": "",
+            "heading": "",
+            "text": "<h1><em>Black Alcantara Padding Red Stripe</em></h1>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "row_E8YFUV": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/without_Padding_11.png",
+            "caption": "",
+            "heading": "",
+            "text": "<h1><em>Carbon Fiber Seat Without Padding</em></h1>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "row_EGGYFf": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/debossed_Audi_12.png",
+            "caption": "",
+            "heading": "",
+            "text": "<h1><em>Black Alcantara Padding Debossed Audi Logo</em></h1>",
+            "button_label": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "row_qCBiiE",
+        "row_E8YFUV",
+        "row_EGGYFf"
+      ],
+      "settings": {
+        "image_height": "medium",
+        "desktop_image_width": "medium",
+        "image_layout": "alternate-left",
+        "heading_size": "h1",
+        "text_style": "body",
+        "button_style": "secondary",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "",
+        "row_color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "multirow_ihfBef": {
+      "type": "multirow",
+      "blocks": {
+        "row_AkJrKi": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/M4_logo_13.png",
+            "caption": "",
+            "heading": "",
+            "text": "<h1><em>White Alcantara Padding M4 Logo</em></h1>",
+            "button_label": "",
+            "button_link": ""
+          }
+        },
+        "row_wmLLpi": {
+          "type": "row",
+          "settings": {
+            "image": "shopify://shop_images/Beige_Alcantara_14.png",
+            "caption": "",
+            "heading": "",
+            "text": "<h1><em>Beige Alcantara Padding</em></h1>",
+            "button_label": "",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "row_AkJrKi",
+        "row_wmLLpi"
+      ],
+      "settings": {
+        "image_height": "medium",
+        "desktop_image_width": "medium",
+        "image_layout": "alternate-left",
+        "heading_size": "h1",
+        "text_style": "body",
+        "button_style": "secondary",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "",
+        "row_color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "17027831567d31f132": {
+      "type": "apps",
+      "blocks": {
+        "4de0ca05-76f1-4c7a-b1e0-2bcc744530ff": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "4de0ca05-76f1-4c7a-b1e0-2bcc744530ff"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related-products",
+    "multirow_CGVV86",
+    "multirow_cX4QCi",
+    "multirow_7tVAqK",
+    "multirow_z6BiFA",
+    "multirow_ihfBef",
+    "17027831567d31f132"
+  ]
+}

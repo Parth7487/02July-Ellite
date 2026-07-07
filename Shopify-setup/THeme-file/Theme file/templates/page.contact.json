@@ -1,0 +1,281 @@
+{
+  "sections": {
+    "contact_banner": {
+      "type": "contact-banner-sds",
+      "settings": {
+        "subtitle": "007 — ENGINEERING SUPPORT",
+        "title_part1": "CONNECT WITH THE",
+        "title_part2": "MANUFAKTUR",
+        "description": "Need support for your build? Submit a custom fitment spec sheet, consult our JDM specialists, or track an autoclave schedule.",
+        "show_tabs": true
+      }
+    },
+    "contact_form": {
+      "type": "contact-form-sds",
+      "settings": {
+        "hk_gmt": "GMT+8",
+        "hk_timezone": "Asia/Hong_Kong",
+        "hk_address": "Suite C, Level 7, World Trust Tower, 58 Stanley Street, Central, Hong Kong",
+        "hk_email": "pacific@eti-motorsports.com",
+        "hk_phone": "+852 2398 8122",
+        "usa_gmt": "GMT-7",
+        "usa_timezone": "America/Los_Angeles",
+        "usa_address": "1080 S. Grand Avenue, Los Angeles, CA 90015, USA",
+        "usa_email": "usa@eti-motorsports.com",
+        "usa_phone": "+1 (213) 559-0820",
+        "th_gmt": "GMT+7",
+        "th_timezone": "Asia/Bangkok",
+        "th_address": "136/5 Charoen Suk Alley, Thung Khru, Bangkok 10140, Thailand",
+        "th_email": "factory@eti-motorsports.com",
+        "th_phone": "+66 2 476 1120",
+        "value1_title": "ISO-9001 Titanium",
+        "value1_desc": "We utilize aerospace Grade 5 titanium (Ti-6Al-4V) for all structural hardware.",
+        "value2_title": "Engineering Feedback",
+        "value2_desc": "All custom requests are reviewed directly by motorsport layout technicians within 24 hours."
+      }
+    },
+    "locations_globe": {
+      "type": "locations-globe-sds",
+      "blocks": {
+        "loc_1": {
+          "type": "location",
+          "settings": {
+            "type": "atelier",
+            "country": "UNITED STATES",
+            "city": "Elburn, Illinois",
+            "lat": "41.89",
+            "lon": "-88.47",
+            "address": "41W972 Compton Hills Rd\nElburn, IL 60119\nUnited States",
+            "phone": "+1 682 332 2322",
+            "email": "NATE@MYELITETI.COM"
+          }
+        },
+        "loc_2": {
+          "type": "location",
+          "settings": {
+            "type": "atelier",
+            "country": "THAILAND",
+            "city": "Thung Khru, Bangkok",
+            "lat": "13.75",
+            "lon": "100.50",
+            "address": "136/5 Charoen Suk Alley\nThung Khru, Bangkok\n10140",
+            "phone": "+66 8624484553 (WhatsApp)",
+            "email": "NATE@MYELITETI.COM"
+          }
+        },
+        "loc_3": {
+          "type": "location",
+          "settings": {
+            "type": "atelier",
+            "country": "HONG KONG",
+            "city": "Central, Hong Kong",
+            "lat": "22.32",
+            "lon": "114.17",
+            "address": "Suite C, Level 7, World Trust Tower\n58 Stanley Street, Central\nHong Kong",
+            "phone": "",
+            "email": "NATE@MYELITETI.COM"
+          }
+        },
+        "loc_4": {
+          "type": "location",
+          "settings": {
+            "type": "dealer",
+            "country": "JAPAN",
+            "city": "Tokyo Prefecture",
+            "lat": "35.68",
+            "lon": "139.76",
+            "address": "Authorized JDM Distribution Partner\nShibuya-ku, Tokyo, Japan",
+            "phone": "",
+            "email": "DEALERS@MYELITETI.COM"
+          }
+        },
+        "loc_5": {
+          "type": "location",
+          "settings": {
+            "type": "dealer",
+            "country": "UNITED KINGDOM",
+            "city": "Greater London",
+            "lat": "51.51",
+            "lon": "-0.13",
+            "address": "Authorized UK Distribution Partner\nLondon, United Kingdom",
+            "phone": "",
+            "email": "DEALERS@MYELITETI.COM"
+          }
+        },
+        "loc_6": {
+          "type": "location",
+          "settings": {
+            "type": "dealer",
+            "country": "GERMANY",
+            "city": "Nürburg",
+            "lat": "50.36",
+            "lon": "6.95",
+            "address": "Authorized European Distribution Partner\nNürburg, Germany",
+            "phone": "",
+            "email": "DEALERS@MYELITETI.COM"
+          }
+        },
+        "loc_7": {
+          "type": "location",
+          "settings": {
+            "type": "dealer",
+            "country": "CANADA",
+            "city": "Vancouver, BC",
+            "lat": "49.28",
+            "lon": "-123.12",
+            "address": "Authorized North America Partner\nVancouver, BC, Canada",
+            "phone": "",
+            "email": "DEALERS@MYELITETI.COM"
+          }
+        },
+        "loc_8": {
+          "type": "location",
+          "settings": {
+            "type": "dealer",
+            "country": "AUSTRALIA",
+            "city": "Sydney, NSW",
+            "lat": "-33.87",
+            "lon": "151.21",
+            "address": "Authorized Oceania Partner\nSydney, NSW, Australia",
+            "phone": "",
+            "email": "DEALERS@MYELITETI.COM"
+          }
+        }
+      },
+      "block_order": [
+        "loc_1",
+        "loc_2",
+        "loc_3",
+        "loc_4",
+        "loc_5",
+        "loc_6",
+        "loc_7",
+        "loc_8"
+      ],
+      "settings": {
+        "subtitle": "004 — GLOBAL ATELIER NETWORK",
+        "title": "OUR LOCATIONS",
+        "description": "Elite Ti carbon composite and grade 5 titanium components are distributed through our core JDM distribution centers.",
+        "atelier_color": "#c0f20c",
+        "dealer_color": "#00f0ff"
+      }
+    },
+    "dealers_grid": {
+      "type": "dealers-grid-sds",
+      "blocks": {
+        "dealer_1": {
+          "type": "dealer",
+          "settings": {
+            "region": "NORTH AMERICA",
+            "name": "Evasive Motorsports",
+            "location": "Cerritos, CA",
+            "url": "evasivemotorsports.com"
+          }
+        },
+        "dealer_2": {
+          "type": "dealer",
+          "settings": {
+            "region": "EUROPE",
+            "name": "JDM Distro",
+            "location": "Dublin, Ireland",
+            "url": "jdmdistro.com"
+          }
+        },
+        "dealer_3": {
+          "type": "dealer",
+          "settings": {
+            "region": "JAPAN",
+            "name": "Top Secret",
+            "location": "Chiba, Japan",
+            "url": "topsecret-jpn.com"
+          }
+        },
+        "dealer_4": {
+          "type": "dealer",
+          "settings": {
+            "region": "AUSTRALIA",
+            "name": "JDMYard",
+            "location": "Sydney, NSW",
+            "url": "jdmyard.com"
+          }
+        }
+      },
+      "block_order": [
+        "dealer_1",
+        "dealer_2",
+        "dealer_3",
+        "dealer_4"
+      ],
+      "settings": {
+        "subtitle": "AUTHORIZED PARTNERS",
+        "title": "OFFICIAL DEALERS",
+        "description": "Purchase authentic Elite Ti components through our trusted global network of authorized tuning shops and distributors."
+      }
+    },
+    "faq_accordion": {
+      "type": "faq-accordion-sds",
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "category": "custom",
+            "question": "How does the custom titanium hardware sizing work?",
+            "answer": "Every custom thread pitch and length is validated by our engineering team. If you request bespoke studs or bolts, we will request thread pitch measurements (e.g. M12x1.5, M12x1.25) and length specs. We also offer a thread pitch gauge tool with your first order."
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "category": "custom",
+            "question": "What is the manufacturing lead time for bespoke carbon panels?",
+            "answer": "Because all carbon pieces are laid by hand and autoclaved to order, standard manufacturing takes 4-6 weeks. Custom aerospace-grade weaves or colored kevlar patterns may require 6-8 weeks depending on autoclave schedules."
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "category": "shipping",
+            "question": "Where do you ship from, and are duties included?",
+            "answer": "We ship worldwide from our distribution centers in Hong Kong, the USA, and Thailand. Standard international orders are shipped DDU (Delivered Duty Unpaid) unless selected otherwise during checkout. Shipping times range from 3-7 business days via DHL Express."
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "category": "orders",
+            "question": "Can I customize the color finish of titanium kits?",
+            "answer": "Yes. Every titanium order can be configured in Raw Titanium, Burnt Iridescent, 24K Gold, or Royal Purple. Custom color matching for specific engine bay schemes is available upon request through our custom engineering line."
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4"
+      ],
+      "settings": {
+        "subtitle": "FAQ DATABASE",
+        "title": "FREQUENT QUESTIONS",
+        "enable_filters": true
+      }
+    },
+    "newsletter": {
+      "type": "newsletter-sds",
+      "settings": {
+        "protocol_text": "SYS.JOIN_PROTOCOL",
+        "title_line1": "Join the",
+        "title_line2": "Elites.",
+        "subtext": "Exclusive chassis support, telemetry updates, and motorsport priority allocations."
+      }
+    }
+  },
+  "order": [
+    "contact_banner",
+    "contact_form",
+    "locations_globe",
+    "dealers_grid",
+    "faq_accordion",
+    "newsletter"
+  ]
+}

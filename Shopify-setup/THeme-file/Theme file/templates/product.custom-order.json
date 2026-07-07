@@ -1,0 +1,275 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "judge_me_reviews_preview_badge_mBc4QR": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "disabled": true,
+          "settings": {}
+        },
+        "custom_liquid_f9XWzP": {
+          "type": "custom_liquid",
+          "disabled": true,
+          "settings": {
+            "custom_liquid": "<div class=\"viewer-count\">\n\n  👁️<span id=\"viewerNumber\">  </span> People watching this product now!\n\n</div>\n\n\n<style>\n\n  @keyframes changeViewerNumber {\n\n    0% {\n\n      content: \"95\";\n\n    }\n\n  10% {\n\n      content: \"65\";\n\n    }\n\n 20% {\n\n      content: \"90\";\n\n    }\n\n    25% {\n\n      content: \"92\";\n\n    }\n\n  35% {\n\n      content: \"102\";\n\n    }\n\n    50% {\n\n      content: \"109\";\n\n    }\n\n  60% {\n\n      content: \"81\";\n\n    }\n\n    75% {\n\n      content: \"89\";\n\n    }\n\n 75% {\n\n      content: \"97\";\n\n    }\n\n    100% {\n\n      content: \"110\";\n\n    }\n\n  }\n\n\n  .viewer-count span#viewerNumber::after {\n\n    content: \"X\";\n\n    animation: changeViewerNumber 440s infinite;\n\n  }\n\n</style>"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "dropdown",
+            "swatch_shape": "square",
+            "use_variant_images_as_swatches": false
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "easify_options_easify_product_options_tBPLp7": {
+          "type": "shopify://apps/easify-options/blocks/easify-product-options/d2288b18-c1ba-42f5-b3b3-26c75c8820bf",
+          "settings": {}
+        },
+        "custom_liquid_pwm9kM": {
+          "type": "custom_liquid",
+          "disabled": true,
+          "settings": {
+            "custom_liquid": "<div class=\"titanium-option\">\n  <input type=\"checkbox\" id=\"add-titanium-checkbox\" class=\"titanium-checkbox\">\n  <label for=\"add-titanium-checkbox\" class=\"titanium-label\">Add Titanium Hardware</label>\n</div>\n\n<style>\n.titanium-option {\n  margin: 15px 0;\n  display: flex;\n  align-items: center;\n  gap: 10px;\n}\n\n.titanium-checkbox {\n  width: 20px !important;\n  height: 20px;\n  appearance: none;\n  -webkit-appearance: none;\n  cursor: pointer;\n  background-color: #fff;\n  border: 2px solid #555;\n  border-radius: 4px;\n  position: relative;\n  transition: background-color 0.2s, border-color 0.2s;\n}\n\n.titanium-checkbox:checked {\n  background-color: #9cce00;\n  border-color: #9cce00;\n}\n\n.titanium-checkbox:checked::after {\n  content: '';\n  position: absolute;\n  left: 6px;\n  top: 2px;\n  width: 5px;\n  height: 10px;\n  border: solid #000;\n  border-width: 0 3px 3px 0;\n  transform: rotate(45deg);\n}\n\n.titanium-label {\n  font-weight: 500;\n  cursor: pointer;\n  user-select: none;\n}\n</style>\n\n<script>\ndocument.addEventListener('DOMContentLoaded', async function() {\n  const checkbox = document.getElementById('add-titanium-checkbox');\n  const ADDON_PRODUCT_HANDLE = 'titanium-hardware-add-on'; // 🔹 Replace with your add-on product handle\n  let ADDON_VARIANT_ID = null;\n  let isProcessing = false;\n\n  // Fetch add-on product to get its variant ID\n  try {\n    const res = await fetch(`/products/${ADDON_PRODUCT_HANDLE}.js`);\n    const product = await res.json();\n    if (!product.variants || product.variants.length === 0) {\n      console.error('Add-on product has no variants');\n      return;\n    }\n    ADDON_VARIANT_ID = product.variants[0].id; // first (and only) variant\n  } catch (error) {\n    console.error('Failed to fetch add-on variant ID:', error);\n    return;\n  }\n\n  // Wait for main product form\n  const formCheck = setInterval(() => {\n    const form = document.querySelector('form[action*=\"/cart/add\"]');\n    if (!form) return;\n    clearInterval(formCheck);\n\n    // Hidden property for main product\n    const hiddenInput = document.createElement('input');\n    hiddenInput.type = 'hidden';\n    hiddenInput.name = 'properties[Add Titanium Hardware]';\n    hiddenInput.value = '';\n    form.appendChild(hiddenInput);\n\n    checkbox.addEventListener('change', async function() {\n      if (isProcessing) return;\n      isProcessing = true;\n\n      // Update the checkbox state immediately for better UX\n      const wasChecked = this.checked;\n      hiddenInput.value = wasChecked ? 'Yes' : '';\n\n      try {\n        const cart = await fetch('/cart.js').then(res => res.json());\n        const addonItem = cart.items.find(i => i.variant_id === ADDON_VARIANT_ID);\n\n        if (wasChecked && !addonItem) {\n          // Add add-on product\n          const addResponse = await fetch('/cart/add.js', {\n            method: 'POST',\n            headers: { 'Content-Type': 'application/json' },\n            body: JSON.stringify({\n              id: ADDON_VARIANT_ID,\n              quantity: 1,\n              properties: { \"Added via Checkbox\": \"Yes\" }\n            })\n          });\n          \n          if (!addResponse.ok) {\n            throw new Error('Failed to add item to cart');\n          }\n          \n          console.log('Add-on added successfully');\n          showCartNotification('Titanium Hardware added to cart!');\n          \n        } else if (!wasChecked && addonItem) {\n          // Remove add-on product\n          const removeResponse = await fetch('/cart/change.js', {\n            method: 'POST',\n            headers: { 'Content-Type': 'application/json' },\n            body: JSON.stringify({ id: addonItem.key, quantity: 0 })\n          });\n          \n          if (!removeResponse.ok) {\n            throw new Error('Failed to remove item from cart');\n          }\n          \n          console.log('Add-on removed successfully');\n          showCartNotification('Titanium Hardware removed from cart!');\n        }\n\n        // Update cart count without page reload\n        updateCartCount();\n        \n      } catch (error) {\n        console.error('Error updating Titanium add-on:', error);\n        // Revert checkbox state on error\n        checkbox.checked = !wasChecked;\n        hiddenInput.value = checkbox.checked ? 'Yes' : '';\n        showCartNotification('Error updating cart. Please try again.', true);\n      } finally {\n        isProcessing = false;\n      }\n    });\n\n    form.addEventListener('submit', function() {\n      hiddenInput.value = checkbox.checked ? 'Yes' : '';\n    });\n  }, 500);\n\n  // Function to update cart count (if your theme has one)\n  function updateCartCount() {\n    // This depends on your theme's cart implementation\n    // Many themes have a function to update the cart count\n    if (typeof updateCart !== 'undefined') {\n      updateCart();\n    } else if (typeof Shopify !== 'undefined' && typeof Shopify.updateCartInfo !== 'undefined') {\n      Shopify.updateCartInfo();\n    } else {\n      // Fallback: fetch and update cart count manually\n      fetch('/cart.js')\n        .then(res => res.json())\n        .then(cart => {\n          const cartCounts = document.querySelectorAll('.cart-count, #CartCount, .js-cart-count');\n          cartCounts.forEach(element => {\n            element.textContent = cart.item_count;\n          });\n        });\n    }\n  }\n\n  // Function to show notification\n  function showCartNotification(message, isError = false) {\n    // Check if theme has a notification system\n    if (typeof window.showCartNote !== 'undefined') {\n      window.showCartNote(message, isError);\n      return;\n    }\n    \n    // Create custom notification\n    const notification = document.createElement('div');\n    notification.style.cssText = `\n      position: fixed;\n      top: 20px;\n      right: 20px;\n      padding: 12px 20px;\n      background: ${isError ? '#ff4444' : '#9cce00'};\n      color: white;\n      border-radius: 4px;\n      z-index: 10000;\n      font-weight: 500;\n      box-shadow: 0 4px 12px rgba(0,0,0,0.15);\n      animation: slideIn 0.3s ease;\n    `;\n    \n    notification.textContent = message;\n    document.body.appendChild(notification);\n    \n    // Add animation styles\n    if (!document.querySelector('#cart-notification-styles')) {\n      const style = document.createElement('style');\n      style.id = 'cart-notification-styles';\n      style.textContent = `\n        @keyframes slideIn {\n          from { transform: translateX(100%); opacity: 0; }\n          to { transform: translateX(0); opacity: 1; }\n        }\n      `;\n      document.head.appendChild(style);\n    }\n    \n    // Remove notification after 3 seconds\n    setTimeout(() => {\n      notification.style.animation = 'slideIn 0.3s ease reverse';\n      setTimeout(() => {\n        if (notification.parentNode) {\n          notification.parentNode.removeChild(notification);\n        }\n      }, 300);\n    }, 3000);\n  }\n});\n</script>"
+          }
+        },
+        "upsell_add_on_zTJ8cq": {
+          "type": "upsell_add_on",
+          "settings": {
+            "enable": true,
+            "addon_product": "titanium-hardware-add-on",
+            "label_text": "Add Titanium Hardware"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "78a7f40f-8539-4ebb-8882-ec16d2563da5": {
+          "type": "shopify://apps/upload-lift/blocks/app-block/3c98bdcb-7587-4ade-bfe4-7d8af00d05ca",
+          "settings": {
+            "product": "{{product}}",
+            "field": ""
+          }
+        },
+        "custom_liquid_6dUy74": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<div style=\"padding:20px 0;\">\n  <a href=\"/pages/forms-custom-order\" style=\"\n      display: inline-flex;\n    background-color: #000;\n    color: #fff;\n    text-decoration: none;\n    padding: 14px 24px;\n    font-size: 16px;\n    gap: 10px;\n    align-items: center;\n  \"\nonmouseover=\"this.style.backgroundColor='#9cce00'; this.style.color='#000'; this.querySelectorAll('svg path').forEach(p=>p.setAttribute('fill','#000'));\" \n  onmouseout=\"this.style.backgroundColor='#000'; this.style.color='#fff'; this.querySelectorAll('svg path').forEach(p=>p.setAttribute('fill','#fff'));\">\n\n    Contact Us for more customization\n\n<svg width=\"20\" height=\"20\" viewBox=\"0 0 13 11\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n                    <path d=\"M7.3939 4.86932C7.04612 4.86932 6.76318 5.15226 6.76318 5.50004C6.76318 5.84782 7.04612 6.13076 7.3939 6.13076C7.74168 6.13076 8.02462 5.84782 8.02462 5.50004C8.02462 5.15226 7.74168 4.86932 7.3939 4.86932Z\" fill=\"white\"></path>\n                    <path d=\"M7.81152 2.95746V4.09481C8.13543 4.19126 8.4127 4.39674 8.60059 4.66869L9.68237 4.31718C9.31446 3.60822 8.62673 3.0909 7.81152 2.95746Z\" fill=\"white\"></path>\n                    <path d=\"M9.94122 5.11157L8.85912 5.46318C8.85942 5.47547 8.86008 5.48768 8.86008 5.50002C8.86008 5.83489 8.747 6.14366 8.55737 6.39078L9.22549 7.31033C9.68581 6.84464 9.97048 6.20498 9.97048 5.50002C9.97048 5.36801 9.96046 5.23829 9.94122 5.11157Z\" fill=\"white\"></path>\n                    <path d=\"M7.39382 0H2.31155C2.08085 0 1.89381 0.187037 1.89381 0.417741C1.89381 0.648445 2.08085 0.835482 2.31155 0.835482H4.48301C4.02487 1.1224 3.61179 1.47476 3.25709 1.87958H0.417741C0.187037 1.87961 0 2.06667 0 2.29737C0 2.52808 0.187037 2.71511 0.417741 2.71511H2.65276C2.1708 3.53246 1.89379 4.48444 1.89379 5.50001C1.89379 6.68171 2.26849 7.77754 2.90517 8.67505H1.7199C1.48919 8.67505 1.30215 8.86209 1.30215 9.09279C1.30215 9.3235 1.48919 9.51053 1.7199 9.51053H3.63431C3.89478 9.75486 4.17897 9.97411 4.48301 10.1645H0.46083C0.230125 10.1645 0.0430887 10.3516 0.0430887 10.5823C0.0430887 10.813 0.230125 11 0.46083 11H7.39382C10.4266 11 12.8938 8.53269 12.8938 5.49999C12.8938 2.46729 10.4266 0 7.39382 0ZM9.42305 8.24147C9.41537 8.24797 9.40773 8.25451 9.39945 8.26048C9.39013 8.26726 9.38059 8.27358 9.37094 8.27947C8.81278 8.67764 8.13018 8.91215 7.39382 8.91215C6.65746 8.91215 5.9749 8.67764 5.41671 8.27947C5.40704 8.27358 5.39752 8.26726 5.3882 8.26048C5.37994 8.25446 5.37231 8.24792 5.3646 8.24147C4.52612 7.61919 3.98166 6.62203 3.98166 5.50001C3.98166 3.61854 5.51235 2.08785 7.39382 2.08785C9.2753 2.08785 10.806 3.61854 10.806 5.50001C10.806 6.62206 10.2615 7.61919 9.42305 8.24147Z\" fill=\"white\"></path>\n                    <path d=\"M5.10522 4.31718L6.18697 4.66869C6.37492 4.39676 6.65216 4.19129 6.97607 4.09481V2.95746C6.16088 3.09093 5.47315 3.60822 5.10522 4.31718Z\" fill=\"white\"></path>\n                    <path d=\"M7.88187 6.88245C7.72911 6.93654 7.56494 6.96628 7.39384 6.96628C7.2228 6.96628 7.05858 6.93654 6.90581 6.88245L6.23755 7.80219C6.58548 7.97764 6.97829 8.07666 7.39384 8.07666C7.80939 8.07666 8.2022 7.97767 8.55013 7.80219L7.88187 6.88245Z\" fill=\"white\"></path>\n                    <path d=\"M5.9276 5.50002C5.9276 5.48768 5.9282 5.47547 5.9285 5.46318L4.8464 5.11157C4.82716 5.23829 4.81714 5.36801 4.81714 5.50002C4.81714 6.20501 5.10184 6.84466 5.56216 7.31038L6.23028 6.39078C6.04067 6.14369 5.9276 5.83489 5.9276 5.50002Z\" fill=\"white\"></path>\n                  </svg>\n  </a>\n</div>"
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "judge_me_reviews_preview_badge_mBc4QR",
+        "custom_liquid_f9XWzP",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "easify_options_easify_product_options_tBPLp7",
+        "custom_liquid_pwm9kM",
+        "upsell_add_on_zTJ8cq",
+        "buy_buttons",
+        "78a7f40f-8539-4ebb-8882-ec16d2563da5",
+        "custom_liquid_6dUy74",
+        "share"
+      ],
+      "custom_css": [],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "background-1",
+        "media_size": "small",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "gallery_layout": "thumbnail",
+        "mobile_thumbnails": "hide",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 20,
+        "padding_bottom": 28
+      }
+    },
+    "custom_liquid_H3aHfY": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"page-width\">\n<div class=\"rte\">\n<h2> Product Description </h2>\n{{ product.description }}\n</div>\n</div>",
+        "color_scheme": "accent-1",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "17027831567d31f132": {
+      "type": "apps",
+      "blocks": {
+        "4de0ca05-76f1-4c7a-b1e0-2bcc744530ff": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "4de0ca05-76f1-4c7a-b1e0-2bcc744530ff"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "custom_liquid_3nYRKw": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "custom_liquid": "<!DOCTYPE html>\n\n<html lang=\"en\">\n\n<head>\n\n<meta charset=\"UTF-8\">\n\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n\n<title>Responsive Slider</title>\n\n<style>\n\n.user-info {\n\ndisplay: flex;\n\nalign-items: center;\n\ngap: 10px;\n\n}\n\n\n\n.user-avatar {\n\nwidth: 40px;\n\nheight: 40px;\n\nbackground-color: #f05454;\n\ncolor: white;\n\nborder-radius: 50%;\n\ndisplay: flex;\n\nalign-items: center;\n\njustify-content: center;\n\nfont-weight: bold;\n\nfont-size: 18px;\n\n}\n\n\n\n.user-details {\n\ndisplay: flex;\n\nflex-direction: column;\n\n}\n\n\n\n.user-name {\n\nfont-weight: bold;\n\ncolor: #13152f;\n\nfont-size: 15px;\n\ndisplay: flex;\n\nalign-items: center;\n\ngap: 5px;\n\nline-height: 22px;\n\n}\n\n.reviewing {\n\nfont-size: 13px;\n\nline-height: 20px;\n\n}\n\n\n\n.rating-inline {\n\nfont-size: 16px;\n\ncolor: #f7d131;\n\n}\n\n\n\n.verified-badge {\n\ncolor: #42a5f5;\n\nfont-size: 10px;\n\ndisplay: flex;\n\nalign-items: center;\n\ngap: 4px;\n\nfont-weight: 600;\n\nline-height: 14px;\n\n}\n\n\n\n.verified-badge img {\n\nwidth: 13px;\n\nheight: 13px;\n\n}\n\n\n\n.product-review {\n\ndisplay: flex;\n\ngap: 10px;\n\nalign-items: center;\n\n}\n\n\n\n.product-image {\n\nwidth: 40px;\n\nheight: 40px;\n\nobject-fit: cover;\n\nborder: 2px dashed #e0e0e0;\n\nborder-radius: 5px;\n\n}\n\n\n\n.rating {\n\nfont-size: 24px;\n\ncolor: #f7d131;\n\nmargin-top: 10px;\n\n}\n\n\n\n.description {\n\nfont-size: 13px;\n\ncolor: #555;\n\ntext-align: left;\n\nline-height: 22px;\n\n}\n\n#v2-slider-container {\n\noverflow: hidden;\n\nposition: relative;\n\npadding: 20px 5px;\n\nmax-width: 1500px;\n\nmargin-right: auto;\n\nmargin-left: auto;\n\n}\n\n\n\n#v2-slider {\n\ndisplay: flex;\n\ntransition: transform 0.5s ease-in-out;\n\n}\n\n\n\n.v2-slider-card {\n\nflex: 0 0 80%;\n\nmax-width: 300px;\n\nheight: 180px;\n\nbox-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);\n\ndisplay: flex;\n\nflex-direction: column;\n\nbackground-color: #fff;\n\nborder: 1px solid #e0e0e0;\n\nborder-radius: 10px;\n\npadding: 10px;\n\nbox-sizing: border-box;\n\ngap: 10px;\n\ntransition: transform 0.3s ease;\n\njustify-content: space-around;\n\nmargin-right: 10px;\n\n}\n\n\n\n.v2-slider-card:hover{\n\ntransform: translateY(-5px);\n\n}\n\n\n\n#v2-pagination {\n\ndisplay: flex;\n\njustify-content: center;\n\nmargin-top: 10px;\n\n}\n\n\n\n.v2-pagination-dot {\n\nwidth: 18px;\n\nheight: 6px;\n\nbackground-color: #0d437d29;\n\ncursor: pointer;\n\n}\n\n\n\n.v2-pagination-dot.active {\n\nbackground-color: #f05454;\n\nwidth: 22px;\n\nborder-radius: 5px;\n\n\n\n}\n\n</style>\n\n</head>\n\n<body>\n\n<div id=\"v2-slider-container\">\n\n<div id=\"v2-slider\">\n\n<div class=\"v2-slider-card\">\n\n<div class=\"user-info\">\n\n<div class=\"user-avatar\">JH</div>\n\n<div class=\"user-details\">\n\n<div class=\"user-name\">Alex M. <span class=\"rating-inline\">★★★★★</span></div>\n\n<div class=\"verified-badge\">\n\nVerified Buyer <g\" alt=\"Verified\">\n\n</div>\n\n</div>\n\n</div>\n\n<div class=\"product-review\">\n\n<img class=\"https://cdn.shopify.com/s/files/1/0842/8362/1657/files/c2afe51d-d37e-45f1-be89-720c883ca75e632309.jpg?v=1739191626\">\n\n<div class=\"reviewing\">Reviewing <br> <strong>Titanium Manifold Stud</strong></div>\n\n</div>\n\n<div class=\"description\">I’m really impressed. The studs are lightweight, high-quality, and the burnt titanium finish looks amazing.</div>\n\n</div>\n\n<div class=\"v2-slider-card\">\n\n<div class=\"user-info\">\n\n<div class=\"user-avatar\">JH</div>\n\n<div class=\"user-details\">\n\n<div class=\"user-name\">Name here <span class=\"rating-inline\">★★★★★</span></div>\n\n<div class=\"verified-badge\">\n\nVerified Buyer <img src=\"https://cdn3.emoji.gg/emojis/9796-verified.png\" alt=\"Verified\">\n\n</div>\n\n</div>\n\n</div>\n\n<div class=\"product-review\">\n\n<img class=\"product-image\" src=\"https://via.placeholder.com/50\" alt=\"Product\">\n\n<div class=\"reviewing\">Reviewing <br> <strong>Product name goes here</strong></div>\n\n</div>\n\n<div class=\"description\">Review goes here for product name goes here</div>\n\n</div>\n\n<div class=\"v2-slider-card\">\n\n<div class=\"user-info\">\n\n<div class=\"user-avatar\">JH</div>\n\n<div class=\"user-details\">\n\n<div class=\"user-name\">Name here <span class=\"rating-inline\">★★★★★</span></div>\n\n<div class=\"verified-badge\">\n\nVerified Buyer <img src=\"https://cdn3.emoji.gg/emojis/9796-verified.png\" alt=\"Verified\">\n\n</div>\n\n</div>\n\n</div>\n\n<div class=\"product-review\">\n\n<img class=\"product-image\" src=\"https://via.placeholder.com/50\" alt=\"Product\">\n\n<div class=\"reviewing\">Reviewing <br> <strong>Product name goes here</strong></div>\n\n</div>\n\n<div class=\"description\">Review goes here for product name goes here</div>\n\n</div>\n\n<div class=\"v2-slider-card\">\n\n<div class=\"user-info\">\n\n<div class=\"user-avatar\">JH</div>\n\n<div class=\"user-details\">\n\n<div class=\"user-name\">Name here <span class=\"rating-inline\">★★★★★</span></div>\n\n<div class=\"verified-badge\">\n\nVerified Buyer <img src=\"https://cdn3.emoji.gg/emojis/9796-verified.png\" alt=\"Verified\">\n\n</div>\n\n</div>\n\n</div>\n\n<div class=\"product-review\">\n\n<img class=\"product-image\" src=\"https://via.placeholder.com/50\" alt=\"Product\">\n\n<div class=\"reviewing\">Reviewing <br> <strong>Product name goes here</strong></div>\n\n</div>\n\n<div class=\"description\">Review goes here for product name goes here</div>\n\n</div>\n\n<div class=\"v2-slider-card\">\n\n<div class=\"user-info\">\n\n<div class=\"user-avatar\">JH</div>\n\n<div class=\"user-details\">\n\n<div class=\"user-name\">Name here <span class=\"rating-inline\">★★★★★</span></div>\n\n<div class=\"verified-badge\">\n\nVerified Buyer <img src=\"https://cdn3.emoji.gg/emojis/9796-verified.png\" alt=\"Verified\">\n\n</div>\n\n</div>\n\n</div>\n\n<div class=\"product-review\">\n\n<img class=\"product-image\" src=\"https://via.placeholder.com/50\" alt=\"Product\">\n\n<div class=\"reviewing\">Reviewing <br> <strong>Product name goes here</strong></div>\n\n</div>\n\n<div class=\"description\">Review goes here for product name goes here</div>\n\n</div>\n\n<div class=\"v2-slider-card\">\n\n<div class=\"user-info\">\n\n<div class=\"user-avatar\">JH</div>\n\n<div class=\"user-details\">\n\n<div class=\"user-name\">Name here <span class=\"rating-inline\">★★★★★</span></div>\n\n<div class=\"verified-badge\">\n\nVerified Buyer <img src=\"https://cdn3.emoji.gg/emojis/9796-verified.png\" alt=\"Verified\">\n\n</div>\n\n</div>\n\n</div>\n\n<div class=\"product-review\">\n\n<img class=\"product-image\" src=\"https://via.placeholder.com/50\" alt=\"Product\">\n\n<div class=\"reviewing\">Reviewing <br> <strong>Product name goes here</strong></div>\n\n</div>\n\n<div class=\"description\">Review goes here for product name goes here</div>\n\n</div>\n\n<div class=\"v2-slider-card\">\n\n<div class=\"user-info\">\n\n<div class=\"user-avatar\">JH</div>\n\n<div class=\"user-details\">\n\n<div class=\"user-name\">Name here <span class=\"rating-inline\">★★★★★</span></div>\n\n<div class=\"verified-badge\">\n\nVerified Buyer <img src=\"https://cdn3.emoji.gg/emojis/9796-verified.png\" alt=\"Verified\">\n\n</div>\n\n</div>\n\n</div>\n\n<div class=\"product-review\">\n\n<img class=\"product-image\" src=\"https://via.placeholder.com/50\" alt=\"Product\">\n\n<div class=\"reviewing\">Reviewing <br> <strong>Product name goes here</strong></div>\n\n</div>\n\n<div class=\"description\">Review goes here for product name goes here</div>\n\n</div>\n\n<div class=\"v2-slider-card\">\n\n<div class=\"user-info\">\n\n<div class=\"user-avatar\">JH</div>\n\n<div class=\"user-details\">\n\n<div class=\"user-name\">Name here <span class=\"rating-inline\">★★★★★</span></div>\n\n<div class=\"verified-badge\">\n\nVerified Buyer <img src=\"https://cdn3.emoji.gg/emojis/9796-verified.png\" alt=\"Verified\">\n\n</div>\n\n</div>\n\n</div>\n\n<div class=\"product-review\">\n\n<img class=\"product-image\" src=\"https://via.placeholder.com/50\" alt=\"Product\">\n\n<div class=\"reviewing\">Reviewing <br> <strong>Product name goes here</strong></div>\n\n</div>\n\n<div class=\"description\">Review goes here for product name goes here</div>\n\n</div>\n\n</div>\n\n<div id=\"v2-pagination\"></div>\n\n</div>\n\n\n\n<script>\n\nclass ResponsiveSlider {\n\nconstructor(containerId, sliderId, paginationId) {\n\nthis.container = document.getElementById(containerId);\n\nthis.slider = document.getElementById(sliderId);\n\nthis.pagination = document.getElementById(paginationId);\n\nthis.cards = Array.from(this.slider.children);\n\nthis.cardWidth = this.cards[0].offsetWidth + 10; // Includes margin\n\nthis.totalWidth = this.cardWidth * this.cards.length - 10; // Adjust total width\n\nthis.containerWidth = this.slider.parentElement.offsetWidth;\n\nthis.currentIndex = 0;\n\nthis.isDragging = false;\n\nthis.startX = 0;\n\nthis.currentTranslate = 0;\n\nthis.prevTranslate = 0;\n\nthis.animationID = null;\n\n\n\nthis.init();\n\n}\n\n\n\ninit() {\n\nthis.createPagination();\n\nthis.addEventListeners();\n\nthis.startAutoplay();\n\n}\n\n\n\nupdatePagination() {\n\nthis.pagination.querySelectorAll('.v2-pagination-dot').forEach((dot, index) => {\n\ndot.classList.toggle('active', index === this.currentIndex);\n\n});\n\n}\n\n\n\ngoToSlide(index) {\n\nthis.currentIndex = index;\n\nconst maxOffset = Math.max(this.totalWidth - this.containerWidth, 0); // Prevent gaps\n\nconst offset = Math.min(this.currentIndex * this.cardWidth, maxOffset);\n\nthis.slider.style.transition = 'transform 0.5s ease';\n\nthis.slider.style.transform = `translateX(-${offset}px)`;\n\nthis.currentTranslate = -offset;\n\nthis.prevTranslate = this.currentTranslate;\n\nthis.updatePagination();\n\n}\n\n\n\ncreatePagination() {\n\nconst totalSlides = this.cards.length;\n\nthis.pagination.innerHTML = '';\n\nfor (let i = 0; i < totalSlides; i++) {\n\nconst dot = document.createElement('div');\n\ndot.classList.add('v2-pagination-dot');\n\ndot.innerHTML = '&#8203;'; // Add zero-width space to prevent being treated as empty\n\nif (i === 0) dot.classList.add('active');\n\ndot.addEventListener('click', () => this.goToSlide(i));\n\nthis.pagination.appendChild(dot);\n\n}\n\n}\n\n\n\nautoplay() {\n\nthis.currentIndex = (this.currentIndex + 1) % this.cards.length;\n\nthis.goToSlide(this.currentIndex);\n\n}\n\n\n\nstartAutoplay() {\n\nsetInterval(() => this.autoplay(), 3000);\n\n}\n\n\n\nstartDrag(event) {\n\nthis.isDragging = true;\n\nthis.startX = this.getPositionX(event);\n\nthis.slider.style.transition = 'none';\n\ncancelAnimationFrame(this.animationID);\n\n}\n\n\n\nendDrag() {\n\nthis.isDragging = false;\n\nconst movedBy = this.currentTranslate - this.prevTranslate;\n\nif (movedBy < -50 && this.currentIndex < this.cards.length - 1) {\n\nthis.currentIndex++;\n\n}\n\nif (movedBy > 50 && this.currentIndex > 0) {\n\nthis.currentIndex--;\n\n}\n\nthis.goToSlide(this.currentIndex);\n\n}\n\n\n\ndrag(event) {\n\nif (this.isDragging) {\n\nconst currentPosition = this.getPositionX(event);\n\nthis.currentTranslate = this.prevTranslate + currentPosition - this.startX;\n\nthis.slider.style.transform = `translateX(${this.currentTranslate}px)`;\n\n}\n\n}\n\n\n\ngetPositionX(event) {\n\nreturn event.type.includes('mouse') ? event.pageX : event.touches[0].clientX;\n\n}\n\n\n\naddEventListeners() {\n\nthis.slider.addEventListener('mousedown', (e) => this.startDrag(e));\n\nthis.slider.addEventListener('touchstart', (e) => this.startDrag(e));\n\nthis.slider.addEventListener('mouseup', () => this.endDrag());\n\nthis.slider.addEventListener('touchend', () => this.endDrag());\n\nthis.slider.addEventListener('mousemove', (e) => this.drag(e));\n\nthis.slider.addEventListener('touchmove', (e) => this.drag(e));\n\nwindow.addEventListener('resize', () => {\n\nthis.slider.style.transform = 'translateX(0)';\n\nthis.currentIndex = 0;\n\nthis.updatePagination();\n\n});\n\n}\n\n}\n\n\n\n// Initialize slider\n\nnew ResponsiveSlider('v2-slider-container', 'v2-slider', 'v2-pagination');\n\n</script>\n\n</body>\n\n</html>",
+        "color_scheme": "",
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "1",
+        "color_scheme": "background-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "marquee_images_Bc7dXR": {
+      "type": "marquee-images",
+      "blocks": {
+        "image_picker_qT8kp8": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/597f4901cd0c7351930bdfbf219f012d.jpg"
+          }
+        },
+        "image_picker_iHqP6J": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/202405172023501.webp"
+          }
+        },
+        "image_picker_mftqh3": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/HD-wallpaper-mitshubishi-lancer-evo-evolution-logo-mishubishi-lancer.jpg"
+          }
+        },
+        "image_picker_9NAnWV": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/460843899_122162420804099606_3325698054951837526_n_1_bab481ee-9535-4412-8d83-65080c7aa073.jpg"
+          }
+        },
+        "image_picker_FHDdWr": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/mazda-logo-brand-car-symbol-white-design-japan-automobile-illustration-with-black-background-free-vector.jpg"
+          }
+        },
+        "image_picker_3Tq7RF": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/images_2.jpg"
+          }
+        },
+        "image_picker_tjCcfy": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/c82d5203b979cb9193902dc5a701cf35.jpg"
+          }
+        },
+        "image_picker_KkmYCh": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/porsche-brand-logo-car-symbol-with-name-red-design-german-automobile-illustration-with-black-background-free-vector.jpg"
+          }
+        },
+        "image_picker_XTf637": {
+          "type": "image_picker",
+          "settings": {
+            "image": "shopify://shop_images/47964e79-97f9-4612-bb3f-e569a345ffeb.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "image_picker_qT8kp8",
+        "image_picker_iHqP6J",
+        "image_picker_mftqh3",
+        "image_picker_9NAnWV",
+        "image_picker_FHDdWr",
+        "image_picker_3Tq7RF",
+        "image_picker_tjCcfy",
+        "image_picker_KkmYCh",
+        "image_picker_XTf637"
+      ],
+      "settings": {
+        "colorBackground": "#000000",
+        "marquee_height": 100,
+        "marquee_padding": 44,
+        "image_width": 100
+      }
+    }
+  },
+  "order": [
+    "main",
+    "custom_liquid_H3aHfY",
+    "17027831567d31f132",
+    "custom_liquid_3nYRKw",
+    "related-products",
+    "marquee_images_Bc7dXR"
+  ]
+}

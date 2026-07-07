@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-titanium-sds",
+      "settings": {
+        "kicker": "GRADE 5 TITANIUM FASTENERS & MANIFOLDS",
+        "heading": "UNIVERSAL TITANIUM PRODUCTS",
+        "subheading": "Exotic burned titanium manifolds, strut bars, key blanks, pulley kits, and exhaust systems. Race engineered strength and weight reduction."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

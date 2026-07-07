@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "type": "blog-sds",
+      "settings": {
+        "blog_handle": "news",
+        "kicker": "ETI ARCHIVE · TECHNICAL BULLETINS",
+        "heading": "ELITE TI CATALOG",
+        "subheading": "Composite reports, aero data, and vehicle restoration diaries."
+      }
+    },
+    "cta": {
+      "type": "cta-resources-sds",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "cta"
+  ]
+}
