@@ -1,0 +1,1430 @@
+{%- comment -%}
+  ETI Standard SDS Section — 1:1 Homepage Replicated with Light/Dark Modes, Mobile Grid Options & Sizing Controls
+{%- endcomment -%}
+
+<style>
+  #eti-standard-{{ section.id }} {
+    position: relative;
+    background-color: {{ section.settings.bg_color }};
+    {%- if section.settings.bg_image != blank -%}
+      background-image: url('{{ section.settings.bg_image | img_url: '2000x' }}');
+      background-size: {{ section.settings.bg_image_size | default: 'cover' }};
+      background-position: {{ section.settings.bg_image_position | default: 'center center' }};
+      background-repeat: {{ section.settings.bg_image_repeat | default: 'no-repeat' }};
+    {%- elsif section.settings.bg_image_url != blank -%}
+      background-image: url('{{ section.settings.bg_image_url }}');
+      background-size: {{ section.settings.bg_image_size | default: 'cover' }};
+      background-position: {{ section.settings.bg_image_position | default: 'center center' }};
+      background-repeat: {{ section.settings.bg_image_repeat | default: 'no-repeat' }};
+    {%- endif -%}
+    color: {{ section.settings.text_color }};
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    overflow: hidden;
+    {%- if section.settings.full_width -%}
+      width: 100% !important;
+      max-width: 100% !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    {%- endif -%}
+  }
+
+  /* Background Tint Overlay for Image */
+  {%- if section.settings.bg_image != blank or section.settings.bg_image_url != blank -%}
+    {%- if section.settings.bg_overlay_opacity > 0 -%}
+      #eti-standard-{{ section.id }}::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-color: #000000;
+        opacity: {{ section.settings.bg_overlay_opacity | divided_by: 100.0 }};
+        pointer-events: none;
+        z-index: 1;
+      }
+    {%- endif -%}
+  {%- endif -%}
+
+  /* Grid Pattern Texture Overlay */
+  {%- if section.settings.show_grid_pattern -%}
+  #eti-standard-{{ section.id }}::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: {{ section.settings.grid_pattern_opacity | divided_by: 100.0 }};
+    background-image: linear-gradient(to right, {{ section.settings.grid_line_color }} 1px, transparent 1px), 
+                      linear-gradient(to bottom, {{ section.settings.grid_line_color }} 1px, transparent 1px);
+    background-size: {{ section.settings.grid_pattern_size }}px {{ section.settings.grid_pattern_size }}px;
+  }
+  {%- endif -%}
+
+  #eti-standard-{{ section.id }} .std-inner {
+    position: relative;
+    z-index: 2;
+    max-width: {% if section.settings.full_width %}100%{% else %}{{ section.settings.max_width }}px{% endif %};
+    margin: 0 auto;
+    padding: 0 {% if section.settings.full_width %}0{% else %}clamp(16px, 4vw, 48px){% endif %};
+  }
+
+  /* Glyph and Counter layout settings */
+  #eti-standard-{{ section.id }} .std-item__header-wrap {
+    display: block;
+  }
+  #eti-standard-{{ section.id }} .std-item__header-wrap.beside-icon-desktop {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  #eti-standard-{{ section.id }} .std-item__header-wrap.beside-icon-desktop .std-item__glyph {
+    margin-bottom: 0 !important;
+  }
+  #eti-standard-{{ section.id }} .std-item__header-wrap.beside-icon-desktop .std-item__counter {
+    margin-bottom: 0 !important;
+  }
+
+  @media (max-width: 767px) {
+    #eti-standard-{{ section.id }} .std-item__header-wrap.beside-icon-desktop {
+      display: block;
+    }
+    #eti-standard-{{ section.id }} .std-item__header-wrap.beside-icon-desktop .std-item__glyph {
+      margin-bottom: 20px !important;
+    }
+    #eti-standard-{{ section.id }} .std-item__header-wrap.beside-icon-desktop .std-item__counter {
+      margin-bottom: 12px !important;
+    }
+    
+    #eti-standard-{{ section.id }} .std-item__header-wrap.beside-icon-mobile {
+      display: flex !important;
+      align-items: center !important;
+      gap: 12px !important;
+      margin-bottom: 16px !important;
+    }
+    #eti-standard-{{ section.id }} .std-item__header-wrap.beside-icon-mobile .std-item__glyph {
+      margin-bottom: 0 !important;
+    }
+    #eti-standard-{{ section.id }} .std-item__header-wrap.beside-icon-mobile .std-item__counter {
+      margin-bottom: 0 !important;
+    }
+  }
+
+  /* Header row */
+  #eti-standard-{{ section.id }} .std-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  #eti-standard-{{ section.id }} .std-kicker {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace, var(--font-body-family);
+    font-size: {{ section.settings.kicker_font_size }}px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: {{ section.settings.kicker_color }};
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  #eti-standard-{{ section.id }} .std-title {
+    font-size: {{ section.settings.title_font_size_desktop }}px;
+    font-weight: 800;
+    color: {{ section.settings.heading_color }};
+    margin: 0;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    font-style: italic;
+    font-family: var(--font-heading-family, sans-serif);
+    text-transform: uppercase;
+  }
+  #eti-standard-{{ section.id }} .std-rule {
+    flex: 1;
+    height: 1px;
+    min-width: 24px;
+    max-width: 280px;
+    background: {{ section.settings.rule_color }};
+    align-self: center;
+    margin: 0 16px;
+  }
+  #eti-standard-{{ section.id }} .std-meta {
+    font-family: 'IBM Plex Mono', monospace, var(--font-body-family);
+    font-size: {{ section.settings.meta_font_size_desktop }}px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: {{ section.settings.meta_color }};
+    white-space: nowrap;
+    text-align: right;
+    transform: translate({{ section.settings.meta_offset_x_desktop }}px, {{ section.settings.meta_offset_y_desktop }}px);
+  }
+
+  /* Lede */
+  #eti-standard-{{ section.id }} .std-lede {
+    font-size: {{ section.settings.lede_font_size_desktop }}px;
+    line-height: 1.8;
+    color: {{ section.settings.lede_color }};
+    max-width: 780px;
+    margin-top: {{ section.settings.lede_margin_top }}px;
+    margin-bottom: {{ section.settings.lede_margin_bottom }}px;
+    font-family: var(--font-body-family, sans-serif);
+    letter-spacing: {{ section.settings.lede_letter_spacing | divided_by: 100.0 }}em;
+  }
+  #eti-standard-{{ section.id }} .std-lede strong {
+    color: {{ section.settings.lede_strong_color }};
+    font-weight: 700;
+  }
+
+  /* Desktop Grid (Default 4 columns) */
+  #eti-standard-{{ section.id }} .std-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  /* Stat item styling */
+  #eti-standard-{{ section.id }} .std-item {
+    padding: {{ section.settings.card_padding_desktop }}px;
+    border-top: 1px solid {{ section.settings.card_border_color }};
+    border-right: 1px solid {{ section.settings.card_border_color }};
+    background-color: {{ section.settings.card_bg_color }};
+    transition: background 300ms ease;
+  }
+  #eti-standard-{{ section.id }} .std-item:last-child {
+    border-right: 0;
+  }
+  #eti-standard-{{ section.id }} .std-item:hover {
+    background-color: {{ section.settings.card_hover_bg_color }};
+  }
+
+  #eti-standard-{{ section.id }} .std-item__divider {
+    width: 24px;
+    height: 2px;
+    background: {{ section.settings.accent_color }};
+    margin-bottom: 20px;
+    opacity: 0.8;
+  }
+  #eti-standard-{{ section.id }} .std-item__num {
+    font-family: 'IBM Plex Mono', monospace, var(--font-body-family);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: {{ section.settings.card_num_color }};
+    display: block;
+    margin-bottom: 16px;
+  }
+  #eti-standard-{{ section.id }} .std-item__num em {
+    color: {{ section.settings.accent_color }};
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  /* Glyph SVG */
+  #eti-standard-{{ section.id }} .std-item__glyph {
+    width: {{ section.settings.glyph_size_desktop }}px;
+    height: {{ section.settings.glyph_size_desktop }}px;
+    margin-bottom: 20px;
+    color: {{ section.settings.icon_color }};
+    transition: color 300ms ease;
+  }
+  #eti-standard-{{ section.id }} .std-item:hover .std-item__glyph {
+    color: {{ section.settings.accent_color }};
+  }
+
+  /* Counter */
+  #eti-standard-{{ section.id }} .std-item__counter {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+  #eti-standard-{{ section.id }} .std-item__val {
+    font-family: 'IBM Plex Mono', monospace, var(--font-body-family);
+    font-size: {{ section.settings.val_font_size_desktop }}px;
+    font-weight: 800;
+    color: {{ section.settings.val_color }};
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  #eti-standard-{{ section.id }} .std-item__unit {
+    font-family: 'IBM Plex Mono', monospace, var(--font-body-family);
+    font-size: {{ section.settings.unit_font_size_desktop }}px;
+    color: {{ section.settings.unit_color }};
+    font-weight: 500;
+  }
+  #eti-standard-{{ section.id }} .std-item__h3 {
+    font-size: {{ section.settings.card_title_font_size_desktop }}px;
+    font-weight: 700;
+    color: {{ section.settings.card_title_color }};
+    margin: 0 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-family: var(--font-heading-family, sans-serif);
+  }
+  #eti-standard-{{ section.id }} .std-item__p {
+    font-size: {{ section.settings.card_desc_font_size_desktop }}px;
+    color: {{ section.settings.card_desc_color }};
+    line-height: 1.65;
+    margin: 0;
+    font-family: var(--font-body-family, sans-serif);
+  }
+
+  /* Close tagline & CTA */
+  #eti-standard-{{ section.id }} .std-close {
+    border-top: 1px solid {{ section.settings.card_border_color }};
+    margin-top: 0;
+    padding: 32px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  #eti-standard-{{ section.id }} .std-close__tagline {
+    font-size: {{ section.settings.close_tagline_font_size_desktop }}px;
+    color: {{ section.settings.close_tagline_color }};
+    font-style: italic;
+    font-family: var(--font-body-family, sans-serif);
+    margin: 0;
+    max-width: 520px;
+    text-transform: uppercase;
+    letter-spacing: {{ section.settings.close_tagline_letter_spacing | divided_by: 100.0 }}em;
+    font-weight: 700;
+  }
+  #eti-standard-{{ section.id }} .std-close__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 28px;
+    height: 44px;
+    border: 1px solid {{ section.settings.btn_border_color }};
+    color: {{ section.settings.btn_text_color }};
+    font-family: 'IBM Plex Mono', monospace, var(--font-body-family);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    background: {{ section.settings.btn_bg_color }};
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 300ms ease;
+  }
+  #eti-standard-{{ section.id }} .std-close__btn:hover {
+    background: {{ section.settings.btn_hover_bg_color }};
+    border-color: {{ section.settings.btn_hover_border_color }};
+    color: {{ section.settings.btn_hover_text_color }};
+  }
+
+  /* Responsive Rules */
+  @media (max-width: 1023px) {
+    #eti-standard-{{ section.id }} .std-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    #eti-standard-{{ section.id }} .std-item {
+      border-right: 1px solid {{ section.settings.card_border_color }};
+    }
+    #eti-standard-{{ section.id }} .std-item:nth-child(even) {
+      border-right: 0;
+    }
+  }
+
+  @media (max-width: 767px) {
+    #eti-standard-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+    #eti-standard-{{ section.id }} .std-title {
+      font-size: {{ section.settings.title_font_size_mobile }}px;
+    }
+    {%- if section.settings.title_one_line_mobile -%}
+      #eti-standard-{{ section.id }} .std-title.one-line-mobile {
+        white-space: nowrap !important;
+        font-size: clamp(14px, 6vw, {{ section.settings.title_font_size_mobile }}px) !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    {%- endif -%}
+    #eti-standard-{{ section.id }} .std-lede {
+      font-size: {{ section.settings.lede_font_size_mobile }}px;
+      margin-top: {{ section.settings.lede_margin_top_mobile }}px;
+      margin-bottom: {{ section.settings.lede_margin_bottom_mobile }}px;
+      letter-spacing: {{ section.settings.lede_letter_spacing_mobile | divided_by: 100.0 }}em;
+    }
+    #eti-standard-{{ section.id }} .std-item__val {
+      font-size: {{ section.settings.val_font_size_mobile }}px;
+    }
+    #eti-standard-{{ section.id }} .std-item__unit {
+      font-size: {{ section.settings.unit_font_size_mobile }}px;
+    }
+    #eti-standard-{{ section.id }} .std-item__glyph {
+      width: {{ section.settings.glyph_size_mobile }}px;
+      height: {{ section.settings.glyph_size_mobile }}px;
+    }
+    #eti-standard-{{ section.id }} .std-item__h3 {
+      font-size: {{ section.settings.card_title_font_size_mobile }}px;
+    }
+    #eti-standard-{{ section.id }} .std-item__p {
+      font-size: {{ section.settings.card_desc_font_size_mobile }}px;
+    }
+    #eti-standard-{{ section.id }} .std-item {
+      padding: {{ section.settings.card_padding_mobile }}px;
+    }
+    #eti-standard-{{ section.id }} .std-close__tagline {
+      font-size: {{ section.settings.close_tagline_font_size_mobile }}px;
+      letter-spacing: {{ section.settings.close_tagline_letter_spacing_mobile | divided_by: 100.0 }}em;
+    }
+    #eti-standard-{{ section.id }} .std-rule {
+      display: none;
+    }
+    #eti-standard-{{ section.id }} .std-meta {
+      display: block;
+      font-size: {{ section.settings.meta_font_size_mobile }}px;
+      transform: translate({{ section.settings.meta_offset_x_mobile }}px, {{ section.settings.meta_offset_y_mobile }}px);
+    }
+
+    /* Mobile Grid Options */
+    {%- if section.settings.mobile_grid_layout == '1_col' -%}
+      #eti-standard-{{ section.id }} .std-grid {
+        grid-template-columns: 1fr !important;
+      }
+      #eti-standard-{{ section.id }} .std-item {
+        border-right: 0 !important;
+      }
+    {%- elsif section.settings.mobile_grid_layout == '2_col' -%}
+      #eti-standard-{{ section.id }} .std-grid {
+        grid-template-columns: 1fr 1fr !important;
+      }
+      #eti-standard-{{ section.id }} .std-item:nth-child(even) {
+        border-right: 0 !important;
+      }
+    {%- elsif section.settings.mobile_grid_layout == 'scroll' -%}
+      #eti-standard-{{ section.id }} .std-grid {
+        display: flex !important;
+        overflow-x: auto !important;
+        scroll-snap-type: x mandatory !important;
+        gap: 12px !important;
+        padding-bottom: 12px !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      #eti-standard-{{ section.id }} .std-item {
+        flex: 0 0 82% !important;
+        scroll-snap-align: start !important;
+        border: 1px solid {{ section.settings.card_border_color }} !important;
+        border-radius: 8px;
+      }
+    {%- endif -%}
+  }
+</style>
+
+<section id="eti-standard-{{ section.id }}" aria-label="{{ section.settings.heading }}">
+  <div class="std-inner">
+
+    {%- comment -%} Section header {%- endcomment -%}
+    {%- if section.settings.show_header -%}
+    <div class="std-head">
+      <div>
+        <span class="std-kicker">{{ section.settings.kicker }}</span>
+        <h2 class="std-title {% if section.settings.title_one_line_mobile %}one-line-mobile{% endif %}">{{ section.settings.heading }}</h2>
+      </div>
+      <div class="std-rule"></div>
+      <span class="std-meta">{{ section.settings.meta_label }}</span>
+    </div>
+    {%- endif -%}
+
+    {%- comment -%} Lede paragraph {%- endcomment -%}
+    {%- if section.settings.lede != blank -%}
+      <div class="std-lede">{{ section.settings.lede }}</div>
+    {%- endif -%}
+
+    {%- comment -%} Stat cards grid {%- endcomment -%}
+    <div class="std-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'stat' -%}
+        <div class="std-item" {{ block.shopify_attributes }}>
+          <div class="std-item__divider"></div>
+          <span class="std-item__num">
+            <em>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</em> &nbsp;/&nbsp; {{ block.settings.label }}
+          </span>
+
+          <div class="std-item__header-wrap{% if section.settings.counter_beside_icon_desktop %} beside-icon-desktop{% endif %}{% if section.settings.counter_beside_icon_mobile %} beside-icon-mobile{% endif %}">
+            {%- comment -%} Glyph SVG Selection {%- endcomment -%}
+            <div class="std-item__glyph" aria-hidden="true">
+              {%- assign icon_type = block.settings.icon_type | default: 'auto' -%}
+              {%- if icon_type == 'auto' -%}
+                {%- case forloop.index -%}
+                  {%- when 1 -%}{%- assign icon_type = 'material' -%}
+                  {%- when 2 -%}{%- assign icon_type = 'aero' -%}
+                  {%- when 3 -%}{%- assign icon_type = 'finish' -%}
+                  {%- else -%}{%- assign icon_type = 'fitment' -%}
+                {%- endcase -%}
+              {%- endif -%}
+
+              {%- case icon_type -%}
+                {%- when 'material' -%}
+                  <svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="16,3 27,9.5 27,22.5 16,29 5,22.5 5,9.5"/>
+                    <polygon points="16,11 22,14.5 22,21.5 16,25 10,21.5 10,14.5"/>
+                    <line x1="5" y1="9.5" x2="10" y2="14.5"/><line x1="27" y1="9.5" x2="22" y2="14.5"/>
+                    <line x1="5" y1="22.5" x2="10" y2="21.5"/><line x1="27" y1="22.5" x2="22" y2="21.5"/>
+                    <line x1="16" y1="3" x2="16" y2="11"/><line x1="16" y1="25" x2="16" y2="29"/>
+                  </svg>
+                {%- when 'aero' -%}
+                  <svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 9 Q16 4 28 9"/><path d="M4 16 Q16 11 28 16"/><path d="M4 23 Q16 18 28 23"/>
+                    <polyline points="22,6 28,9 25,15"/><polyline points="22,13 28,16 25,22"/>
+                  </svg>
+                {%- when 'finish' -%}
+                  <svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="6"/>
+                    <path d="M9 9 L11.5 11.5"/><path d="M14 5 L14 8"/><path d="M22 9 L20 11"/>
+                    <circle cx="16" cy="16" r="1.6" fill="currentColor" stroke="none"/>
+                  </svg>
+                {%- else -%}
+                  <svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="6"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/><line x1="16" y1="26" x2="16" y2="30"/>
+                    <line x1="2" y1="16" x2="6" y2="16"/><line x1="26" y1="16" x2="30" y2="16"/>
+                    <circle cx="16" cy="16" r="1.6" fill="currentColor" stroke="none"/>
+                  </svg>
+              {%- endcase -%}
+            </div>
+
+            <div class="std-item__counter">
+              <span
+                class="std-item__val eti-counter"
+                data-target="{{ block.settings.counter_value }}"
+                data-decimals="{{ block.settings.counter_decimals }}"
+                data-suffix="{{ block.settings.counter_suffix }}"
+              >0{{ block.settings.counter_suffix }}</span>
+              {%- if block.settings.counter_unit != blank -%}
+                <span class="std-item__unit">{{ block.settings.counter_unit }}</span>
+              {%- endif -%}
+            </div>
+          </div>
+
+          <h3 class="std-item__h3">{{ block.settings.title }}</h3>
+          <p class="std-item__p">{{ block.settings.description }}</p>
+        </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- comment -%} Closing tagline + CTA {%- endcomment -%}
+    {%- if section.settings.show_close -%}
+    <div class="std-close">
+      <p class="std-close__tagline">{{ section.settings.close_tagline }}</p>
+      {%- if section.settings.close_btn_label != blank -%}
+        <a class="std-close__btn" href="{{ section.settings.close_btn_link | default: '#' }}">
+          {{ section.settings.close_btn_label }}
+        </a>
+      {%- endif -%}
+    </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+<script>
+(function(){
+  var counters = document.querySelectorAll('#eti-standard-{{ section.id }} .eti-counter');
+  if (!counters.length) return;
+
+  var observed = false;
+  var observer = new IntersectionObserver(function(entries){
+    if (observed) return;
+    var isVisible = entries.some(function(e){ return e.isIntersecting; });
+    if (!isVisible) return;
+    observed = true;
+    observer.disconnect();
+
+    counters.forEach(function(el){
+      var target   = parseFloat(el.getAttribute('data-target') || '0');
+      var decimals = parseInt(el.getAttribute('data-decimals') || '0');
+      var suffix   = el.getAttribute('data-suffix') || '';
+      var duration = 1500;
+      var start    = performance.now();
+
+      function step(now) {
+        var elapsed  = now - start;
+        var progress = Math.min(elapsed / duration, 1);
+        var ease     = progress * (2 - progress); // easeOutQuad
+        var val      = target * ease;
+        el.textContent = val.toFixed(decimals) + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+        else el.textContent = target.toFixed(decimals) + suffix;
+      }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: 0.2 });
+
+  counters.forEach(function(el){ observer.observe(el); });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "ETi Standard SDS",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_header",
+      "label": "Show Section Header",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker Label",
+      "default": "003 — STANDARD"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading Title",
+      "default": "THE ETI STANDARD"
+    },
+    {
+      "type": "checkbox",
+      "id": "title_one_line_mobile",
+      "label": "Force Heading on One Line (Mobile)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "meta_label",
+      "label": "Meta Label (Right Side)",
+      "default": "Engineered. Tested. Built to last."
+    },
+    {
+      "type": "range",
+      "id": "meta_font_size_desktop",
+      "label": "Meta Label Font Size — Desktop (px)",
+      "min": 8,
+      "max": 24,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "meta_font_size_mobile",
+      "label": "Meta Label Font Size — Mobile (px)",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "meta_offset_x_desktop",
+      "label": "Meta Label X Offset — Desktop (px)",
+      "min": -100,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "meta_offset_y_desktop",
+      "label": "Meta Label Y Offset — Desktop (px)",
+      "min": -100,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "meta_offset_x_mobile",
+      "label": "Meta Label X Offset — Mobile (px)",
+      "min": -50,
+      "max": 50,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "meta_offset_y_mobile",
+      "label": "Meta Label Y Offset — Mobile (px)",
+      "min": -50,
+      "max": 50,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Lede Text"
+    },
+    {
+      "type": "richtext",
+      "id": "lede",
+      "label": "Lede Paragraph",
+      "default": "<p>Every ETi piece is <strong>bespoke carbon</strong>, made to order against your chassis — not a catalog template. <strong>Race-engineered</strong> for measurable downforce. <strong>OEM-precision fit</strong> for bolt-on, drive-off install. Lighter than the factory part. Stronger under load. Built to outlast your build.</p>"
+    },
+    {
+      "type": "range",
+      "id": "lede_margin_top",
+      "label": "Lede Margin Top — Desktop (px)",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "lede_margin_bottom",
+      "label": "Lede Margin Bottom — Desktop (px)",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "lede_margin_top_mobile",
+      "label": "Lede Margin Top — Mobile (px)",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "lede_margin_bottom_mobile",
+      "label": "Lede Margin Bottom — Mobile (px)",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "lede_letter_spacing",
+      "label": "Lede Letter Spacing (em x 100)",
+      "min": -5,
+      "max": 30,
+      "step": 1,
+      "default": 0,
+      "unit": "x10"
+    },
+    {
+      "type": "range",
+      "id": "lede_letter_spacing_mobile",
+      "label": "Lede Letter Spacing — Mobile (em x 100)",
+      "min": -5,
+      "max": 30,
+      "step": 1,
+      "default": 0,
+      "unit": "x10"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Grid Layout"
+    },
+    {
+      "type": "select",
+      "id": "mobile_grid_layout",
+      "label": "Mobile Grid Display Option",
+      "default": "2_col",
+      "options": [
+        { "value": "1_col", "label": "1 Column Stacked" },
+        { "value": "2_col", "label": "2 Columns (2x2 Grid)" },
+        { "value": "scroll", "label": "Horizontal Carousel / Scroll" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Closing Section"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_close",
+      "label": "Show Closing Tagline & CTA",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "close_tagline",
+      "label": "Closing Tagline",
+      "default": "THE ETI STANDARD ISN'T A FEATURE LIST. IT'S HOW EVERY PART LEAVES THE BENCH."
+    },
+    {
+      "type": "range",
+      "id": "close_tagline_font_size_desktop",
+      "label": "Closing Tagline Font Size — Desktop (px)",
+      "min": 8,
+      "max": 32,
+      "step": 1,
+      "default": 13,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "close_tagline_font_size_mobile",
+      "label": "Closing Tagline Font Size — Mobile (px)",
+      "min": 8,
+      "max": 24,
+      "step": 1,
+      "default": 11,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "close_tagline_letter_spacing",
+      "label": "Closing Tagline Letter Spacing (em x 100)",
+      "min": -5,
+      "max": 30,
+      "step": 1,
+      "default": 4,
+      "unit": "x10"
+    },
+    {
+      "type": "range",
+      "id": "close_tagline_letter_spacing_mobile",
+      "label": "Closing Tagline Letter Spacing — Mobile (em x 100)",
+      "min": -5,
+      "max": 30,
+      "step": 1,
+      "default": 4,
+      "unit": "x10"
+    },
+    {
+      "type": "text",
+      "id": "close_btn_label",
+      "label": "CTA Button Label",
+      "default": "READ THE ETI PROCESS"
+    },
+    {
+      "type": "url",
+      "id": "close_btn_link",
+      "label": "CTA Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Custom Background Image / Pattern Background"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Custom Background Image"
+    },
+    {
+      "type": "text",
+      "id": "bg_image_url",
+      "label": "Custom Background Image URL (Fallback)"
+    },
+    {
+      "type": "select",
+      "id": "bg_image_size",
+      "label": "Background Image Size",
+      "default": "cover",
+      "options": [
+        { "value": "cover", "label": "Cover (Scale to fit)" },
+        { "value": "contain", "label": "Contain (Scale to show full image)" },
+        { "value": "auto", "label": "Auto (Original size / repeat pattern)" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "bg_image_position",
+      "label": "Background Image Position",
+      "default": "center center",
+      "options": [
+        { "value": "center center", "label": "Center Center" },
+        { "value": "top center", "label": "Top Center" },
+        { "value": "bottom center", "label": "Bottom Center" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "bg_image_repeat",
+      "label": "Background Image Repeat",
+      "default": "no-repeat",
+      "options": [
+        { "value": "no-repeat", "label": "No Repeat" },
+        { "value": "repeat", "label": "Repeat Pattern" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "bg_overlay_opacity",
+      "label": "Dark Overlay Opacity (%)",
+      "min": 0,
+      "max": 95,
+      "step": 5,
+      "default": 0,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Grid Pattern Texture Background"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_grid_pattern",
+      "label": "Show Grid Background Texture",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "grid_line_color",
+      "label": "Grid Texture Line Color",
+      "default": "#e0e0dc"
+    },
+    {
+      "type": "range",
+      "id": "grid_pattern_size",
+      "label": "Grid Texture Size (px)",
+      "min": 16,
+      "max": 64,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "grid_pattern_opacity",
+      "label": "Grid Texture Opacity (%)",
+      "min": 5,
+      "max": 50,
+      "step": 5,
+      "default": 25,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding — Desktop & Mobile"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max Content Width (px)",
+      "min": 800,
+      "max": 1800,
+      "step": 20,
+      "default": 1400,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full Width Container",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "counter_beside_icon_desktop",
+      "label": "Move Counter Beside Glyph (Desktop)",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "counter_beside_icon_mobile",
+      "label": "Move Counter Beside Glyph (Mobile)",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top — Desktop (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 96,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom — Desktop (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 96,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top — Mobile (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom — Mobile (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Typography Sizes — Desktop"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_desktop",
+      "label": "Heading Font Size — Desktop (px)",
+      "min": 24,
+      "max": 80,
+      "step": 2,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "kicker_font_size",
+      "label": "Kicker Font Size (px)",
+      "min": 8,
+      "max": 16,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "lede_font_size_desktop",
+      "label": "Lede Font Size — Desktop (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 15,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "val_font_size_desktop",
+      "label": "Counter Number Size — Desktop (px)",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "default": 44,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_title_font_size_desktop",
+      "label": "Card Title Size — Desktop (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_desc_font_size_desktop",
+      "label": "Card Description Size — Desktop (px)",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_padding_desktop",
+      "label": "Card Padding — Desktop (px)",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "unit_font_size_desktop",
+      "label": "Counter Unit Size — Desktop (px)",
+      "min": 8,
+      "max": 36,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "glyph_size_desktop",
+      "label": "Glyph Icon Size — Desktop (px)",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "default": 38,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Typography Sizes — Mobile"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_mobile",
+      "label": "Heading Font Size — Mobile (px)",
+      "min": 18,
+      "max": 54,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "lede_font_size_mobile",
+      "label": "Lede Font Size — Mobile (px)",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 13,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "val_font_size_mobile",
+      "label": "Counter Number Size — Mobile (px)",
+      "min": 20,
+      "max": 54,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_title_font_size_mobile",
+      "label": "Card Title Size — Mobile (px)",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_desc_font_size_mobile",
+      "label": "Card Description Size — Mobile (px)",
+      "min": 9,
+      "max": 16,
+      "step": 1,
+      "default": 11,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_padding_mobile",
+      "label": "Card Padding — Mobile (px)",
+      "min": 8,
+      "max": 32,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "unit_font_size_mobile",
+      "label": "Counter Unit Size — Mobile (px)",
+      "min": 8,
+      "max": 28,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "glyph_size_mobile",
+      "label": "Glyph Icon Size — Mobile (px)",
+      "min": 16,
+      "max": 60,
+      "step": 2,
+      "default": 30,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Colors & Theme Customization"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#f5f5f3"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color (Green/Highlight)",
+      "default": "#70a400"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#0c0c0d"
+    },
+    {
+      "type": "color",
+      "id": "kicker_color",
+      "label": "Kicker Color",
+      "default": "#70a400"
+    },
+    {
+      "type": "color",
+      "id": "meta_color",
+      "label": "Meta Label Color",
+      "default": "#737373"
+    },
+    {
+      "type": "color",
+      "id": "rule_color",
+      "label": "Rule Line Color",
+      "default": "#d4d4cf"
+    },
+    {
+      "type": "color",
+      "id": "lede_color",
+      "label": "Lede Body Color",
+      "default": "#404040"
+    },
+    {
+      "type": "color",
+      "id": "lede_strong_color",
+      "label": "Lede Highlight / Bold Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background Color",
+      "default": "transparent"
+    },
+    {
+      "type": "color",
+      "id": "card_hover_bg_color",
+      "label": "Card Hover Background Color",
+      "default": "rgba(0, 0, 0, 0.03)"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card Border Color",
+      "default": "#e5e5e0"
+    },
+    {
+      "type": "color",
+      "id": "card_num_color",
+      "label": "Card Step Number Color",
+      "default": "#737373"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Glyph Icon Color",
+      "default": "#404040"
+    },
+    {
+      "type": "color",
+      "id": "val_color",
+      "label": "Counter Value Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "unit_color",
+      "label": "Counter Unit Color",
+      "default": "#737373"
+    },
+    {
+      "type": "color",
+      "id": "card_title_color",
+      "label": "Card Title Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "card_desc_color",
+      "label": "Card Description Color",
+      "default": "#555555"
+    },
+    {
+      "type": "color",
+      "id": "close_tagline_color",
+      "label": "Closing Tagline Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg_color",
+      "label": "CTA Button Background",
+      "default": "transparent"
+    },
+    {
+      "type": "color",
+      "id": "btn_border_color",
+      "label": "CTA Button Border",
+      "default": "#1c1c1e"
+    },
+    {
+      "type": "color",
+      "id": "btn_text_color",
+      "label": "CTA Button Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_bg_color",
+      "label": "CTA Button Hover Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_border_color",
+      "label": "CTA Button Hover Border",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "btn_hover_text_color",
+      "label": "CTA Button Hover Text Color",
+      "default": "#ffffff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat Card",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Category Label (e.g. MATERIAL)",
+          "default": "MATERIAL"
+        },
+        {
+          "type": "select",
+          "id": "icon_type",
+          "label": "Glyph Icon Type",
+          "default": "auto",
+          "options": [
+            { "value": "auto", "label": "Auto (by position)" },
+            { "value": "material", "label": "Material Structure (Hexagon)" },
+            { "value": "aero", "label": "Aero Waves (Windflow)" },
+            { "value": "finish", "label": "Finish / Coating (Concentric Rings)" },
+            { "value": "fitment", "label": "Fitment Precision (Crosshair)" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "counter_value",
+          "label": "Counter Target Value",
+          "default": "40"
+        },
+        {
+          "type": "text",
+          "id": "counter_suffix",
+          "label": "Counter Suffix (e.g. %)",
+          "default": "%"
+        },
+        {
+          "type": "text",
+          "id": "counter_unit",
+          "label": "Unit Beside Counter (e.g. km/h, yr, mm)"
+        },
+        {
+          "type": "text",
+          "id": "counter_decimals",
+          "label": "Decimal Places (0 or 1)",
+          "default": "0"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Card Subheading",
+          "default": "LIGHTER THAN OEM"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Card Description",
+          "default": "Aerospace-grade carbon construction with a measurable weight reduction over the factory part. Stronger flex, greater fatigue life."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "ETi Standard SDS",
+      "blocks": [
+        {
+          "type": "stat",
+          "settings": {
+            "label": "MATERIAL",
+            "icon_type": "material",
+            "counter_value": "40",
+            "counter_suffix": "%",
+            "counter_unit": "",
+            "counter_decimals": "0",
+            "title": "LIGHTER THAN OEM",
+            "description": "Aerospace-grade carbon construction with a measurable weight reduction over the factory part. Stronger flex, greater fatigue life."
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "label": "AERO",
+            "icon_type": "aero",
+            "counter_value": "200",
+            "counter_suffix": "",
+            "counter_unit": "KM/H",
+            "counter_decimals": "0",
+            "title": "TRACK-TUNED DOWNFORCE",
+            "description": "Every shape is refined on real cars at real speed. Measurable downforce, reduced drag, no guesswork."
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "label": "FINISH",
+            "icon_type": "finish",
+            "counter_value": "10",
+            "counter_suffix": "",
+            "counter_unit": "YR",
+            "counter_decimals": "0",
+            "title": "BUILT TO LAST",
+            "description": "Marine-grade clearcoat resists yellowing, heat cycling, and daily abuse. Gloss holds for years, not seasons."
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "label": "FITMENT",
+            "icon_type": "fitment",
+            "counter_value": "0.5",
+            "counter_suffix": "",
+            "counter_unit": "MM",
+            "counter_decimals": "1",
+            "title": "OEM-PRECISION FIT",
+            "description": "Made to your chassis, not a catalog template. No heat gun. No sanding guesswork. Bolt on and drive."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
