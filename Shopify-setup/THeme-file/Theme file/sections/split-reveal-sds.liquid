@@ -1,0 +1,780 @@
+{%- comment -%}
+  Split Reveal SDS section for Shopify
+{%- endcomment -%}
+
+{{ 'component-split-reveal-sds.css' | asset_url | stylesheet_tag }}
+
+<style>
+  #SplitReveal-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: {{ section.settings.bg_color }};
+  }
+
+  /* Badge styling */
+  #SplitReveal-{{ section.id }} .split-reveal-sds__badge {
+    font-size: {{ section.settings.badge_font_size_desktop }}px;
+    letter-spacing: {{ section.settings.badge_letter_spacing | divided_by: 100.0 }}em;
+    color: {{ section.settings.badge_text_color }};
+    border-color: {{ section.settings.badge_border_color }};
+    background-color: {{ section.settings.badge_bg_color }};
+  }
+
+  /* Height overrides */
+  #SplitReveal-{{ section.id }} .split-reveal-sds__image-column {
+    height: {{ section.settings.height_desktop }}vh;
+  }
+  #SplitReveal-{{ section.id }} .split-reveal-sds__text-block {
+    height: {{ section.settings.height_desktop }}vh;
+  }
+
+  /* Text elements sizing & letter spacing */
+  #SplitReveal-{{ section.id }} .split-reveal-sds__block-subtitle {
+    font-size: {{ section.settings.subtitle_font_size_desktop }}px;
+    letter-spacing: {{ section.settings.subtitle_letter_spacing | divided_by: 100.0 }}em;
+    color: {{ section.settings.subtitle_color }};
+  }
+  #SplitReveal-{{ section.id }} .split-reveal-sds__block-title {
+    font-size: {{ section.settings.title_font_size_desktop }}px;
+    letter-spacing: {{ section.settings.title_letter_spacing | divided_by: 100.0 }}em;
+    color: {{ section.settings.text_color }};
+  }
+  #SplitReveal-{{ section.id }} .split-reveal-sds__block-body {
+    font-size: {{ section.settings.body_font_size_desktop }}px;
+    line-height: {{ section.settings.body_line_height_desktop }};
+    color: {{ section.settings.body_color }};
+  }
+  #SplitReveal-{{ section.id }} .split-reveal-sds__label {
+    font-size: {{ section.settings.label_font_size_desktop }}px;
+    letter-spacing: {{ section.settings.label_letter_spacing | divided_by: 100.0 }}em;
+    color: {{ section.settings.label_color }};
+  }
+
+  /* Overlays */
+  {%- if section.settings.show_overlays -%}
+    #SplitReveal-{{ section.id }} .split-reveal-sds__overlay-gradient-t {
+      background: linear-gradient(
+        to top, 
+        {{ section.settings.overlay_color | color_modify: 'alpha', section.settings.overlay_opacity_bottom }} 0%, 
+        {{ section.settings.overlay_color | color_modify: 'alpha', section.settings.overlay_opacity_middle }} 40%, 
+        {{ section.settings.overlay_color | color_modify: 'alpha', section.settings.overlay_opacity_top }} 100%
+      ) !important;
+      display: block !important;
+    }
+    #SplitReveal-{{ section.id }} .split-reveal-sds__overlay-gradient-r {
+      background: linear-gradient(
+        to right, 
+        {{ section.settings.overlay_color | color_modify: 'alpha', 0.2 }} 0%, 
+        transparent 50%, 
+        {{ section.settings.overlay_color | color_modify: 'alpha', 0.2 }} 100%
+      ) !important;
+      display: block !important;
+    }
+  {%- else -%}
+    #SplitReveal-{{ section.id }} .split-reveal-sds__overlay-gradient-t,
+    #SplitReveal-{{ section.id }} .split-reveal-sds__overlay-gradient-r {
+      display: none !important;
+    }
+  {%- endif -%}
+
+  /* Responsive Mobile */
+  @media screen and (max-width: 767px) {
+    #SplitReveal-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+    #SplitReveal-{{ section.id }} .split-reveal-sds__badge {
+      font-size: {{ section.settings.badge_font_size_mobile }}px;
+      letter-spacing: {{ section.settings.badge_letter_spacing_mobile | divided_by: 100.0 }}em;
+    }
+    #SplitReveal-{{ section.id }} .split-reveal-sds__image-column {
+      height: {{ section.settings.height_mobile }}vh;
+    }
+    #SplitReveal-{{ section.id }} .split-reveal-sds__text-block {
+      height: {{ section.settings.height_mobile }}vh;
+    }
+    #SplitReveal-{{ section.id }} .split-reveal-sds__block-subtitle {
+      font-size: {{ section.settings.subtitle_font_size_mobile }}px;
+      letter-spacing: {{ section.settings.subtitle_letter_spacing_mobile | divided_by: 100.0 }}em;
+    }
+    #SplitReveal-{{ section.id }} .split-reveal-sds__block-title {
+      font-size: {{ section.settings.title_font_size_mobile }}px;
+      letter-spacing: {{ section.settings.title_letter_spacing_mobile | divided_by: 100.0 }}em;
+    }
+    #SplitReveal-{{ section.id }} .split-reveal-sds__block-body {
+      font-size: {{ section.settings.body_font_size_mobile }}px;
+      line-height: {{ section.settings.body_line_height_mobile }};
+    }
+    #SplitReveal-{{ section.id }} .split-reveal-sds__label {
+      font-size: {{ section.settings.label_font_size_mobile }}px;
+      letter-spacing: {{ section.settings.label_letter_spacing_mobile | divided_by: 100.0 }}em;
+    }
+  }
+</style>
+
+<split-reveal-sds 
+  id="SplitReveal-{{ section.id }}" 
+  class="split-reveal-sds" 
+  style="--accent-color: {{ section.settings.accent_color }}; --bg-color: {{ section.settings.bg_color }};"
+>
+  {%- if section.settings.show_alternative_label -%}
+    <div class="split-reveal-sds__badge-wrapper">
+      <span class="split-reveal-sds__badge">
+        {{ section.settings.alternative_label_text }}
+      </span>
+    </div>
+  {%- endif -%}
+
+  <div class="split-reveal-sds__container {% if section.settings.image_position == 'right' %}split-reveal-sds__container--reverse{% endif %}">
+    
+    <!-- Left/Image Column -->
+    <div class="split-reveal-sds__image-column">
+      <div class="split-reveal-sds__image-sticky-wrapper">
+        <div class="split-reveal-sds__images-container">
+          {%- for block in section.blocks -%}
+            {%- assign image_url = block.settings.image | image_url: width: 1200 -%}
+            {%- if block.settings.image == blank -%}
+              {%- if forloop.index == 1 -%}
+                {%- assign image_url = 'https://cdn.shopify.com/s/files/1/0842/8362/1657/files/565312703_10161443462990684_2525092078171342042_n.jpg?v=1766319824' -%}
+              {%- elsif forloop.index == 2 -%}
+                {%- assign image_url = 'https://cdn.shopify.com/s/files/1/0842/8362/1657/files/Mask_group_2.png?v=1760683834' -%}
+              {%- else -%}
+                {%- assign image_url = 'https://cdn.shopify.com/s/files/1/0842/8362/1657/files/Mask_group.png?v=1760445002' -%}
+              {%- endif -%}
+            {%- endif -%}
+            <div 
+              class="split-reveal-sds__image-layer {% if forloop.first %}is-active{% endif %}" 
+              data-index="{{ forloop.index0 }}"
+              style="background-image: url('{{ image_url }}');"
+              {{ block.shopify_attributes }}
+            >
+              <img src="{{ image_url }}" alt="{{ block.settings.title | escape }}" loading="eager" width="1200" height="800" class="split-reveal-sds__img" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;">
+              <!-- Overlays -->
+              <div class="split-reveal-sds__overlay-gradient-t"></div>
+              <div class="split-reveal-sds__overlay-gradient-r"></div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <!-- Labels Overlay -->
+        <div class="split-reveal-sds__labels-container">
+          {%- for block in section.blocks -%}
+            <span 
+              class="split-reveal-sds__label {% if forloop.first %}is-active{% endif %}" 
+              data-index="{{ forloop.index0 }}"
+            >
+              {{ block.settings.label }}
+            </span>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side: Scrolling Text Blocks -->
+    <div class="split-reveal-sds__text-column">
+      {%- for block in section.blocks -%}
+        {%- assign subtitle_text = block.settings.subtitle -%}
+        {%- if subtitle_text == blank -%}
+          {%- assign subtitle_text = forloop.index | prepend: '0' | slice: -2, 2 | append: ' / ' | append: block.settings.title -%}
+        {%- endif -%}
+        <div 
+          class="split-reveal-sds__text-block {% if forloop.first %}is-active{% endif %}" 
+          data-index="{{ forloop.index0 }}"
+        >
+          <div class="split-reveal-sds__text-content" style="--text-color: {{ section.settings.text_color }}; --body-color: {{ section.settings.body_color }};">
+            <span class="split-reveal-sds__block-subtitle">
+              {{ subtitle_text }}
+            </span>
+            
+            <h3 class="split-reveal-sds__block-title font-sans">
+              {{ block.settings.title | escape }}
+            </h3>
+            
+            <p class="split-reveal-sds__block-body font-sans">
+              {{ block.settings.body }}
+            </p>
+
+            <div class="split-reveal-sds__active-indicator-wrapper">
+              <div class="split-reveal-sds__active-indicator"></div>
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</split-reveal-sds>
+
+<script>
+  class SplitRevealSDS extends HTMLElement {
+    connectedCallback() {
+      // Small timeout to ensure DOM is fully parsed and rendered
+      setTimeout(() => this.initObserver(), 50);
+    }
+
+    disconnectedCallback() {
+      if (this.observer) {
+        this.observer.disconnect();
+      }
+      if (this.handleScroll) {
+        window.removeEventListener('scroll', this.handleScroll);
+      }
+    }
+
+    initObserver() {
+      const textBlocks = Array.from(this.querySelectorAll('.split-reveal-sds__text-block'));
+      const imageLayers = Array.from(this.querySelectorAll('.split-reveal-sds__image-layer'));
+      const labels = Array.from(this.querySelectorAll('.split-reveal-sds__label'));
+
+      if (!textBlocks.length) return;
+
+      let currentIndex = -1;
+
+      const setActiveIndex = (index) => {
+        if (index === currentIndex || index < 0 || index >= textBlocks.length) return;
+        currentIndex = index;
+
+        textBlocks.forEach((block, i) => {
+          block.classList.toggle('is-active', i === index);
+        });
+        imageLayers.forEach((layer, i) => {
+          layer.classList.toggle('is-active', i === index);
+        });
+        labels.forEach((label, i) => {
+          label.classList.toggle('is-active', i === index);
+        });
+      };
+
+      const updateActiveBlock = () => {
+        const viewportCenter = window.innerHeight / 2;
+        let closestIndex = 0;
+        let minDistance = Infinity;
+
+        textBlocks.forEach((block, index) => {
+          const rect = block.getBoundingClientRect();
+          const blockCenter = rect.top + rect.height / 2;
+          const distance = Math.abs(viewportCenter - blockCenter);
+          if (distance < minDistance) {
+            minDistance = distance;
+            closestIndex = index;
+          }
+        });
+
+        setActiveIndex(closestIndex);
+      };
+
+      const observerOptions = {
+        root: null,
+        rootMargin: '-20% 0px -30% 0px',
+        threshold: [0, 0.25, 0.5, 0.75, 1]
+      };
+
+      this.observer = new IntersectionObserver(() => updateActiveBlock(), observerOptions);
+      textBlocks.forEach((block) => this.observer.observe(block));
+
+      let ticking = false;
+      this.handleScroll = () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            updateActiveBlock();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      };
+
+      window.addEventListener('scroll', this.handleScroll, { passive: true });
+      updateActiveBlock();
+    }
+  }
+
+  if (!customElements.get('split-reveal-sds')) {
+    customElements.define('split-reveal-sds', SplitRevealSDS);
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Split Reveal SDS",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_alternative_label",
+      "default": true,
+      "label": "Show Top-Left Badge"
+    },
+    {
+      "type": "text",
+      "id": "alternative_label_text",
+      "default": "Alternative Layout 004-B: Split Reveal",
+      "label": "Badge Text"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Image on Left"
+        },
+        {
+          "value": "right",
+          "label": "Image on Right"
+        }
+      ],
+      "default": "left",
+      "label": "Desktop Image Position"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top — Desktop (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom — Desktop (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top — Mobile (px)",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom — Mobile (px)",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "height_desktop",
+      "label": "Column Height — Desktop (vh)",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "default": 100,
+      "unit": "vh"
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "label": "Column Height — Mobile (vh)",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "unit": "vh"
+    },
+    {
+      "type": "header",
+      "content": "Typography Sizes — Desktop"
+    },
+    {
+      "type": "range",
+      "id": "badge_font_size_desktop",
+      "label": "Badge Font Size — Desktop (px)",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "badge_letter_spacing",
+      "label": "Badge Letter Spacing (em x 100)",
+      "min": -5,
+      "max": 30,
+      "step": 1,
+      "default": 20,
+      "unit": "x10"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_font_size_desktop",
+      "label": "Subtitle Font Size — Desktop (px)",
+      "min": 8,
+      "max": 24,
+      "step": 1,
+      "default": 11,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_letter_spacing",
+      "label": "Subtitle Letter Spacing (em x 100)",
+      "min": -5,
+      "max": 30,
+      "step": 1,
+      "default": 20,
+      "unit": "x10"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_desktop",
+      "label": "Title Font Size — Desktop (px)",
+      "min": 18,
+      "max": 64,
+      "step": 1,
+      "default": 36,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "title_letter_spacing",
+      "label": "Title Letter Spacing (em x 100)",
+      "min": -10,
+      "max": 10,
+      "step": 1,
+      "default": -2,
+      "unit": "x10"
+    },
+    {
+      "type": "range",
+      "id": "body_font_size_desktop",
+      "label": "Body Font Size — Desktop (px)",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "body_line_height_desktop",
+      "label": "Body Line Height — Desktop",
+      "default": "1.6",
+      "options": [
+        { "value": "1.2", "label": "Tight (1.2)" },
+        { "value": "1.4", "label": "Normal (1.4)" },
+        { "value": "1.6", "label": "Loose (1.6)" },
+        { "value": "1.8", "label": "Extra Loose (1.8)" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "label_font_size_desktop",
+      "label": "Bottom Label Font Size — Desktop (px)",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "default": 9,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "label_letter_spacing",
+      "label": "Bottom Label Letter Spacing (em x 100)",
+      "min": -5,
+      "max": 30,
+      "step": 1,
+      "default": 15,
+      "unit": "x10"
+    },
+    {
+      "type": "header",
+      "content": "Typography Sizes — Mobile"
+    },
+    {
+      "type": "range",
+      "id": "badge_font_size_mobile",
+      "label": "Badge Font Size — Mobile (px)",
+      "min": 8,
+      "max": 18,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "badge_letter_spacing_mobile",
+      "label": "Badge Letter Spacing — Mobile (em x 100)",
+      "min": -5,
+      "max": 30,
+      "step": 1,
+      "default": 20,
+      "unit": "x10"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_font_size_mobile",
+      "label": "Subtitle Font Size — Mobile (px)",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_letter_spacing_mobile",
+      "label": "Subtitle Letter Spacing — Mobile (em x 100)",
+      "min": -5,
+      "max": 30,
+      "step": 1,
+      "default": 20,
+      "unit": "x10"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_mobile",
+      "label": "Title Font Size — Mobile (px)",
+      "min": 14,
+      "max": 48,
+      "step": 1,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "title_letter_spacing_mobile",
+      "label": "Title Letter Spacing — Mobile (em x 100)",
+      "min": -10,
+      "max": 10,
+      "step": 1,
+      "default": -2,
+      "unit": "x10"
+    },
+    {
+      "type": "range",
+      "id": "body_font_size_mobile",
+      "label": "Body Font Size — Mobile (px)",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 13,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "body_line_height_mobile",
+      "label": "Body Line Height — Mobile",
+      "default": "1.5",
+      "options": [
+        { "value": "1.2", "label": "Tight (1.2)" },
+        { "value": "1.4", "label": "Normal (1.4)" },
+        { "value": "1.5", "label": "Medium (1.5)" },
+        { "value": "1.7", "label": "Loose (1.7)" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "label_font_size_mobile",
+      "label": "Bottom Label Font Size — Mobile (px)",
+      "min": 8,
+      "max": 18,
+      "step": 1,
+      "default": 9,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "label_letter_spacing_mobile",
+      "label": "Bottom Label Letter Spacing — Mobile (em x 100)",
+      "min": -5,
+      "max": 30,
+      "step": 1,
+      "default": 15,
+      "unit": "x10"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color (Numbers / active lines)",
+      "default": "#9cce00"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Title Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle Color",
+      "default": "#9cce00"
+    },
+    {
+      "type": "color",
+      "id": "body_color",
+      "label": "Body Color",
+      "default": "#d4d4d4"
+    },
+    {
+      "type": "color",
+      "id": "badge_text_color",
+      "label": "Badge Text Color",
+      "default": "#9cce00"
+    },
+    {
+      "type": "color",
+      "id": "badge_border_color",
+      "label": "Badge Border Color",
+      "default": "rgba(156, 206, 0, 0.3)"
+    },
+    {
+      "type": "color",
+      "id": "badge_bg_color",
+      "label": "Badge Background Color",
+      "default": "rgba(156, 206, 0, 0.1)"
+    },
+    {
+      "type": "color",
+      "id": "label_color",
+      "label": "Bottom Image Label Color",
+      "default": "#a3a3a3"
+    },
+    {
+      "type": "header",
+      "content": "Image Overlay Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_overlays",
+      "label": "Show Image Dark Overlays",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay Base Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity_top",
+      "label": "Overlay Opacity — Top (%)",
+      "min": 0,
+      "max": 95,
+      "step": 5,
+      "default": 20,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity_middle",
+      "label": "Overlay Opacity — Middle (%)",
+      "min": 0,
+      "max": 95,
+      "step": 5,
+      "default": 40,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity_bottom",
+      "label": "Overlay Opacity — Bottom (%)",
+      "min": 0,
+      "max": 95,
+      "step": 5,
+      "default": 85,
+      "unit": "%"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "story_slide",
+      "name": "Story Slide",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "default": "The Garage Origin",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle Override",
+          "info": "Leave blank to auto-generate like '01 / Title'"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "default": "ETi started in a private garage with a single focus...",
+          "label": "Body Text"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Slide Image"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "default": "FILE / 2022-04 / THE INITIAL BENCH",
+          "label": "Bottom Image Label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Split Reveal SDS",
+      "blocks": [
+        {
+          "type": "story_slide",
+          "settings": {
+            "title": "The Garage Origin",
+            "body": "ETi started in a private garage with a single focus: creating components we would trust on our own track builds. That pure, uncompromising mindset is what scaled into a global carbon and titanium brand.",
+            "label": "FILE / 2022-04 / THE INITIAL BENCH"
+          }
+        },
+        {
+          "type": "story_slide",
+          "settings": {
+            "title": "Bangkok Production",
+            "body": "Now operating a state-of-the-art facility in Bangkok, Thailand, we pair advanced autoclave curing with skilled hand-finishing. We build every carbon fiber weave to endure the extreme heat and stress of professional motorsports.",
+            "label": "FILE / 2026 / CIRCUIT PROGRAM DEVELOPMENT"
+          }
+        },
+        {
+          "type": "story_slide",
+          "settings": {
+            "title": "Bespoke Made to Order",
+            "body": "We do not believe in mass catalog production. Every single carbon part is layed, cured, and clear-coated to order for your specific chassis, ensuring a vacuum-sealed, flush fitment down to 0.5mm.",
+            "label": "FILE / 2026 / FINISHED WEAVE CHECK"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
