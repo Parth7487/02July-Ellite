@@ -161,11 +161,13 @@
   transform: translateX(-50%) translateY(0);
 }
 .header-sds-dropdown-item {
+  position: relative !important;
   width: 100%;
 }
 .header-sds-dropdown-link {
   display: flex;
   align-items: center;
+  justify-content: space-between !important;
   padding: 10px 16px;
   color: {{ section.settings.dropdown_text_color | default: '#a3a3a3' }};
   text-decoration: none;
@@ -184,6 +186,64 @@
 .header-sds-dropdown-link:hover {
   color: #fff !important;
   background-color: #1a1a1c;
+}
+.header-sds-dropdown-link .chevron-right {
+  color: #525252 !important;
+  transition: transform 200ms ease, color 200ms ease !important;
+}
+.header-sds-dropdown-link:hover .chevron-right {
+  color: #fff !important;
+  transform: translateX(2px) !important;
+}
+
+/* Desktop Flyout Sub-menu (Level 3) Styling */
+.header-sds-flyout {
+  position: absolute !important;
+  top: -8px !important;
+  left: 100% !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 8px !important;
+  background-color: {{ section.settings.dropdown_bg | default: '#111112' }} !important;
+  border: 1px solid #1f1f22 !important;
+  border-radius: 8px !important;
+  min-width: 240px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 200ms ease, transform 200ms ease !important;
+  transform: translateX(10px) !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.8) !important;
+  z-index: 310 !important;
+}
+.header-sds-dropdown-item:hover .header-sds-flyout {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: translateX(0) !important;
+}
+.header-sds-flyout-item {
+  width: 100% !important;
+}
+.header-sds-flyout-link {
+  display: flex !important;
+  align-items: center !important;
+  padding: 10px 16px !important;
+  color: {{ section.settings.dropdown_text_color | default: '#a3a3a3' }} !important;
+  text-decoration: none !important;
+  font-size: 11px !important;
+  font-weight: bold !important;
+  letter-spacing: 0.15em !important;
+  text-transform: uppercase !important;
+  border-radius: 4px !important;
+  transition: all 200ms ease !important;
+  width: 100% !important;
+}
+.header-sds-flyout-link span {
+  font-family: 'Sakana-Regular', sans-serif !important;
+  font-style: italic !important;
+}
+.header-sds-flyout-link:hover {
+  color: #fff !important;
+  background-color: #1a1a1c !important;
 }
 
 /* ─── UTILITIES COLUMN ─── */
@@ -988,10 +1048,26 @@ predictive-search[loading] .predictive-search {
             {%- if link.links != empty -%}
               <ul class="header-sds-dropdown">
                 {%- for childlink in link.links -%}
-                  <li class="header-sds-dropdown-item">
+                  <li class="header-sds-dropdown-item {% if childlink.links != empty %}has-flyout{% endif %}">
                     <a href="{{ childlink.url }}" class="header-sds-dropdown-link">
                       <span>{{ childlink.title | upcase }}</span>
+                      {%- if childlink.links != empty -%}
+                        <svg class="chevron-right" viewBox="0 0 24 24" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2">
+                          <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                      {%- endif -%}
                     </a>
+                    {%- if childlink.links != empty -%}
+                      <ul class="header-sds-flyout">
+                        {%- for grandchildlink in childlink.links -%}
+                          <li class="header-sds-flyout-item">
+                            <a href="{{ grandchildlink.url }}" class="header-sds-flyout-link">
+                              <span>{{ grandchildlink.title | upcase }}</span>
+                            </a>
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- endif -%}
                   </li>
                 {%- endfor -%}
               </ul>
