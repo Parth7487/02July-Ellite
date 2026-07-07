@@ -86,6 +86,18 @@
       {%- endif %}
     }
   }
+
+  {%- if section.settings.show_image_overlay == false -%}
+    #BlogListSDS-{{ section.id }} .blog-sds-featured__gradient,
+    #BlogListSDS-{{ section.id }} .blog-sds-card__gradient {
+      display: none !important;
+    }
+  {%- else -%}
+    #BlogListSDS-{{ section.id }} .blog-sds-featured__gradient,
+    #BlogListSDS-{{ section.id }} .blog-sds-card__gradient {
+      opacity: {{ section.settings.overlay_opacity | default: 100 | times: 0.01 }} !important;
+    }
+  {%- endif -%}
 </style>
 
 {%- comment -%} Gather all unique tags for filter buttons {%- endcomment -%}
@@ -519,6 +531,26 @@
       "max": 20,
       "step": 1,
       "default": 2,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Image Overlays"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image_overlay",
+      "label": "Show card image overlays",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity (%)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 100,
       "unit": "%"
     }
   ],
