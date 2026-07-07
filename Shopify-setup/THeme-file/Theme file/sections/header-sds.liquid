@@ -956,21 +956,16 @@ predictive-search[loading] .predictive-search {
                 </button>
                 <div class="disclosure-sds__list-wrapper disclosure__list-wrapper" id="HeaderCountryList" hidden>
                   <ul class="disclosure-sds__list">
-                    {%- assign rendered_currencies = '' -%}
                     {%- for country in localization.available_countries -%}
-                      {%- assign currency_code = country.currency.iso_code -%}
-                      {%- unless rendered_currencies contains currency_code -%}
-                        <li class="disclosure-sds__item">
-                          <a 
-                            href="#" 
-                            data-value="{{ country.iso_code }}" 
-                            {% if country.iso_code == localization.country.iso_code %}aria-current="true"{% endif %}
-                          >
-                            {{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
-                          </a>
-                        </li>
-                        {%- assign rendered_currencies = rendered_currencies | append: ',' | append: currency_code -%}
-                      {%- endunless -%}
+                      <li class="disclosure-sds__item">
+                        <a 
+                          href="#" 
+                          data-value="{{ country.iso_code }}" 
+                          {% if country.iso_code == localization.country.iso_code %}aria-current="true"{% endif %}
+                        >
+                          {{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
+                        </a>
+                      </li>
                     {%- endfor -%}
                   </ul>
                 </div>
@@ -1097,21 +1092,16 @@ predictive-search[loading] .predictive-search {
               </button>
               <div class="disclosure-sds__list-wrapper disclosure__list-wrapper" id="DrawerCountryList" hidden style="right: auto; left: 0;">
                 <ul class="disclosure-sds__list">
-                  {%- assign rendered_currencies = '' -%}
                   {%- for country in localization.available_countries -%}
-                    {%- assign currency_code = country.currency.iso_code -%}
-                    {%- unless rendered_currencies contains currency_code -%}
-                      <li class="disclosure-sds__item">
-                        <a 
-                          href="#" 
-                          data-value="{{ country.iso_code }}" 
-                          {% if country.iso_code == localization.country.iso_code %}aria-current="true"{% endif %}
-                        >
-                          {{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
-                        </a>
-                      </li>
-                      {%- assign rendered_currencies = rendered_currencies | append: ',' | append: currency_code -%}
-                    {%- endunless -%}
+                    <li class="disclosure-sds__item">
+                      <a 
+                        href="#" 
+                        data-value="{{ country.iso_code }}" 
+                        {% if country.iso_code == localization.country.iso_code %}aria-current="true"{% endif %}
+                      >
+                        {{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
+                      </a>
+                    </li>
                   {%- endfor -%}
                 </ul>
               </div>
