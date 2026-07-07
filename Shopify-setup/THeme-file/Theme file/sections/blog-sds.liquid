@@ -58,6 +58,23 @@
 
   assign cols_d = section.settings.grid_columns_desktop | default: 3
   assign cols_m = section.settings.grid_columns_mobile | default: 1
+
+  assign card_bg           = section.settings.card_bg_color | default: 'rgba(10,10,11,0.6)'
+  assign card_border       = section.settings.card_border_color | default: '#141416'
+  assign card_pad_d        = section.settings.card_padding_desktop | default: 24
+  assign card_pad_m        = section.settings.card_padding_mobile | default: 16
+
+  assign card_title_sz_d   = section.settings.card_title_font_size | default: 18
+  assign card_title_sz_m   = section.settings.card_title_font_size_mobile | default: 15
+  assign card_title_clr    = section.settings.card_title_color | default: '#ffffff'
+
+  assign card_ex_sz_d      = section.settings.card_excerpt_font_size | default: 11
+  assign card_ex_sz_m      = section.settings.card_excerpt_font_size_mobile | default: 10
+  assign card_ex_clr       = section.settings.card_excerpt_color | default: '#737373'
+
+  assign card_meta_sz_d    = section.settings.card_meta_font_size | default: 9
+  assign card_meta_sz_m    = section.settings.card_meta_font_size_mobile | default: 8
+  assign card_meta_clr     = section.settings.card_meta_color | default: '#525252'
 -%}
 
 {%- assign blog_obj = blogs[blog_handle] -%}
@@ -193,6 +210,49 @@
       height: {{ feat_img_height_m }}px !important;
     }
   }
+
+  /* Scoped card styles */
+  #BlogListSDS-{{ section.id }} .blog-sds-card {
+    background-color: {{ card_bg }} !important;
+    border-color: {{ card_border }} !important;
+  }
+  #BlogListSDS-{{ section.id }} .blog-sds-card__body {
+    padding: {{ card_pad_d }}px !important;
+  }
+  #BlogListSDS-{{ section.id }} .blog-sds-card__title {
+    font-size: {{ card_title_sz_d }}px !important;
+    color: {{ card_title_clr }} !important;
+  }
+  #BlogListSDS-{{ section.id }} .blog-sds-card__excerpt {
+    font-size: {{ card_ex_sz_d }}px !important;
+    color: {{ card_ex_clr }} !important;
+  }
+  #BlogListSDS-{{ section.id }} .blog-sds-card__meta,
+  #BlogListSDS-{{ section.id }} .blog-sds-card__meta-item {
+    font-size: {{ card_meta_sz_d }}px !important;
+  }
+  #BlogListSDS-{{ section.id }} .blog-sds-card__footer {
+    font-size: {{ card_meta_sz_d }}px !important;
+    color: {{ card_meta_clr }} !important;
+    border-top-color: {{ card_border }} !important;
+  }
+
+  @media (max-width: 767px) {
+    #BlogListSDS-{{ section.id }} .blog-sds-card__body {
+      padding: {{ card_pad_m }}px !important;
+    }
+    #BlogListSDS-{{ section.id }} .blog-sds-card__title {
+      font-size: {{ card_title_sz_m }}px !important;
+    }
+    #BlogListSDS-{{ section.id }} .blog-sds-card__excerpt {
+      font-size: {{ card_ex_sz_m }}px !important;
+    }
+    #BlogListSDS-{{ section.id }} .blog-sds-card__meta,
+    #BlogListSDS-{{ section.id }} .blog-sds-card__meta-item,
+    #BlogListSDS-{{ section.id }} .blog-sds-card__footer {
+      font-size: {{ card_meta_sz_m }}px !important;
+    }
+  }
 </style>
 
 {%- comment -%} Gather all unique tags for filter buttons {%- endcomment -%}
@@ -242,12 +302,14 @@
     </header>
 
     <!-- ── CATEGORY FILTERS ── -->
-    <nav class="blog-sds-filters" aria-label="Article categories">
-      <button class="blog-sds-filter-btn active" data-category="ALL" type="button">ALL</button>
-      {%- for cat in all_cats -%}
-        <button class="blog-sds-filter-btn" data-category="{{ cat }}" type="button">{{ cat }}</button>
-      {%- endfor -%}
-    </nav>
+    {%- if section.settings.show_category_filters -%}
+      <nav class="blog-sds-filters" aria-label="Article categories">
+        <button class="blog-sds-filter-btn active" data-category="ALL" type="button">ALL</button>
+        {%- for cat in all_cats -%}
+          <button class="blog-sds-filter-btn" data-category="{{ cat }}" type="button">{{ cat }}</button>
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
 
     {%- if all_articles.size > 0 -%}
 
@@ -709,6 +771,12 @@
       "content": "Category Filters"
     },
     {
+      "type": "checkbox",
+      "id": "show_category_filters",
+      "label": "Show category filters",
+      "default": true
+    },
+    {
       "type": "range",
       "id": "filter_font_size",
       "label": "Filter Button Font Size — Desktop (px)",
@@ -859,6 +927,132 @@
         { "value": "2", "label": "2 Columns" }
       ],
       "default": "1"
+    },
+    {
+      "type": "header",
+      "content": "Grid Cards Styling"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background Color",
+      "default": "rgba(10,10,11,0.6)"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card Border Color",
+      "default": "#141416"
+    },
+    {
+      "type": "range",
+      "id": "card_padding_desktop",
+      "label": "Card Inner Padding — Desktop (px)",
+      "min": 8,
+      "max": 48,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_padding_mobile",
+      "label": "Card Inner Padding — Mobile (px)",
+      "min": 4,
+      "max": 32,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Card Typography — Title"
+    },
+    {
+      "type": "range",
+      "id": "card_title_font_size",
+      "label": "Title Font Size — Desktop (px)",
+      "min": 12,
+      "max": 36,
+      "step": 1,
+      "default": 18,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_title_font_size_mobile",
+      "label": "Title Font Size — Mobile (px)",
+      "min": 10,
+      "max": 28,
+      "step": 1,
+      "default": 15,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "card_title_color",
+      "label": "Title Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Card Typography — Excerpt"
+    },
+    {
+      "type": "range",
+      "id": "card_excerpt_font_size",
+      "label": "Excerpt Font Size — Desktop (px)",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 11,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_excerpt_font_size_mobile",
+      "label": "Excerpt Font Size — Mobile (px)",
+      "min": 8,
+      "max": 16,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "card_excerpt_color",
+      "label": "Excerpt Color",
+      "default": "#737373"
+    },
+    {
+      "type": "header",
+      "content": "Card Typography — Meta & Footer"
+    },
+    {
+      "type": "range",
+      "id": "card_meta_font_size",
+      "label": "Meta / Footer Font Size — Desktop (px)",
+      "min": 8,
+      "max": 16,
+      "step": 1,
+      "default": 9,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_meta_font_size_mobile",
+      "label": "Meta / Footer Font Size — Mobile (px)",
+      "min": 6,
+      "max": 14,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "card_meta_color",
+      "label": "Meta / Footer Text Color",
+      "default": "#525252"
     }
   ],
   "presets": [
