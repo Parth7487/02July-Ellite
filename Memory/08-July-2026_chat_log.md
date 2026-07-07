@@ -41,9 +41,17 @@
     *   `mobile_desc_padding_top` — Fine-tune spacing/padding on top of the Description Text on mobile (supports negative values to pull description closer to the heading, default `0px`).
 *   **Shopify Push**: Successfully pushed `newsletter-sds.liquid` updates to the Shopify theme.
 
+### 7. Locations Globe SDS Readability Polish
+*   **Contrast Settings**: Added theme customizer settings to [locations-globe-sds.liquid](file:///Users/parth/Downloads/Projects/Elite%20ti/latesh-elite0ti/Shopify-setup/THeme-file/Theme%20file/sections/locations-globe-sds.liquid) for hovered/active marker capsules to solve low-contrast issues on white/light backgrounds:
+    *   `marker_active_bg_color` — Background color of the active marker pill (default `rgba(6,6,6,0.9)` - dark charcoal, which guarantees immediate readability of cyan/lime texts on light theme backgrounds out-of-the-box).
+    *   `marker_active_text_color` — Overrides active text color globally (default `#c0f20c`, falls back to local location colors if kept at default).
+    *   `marker_active_border_color` — Overrides active border color globally (default `#c0f20c`, falls back to local location colors if kept at default).
+*   **Shopify Push**: Successfully validated and pushed `locations-globe-sds.liquid` updates to the Shopify theme.
+
 ---
 
 ## 🚀 Next Steps in New Chat
 Read this memory file to understand current theme changes. When beginning, prompt the user for the next section to customize or modify.
+
 
 
