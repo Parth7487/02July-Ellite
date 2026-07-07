@@ -1,0 +1,592 @@
+{%- comment -%}
+  FAQ Accordion SDS — Standalone FAQ Accordion Section with full mobile sizing & block management
+{%- endcomment -%}
+
+{{ 'component-contact-sds.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sds-scroll-reveal.js' | asset_url }}" defer></script>
+
+<style>
+  #FaqSection-{{ section.id }} {
+    padding-top: {{ section.settings.section_padding_top }}px;
+    padding-bottom: {{ section.settings.section_padding_bottom }}px;
+  }
+  #FaqSection-{{ section.id }} .contact-sds__subtitle {
+    font-size: {{ section.settings.subtitle_font_size_desktop }}px;
+    color: {{ section.settings.subtitle_color }};
+  }
+  #FaqSection-{{ section.id }} .contact-sds__title {
+    font-size: {{ section.settings.heading_font_size }}px;
+    color: {{ section.settings.heading_color }};
+    margin: 0 0 16px 0;
+  }
+  #FaqSection-{{ section.id }} .contact-sds__faq-q {
+    font-weight: {{ section.settings.question_font_weight }};
+    font-size: {{ section.settings.question_font_size_desktop }}px;
+    color: {{ section.settings.question_color }};
+  }
+  #FaqSection-{{ section.id }} .contact-sds__faq-content {
+    font-size: {{ section.settings.answer_font_size_desktop }}px;
+    color: {{ section.settings.answer_color }};
+    padding: 0 {{ section.settings.card_padding_desktop }}px {{ section.settings.card_padding_desktop }}px {{ section.settings.card_padding_desktop }}px;
+  }
+  #FaqSection-{{ section.id }} .contact-sds__faq-trigger {
+    padding: {{ section.settings.card_padding_desktop }}px;
+  }
+  #FaqSection-{{ section.id }} .contact-sds__faq-list {
+    gap: {{ section.settings.item_gap_desktop }}px;
+  }
+  #FaqSection-{{ section.id }} .contact-sds__faq-item {
+    background-color: {{ section.settings.card_bg_color }};
+    border-color: {{ section.settings.card_border_color }};
+  }
+
+  @media (max-width: 767px) {
+    #FaqSection-{{ section.id }} {
+      padding-top: {{ section.settings.section_padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.section_padding_bottom_mobile }}px;
+    }
+    #FaqSection-{{ section.id }} .contact-sds__subtitle {
+      font-size: {{ section.settings.subtitle_font_size_mobile }}px;
+    }
+    #FaqSection-{{ section.id }} .contact-sds__title {
+      font-size: {{ section.settings.heading_font_size_mobile }}px;
+    }
+    {%- if section.settings.heading_one_line -%}
+      #FaqSection-{{ section.id }} .contact-sds__title.one-line-mobile {
+        white-space: nowrap !important;
+        font-size: clamp(14px, 5.8vw, {{ section.settings.heading_font_size_mobile }}px) !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    {%- endif -%}
+    #FaqSection-{{ section.id }} .contact-sds__faq-q {
+      font-size: {{ section.settings.question_font_size_mobile }}px;
+    }
+    #FaqSection-{{ section.id }} .contact-sds__faq-content {
+      font-size: {{ section.settings.answer_font_size_mobile }}px;
+      padding: 0 {{ section.settings.card_padding_mobile }}px {{ section.settings.card_padding_mobile }}px {{ section.settings.card_padding_mobile }}px;
+    }
+    #FaqSection-{{ section.id }} .contact-sds__faq-trigger {
+      padding: {{ section.settings.card_padding_mobile }}px;
+    }
+    #FaqSection-{{ section.id }} .contact-sds__faq-list {
+      gap: {{ section.settings.item_gap_mobile }}px;
+    }
+  }
+</style>
+
+<div class="contact-sds-wrapper" id="FaqSection-{{ section.id }}" style="--bg-color: {{ section.settings.bg_color }}; --accent-color: {{ section.settings.accent_color }};">
+  <div class="contact-sds-container">
+    
+    <div class="contact-sds__faq-section sds-reveal" style="margin-top: 0; padding-top: 0; border-top: none;">
+      <div class="contact-sds__header" style="margin-bottom: 24px; text-align: center;">
+        {%- if section.settings.subtitle != blank -%}
+          <span class="contact-sds__subtitle">{{ section.settings.subtitle }}</span>
+        {%- endif -%}
+        <h2 class="contact-sds__title {% if section.settings.heading_one_line %}one-line-mobile{% endif %}">{{ section.settings.title }}</h2>
+        {%- if section.settings.description != blank -%}
+          <p style="margin: 0 auto 16px auto; max-width: 650px; color: #a3a3a3; font-size: 12px;">{{ section.settings.description }}</p>
+        {%- endif -%}
+        
+        <!-- Search Row & Category Filters -->
+        {%- if section.settings.enable_search or section.settings.enable_filters -%}
+        <div class="contact-sds__faq-controls">
+          {%- if section.settings.enable_search -%}
+            <input type="text" class="contact-sds__faq-search" id="FaqSearchInput-{{ section.id }}" placeholder="{{ section.settings.search_placeholder }}">
+          {%- endif -%}
+          {%- if section.settings.enable_filters -%}
+            <div class="contact-sds__faq-filters" id="FaqFilters-{{ section.id }}">
+              <button type="button" class="contact-sds__faq-filter-btn active" data-filter="all">ALL</button>
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'filter_tab' -%}
+                  <button type="button" class="contact-sds__faq-filter-btn" data-filter="{{ block.settings.filter_value | downcase }}" {{ block.shopify_attributes }}>{{ block.settings.filter_label | uppercase }}</button>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+        {%- endif -%}
+      </div>
+
+      <div class="contact-sds__faq-list" id="FaqList-{{ section.id }}">
+        {%- assign faq_count = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'faq' -%}
+            {%- assign faq_count = faq_count | plus: 1 -%}
+            <div class="contact-sds__faq-item" data-category="{{ block.settings.category | downcase }}" {{ block.shopify_attributes }}>
+              <button type="button" class="contact-sds__faq-trigger">
+                <span class="contact-sds__faq-q">{{ block.settings.question }}</span>
+                {%- if block.settings.icon == 'circle_question' or block.settings.icon == blank -%}
+                  <svg class="contact-sds__faq-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                {%- elsif block.settings.icon == 'plus' -%}
+                  <svg class="contact-sds__faq-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                {%- else -%}
+                  <svg class="contact-sds__faq-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                {%- endif -%}
+              </button>
+              <div class="contact-sds__faq-content">
+                {{ block.settings.answer }}
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if faq_count == 0 -%}
+          <div class="contact-sds__faq-empty" style="text-align: center; color: #555; font-size: 11px; padding: 40px 0;">NO FAQS CONFIGURED YET.</div>
+        {%- endif -%}
+
+        <!-- No Results Message -->
+        <div id="FaqNoResults-{{ section.id }}" style="display:none; text-align:center; color:#555; font-size:11px; letter-spacing:0.15em; text-transform:uppercase; padding:40px 0;">
+          NO MATCHING FAQ DATABASE ENTRIES FOUND.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var SID = '{{ section.id }}';
+  var sectionEl = document.getElementById('FaqSection-' + SID);
+  if (!sectionEl) return;
+
+  var faqItems = sectionEl.querySelectorAll('.contact-sds__faq-item');
+  faqItems.forEach(function(item) {
+    var trigger = item.querySelector('.contact-sds__faq-trigger');
+    if (trigger) {
+      trigger.addEventListener('click', function() {
+        var isOpen = item.classList.contains('open');
+        faqItems.forEach(function(i) { i.classList.remove('open'); });
+        if (!isOpen) {
+          item.classList.add('open');
+        }
+      });
+    }
+  });
+  
+  var searchInput = sectionEl.querySelector('#FaqSearchInput-' + SID);
+  var filterContainer = sectionEl.querySelector('#FaqFilters-' + SID);
+  var noResults = sectionEl.querySelector('#FaqNoResults-' + SID);
+
+  var filterBtns = filterContainer ? filterContainer.querySelectorAll('.contact-sds__faq-filter-btn') : [];
+  var activeFilter = 'all';
+  var activeQuery = '';
+  
+  var applyFilter = function() {
+    var visibleCount = 0;
+    faqItems.forEach(function(item) {
+      var category = (item.getAttribute('data-category') || '').toLowerCase();
+      var question = item.querySelector('.contact-sds__faq-q').textContent.toLowerCase();
+      var content = item.querySelector('.contact-sds__faq-content').textContent.toLowerCase();
+      
+      var matchesCategory = activeFilter === 'all' || category === activeFilter;
+      var matchesSearch = activeQuery === '' || question.includes(activeQuery) || content.includes(activeQuery);
+      
+      if (matchesCategory && matchesSearch) {
+        item.style.display = 'block';
+        visibleCount++;
+      } else {
+        item.style.display = 'none';
+        item.classList.remove('open');
+      }
+    });
+    if (noResults) {
+      noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+  };
+
+  if (searchInput) {
+    searchInput.addEventListener('input', function(e) {
+      activeQuery = e.target.value.toLowerCase().trim();
+      applyFilter();
+    });
+  }
+
+  filterBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      filterBtns.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      activeFilter = (btn.getAttribute('data-filter') || 'all').toLowerCase();
+      applyFilter();
+    });
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "FAQ Accordion SDS",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "FAQ DATABASE",
+      "label": "Subtitle Tag"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "default": "FREQUENT QUESTIONS",
+      "label": "Heading Title"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "default": "Search or filter common questions regarding bespoke custom components, international shipping, and order status.",
+      "label": "Description Subtext"
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_one_line",
+      "label": "Force Heading on One Line (Mobile)",
+      "default": true,
+      "info": "Scales FREQUENT QUESTIONS to fit on a single line on mobile phones."
+    },
+    {
+      "type": "header",
+      "content": "Search Box & Category Filters"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_search",
+      "label": "Enable Keyword Search Box",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search Box Placeholder",
+      "default": "SEARCH FAQ KEYWORDS..."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filters",
+      "label": "Enable Category Filter Tabs",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Section Padding — Desktop"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Padding Top — Desktop (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Padding Bottom — Desktop (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding — Mobile"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top_mobile",
+      "label": "Padding Top — Mobile (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom_mobile",
+      "label": "Padding Bottom — Mobile (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Typography Sizes — Desktop"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "label": "Heading Font Size — Desktop (px)",
+      "min": 18,
+      "max": 72,
+      "step": 2,
+      "default": 36,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_font_size_desktop",
+      "label": "Subtitle Tag Size — Desktop (px)",
+      "min": 8,
+      "max": 18,
+      "step": 1,
+      "default": 11,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "question_font_size_desktop",
+      "label": "Question Font Size — Desktop (px)",
+      "min": 10,
+      "max": 28,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "answer_font_size_desktop",
+      "label": "Answer Font Size — Desktop (px)",
+      "min": 10,
+      "max": 22,
+      "step": 1,
+      "default": 13,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Typography Sizes — Mobile"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_mobile",
+      "label": "Heading Font Size — Mobile (px)",
+      "min": 14,
+      "max": 54,
+      "step": 2,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_font_size_mobile",
+      "label": "Subtitle Tag Size — Mobile (px)",
+      "min": 8,
+      "max": 16,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "question_font_size_mobile",
+      "label": "Question Font Size — Mobile (px)",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "default": 13,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "answer_font_size_mobile",
+      "label": "Answer Font Size — Mobile (px)",
+      "min": 9,
+      "max": 18,
+      "step": 1,
+      "default": 11,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "question_font_weight",
+      "label": "Question Font Weight",
+      "default": "700",
+      "options": [
+        { "value": "400", "label": "Regular (400)" },
+        { "value": "500", "label": "Medium (500)" },
+        { "value": "600", "label": "Semi-Bold (600)" },
+        { "value": "700", "label": "Bold (700)" },
+        { "value": "800", "label": "Extra Bold (800)" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Spacing & Inner Padding"
+    },
+    {
+      "type": "range",
+      "id": "item_gap_desktop",
+      "label": "Card Vertical Gap — Desktop (px)",
+      "min": 8,
+      "max": 40,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "item_gap_mobile",
+      "label": "Card Vertical Gap — Mobile (px)",
+      "min": 4,
+      "max": 24,
+      "step": 2,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_padding_desktop",
+      "label": "Card Inner Padding — Desktop (px)",
+      "min": 12,
+      "max": 40,
+      "step": 2,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_padding_mobile",
+      "label": "Card Inner Padding — Mobile (px)",
+      "min": 8,
+      "max": 32,
+      "step": 2,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Colors & Design System"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent / Active Highlight Color",
+      "default": "#c0f20c"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Title Color",
+      "default": "#faf7ed"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle Tag Color",
+      "default": "#c0f20c"
+    },
+    {
+      "type": "color",
+      "id": "question_color",
+      "label": "Question Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "answer_color",
+      "label": "Answer Text Color",
+      "default": "#a3a3a3"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card Background Color",
+      "default": "#0b0b0c"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card Border Color",
+      "default": "#1c1c1e"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "filter_tab",
+      "name": "Filter Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "filter_label",
+          "default": "Custom",
+          "label": "Tab Label (e.g. Custom, Shipping, Orders)"
+        },
+        {
+          "type": "text",
+          "id": "filter_value",
+          "default": "custom",
+          "label": "Filter Key (must match FAQ category)"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "FAQ Question Entry",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "default": "HOW DOES THE CUSTOM TITANIUM HARDWARE SIZING WORK?",
+          "label": "Question Text"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "default": "Every custom thread pitch and length is validated by our engineering team. If you request bespoke studs or bolts, we will request thread pitch measurements (e.g. M12x1.5, M12x1.25) and length specs. We also offer a thread pitch gauge tool with your first order.",
+          "label": "Answer Text"
+        },
+        {
+          "type": "text",
+          "id": "category",
+          "default": "custom",
+          "label": "FAQ Category Key (e.g. custom, shipping, orders)"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Right Icon Style",
+          "default": "circle_question",
+          "options": [
+            { "value": "circle_question", "label": "Circle Question Mark (?)" },
+            { "value": "chevron", "label": "Chevron Arrow (v)" },
+            { "value": "plus", "label": "Plus (+) Sign" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Accordion SDS",
+      "blocks": [
+        { "type": "filter_tab", "settings": { "filter_label": "CUSTOM", "filter_value": "custom" } },
+        { "type": "filter_tab", "settings": { "filter_label": "SHIPPING", "filter_value": "shipping" } },
+        { "type": "filter_tab", "settings": { "filter_label": "ORDERS", "filter_value": "orders" } },
+        { "type": "faq", "settings": { "icon": "circle_question", "category": "custom", "question": "HOW DOES THE CUSTOM TITANIUM HARDWARE SIZING WORK?", "answer": "Every custom thread pitch and length is validated by our engineering team. If you request bespoke studs or bolts, we will request thread pitch measurements (e.g. M12x1.5, M12x1.25) and length specs. We also offer a thread pitch gauge tool with your first order." } },
+        { "type": "faq", "settings": { "icon": "circle_question", "category": "custom", "question": "WHAT IS THE MANUFACTURING LEAD TIME FOR BESPOKE CARBON PANELS?", "answer": "Because all carbon pieces are laid by hand and autoclaved to order, standard manufacturing takes 4-6 weeks. Custom aerospace-grade weaves or colored kevlar patterns may require 6-8 weeks depending on autoclave schedules." } },
+        { "type": "faq", "settings": { "icon": "circle_question", "category": "shipping", "question": "WHERE DO YOU SHIP FROM, AND ARE DUTIES INCLUDED?", "answer": "We ship worldwide from our distribution centers in Hong Kong, the USA, and Thailand. Standard international orders are shipped DDU (Delivered Duty Unpaid) unless selected otherwise during checkout. Shipping times range from 3-7 business days via DHL Express." } },
+        { "type": "faq", "settings": { "icon": "circle_question", "category": "orders", "question": "CAN I CUSTOMIZE THE COLOR FINISH OF TITANIUM KITS?", "answer": "Yes. Every titanium order can be configured in Raw Titanium, Burnt Iridescent, 24K Gold, or Royal Purple. Custom color matching for specific engine bay schemes is available upon request through our custom engineering line." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

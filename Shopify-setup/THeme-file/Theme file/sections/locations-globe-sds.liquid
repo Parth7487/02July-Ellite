@@ -1,0 +1,1659 @@
+{%- comment -%}
+  Locations Globe SDS — Customizable locations via Shopify Blocks
+{%- endcomment -%}
+
+<style>
+/* ─── Outer section wrapper ─────────────────────────────── */
+#lgsds-{{ section.id }} {
+  --atelier-color: {{ section.settings.atelier_color }};
+  --dealer-color: {{ section.settings.dealer_color }};
+  position: relative;
+  background-color: {{ section.settings.bg_color | default: '#060606' }};
+  color: #fff;
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  overflow: hidden;
+  padding-top: {{ section.settings.padding_top | default: 80 }}px;
+  padding-bottom: {{ section.settings.padding_bottom | default: 64 }}px;
+}
+
+/* Layout ordering and columns template */
+#lgsds-{{ section.id }} .lgsds__grid {
+  display: grid;
+  grid-template-columns: {% if section.settings.layout_order == 'panel_left' %}var(--panel-width-d, 360px) 1fr{% else %}1fr var(--panel-width-d, 360px){% endif %};
+  gap: 48px;
+  align-items: center;
+  --panel-width-d: {{ section.settings.panel_width_desktop | default: 360 }}px;
+}
+
+#lgsds-{{ section.id }} .lgsds__globe-col {
+  grid-column: {% if section.settings.layout_order == 'panel_left' %}2{% else %}1{% endif %};
+  transform: translate({{ section.settings.globe_offset_x_desktop | default: 0 }}px, {{ section.settings.globe_offset_y_desktop | default: 0 }}px);
+}
+
+#lgsds-{{ section.id }} .lgsds__info-col {
+  grid-column: {% if section.settings.layout_order == 'panel_left' %}1{% else %}2{% endif %};
+  transform: translate({{ section.settings.panel_offset_x_desktop | default: 0 }}px, {{ section.settings.panel_offset_y_desktop | default: 0 }}px);
+}
+
+#lgsds-{{ section.id }} .lgsds__canvas-wrap {
+  max-width: {{ section.settings.globe_size_desktop | default: 360 }}px !important;
+}
+
+#lgsds-{{ section.id }} .lgsds__desc.right-desc {
+  margin-top: {{ section.settings.right_desc_margin_top | default: 0 }}px;
+  margin-bottom: {{ section.settings.right_desc_margin_bottom | default: 20 }}px;
+  transform: translate({{ section.settings.right_desc_offset_x | default: 0 }}px, {{ section.settings.right_desc_offset_y | default: 0 }}px);
+  max-width: 100%;
+}
+
+/* Grid Background Overlay */
+{%- if section.settings.show_grid_pattern -%}
+#lgsds-{{ section.id }}::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: {{ section.settings.grid_pattern_opacity | default: 25 | divided_by: 100.0 }};
+  background-image: linear-gradient(to right, {{ section.settings.grid_line_color | default: '#ffffff' }} 1px, transparent 1px), 
+                    linear-gradient(to bottom, {{ section.settings.grid_line_color | default: '#ffffff' }} 1px, transparent 1px);
+  background-size: {{ section.settings.grid_pattern_size | default: 32 }}px {{ section.settings.grid_pattern_size | default: 32 }}px;
+}
+{%- endif -%}
+
+/* ─── Container ─────────────────────────────────────────── */
+#lgsds-{{ section.id }} .lgsds__wrap {
+  position: relative;
+  z-index: 1;
+  max-width: {{ section.settings.max_width | default: 1280 }}px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ─── Header ─────────────────────────────────────────────── */
+#lgsds-{{ section.id }} .lgsds__header { margin-bottom: 48px; }
+#lgsds-{{ section.id }} .lgsds__eyebrow {
+  display: block;
+  font-size: {{ section.settings.subtitle_font_size | default: 10 }}px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: {{ section.settings.kicker_color | default: 'var(--atelier-color)' }};
+  margin-bottom: 10px;
+}
+#lgsds-{{ section.id }} .lgsds__title {
+  font-size: {{ section.settings.heading_font_size | default: 36 }}px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: {{ section.settings.heading_color | default: '#ffffff' }};
+  margin: 0 0 12px;
+  line-height: 1.1;
+}
+#lgsds-{{ section.id }} .lgsds__desc {
+  font-size: {{ section.settings.description_font_size | default: 11 }}px;
+  color: {{ section.settings.description_color | default: '#666666' }};
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  max-width: 480px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+#lgsds-{{ section.id }} .lgsds__canvas {
+  {%- if section.settings.enable_drag -%}
+    cursor: grab;
+  {%- else -%}
+    cursor: default;
+  {%- endif -%}
+}
+
+@media (max-width: 767px) {
+  #lgsds-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top_mobile | default: 48 }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile | default: 48 }}px;
+  }
+  #lgsds-{{ section.id }} .lgsds__eyebrow {
+    font-size: {{ section.settings.subtitle_font_size_mobile | default: 10 }}px;
+  }
+  #lgsds-{{ section.id }} .lgsds__title {
+    font-size: {{ section.settings.heading_font_size_mobile | default: 28 }}px;
+  }
+  {%- if section.settings.title_one_line_mobile -%}
+    #lgsds-{{ section.id }} .lgsds__title.one-line-mobile {
+      white-space: nowrap !important;
+      font-size: clamp(14px, 5.8vw, {{ section.settings.heading_font_size_mobile | default: 28 }}px) !important;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  {%- endif -%}
+  #lgsds-{{ section.id }} .lgsds__desc {
+    font-size: {{ section.settings.description_font_size_mobile | default: 11 }}px;
+  }
+}
+
+/* ─── Two-column grid ────────────────────────────────────── */
+.lgsds__grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 48px;
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .lgsds__grid { grid-template-columns: 1fr; }
+  .lgsds__wrap { padding: 0 20px; }
+}
+
+/* ─── Globe column ───────────────────────────────────────── */
+.lgsds__globe-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#lgsds-{{ section.id }} .lgsds__globe-box {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  {%- if section.settings.show_globe_box_bg -%}
+    background-color: {{ section.settings.globe_box_bg_color | default: '#080809' }};
+    border: 1px solid {{ section.settings.globe_box_border_color | default: 'rgba(255,255,255,0.06)' }};
+    border-radius: 6px;
+    padding: 24px;
+  {%- endif -%}
+}
+
+#lgsds-{{ section.id }} .lgsds__globe-box.shape-square {
+  aspect-ratio: 1 / 1;
+  justify-content: center;
+}
+#lgsds-{{ section.id }} .lgsds__globe-box.shape-landscape {
+  aspect-ratio: 4 / 3;
+  justify-content: center;
+}
+#lgsds-{{ section.id }} .lgsds__globe-box.shape-portrait {
+  aspect-ratio: 3 / 4;
+  justify-content: center;
+}
+#lgsds-{{ section.id }} .lgsds__globe-box.shape-circle {
+  aspect-ratio: 1 / 1;
+  border-radius: 50% !important;
+  justify-content: center;
+}
+
+/* The canvas wrapper: custom shape responsive square fitting */
+#lgsds-{{ section.id }} .lgsds__canvas-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 1 / 1;
+  padding-bottom: 0;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#lgsds-{{ section.id }} .lgsds__canvas-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* The actual canvas */
+.lgsds__canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  cursor: grab;
+  opacity: 0;
+  transition: opacity 1s ease;
+  border-radius: 50%;
+  touch-action: none;
+  user-select: none;
+}
+
+/* Helper pill */
+.lgsds__hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 100px;
+  padding: 6px 18px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #444;
+  text-transform: uppercase;
+}
+
+/* ─── HTML marker overlay ────────────────────────────────── */
+.lgsds__markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+.lgsds__marker {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+  cursor: pointer;
+  transform: translate(-50%, -100%);
+  transition: opacity 0.25s;
+  margin-top: -14px;
+}
+.lgsds__marker-pill {
+  background: rgba(6,6,6,0.9);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 3px;
+  padding: 4px 10px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ccc;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.lgsds__marker:hover .lgsds__marker-pill,
+.lgsds__marker.act .lgsds__marker-pill {
+  background: rgba(255,255,255,0.08);
+  border-color: var(--marker-custom-color, var(--atelier-color)) !important;
+  color: var(--marker-custom-color, var(--atelier-color)) !important;
+}
+.lgsds__marker--dealer:hover .lgsds__marker-pill,
+.lgsds__marker--dealer.act .lgsds__marker-pill {
+  background: rgba(255,255,255,0.08);
+  border-color: var(--marker-custom-color, var(--dealer-color)) !important;
+  color: var(--marker-custom-color, var(--dealer-color)) !important;
+}
+.lgsds__marker-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--marker-custom-color, var(--atelier-color)) !important;
+  box-shadow: 0 0 10px var(--marker-custom-color, var(--atelier-color));
+  margin-top: 3px;
+  transform: translate(0, 4px);
+  transition: box-shadow 0.2s, transform 0.2s;
+  display: block !important;
+}
+.lgsds__marker--dealer .lgsds__marker-dot {
+  background: var(--marker-custom-color, var(--dealer-color)) !important;
+  box-shadow: 0 0 10px var(--marker-custom-color, var(--dealer-color)) !important;
+}
+.lgsds__marker:hover .lgsds__marker-dot,
+.lgsds__marker.act .lgsds__marker-dot {
+  box-shadow: 0 0 12px 4px var(--marker-custom-color, var(--atelier-color)) !important;
+  transform: scale(1.3) translate(0, 3px);
+}
+.lgsds__marker--dealer:hover .lgsds__marker-dot,
+.lgsds__marker--dealer.act .lgsds__marker-dot {
+  box-shadow: 0 0 12px 4px var(--marker-custom-color, var(--dealer-color)) !important;
+}
+
+/* ─── Info panel ─────────────────────────────────────────── */
+.lgsds__info-col { display: flex; flex-direction: column; }
+#lgsds-{{ section.id }} .lgsds__panel {
+  {%- assign bg_opacity_decimal = section.settings.panel_opacity | default: 100 | divided_by: 100.0 -%}
+  background-color: {{ section.settings.panel_bg_color | default: 'rgba(255,255,255,0.03)' | color_modify: 'alpha', bg_opacity_decimal }} !important;
+  border: 1px solid {{ section.settings.panel_border_color | default: 'rgba(255,255,255,0.07)' }};
+  border-radius: {{ section.settings.panel_border_radius | default: 4 }}px;
+  padding: {{ section.settings.panel_padding_v_desktop | default: 28 }}px {{ section.settings.panel_padding_h_desktop | default: 24 }}px;
+  min-height: {{ section.settings.panel_min_height | default: 340 }}px;
+  transition: border-color 0.3s;
+}
+#lgsds-{{ section.id }} .lgsds__panel.acc-atelier { border-color: var(--panel-accent-color, var(--atelier-color)); }
+#lgsds-{{ section.id }} .lgsds__panel.acc-dealer  { border-color: var(--panel-accent-color, var(--dealer-color)); }
+
+#lgsds-{{ section.id }} .lgsds__dir-row {
+  font-size: {{ section.settings.dir_row_font_size | default: 10 }}px;
+}
+
+@media (max-width: 900px) {
+  #lgsds-{{ section.id }} .lgsds__grid {
+    display: flex !important;
+    flex-direction: {% if section.settings.layout_order_mobile == 'panel_top' %}column-reverse{% else %}column{% endif %} !important;
+    gap: 32px;
+  }
+  #lgsds-{{ section.id }} .lgsds__globe-col {
+    grid-column: auto;
+    transform: translate({{ section.settings.globe_offset_x_mobile | default: 0 }}px, {{ section.settings.globe_offset_y_mobile | default: 0 }}px);
+  }
+  #lgsds-{{ section.id }} .lgsds__info-col {
+    grid-column: auto;
+    transform: translate({{ section.settings.panel_offset_x_mobile | default: 0 }}px, {{ section.settings.panel_offset_y_mobile | default: 0 }}px);
+    width: 100%;
+  }
+  #lgsds-{{ section.id }} .lgsds__panel {
+    padding: {{ section.settings.panel_padding_v_mobile | default: 20 }}px {{ section.settings.panel_padding_h_mobile | default: 16 }}px;
+  }
+  #lgsds-{{ section.id }} .lgsds__canvas-wrap {
+    max-width: {{ section.settings.globe_size_mobile | default: 280 }}px !important;
+  }
+}
+
+.lgsds__label-sm {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #444;
+  margin-bottom: 8px;
+}
+.lgsds__label-sm.ac { color: var(--atelier-color); }
+.lgsds__label-sm.ac-dealer { color: var(--dealer-color); }
+
+.lgsds__h4 {
+  font-size: 16px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fff;
+  margin: 0 0 4px;
+}
+.lgsds__city {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+/* Directory section label */
+.lgsds__dir-label {
+  display: block;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #333;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  padding-bottom: 5px;
+  margin-bottom: 5px;
+}
+.lgsds__dir-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.lgsds__dir-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #555;
+  transition: background 0.15s, color 0.15s;
+}
+.lgsds__dir-row:hover { background: rgba(255,255,255,0.05); color: #fff; }
+.lgsds__dir-row.act { background: rgba(255,255,255,0.04); color: var(--atelier-color); }
+.lgsds__dir-row.is-dealer.act { background: rgba(255,255,255,0.04); color: var(--dealer-color); }
+.lgsds__dir-row > span:last-child {
+  font-size: 9px;
+  font-weight: 700;
+}
+.lgsds__dir-row.is-atelier > span:last-child { color: var(--atelier-color); }
+.lgsds__dir-row.is-dealer > span:last-child  { color: var(--dealer-color); }
+
+/* Detail view */
+.lgsds__detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 14px 0 20px;
+}
+.lgsds__detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 11px;
+  color: #777;
+  line-height: 1.6;
+}
+.lgsds__detail-row svg { width:14px; height:14px; flex-shrink:0; margin-top:3px; color:#444; }
+.lgsds__detail-row a { color:#999; text-decoration:none; }
+.lgsds__detail-row a:hover { color: var(--atelier-color); }
+.lgsds__detail-row.is-dealer-link a:hover { color: var(--dealer-color); }
+
+.lgsds__back-btn {
+  display: inline-block;
+  padding: 8px 18px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-family: inherit;
+  color: #555;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.lgsds__back-btn:hover { color: #fff; border-color: rgba(255,255,255,0.3); }
+
+.lgsds__hidden { display: none !important; }
+</style>
+
+<!-- Load COBE from Shopify asset (avoids CSP/CDN issues) -->
+<script src="{{ 'cobe.js' | asset_url }}"></script>
+
+<section class="lgsds" id="lgsds-{{ section.id }}">
+  <div class="lgsds__grid-bg"></div>
+  <div class="lgsds__wrap">
+
+    <div class="lgsds__header">
+      <span class="lgsds__eyebrow">{{ section.settings.subtitle }}</span>
+      <h2 class="lgsds__title {% if section.settings.title_one_line_mobile %}one-line-mobile{% endif %}">{{ section.settings.title }}</h2>
+      {%- if section.settings.description_on_right == false and section.settings.description != blank -%}
+        <p class="lgsds__desc">{{ section.settings.description }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="lgsds__grid">
+
+      <!-- Globe column -->
+      <div class="lgsds__globe-col">
+        <div class="lgsds__globe-box shape-{{ section.settings.globe_box_shape | default: 'square' }}">
+          <div class="lgsds__canvas-wrap">
+            <div class="lgsds__canvas-inner" id="lgsds-inner-{{ section.id }}">
+              <canvas class="lgsds__canvas" id="lgsds-canvas-{{ section.id }}"></canvas>
+              <div class="lgsds__markers" id="lgsds-markers-{{ section.id }}"></div>
+            </div>
+          </div>
+          {%- if section.settings.enable_drag and section.settings.show_drag_hint -%}
+            <div class="lgsds__hint">
+              <span>DRAG TO ROTATE</span><span>•</span><span>CLICK TO EXPLORE</span>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <!-- Info panel column -->
+      <div class="lgsds__info-col">
+        {%- if section.settings.description_on_right and section.settings.description != blank -%}
+          <p class="lgsds__desc right-desc">{{ section.settings.description }}</p>
+        {%- endif -%}
+        <div class="lgsds__panel" id="lgsds-panel-{{ section.id }}">
+
+          <!-- Directory state (default) -->
+          <div id="lgsds-dir-{{ section.id }}">
+            <span class="lgsds__label-sm">{{ section.settings.directory_kicker | default: 'ATELIER DIRECTORY' }}</span>
+            <p class="lgsds__h4" style="font-size:15px;margin-bottom:4px;">{{ section.settings.directory_subheading | default: 'GLOBAL OFFICE DIRECTORY' }}</p>
+            {%- if section.settings.directory_desc != blank -%}
+              <p style="font-size:11px;color:#666;line-height:1.6;margin:0 0 20px;">
+                {{ section.settings.directory_desc }}
+              </p>
+            {%- endif -%}
+            <span class="lgsds__dir-label">{{ section.settings.core_ateliers_label | default: 'CORE ATELIERS' }}</span>
+            <div class="lgsds__dir-list" id="lgsds-ateliers-{{ section.id }}"></div>
+            <span class="lgsds__dir-label" style="margin-top:20px;display:block;">{{ section.settings.official_dealers_label | default: 'OFFICIAL DEALERS' }}</span>
+            <div class="lgsds__dir-list" id="lgsds-dealers-{{ section.id }}"></div>
+          </div>
+
+          <!-- Detail state (hidden) -->
+          <div id="lgsds-detail-{{ section.id }}" class="lgsds__hidden">
+            <span class="lgsds__label-sm ac" id="lgsds-det-label-{{ section.id }}">ACTIVE REGION</span>
+            <p class="lgsds__h4" id="lgsds-det-country-{{ section.id }}"></p>
+            <span class="lgsds__city" id="lgsds-det-city-{{ section.id }}"></span>
+            <div class="lgsds__detail-list" id="lgsds-det-body-{{ section.id }}"></div>
+            <button class="lgsds__back-btn" id="lgsds-back-{{ section.id }}">RESET MAP FOCUS</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var SID = '{{ section.id }}';
+
+  /* Populate stores array dynamically from customizer blocks */
+  var STORES = [
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'location' -%}
+        {
+          id: '{{ block.id }}',
+          country: '{{ block.settings.country | escape | upcase }}',
+          city: '{{ block.settings.city | escape }}',
+          address: {{ block.settings.address | newline_to_br | split: '<br />' | json }},
+          contact: [
+            {%- if block.settings.phone != blank -%}'{{ block.settings.phone | escape }}',{%- endif -%}
+            {%- if block.settings.email != blank -%}'{{ block.settings.email | escape }}'{%- endif -%}
+          ],
+          lat: {{ block.settings.lat | default: 0.0 }},
+          lon: {{ block.settings.lon | default: 0.0 }},
+          type: '{{ block.settings.type | default: 'atelier' }}',
+          customColor: '{{ block.settings.dot_color | default: '' }}'
+        }{%- unless forloop.last -%},{%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+  ];
+
+  /* Fallback in case no blocks are added */
+  if (STORES.length === 0) {
+    STORES = [
+      { id:'us', country:'UNITED STATES', city:'Elburn, Illinois',
+        address:['41W972 Compton Hills Rd','Elburn, IL 60119','United States'],
+        contact:['+1 682 332 2322','NATE@MYELITETI.COM'], lat:41.89, lon:-88.47, type:'atelier' },
+      { id:'th', country:'THAILAND', city:'Thung Khru, Bangkok',
+        address:['136/5 Charoen Suk Alley','Thung Khru, Bangkok 10140'],
+        contact:['+66 8624484553 (WhatsApp)','NATE@MYELITETI.COM'], lat:13.75, lon:100.50, type:'atelier' },
+      { id:'hk', country:'HONG KONG', city:'Central, Hong Kong',
+        address:['Suite C, Level 7, World Trust Tower','58 Stanley Street, Central, HK'],
+        contact:['NATE@MYELITETI.COM'], lat:22.32, lon:114.17, type:'atelier' }
+    ];
+  }
+
+  /* ── State ───────────────────────────────────────────────── */
+  var phi = 0;
+  var phiOffset = 0;
+  var thetaBase = 0.2;
+  var thetaOffset = 0;
+  var isDragging = false;
+  var dragStartX, dragStartY, dragStartPhi, dragStartTheta;
+  var activeId = null;
+  var activeLocationCoords = null;
+  var hoveredId = null;
+  var globe = null;
+
+  /* ── Projection: lat/lon → canvas 2D ────────────────────── */
+  function project(lat, lon, curPhi, curTheta) {
+    var rLat = lat * Math.PI / 180;
+    var rLon = lon * Math.PI / 180 - Math.PI;
+    var cLat = Math.cos(rLat);
+    var ux = -cLat * Math.cos(rLon), uy = Math.sin(rLat), uz = cLat * Math.sin(rLon);
+    var s = 0.85, tx = ux*s, ty = uy*s, tz = uz*s;
+    var cP = Math.cos(curPhi), sP = Math.sin(curPhi);
+    var cT = Math.cos(curTheta), sT = Math.sin(curTheta);
+    var cx = cP*tx + sP*tz;
+    var cy = sP*sT*tx + cT*ty - cP*sT*tz;
+    var depth = -sP*cT*tx + sT*ty + cP*cT*tz;
+    return { x:(cx+1)/2, y:(-cy+1)/2, visible: depth >= 0.07 };
+  }
+
+  /* ── Build HTML marker overlays ──────────────────────────── */
+  function buildMarkers() {
+    var overlay = document.getElementById('lgsds-markers-' + SID);
+    if (!overlay) return;
+    overlay.innerHTML = '';
+    STORES.forEach(function(s) {
+      var el = document.createElement('div');
+      el.className = 'lgsds__marker lgsds__marker--' + s.type;
+      el.setAttribute('data-id', s.id);
+      
+      var dotColor = s.customColor;
+      if (!dotColor) {
+        if (s.type === 'dealer') {
+          dotColor = '{{ section.settings.dealer_color | default: "#00f0ff" }}';
+        } else {
+          dotColor = '{{ section.settings.atelier_color | default: "#c0f20c" }}';
+        }
+      }
+      var dotStyle = 'background-color:' + dotColor + ' !important;';
+      el.style.setProperty('--marker-custom-color', dotColor);
+      
+      el.style.cssText = 'position:absolute;left:0;top:0;opacity:0;';
+      el.innerHTML = '<div class="lgsds__marker-pill">' + s.country + '</div><div class="lgsds__marker-dot" style="' + dotStyle + '"></div>';
+      el.addEventListener('click', function(e) {
+        e.stopPropagation();
+        activateStore(activeId === s.id ? null : s.id);
+      });
+      el.addEventListener('mouseenter', function() { hoveredId = s.id; });
+      el.addEventListener('mouseleave', function() { hoveredId = null; });
+      overlay.appendChild(el);
+    });
+  }
+
+  /* ── Update marker overlay positions ─────────────────────── */
+  function updateMarkers(curPhi, curTheta) {
+    var overlay = document.getElementById('lgsds-markers-' + SID);
+    if (!overlay) return;
+    var markers = overlay.querySelectorAll('.lgsds__marker');
+    for (var i = 0; i < markers.length; i++) {
+      var el = markers[i];
+      var id = el.getAttribute('data-id');
+      var s = null;
+      for (var j = 0; j < STORES.length; j++) { if (STORES[j].id === id) { s = STORES[j]; break; } }
+      if (!s) continue;
+      var p = project(s.lat, s.lon, curPhi, curTheta);
+      el.style.left = (p.x * 100) + '%';
+      el.style.top  = (p.y * 100) + '%';
+      el.style.opacity = p.visible ? '1' : '0';
+      el.style.pointerEvents = p.visible ? 'auto' : 'none';
+      var isAct = activeId === id || hoveredId === id;
+      if (isAct) el.classList.add('act'); else el.classList.remove('act');
+    }
+  }
+
+  /* ── Build directory list rows ───────────────────────────── */
+  function buildDirectory() {
+    var atelList = document.getElementById('lgsds-ateliers-' + SID);
+    var dealList = document.getElementById('lgsds-dealers-' + SID);
+    if (!atelList || !dealList) return;
+    atelList.innerHTML = '';
+    dealList.innerHTML = '';
+    STORES.forEach(function(s) {
+      var row = document.createElement('div');
+      row.className = 'lgsds__dir-row is-' + s.type;
+      row.setAttribute('data-id', s.id);
+      
+      var dotColor = s.customColor;
+      if (!dotColor) {
+        if (s.type === 'dealer') {
+          dotColor = '{{ section.settings.dealer_color | default: "#00f0ff" }}';
+        } else {
+          dotColor = '{{ section.settings.atelier_color | default: "#c0f20c" }}';
+        }
+      }
+      row.style.setProperty('--row-custom-color', dotColor);
+      
+      row.innerHTML = '<span>' + s.city.split(',')[0].toUpperCase() + '</span><span>' + s.country + '</span>';
+      row.addEventListener('click', function() { activateStore(s.id); });
+      row.addEventListener('mouseenter', function() { hoveredId = s.id; });
+      row.addEventListener('mouseleave', function() { hoveredId = null; });
+      (s.type === 'atelier' ? atelList : dealList).appendChild(row);
+    });
+  }
+
+  /* ── Activate / deactivate store ─────────────────────────── */
+  function activateStore(id) {
+    activeId = id;
+    document.querySelectorAll('[data-id]').forEach(function(el) {
+      el.getAttribute('data-id') === id ? el.classList.add('act') : el.classList.remove('act');
+    });
+    var panel = document.getElementById('lgsds-panel-' + SID);
+    var dirView = document.getElementById('lgsds-dir-' + SID);
+    var detView = document.getElementById('lgsds-detail-' + SID);
+    if (!panel || !dirView || !detView) return;
+
+    if (!id) {
+      activeLocationCoords = null;
+      panel.className = 'lgsds__panel';
+      dirView.classList.remove('lgsds__hidden');
+      detView.classList.add('lgsds__hidden');
+    } else {
+      var s = null;
+      for (var i = 0; i < STORES.length; i++) { if (STORES[i].id === id) { s = STORES[i]; break; } }
+      if (!s) return;
+      activeLocationCoords = { lat: s.lat, lon: s.lon };
+      panel.className = 'lgsds__panel acc-' + s.type;
+      dirView.classList.add('lgsds__hidden');
+      detView.classList.remove('lgsds__hidden');
+
+      var detLabel = document.getElementById('lgsds-det-label-' + SID);
+      var detCountry = document.getElementById('lgsds-det-country-' + SID);
+      var detCity = document.getElementById('lgsds-det-city-' + SID);
+      var detBody = document.getElementById('lgsds-det-body-' + SID);
+
+      if (detLabel) {
+        detLabel.textContent = s.type === 'atelier' ? 'ACTIVE STORE REGION' : 'AUTHORIZED DEALER';
+        detLabel.className = s.type === 'atelier' ? 'lgsds__label-sm ac' : 'lgsds__label-sm ac-dealer';
+      }
+      if (detCountry) detCountry.textContent = s.country;
+      if (detCity) {
+        detCity.textContent = s.city;
+        detCity.style.color = s.customColor ? s.customColor : (s.type === 'atelier' ? 'var(--atelier-color)' : 'var(--dealer-color)');
+        panel.style.setProperty('--panel-accent-color', s.customColor ? s.customColor : (s.type === 'atelier' ? 'var(--atelier-color)' : 'var(--dealer-color)'));
+      }
+      if (detBody) {
+        var hoverClass = s.type === 'atelier' ? '' : ' is-dealer-link';
+        detBody.innerHTML = '<div class="lgsds__detail-row"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg><div>' + s.address.join('<br>') + '</div></div>'
+          + s.contact.map(function(c) {
+              if (c.includes('@')) return '<div class="lgsds__detail-row' + hoverClass + '"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><a href="mailto:' + c + '">' + c + '</a></div>';
+              return '<div class="lgsds__detail-row' + hoverClass + '"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg><a href="tel:' + c.replace(/\D/g,'') + '">' + c + '</a></div>';
+            }).join('');
+      }
+    }
+  }
+
+  /* ── Init COBE globe ─────────────────────────────────────── */
+  function initGlobe() {
+    if (!window.createGlobe) { setTimeout(initGlobe, 100); return; }
+    if (globe) { globe.destroy(); globe = null; }
+
+    var canvas = document.getElementById('lgsds-canvas-' + SID);
+    var inner = document.getElementById('lgsds-inner-' + SID);
+    if (!canvas || !inner) return;
+
+    var size = inner.getBoundingClientRect().width;
+    if (size === 0) { setTimeout(initGlobe, 100); return; }
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    /* Parse colors for WebGL */
+    var parseColor = function(hex) {
+      hex = hex.replace('#','');
+      if (hex.length === 3) hex = hex[0]+hex[0]+hex[1]+hex[1]+hex[2]+hex[2];
+      return [
+        parseInt(hex.substring(0,2), 16) / 255,
+        parseInt(hex.substring(2,4), 16) / 255,
+        parseInt(hex.substring(4,6), 16) / 255
+      ];
+    };
+
+    var baseCol = [1, 1, 1];
+    var markerCol = parseColor('{{ section.settings.atelier_color | default: "#c0f20c" }}');
+    var glowCol = [0.94, 0.93, 0.91];
+
+    globe = window.createGlobe(canvas, {
+      devicePixelRatio: dpr,
+      width:  size * dpr,
+      height: size * dpr,
+      phi: phi + phiOffset,
+      theta: thetaBase + thetaOffset,
+      dark: 0,
+      diffuse: 1.5,
+      mapSamples: 16000,
+      mapBrightness: 10,
+      baseColor: baseCol,
+      markerColor: markerCol,
+      glowColor: glowCol,
+      markers: [],
+      onRender: function(state) {
+        var currentPhi = phi + phiOffset;
+        var currentTheta = thetaBase + thetaOffset;
+
+        if (activeLocationCoords) {
+          // Centering target location coordinates: Math.PI * 1.5 aligns longitude to front view center
+          var targetPhi = Math.PI * 1.5 - (activeLocationCoords.lon * Math.PI / 180);
+          var targetTheta = activeLocationCoords.lat * Math.PI / 180;
+
+          // Shortest path interpolation
+          var diffPhi = targetPhi - currentPhi;
+          diffPhi = Math.atan2(Math.sin(diffPhi), Math.cos(diffPhi));
+
+          currentPhi += diffPhi * 0.05;
+          currentTheta += (targetTheta - currentTheta) * 0.05;
+
+          // Update variables for drag continuity
+          phi = currentPhi;
+          phiOffset = 0;
+          thetaBase = currentTheta;
+          thetaOffset = 0;
+        } else {
+          if (!isDragging) {
+            phi += {{ section.settings.globe_rotation_speed | default: 3 }} / 1000.0;
+          }
+          currentPhi = phi + phiOffset;
+          currentTheta = thetaBase + thetaOffset;
+        }
+
+        state.phi   = currentPhi;
+        state.theta = currentTheta;
+        updateMarkers(state.phi, state.theta);
+      }
+    });
+
+    canvas.style.opacity = '1';
+  }
+
+  /* ── Setup listeners ─────────────────────────────────────── */
+  function setup() {
+    var canvas = document.getElementById('lgsds-canvas-' + SID);
+    if (!canvas) return;
+
+    buildMarkers();
+    buildDirectory();
+
+    var backBtn = document.getElementById('lgsds-back-' + SID);
+    if (backBtn) backBtn.addEventListener('click', function() { activateStore(null); });
+
+    /* Drag events */
+    {%- if section.settings.enable_drag -%}
+    canvas.addEventListener('pointerdown', function(e) {
+      activeLocationCoords = null; // Clear focus on drag
+      isDragging = true;
+      dragStartX = e.clientX; dragStartY = e.clientY;
+      dragStartPhi   = phiOffset;
+      dragStartTheta = thetaOffset;
+      canvas.style.cursor = 'grabbing';
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', function(e) {
+      if (!isDragging) return;
+      phiOffset   = dragStartPhi   + (e.clientX - dragStartX) / 200;
+      thetaOffset = dragStartTheta + (e.clientY - dragStartY) / 600;
+      thetaOffset = Math.max(-0.5, Math.min(0.5, thetaOffset));
+    });
+    function endDrag() {
+      isDragging = false;
+      canvas.style.cursor = 'grab';
+    }
+    canvas.addEventListener('pointerup',     endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+    {%- endif -%}
+
+    /* Resize observer */
+    var inner = document.getElementById('lgsds-inner-' + SID);
+    if (inner) {
+      var ro = new ResizeObserver(function(entries) {
+        var w = entries[0] && entries[0].contentRect.width;
+        if (w > 0) initGlobe();
+      });
+      ro.observe(inner);
+    }
+
+    initGlobe();
+  }
+
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    setup();
+  } else {
+    document.addEventListener('DOMContentLoaded', setup);
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Locations Globe SDS",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Globe Controls"
+    },
+    {
+      "type": "range",
+      "id": "globe_size_desktop",
+      "label": "Globe Canvas Size — Desktop (px)",
+      "min": 200,
+      "max": 600,
+      "step": 10,
+      "default": 360,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "globe_size_mobile",
+      "label": "Globe Canvas Size — Mobile (px)",
+      "min": 150,
+      "max": 450,
+      "step": 10,
+      "default": 280,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "globe_rotation_speed",
+      "label": "Globe Auto-Rotation Speed",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 3,
+      "info": "Set to 0 to stop auto-rotation."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_drag",
+      "label": "Enable Drag to Rotate",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_drag_hint",
+      "label": "Show 'Drag to Rotate' Helper Text",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "globe_box_shape",
+      "label": "Dark Background Panel Shape",
+      "default": "square",
+      "options": [
+        { "value": "square", "label": "Square (1:1)" },
+        { "value": "landscape", "label": "Landscape (4:3)" },
+        { "value": "portrait", "label": "Portrait (3:4)" },
+        { "value": "circle", "label": "Circular (1:1)" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_globe_box_bg",
+      "label": "Show Dark Background Panel Behind Globe",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "globe_box_bg_color",
+      "label": "Globe Panel Background Color",
+      "default": "#080809"
+    },
+    {
+      "type": "color",
+      "id": "globe_box_border_color",
+      "label": "Globe Panel Border Color",
+      "default": "rgba(255,255,255,0.06)"
+    },
+    {
+      "type": "color",
+      "id": "panel_bg_color",
+      "label": "Atelier Directory Panel Background Color",
+      "default": "rgba(255,255,255,0.03)"
+    },
+    {
+      "type": "color",
+      "id": "panel_border_color",
+      "label": "Atelier Directory Panel Border Color",
+      "default": "rgba(255,255,255,0.07)"
+    },
+    {
+      "type": "header",
+      "content": "Grid Pattern Background (matching ETi Standard)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_grid_pattern",
+      "label": "Show Grid Background Texture",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "grid_line_color",
+      "label": "Grid Texture Line Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "grid_pattern_size",
+      "label": "Grid Texture Size (px)",
+      "min": 16,
+      "max": 64,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "grid_pattern_opacity",
+      "label": "Grid Texture Opacity (%)",
+      "min": 5,
+      "max": 50,
+      "step": 5,
+      "default": 25,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "004 — GLOBAL ATELIER NETWORK",
+      "label": "Subtitle Tag"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "default": "OUR LOCATIONS",
+      "label": "Heading Title"
+    },
+    {
+      "type": "checkbox",
+      "id": "title_one_line_mobile",
+      "label": "Force Heading on One Line (Mobile)",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "default": "Elite Ti carbon composite and grade 5 titanium components are distributed through our core JDM distribution centers.",
+      "label": "Subtext Description"
+    },
+    {
+      "type": "header",
+      "content": "Aesthetics & Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#060606"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "kicker_color",
+      "label": "Kicker / Eyebrow Color",
+      "default": "#c0f20c"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Text Color",
+      "default": "#666666"
+    },
+    {
+      "type": "color",
+      "id": "atelier_color",
+      "label": "Core Atelier Color",
+      "default": "#c0f20c"
+    },
+    {
+      "type": "color",
+      "id": "dealer_color",
+      "label": "Official Dealer Color",
+      "default": "#00f0ff"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding — Desktop"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max content width (px)",
+      "min": 800,
+      "max": 1800,
+      "step": 20,
+      "default": 1280,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 80,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding — Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top — Mobile (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom — Mobile (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Typography Sizes — Desktop"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "label": "Heading Font Size — Desktop (px)",
+      "min": 18,
+      "max": 72,
+      "step": 2,
+      "default": 36,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_font_size",
+      "label": "Subtitle Tag Size — Desktop (px)",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "description_font_size",
+      "label": "Description Size — Desktop (px)",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "default": 11,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Typography Sizes — Mobile"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_mobile",
+      "label": "Heading Font Size — Mobile (px)",
+      "min": 14,
+      "max": 54,
+      "step": 2,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_font_size_mobile",
+      "label": "Subtitle Tag Size — Mobile (px)",
+      "min": 8,
+      "max": 16,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "description_font_size_mobile",
+      "label": "Description Size — Mobile (px)",
+      "min": 9,
+      "max": 20,
+      "step": 1,
+      "default": 11,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Atelier Directory Panel Style Customization"
+    },
+    {
+      "type": "range",
+      "id": "panel_opacity",
+      "label": "Card Background Opacity (%)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 100,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "panel_border_radius",
+      "label": "Card Border Radius (px)",
+      "min": 0,
+      "max": 32,
+      "step": 1,
+      "default": 4,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "panel_min_height",
+      "label": "Card Minimum Height — Desktop (px)",
+      "min": 200,
+      "max": 600,
+      "step": 20,
+      "default": 340,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "panel_width_desktop",
+      "label": "Card Column Width — Desktop (px)",
+      "min": 280,
+      "max": 500,
+      "step": 10,
+      "default": 360,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "panel_padding_v_desktop",
+      "label": "Card Vertical Padding — Desktop (px)",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "panel_padding_h_desktop",
+      "label": "Card Horizontal Padding — Desktop (px)",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "panel_padding_v_mobile",
+      "label": "Card Vertical Padding — Mobile (px)",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "panel_padding_h_mobile",
+      "label": "Card Horizontal Padding — Mobile (px)",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Atelier Directory Content Labels"
+    },
+    {
+      "type": "text",
+      "id": "directory_kicker",
+      "label": "Directory Small Kicker",
+      "default": "ATELIER DIRECTORY"
+    },
+    {
+      "type": "text",
+      "id": "directory_subheading",
+      "label": "Directory Subheading",
+      "default": "GLOBAL OFFICE DIRECTORY"
+    },
+    {
+      "type": "textarea",
+      "id": "directory_desc",
+      "label": "Directory Description Text",
+      "default": "Click a location marker on the globe to display regional addresses, phone and email contacts."
+    },
+    {
+      "type": "text",
+      "id": "core_ateliers_label",
+      "label": "Core Ateliers Label",
+      "default": "CORE ATELIERS"
+    },
+    {
+      "type": "text",
+      "id": "official_dealers_label",
+      "label": "Official Dealers Label",
+      "default": "OFFICIAL DEALERS"
+    },
+    {
+      "type": "range",
+      "id": "dir_row_font_size",
+      "label": "Directory Row Font Size (px)",
+      "min": 8,
+      "max": 16,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Layout Ordering (Positioning Swap)"
+    },
+    {
+      "type": "select",
+      "id": "layout_order",
+      "label": "Desktop Layout Layout Order",
+      "default": "globe_left",
+      "options": [
+        { "value": "globe_left", "label": "Globe Left / Directory Right" },
+        { "value": "panel_left", "label": "Directory Left / Globe Right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "layout_order_mobile",
+      "label": "Mobile Stacking Order",
+      "default": "globe_top",
+      "options": [
+        { "value": "globe_top", "label": "Globe Top / Directory Bottom" },
+        { "value": "panel_top", "label": "Directory Top / Globe Bottom" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Translation / Offsets — Globe"
+    },
+    {
+      "type": "range",
+      "id": "globe_offset_x_desktop",
+      "label": "Globe X Movement — Desktop (px)",
+      "min": -200,
+      "max": 200,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "globe_offset_y_desktop",
+      "label": "Globe Y Movement — Desktop (px)",
+      "min": -200,
+      "max": 200,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "globe_offset_x_mobile",
+      "label": "Globe X Movement — Mobile (px)",
+      "min": -100,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "globe_offset_y_mobile",
+      "label": "Globe Y Movement — Mobile (px)",
+      "min": -100,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Translation / Offsets — Directory Card"
+    },
+    {
+      "type": "range",
+      "id": "panel_offset_x_desktop",
+      "label": "Card X Movement — Desktop (px)",
+      "min": -200,
+      "max": 200,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "panel_offset_y_desktop",
+      "label": "Card Y Movement — Desktop (px)",
+      "min": -200,
+      "max": 200,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "panel_offset_x_mobile",
+      "label": "Card X Movement — Mobile (px)",
+      "min": -100,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "panel_offset_y_mobile",
+      "label": "Card Y Movement — Mobile (px)",
+      "min": -100,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Description Positioning Option (Right-Side)"
+    },
+    {
+      "type": "checkbox",
+      "id": "description_on_right",
+      "label": "Move Description to Right Column (Above Card)",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "right_desc_margin_top",
+      "label": "Description Margin Top (px)",
+      "min": -100,
+      "max": 100,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "right_desc_margin_bottom",
+      "label": "Description Margin Bottom (px)",
+      "min": -100,
+      "max": 100,
+      "step": 4,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "right_desc_offset_x",
+      "label": "Description X Offset (px)",
+      "min": -100,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "right_desc_offset_y",
+      "label": "Description Y Offset (px)",
+      "min": -100,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "location",
+      "name": "Location Dot",
+      "settings": [
+        {
+          "type": "select",
+          "id": "type",
+          "label": "Location Type",
+          "options": [
+            { "value": "atelier", "label": "Core Atelier" },
+            { "value": "dealer", "label": "Official Dealer" }
+          ],
+          "default": "atelier"
+        },
+        {
+          "type": "text",
+          "id": "country",
+          "label": "Country Name",
+          "default": "UNITED STATES"
+        },
+        {
+          "type": "text",
+          "id": "city",
+          "label": "City / Region Name",
+          "default": "Elburn, Illinois"
+        },
+        {
+          "type": "text",
+          "id": "lat",
+          "label": "Latitude Coordinate (-90 to 90)",
+          "default": "41.89",
+          "info": "e.g. 41.89 for US, 13.75 for Thailand, 22.32 for Hong Kong"
+        },
+        {
+          "type": "text",
+          "id": "lon",
+          "label": "Longitude Coordinate (-180 to 180)",
+          "default": "-88.47",
+          "info": "e.g. -88.47 for US, 100.50 for Thailand, 114.17 for Hong Kong"
+        },
+        {
+          "type": "textarea",
+          "id": "address",
+          "label": "Physical Address (One line per row)",
+          "default": "41W972 Compton Hills Rd\nElburn, IL 60119\nUnited States"
+        },
+        {
+          "type": "text",
+          "id": "phone",
+          "label": "Phone Line / WhatsApp (Optional)",
+          "default": "+1 682 332 2322"
+        },
+        {
+          "type": "text",
+          "id": "email",
+          "label": "Email Contact (Optional)",
+          "default": "NATE@MYELITETI.COM"
+        },
+        {
+          "type": "color",
+          "id": "dot_color",
+          "label": "Custom Dot Color (Overrides global)",
+          "info": "Leave blank to use global defaults (green/blue)."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Locations Globe SDS",
+      "blocks": [
+        {
+          "type": "location",
+          "settings": {
+            "type": "atelier",
+            "country": "UNITED STATES",
+            "city": "Elburn, Illinois",
+            "lat": "41.89",
+            "lon": "-88.47",
+            "address": "41W972 Compton Hills Rd\nElburn, IL 60119\nUnited States",
+            "phone": "+1 682 332 2322",
+            "email": "NATE@MYELITETI.COM"
+          }
+        },
+        {
+          "type": "location",
+          "settings": {
+            "type": "atelier",
+            "country": "THAILAND",
+            "city": "Thung Khru, Bangkok",
+            "lat": "13.75",
+            "lon": "100.50",
+            "address": "136/5 Charoen Suk Alley\nThung Khru, Bangkok\n10140",
+            "phone": "+66 8624484553 (WhatsApp)",
+            "email": "NATE@MYELITETI.COM"
+          }
+        },
+        {
+          "type": "location",
+          "settings": {
+            "type": "atelier",
+            "country": "HONG KONG",
+            "city": "Central, Hong Kong",
+            "lat": "22.32",
+            "lon": "114.17",
+            "address": "Suite C, Level 7, World Trust Tower\n58 Stanley Street, Central\nHong Kong",
+            "phone": "",
+            "email": "NATE@MYELITETI.COM"
+          }
+        },
+        {
+          "type": "location",
+          "settings": {
+            "type": "dealer",
+            "country": "JAPAN",
+            "city": "Tokyo Prefecture",
+            "lat": "35.68",
+            "lon": "139.76",
+            "address": "Authorized JDM Distribution Partner\nShibuya-ku, Tokyo, Japan",
+            "phone": "",
+            "email": "DEALERS@MYELITETI.COM"
+          }
+        },
+        {
+          "type": "location",
+          "settings": {
+            "type": "dealer",
+            "country": "UNITED KINGDOM",
+            "city": "Greater London",
+            "lat": "51.51",
+            "lon": "-0.13",
+            "address": "Authorized UK Distribution Partner\nLondon, United Kingdom",
+            "phone": "",
+            "email": "DEALERS@MYELITETI.COM"
+          }
+        },
+        {
+          "type": "location",
+          "settings": {
+            "type": "dealer",
+            "country": "GERMANY",
+            "city": "Nürburg",
+            "lat": "50.36",
+            "lon": "6.95",
+            "address": "Authorized European Distribution Partner\nNürburg, Germany",
+            "phone": "",
+            "email": "DEALERS@MYELITETI.COM"
+          }
+        },
+        {
+          "type": "location",
+          "settings": {
+            "type": "dealer",
+            "country": "CANADA",
+            "city": "Vancouver, BC",
+            "lat": "49.28",
+            "lon": "-123.12",
+            "address": "Authorized North America Partner\nVancouver, BC, Canada",
+            "phone": "",
+            "email": "DEALERS@MYELITETI.COM"
+          }
+        },
+        {
+          "type": "location",
+          "settings": {
+            "type": "dealer",
+            "country": "AUSTRALIA",
+            "city": "Sydney, NSW",
+            "lat": "-33.87",
+            "lon": "151.21",
+            "address": "Authorized Oceania Partner\nSydney, NSW, Australia",
+            "phone": "",
+            "email": "DEALERS@MYELITETI.COM"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

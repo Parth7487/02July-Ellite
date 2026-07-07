@@ -9,760 +9,1311 @@
  */
 {
   "sections": {
-    "custom_slider_CcC4EL": {
-      "type": "custom-slider",
-      "blocks": {
-        "slide_MBgCei": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/1710565799395.jpg",
-            "pretitle": "Precision. Power. Performance.",
-            "title": "Let’s Talk Builds!",
-            "subtitle": "Happy 2026, expect to see some major updates from ETi soon inlduding more product availability locally in the USA, New Zealand, and Australia. Message us for more details.",
-            "button_label": "Shop now",
-            "button_link": "shopify://collections",
-            "tx": 25,
-            "ty": 80,
-            "align": "left"
-          }
-        },
-        "slide_LPAAKT": {
-          "type": "slide",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/Mask_group.png",
-            "pretitle": "FULL AERO KITS FOR EVERY BUILD",
-            "title": "Track, Street, Drift, or Show",
-            "subtitle": "We’ve got the style and performance to match your vision.",
-            "button_label": "Shop now",
-            "button_link": "shopify://collections",
-            "tx": 25,
-            "ty": 80,
-            "align": "left"
-          }
-        }
-      },
-      "block_order": [
-        "slide_MBgCei",
-        "slide_LPAAKT"
-      ],
-      "name": "Hero – Fade Slider",
+    "hero_banner_sds_L6Ue8z": {
+      "type": "hero-banner-sds",
+      "name": "SDS Hero Banner",
       "settings": {
-        "height_desktop": 80,
-        "height_mobile": 60,
-        "text_color": "#ffffff",
-        "button_bg": "rgba(0,0,0,0)",
-        "hero-btn-border": "#ffffff",
-        "button_text": "#ffffff",
-        "button_hoverbg": "#9cce00",
-        "button_hoverborder": "#9cce00",
-        "button_hovertext": "#000000",
-        "show_arrows": false,
-        "arrow_bg": "#141414",
-        "arrow_bg_opacity": 0,
-        "arrow_icon": "#ffffff",
-        "show_dots": false,
-        "dot_color": "#ffffff",
-        "dot_active_color": "#ffffff",
-        "autoplay": false,
-        "delay": 4500,
-        "speed": 600,
-        "loop": true,
-        "allow_touch": true,
-        "overlay_bg": "#000000",
-        "overlay_opacity": 0.1
-      }
-    },
-    "custom_collection_jGXYWV": {
-      "type": "custom-collection",
-      "blocks": {
-        "collection_Bc4H6i": {
-          "type": "collection",
-          "settings": {
-            "collection": "rx7",
-            "custom_image": "shopify://shop_images/image_5_54d9e9d7-6d02-48d3-ba35-1e57f6c8ff99.png",
-            "custom_title": "RX7"
-          }
-        },
-        "collection_wnc7r8": {
-          "type": "collection",
-          "settings": {
-            "collection": "toyota-supra-mkiv",
-            "custom_image": "shopify://shop_images/image_7.png",
-            "custom_title": "MK4 Supra"
-          }
-        },
-        "collection_htdUNx": {
-          "type": "collection",
-          "settings": {
-            "collection": "toyota-supra-mkv-a90",
-            "custom_image": "shopify://shop_images/image_10.png",
-            "custom_title": "MK5"
-          }
-        },
-        "collection_LHzYYP": {
-          "type": "collection",
-          "settings": {
-            "collection": "nissan-r34-gtr",
-            "custom_image": "shopify://shop_images/image_4.png",
-            "custom_title": "R34"
-          }
-        },
-        "collection_PciNJx": {
-          "type": "collection",
-          "settings": {
-            "collection": "nissan-r35-gtr",
-            "custom_image": "shopify://shop_images/Untitled_920_x_720_px_920_x_720_px.jpg",
-            "custom_title": "R35"
-          }
-        },
-        "collection_cUUwz9": {
-          "type": "collection",
-          "settings": {
-            "collection": "nissan-370z",
-            "custom_image": "shopify://shop_images/image_6.png",
-            "custom_title": "370Z"
-          }
-        }
-      },
-      "block_order": [
-        "collection_Bc4H6i",
-        "collection_wnc7r8",
-        "collection_htdUNx",
-        "collection_LHzYYP",
-        "collection_PciNJx",
-        "collection_cUUwz9"
-      ],
-      "name": "Shop by Collection Grid",
-      "settings": {
-        "heading": "SHOP BY COLLECTION",
-        "bg": "#000000",
-        "text_color": "#ffffff",
-        "gap": 30,
-        "radius": 0,
-        "pad_block": 48,
-        "aspect_ratio": "3 / 2",
-        "columns_mobile": 2,
-        "columns_tablet": 2,
-        "columns_desktop": 3,
-        "cta_label": "View All",
-        "cta_link": "shopify://collections/all",
-        "cta_new_tab": false,
-        "max_width": 1800,
-        "scroll_mobile": true
-      }
-    },
-    "brand_model_EWgHXn": {
-      "type": "brand-model",
-      "blocks": {
-        "brand_RDrNqe": {
-          "type": "brand",
-          "settings": {
-            "brand": "MAZDA",
-            "model_1": "RX7",
-            "model_1_link": "shopify://collections/rx7",
-            "model_2": "RX8",
-            "model_2_link": "shopify://collections/mazda-rx8",
-            "model_3": "",
-            "model_3_link": "",
-            "model_4": "",
-            "model_4_link": "",
-            "model_5": "",
-            "model_5_link": "",
-            "model_6": "",
-            "model_6_link": "",
-            "model_7": "",
-            "model_7_link": "",
-            "model_8": "",
-            "model_8_link": "",
-            "model_9": "",
-            "model_9_link": "",
-            "model_10": "",
-            "model_10_link": ""
-          }
-        },
-        "brand_TLr4gq": {
-          "type": "brand",
-          "settings": {
-            "brand": "MITSUBISHI",
-            "model_1": "EVO 8/9",
-            "model_1_link": "shopify://collections/unleash-the-true-potential-of-your-evo-8-9",
-            "model_2": "EVO X",
-            "model_2_link": "shopify://collections/evo-x",
-            "model_3": "",
-            "model_3_link": "",
-            "model_4": "",
-            "model_4_link": "",
-            "model_5": "",
-            "model_5_link": "",
-            "model_6": "",
-            "model_6_link": "",
-            "model_7": "",
-            "model_7_link": "",
-            "model_8": "",
-            "model_8_link": "",
-            "model_9": "",
-            "model_9_link": "",
-            "model_10": "",
-            "model_10_link": ""
-          }
-        },
-        "brand_xn44JV": {
-          "type": "brand",
-          "settings": {
-            "brand": "TOYOTA",
-            "model_1": "MR2 SW20",
-            "model_1_link": "shopify://collections/mr2-sw20",
-            "model_2": "Supra MKIV",
-            "model_2_link": "shopify://collections/toyota-supra-mkiv",
-            "model_3": "Supra MKV",
-            "model_3_link": "shopify://collections/toyota-supra-mkv-a90",
-            "model_4": "GT86",
-            "model_4_link": "shopify://collections/gt86-ft86",
-            "model_5": "GR86",
-            "model_5_link": "shopify://collections/toyota-gr86",
-            "model_6": "",
-            "model_6_link": "",
-            "model_7": "",
-            "model_7_link": "",
-            "model_8": "",
-            "model_8_link": "",
-            "model_9": "",
-            "model_9_link": "",
-            "model_10": "",
-            "model_10_link": ""
-          }
-        },
-        "brand_HCxaxk": {
-          "type": "brand",
-          "settings": {
-            "brand": "NISSAN",
-            "model_1": "R32",
-            "model_1_link": "shopify://collections/r32-gtr",
-            "model_2": "R33",
-            "model_2_link": "shopify://collections/r33-gtr",
-            "model_3": "R34",
-            "model_3_link": "shopify://collections/nissan-r34-gtr",
-            "model_4": "R35 GTR",
-            "model_4_link": "shopify://collections/nissan-r35-gtr",
-            "model_5": "350Z",
-            "model_5_link": "shopify://collections/350z",
-            "model_6": "370Z",
-            "model_6_link": "shopify://collections/nissan-370z",
-            "model_7": "G35",
-            "model_7_link": "shopify://collections/g35",
-            "model_8": "",
-            "model_8_link": "",
-            "model_9": "Nissan S15",
-            "model_9_link": "shopify://collections/nissan-s-series",
-            "model_10": "Nissan S14",
-            "model_10_link": "shopify://collections/nissan-s14"
-          }
-        },
-        "brand_Re4PcL": {
-          "type": "brand",
-          "settings": {
-            "brand": "TESLA",
-            "model_1": "Model Y",
-            "model_1_link": "shopify://collections/tesla-model-y",
-            "model_2": "Model S",
-            "model_2_link": "shopify://collections/tesla-model-s",
-            "model_3": "Model X",
-            "model_3_link": "shopify://collections/tesla-model-x",
-            "model_4": "Model 3",
-            "model_4_link": "shopify://collections/tesla-model-3",
-            "model_5": "",
-            "model_5_link": "",
-            "model_6": "",
-            "model_6_link": "",
-            "model_7": "",
-            "model_7_link": "",
-            "model_8": "",
-            "model_8_link": "",
-            "model_9": "",
-            "model_9_link": "",
-            "model_10": "",
-            "model_10_link": ""
-          }
-        },
-        "brand_G8n4xa": {
-          "type": "brand",
-          "settings": {
-            "brand": "HONDA",
-            "model_1": "Civic FC/FK",
-            "model_1_link": "shopify://collections/honda",
-            "model_2": "Civic EG/EK",
-            "model_2_link": "shopify://collections/eg-ek-honda-civic",
-            "model_3": "Honda Jazz/Fit",
-            "model_3_link": "shopify://collections/honda-jazz-fit",
-            "model_4": "",
-            "model_4_link": "",
-            "model_5": "",
-            "model_5_link": "",
-            "model_6": "",
-            "model_6_link": "",
-            "model_7": "",
-            "model_7_link": "",
-            "model_8": "",
-            "model_8_link": "",
-            "model_9": "",
-            "model_9_link": "",
-            "model_10": "",
-            "model_10_link": ""
-          }
-        },
-        "brand_hLEzVE": {
-          "type": "brand",
-          "disabled": true,
-          "settings": {
-            "brand": "BMW",
-            "model_1": "RX7",
-            "model_1_link": "",
-            "model_2": "RX8",
-            "model_2_link": "",
-            "model_3": "MX-5",
-            "model_3_link": "",
-            "model_4": "CX-5",
-            "model_4_link": "",
-            "model_5": "CX-30",
-            "model_5_link": "",
-            "model_6": "CX-90",
-            "model_6_link": "",
-            "model_7": "Mazda3",
-            "model_7_link": "",
-            "model_8": "Mazda6",
-            "model_8_link": "",
-            "model_9": "BT-50",
-            "model_9_link": "",
-            "model_10": "Mazda2",
-            "model_10_link": ""
-          }
-        },
-        "brand_KrYTDM": {
-          "type": "brand",
-          "disabled": true,
-          "settings": {
-            "brand": "Subaru",
-            "model_1": "RX7",
-            "model_1_link": "",
-            "model_2": "RX8",
-            "model_2_link": "",
-            "model_3": "MX-5",
-            "model_3_link": "",
-            "model_4": "CX-5",
-            "model_4_link": "",
-            "model_5": "CX-30",
-            "model_5_link": "",
-            "model_6": "CX-90",
-            "model_6_link": "",
-            "model_7": "Mazda3",
-            "model_7_link": "",
-            "model_8": "Mazda6",
-            "model_8_link": "",
-            "model_9": "BT-50",
-            "model_9_link": "",
-            "model_10": "Mazda2",
-            "model_10_link": ""
-          }
-        },
-        "brand_TtGamw": {
-          "type": "brand",
-          "disabled": true,
-          "settings": {
-            "brand": "Porsche",
-            "model_1": "RX7",
-            "model_1_link": "",
-            "model_2": "RX8",
-            "model_2_link": "",
-            "model_3": "MX-5",
-            "model_3_link": "",
-            "model_4": "CX-5",
-            "model_4_link": "",
-            "model_5": "CX-30",
-            "model_5_link": "",
-            "model_6": "CX-90",
-            "model_6_link": "",
-            "model_7": "Mazda3",
-            "model_7_link": "",
-            "model_8": "Mazda6",
-            "model_8_link": "",
-            "model_9": "BT-50",
-            "model_9_link": "",
-            "model_10": "Mazda2",
-            "model_10_link": ""
-          }
-        }
-      },
-      "block_order": [
-        "brand_RDrNqe",
-        "brand_TLr4gq",
-        "brand_xn44JV",
-        "brand_HCxaxk",
-        "brand_Re4PcL",
-        "brand_G8n4xa",
-        "brand_hLEzVE",
-        "brand_KrYTDM",
-        "brand_TtGamw"
-      ],
-      "disabled": true,
-      "name": "Brand & Models Table",
-      "settings": {
-        "heading": "Shop by Vehicle",
-        "subheading": "",
-        "bg_image": "shopify://shop_images/f84ad6d75c01f5865641dba32416e817dee06ff5.png",
+        "show_content": false,
+        "show_stats": false,
+        "show_marquee": false,
+        "marquee_text": "THE MANUFACTUR FOR JDM • BUILT FOR THE DRIVEN • BESPOKE CARBON • TITANIUM HARDWARE • MADE TO ORDER •",
+        "marquee_bg": "#000000",
+        "marquee_color": "#fafaf7",
+        "image_desktop": "shopify://shop_images/photo_2026-06-24_03-03-55.jpg_2K_202607040429_d93e9fc8-50ad-485b-a1e6-2da0740e3928.jpg",
+        "image_mobile": "shopify://shop_images/photo_2026-06-24_03-03-55.jpg_2K_202607040429_d93e9fc8-50ad-485b-a1e6-2da0740e3928.jpg",
+        "desktop_image_zoom": 100,
+        "desktop_image_x_offset": 50,
+        "desktop_image_y_offset": 50,
+        "mobile_image_zoom": 100,
+        "mobile_image_x_offset": 50,
+        "mobile_image_y_offset": 50,
+        "mobile_image_fit": "cover",
+        "overlay_opacity": 30,
         "overlay_color": "#000000",
-        "overlay_opacity": 60,
-        "bg_color": "#0a0a0a",
-        "text_color": "#ffffff",
-        "muted_color": "#a3a3a3",
-        "accent_color": "#b8ff2d",
-        "divider_color": "#272727",
-        "pad_y": 60,
-        "container_width": 1680,
-        "brand_col_width": 23,
-        "row_gap": 0,
-        "col_gap": 36
+        "kicker": "ENGINEERED FOR THE DRIVEN",
+        "title_line_1": "CARBON. TITANIUM.",
+        "title_line_2": "PRECISION.",
+        "title_highlight_color": "#c0f20c",
+        "subtitle": "Aerospace-grade composites and titanium hardware, built for JDM and time attack. Lighter, stronger, faster.",
+        "button_1_label": "SHOP THE BUILD",
+        "button_1_link": "",
+        "button_2_label": "OUR PROCESS",
+        "button_2_link": "",
+        "stat_1_label": "ESTABLISHED",
+        "stat_1_val": "2022",
+        "stat_2_label": "LOCATIONS",
+        "stat_2_val": "HK • USA • TH",
+        "stat_3_label": "FITMENTS",
+        "stat_3_val": "30+ Chassis",
+        "stat_4_label": "BUILD",
+        "stat_4_val": "Bespoke • Made to Order",
+        "max_width": 1400,
+        "desktop_height": 750,
+        "desktop_title_size": 64,
+        "desktop_subtitle_size": 14,
+        "desktop_content_margin_top": 40,
+        "desktop_content_margin_bottom": 0,
+        "desktop_content_padding_left": 0,
+        "desktop_content_padding_right": 0,
+        "desktop_button_size": 11,
+        "desktop_button_padding_y": 12,
+        "desktop_button_padding_x": 28,
+        "desktop_buttons_gap": 16,
+        "desktop_buttons_margin_top": 16,
+        "desktop_buttons_align": "right",
+        "mobile_height": "auto",
+        "mobile_text_align": "left",
+        "mobile_padding_top": 48,
+        "mobile_padding_bottom": 48,
+        "mobile_title_size": 34,
+        "mobile_subtitle_size": 12,
+        "mobile_content_margin_top": 20,
+        "mobile_content_margin_bottom": 0,
+        "mobile_content_padding_left": 0,
+        "mobile_content_padding_right": 0,
+        "mobile_button_size": 9,
+        "mobile_button_padding_y": 10,
+        "mobile_button_padding_x": 24,
+        "mobile_buttons_gap": 12,
+        "mobile_buttons_margin_top": 12,
+        "mobile_buttons_align": "left",
+        "mobile_hide_stats": true,
+        "enable_sticky_parallax": true
       }
     },
-    "custom_featured_wKU4Va": {
-      "type": "custom-featured",
-      "custom_css": [
-        ".page-width {max-width: 100%;}"
-      ],
-      "name": "Custom featured",
-      "settings": {
-        "collection": "rx7",
-        "products_to_show": 4,
-        "title": "Mazda RX-7",
-        "heading_size": "h1",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "columns_desktop": 4,
-        "enable_desktop_slider": true,
-        "label": "VIEW ALL",
-        "link": "#",
-        "button_style_secondary": false,
-        "full_width": false,
-        "show_view_all": false,
-        "view_all_style": "solid",
-        "color_scheme": "scheme-d40bb014-98be-4484-8211-12e6d8a22ad3",
-        "image_ratio": "square",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "standard",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "image_with_content_EGjCcT": {
-      "type": "image-with-content",
-      "name": "Image + Content (Combat)",
-      "settings": {
-        "image": "shopify://shop_images/Untitled_Website_10.jpg",
-        "image_position": "right",
-        "logo": "shopify://shop_images/Mask_group_1.png",
-        "kicker": "",
-        "heading": "OUR STORY",
-        "richtext": "<p>Elite Ti started in a garage with one goal: build parts we’d trust on our own cars. That same mindset scaled into a global carbon fiber and titanium brand for JDM and time attack builds. Everything we make follows the same rule. Make it lighter. Make it stronger. Make it perfect.</p><p><strong>WHAT DRIVES US</strong></p><p>We don’t chase shortcuts. We chase fitment, finish, and performance that actually delivers. Every weave, curve, and bracket is built with intent, tested on real cars, and refined until it looks right and works right.</p><p><strong>MISSION</strong></p><p>Create high quality parts with precision craftsmanship and give every customer a smooth experience from the first message to final install.</p><p><strong>VISION</strong></p><p>Lead the custom composite world by staying focused on innovation, precision, and individuality. We don’t follow trends. We build our own lane.</p>",
-        "button_label": "Read the full story",
-        "button_link": "shopify://pages/about_us",
-        "content_bg": "#0f1315",
-        "text_color": "#ffffff",
-        "button_bg": "#a7ff1e",
-        "button_text_color": "#111111",
-        "content_max": 820,
-        "desktop_min_height": 600,
-        "pad_top": 0,
-        "pad_bottom": 0
-      }
-    },
-    "custom_featured_37e8Pd": {
-      "type": "custom-featured",
-      "disabled": true,
-      "custom_css": [
-        ".page-width {max-width: 100%;}"
-      ],
-      "name": "Featured product section",
-      "settings": {
-        "collection": "evolution-8-9",
-        "products_to_show": 4,
-        "title": "Evolution 8/9: Full kit style",
-        "heading_size": "h1",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "columns_desktop": 4,
-        "enable_desktop_slider": false,
-        "label": "VIEW ALL",
-        "link": "#",
-        "button_style_secondary": false,
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "color_scheme": "scheme-a494d9b4-15f4-49e8-ad99-23b28eb7fe8b",
-        "image_ratio": "square",
-        "image_shape": "default",
-        "show_secondary_image": false,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "standard",
-        "columns_mobile": "2",
-        "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "image_banner_bYACic": {
-      "type": "image-banner",
+    "marquee_sds_A6bTtn": {
+      "type": "marquee-sds",
       "blocks": {
-        "heading_dj7BM7": {
-          "type": "heading",
+        "brand_ibCk4c": {
+          "type": "brand",
           "settings": {
-            "heading": "The '90s JDM Revival",
-            "heading_size": "h1"
+            "name": "FORD"
           }
         },
-        "text_VaH8mD": {
-          "type": "text",
+        "brand_heiNUV": {
+          "type": "brand",
           "settings": {
-            "text": "The Return of a Golden Era",
-            "text_style": "body"
+            "name": "TESLA"
           }
         },
-        "buttons_japPkX": {
-          "type": "buttons",
+        "brand_Kjb693": {
+          "type": "brand",
           "settings": {
-            "button_label_1": "Explore More",
-            "button_link_1": "#",
-            "button_style_secondary_1": false,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "name": "MAZDA"
+          }
+        },
+        "brand_Fha6CV": {
+          "type": "brand",
+          "settings": {
+            "name": "TOYOTA"
+          }
+        },
+        "brand_DKgM96": {
+          "type": "brand",
+          "settings": {
+            "name": "NISSAN"
+          }
+        },
+        "brand_p6getn": {
+          "type": "brand",
+          "settings": {
+            "name": "MITSUBISHI"
+          }
+        },
+        "brand_JcY7EG": {
+          "type": "brand",
+          "settings": {
+            "name": "HONDA"
+          }
+        },
+        "brand_R8z4Mj": {
+          "type": "brand",
+          "settings": {
+            "name": "SUBARU"
+          }
+        },
+        "brand_DekM6F": {
+          "type": "brand",
+          "settings": {
+            "name": "BMW"
+          }
+        },
+        "brand_HwjMgT": {
+          "type": "brand",
+          "settings": {
+            "name": "MERCEDES-BENZ"
+          }
+        },
+        "brand_PMdNba": {
+          "type": "brand",
+          "settings": {
+            "name": "PORSCHE"
+          }
+        },
+        "brand_x49BTL": {
+          "type": "brand",
+          "settings": {
+            "name": "LAMBORGHINI"
           }
         }
       },
       "block_order": [
-        "heading_dj7BM7",
-        "text_VaH8mD",
-        "buttons_japPkX"
+        "brand_ibCk4c",
+        "brand_heiNUV",
+        "brand_Kjb693",
+        "brand_Fha6CV",
+        "brand_DKgM96",
+        "brand_p6getn",
+        "brand_JcY7EG",
+        "brand_R8z4Mj",
+        "brand_DekM6F",
+        "brand_HwjMgT",
+        "brand_PMdNba",
+        "brand_x49BTL"
       ],
-      "name": "t:sections.image-banner.presets.name",
+      "name": "Marquee SDS",
       "settings": {
-        "image": "shopify://shop_images/565312703_10161443462990684_2525092078171342042_n.jpg",
-        "image_overlay_opacity": 0,
-        "image_height": "adapt",
-        "image_behavior": "none",
-        "desktop_content_position": "bottom-left",
-        "desktop_content_alignment": "left",
-        "show_text_box": false,
-        "color_scheme": "scheme-4fea6675-e447-4e2e-a152-f889ad8c5bb7",
-        "stack_images_on_mobile": true,
-        "mobile_content_alignment": "left",
-        "show_text_below": true
-      }
-    },
-    "multicolumn_B8BaLR": {
-      "type": "multicolumn",
-      "blocks": {
-        "column_TrMnQU": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/Vector.png",
-            "title": "LIGHTWEIGHT STRENGTH",
-            "text": "<p>Carbon cuts weight while keeping serious rigidity. Better speed and sharper handling.</p>",
-            "link_label": "",
-            "link": "shopify://collections/bmw-e-series"
-          }
-        },
-        "column_XBF83z": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/x30_3.png",
-            "title": "ENHANCED AERODYNAMICS",
-            "text": "<p>Shaped to move air clean. Less drag, more downforce, more stability at speed.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_jfPC3h": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/Group_5.png",
-            "title": "LONG LASTING DURABILITY",
-            "text": "<p>Carbon stands up to UV, heat, moisture, and daily abuse. Built to hold its finish and performance.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        },
-        "column_qMzjP7": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/check.png",
-            "title": "EASY INSTALLATION",
-            "text": "<p>Designed for true fitment. Install ready upgrades that improve both function and style.</p>",
-            "link_label": "",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "column_TrMnQU",
-        "column_XBF83z",
-        "column_jfPC3h",
-        "column_qMzjP7"
-      ],
-      "custom_css": [
-        ".multicolumn-list__item.center .media--adapt img {width: 50px; height: 50px;}",
-        ".multicolumn-card__image-wrapper.multicolumn-card__image-wrapper--full-width.multicolumn-card-spacing {height: 50px;}",
-        "h2.title.inline-richtext.h1 {margin: 0 auto; padding-bottom: 60px;}"
-      ],
-      "name": "t:sections.multicolumn.presets.name",
-      "settings": {
-        "text_text": "Precision. Power. Performance",
-        "title": "Carbon for the Driven",
-        "multicolumn_decription": "",
-        "heading_size": "h1",
-        "image_width": "full",
-        "image_ratio": "adapt",
-        "button_label": "",
-        "button_link": "",
-        "columns_desktop": 4,
-        "column_alignment": "center",
-        "background_style": "none",
-        "color_scheme": "accent-1",
-        "columns_mobile": "1",
-        "swipe_on_mobile": true,
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "newsletter_X6NMzE": {
-      "type": "newsletter",
-      "blocks": {
-        "heading_T4N8Ww": {
-          "type": "heading",
-          "settings": {
-            "heading": "JOIN THE ELITES NOW!",
-            "heading_size": "h1"
-          }
-        },
-        "email_form_UjBGcr": {
-          "type": "email_form",
-          "settings": {}
-        },
-        "social_HPxTPX": {
-          "type": "social",
-          "settings": {
-            "show_social": true
-          }
-        }
-      },
-      "block_order": [
-        "heading_T4N8Ww",
-        "email_form_UjBGcr",
-        "social_HPxTPX"
-      ],
-      "custom_css": [
-        "@media screen and (min-width: 750px) {.newsletter__wrapper {height: 800px; }}"
-      ],
-      "name": "t:sections.newsletter.presets.name",
-      "settings": {
-        "color_scheme": "scheme-54eca5db-8195-4846-a1c0-d95fb7b02e57",
-        "bg_image": "shopify://shop_images/image_04-12-2025.png",
-        "bg_image_mobile": "shopify://shop_images/image_04-12-2025.png",
-        "full_width": true,
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
-    },
-    "custom_blogs_EaqzKi": {
-      "type": "custom-blogs",
-      "name": "Blog Posts",
-      "settings": {
-        "kicker": "Latest Blog",
-        "heading": "Blog Posts",
-        "blog": "news",
-        "post_limit": 3,
-        "show_date": true,
-        "show_excerpt": true,
-        "read_label": "Read more",
-        "viewall_label": "View all",
-        "viewall_link": "shopify://blogs/news",
-        "bg": "#07090b",
-        "text": "#ffffff",
-        "dim": "#9aa3ad",
-        "accent": "#b6ff00"
-      }
-    },
-    "marquee_nYxtVV": {
-      "type": "marquee",
-      "blocks": {
-        "item_wENHAt": {
-          "type": "item",
-          "settings": {
-            "text": "Top Quality",
-            "style": "outline",
-            "custom_color": "#ffffff"
-          }
-        },
-        "item_TXTqeB": {
-          "type": "item",
-          "settings": {
-            "text": "Trusted by Legends",
-            "style": "solid",
-            "custom_color": "#ffffff"
-          }
-        },
-        "item_qqih7Q": {
-          "type": "item",
-          "settings": {
-            "text": "Lifetime Warranty",
-            "style": "outline",
-            "custom_color": "#ffffff"
-          }
-        }
-      },
-      "block_order": [
-        "item_wENHAt",
-        "item_TXTqeB",
-        "item_qqih7Q"
-      ],
-      "name": "Marquee strip ⭐",
-      "settings": {
-        "bg": "#272727",
-        "text_color": "#ffffff",
-        "star_color": "#a6e22e",
-        "font_size_desktop": 28,
-        "font_size_mobile": 20,
-        "font_weight": 800,
-        "letter_spacing": 0,
-        "all_caps": true,
-        "outline_stroke": 2,
-        "star_size": 22,
-        "item_gap": 52,
+        "speed": 30,
         "direction": "left",
-        "duration": 28,
-        "pause_on_hover": true,
-        "pad_y": 36
+        "fade_edges": false,
+        "pause_on_hover": false,
+        "font_size": 11,
+        "gap": 24,
+        "padding_vertical": 6,
+        "padding_horizontal": 12,
+        "capsule_radius_tl": 8,
+        "capsule_radius_tr": 8,
+        "capsule_radius_br": 8,
+        "capsule_radius_bl": 8,
+        "font_size_mobile": 10,
+        "gap_mobile": 8,
+        "padding_vertical_mobile": 4,
+        "padding_horizontal_mobile": 10,
+        "item_height_mobile": 28,
+        "bg_color": "#030303",
+        "border_color": "rgba(255, 255, 255, 0.05)",
+        "text_color": "#a3a3a3",
+        "capsule_bg": "#0a0a0b",
+        "capsule_border": "rgba(255, 255, 255, 0.03)"
+      }
+    },
+    "chassis_expand_sds_YWd4TN": {
+      "type": "chassis-expand-sds",
+      "blocks": {
+        "chassis_card_8UrDTW": {
+          "type": "chassis_card",
+          "settings": {
+            "override_global_styling": false,
+            "make": "MAZDA",
+            "model": "RX-7",
+            "chassis_code": "FD3S",
+            "image_url": "https://cdn.shopify.com/s/files/1/0842/8362/1657/collections/mazda-rx7-6482440.jpg?v=1765735254",
+            "content_y_position": "bottom",
+            "content_x_alignment": "left",
+            "image_zoom": 100,
+            "image_x_offset": 50,
+            "image_y_offset": 50,
+            "make_color": "#c0f20c",
+            "make_font_size": 9,
+            "model_color": "#ffffff",
+            "model_font_size": 20,
+            "code_color": "#737373",
+            "code_font_size": 10,
+            "cta_color": "#c0f20c",
+            "cta_font_size": 8,
+            "vtitle_color": "#ffffff",
+            "vtitle_font_size": 11,
+            "card_link": ""
+          }
+        },
+        "chassis_card_fYzDJc": {
+          "type": "chassis_card",
+          "settings": {
+            "override_global_styling": false,
+            "make": "TOYOTA",
+            "model": "SUPRA MK4",
+            "chassis_code": "JZA80",
+            "image_url": "https://cdn.shopify.com/s/files/1/0842/8362/1657/collections/toyota-supra-mkiv-2961889.png?v=1765735300",
+            "content_y_position": "bottom",
+            "content_x_alignment": "left",
+            "image_zoom": 100,
+            "image_x_offset": 50,
+            "image_y_offset": 50,
+            "make_color": "#c0f20c",
+            "make_font_size": 9,
+            "model_color": "#ffffff",
+            "model_font_size": 20,
+            "code_color": "#737373",
+            "code_font_size": 10,
+            "cta_color": "#c0f20c",
+            "cta_font_size": 8,
+            "vtitle_color": "#ffffff",
+            "vtitle_font_size": 11,
+            "card_link": ""
+          }
+        },
+        "chassis_card_WCRYiH": {
+          "type": "chassis_card",
+          "settings": {
+            "override_global_styling": false,
+            "make": "NISSAN",
+            "model": "SKYLINE GT-R",
+            "chassis_code": "BNR34",
+            "image_url": "https://cdn.shopify.com/s/files/1/0842/8362/1657/collections/nissan-r34-gtr-1940832.png?v=1765735270",
+            "content_y_position": "bottom",
+            "content_x_alignment": "left",
+            "image_zoom": 100,
+            "image_x_offset": 50,
+            "image_y_offset": 50,
+            "make_color": "#c0f20c",
+            "make_font_size": 9,
+            "model_color": "#ffffff",
+            "model_font_size": 20,
+            "code_color": "#737373",
+            "code_font_size": 10,
+            "cta_color": "#c0f20c",
+            "cta_font_size": 8,
+            "vtitle_color": "#ffffff",
+            "vtitle_font_size": 11,
+            "card_link": ""
+          }
+        },
+        "chassis_card_eJk483": {
+          "type": "chassis_card",
+          "settings": {
+            "override_global_styling": false,
+            "make": "TOYOTA",
+            "model": "SUPRA MK5",
+            "chassis_code": "A90",
+            "image_url": "https://cdn.shopify.com/s/files/1/0842/8362/1657/collections/toyota-supra-mkv-a90-5805566.jpg?v=1765735301",
+            "content_y_position": "bottom",
+            "content_x_alignment": "left",
+            "image_zoom": 100,
+            "image_x_offset": 50,
+            "image_y_offset": 50,
+            "make_color": "#c0f20c",
+            "make_font_size": 9,
+            "model_color": "#ffffff",
+            "model_font_size": 20,
+            "code_color": "#737373",
+            "code_font_size": 10,
+            "cta_color": "#c0f20c",
+            "cta_font_size": 8,
+            "vtitle_color": "#ffffff",
+            "vtitle_font_size": 11,
+            "card_link": ""
+          }
+        },
+        "chassis_card_6bt9yG": {
+          "type": "chassis_card",
+          "settings": {
+            "override_global_styling": false,
+            "make": "HONDA",
+            "model": "NSX",
+            "chassis_code": "NA1",
+            "image_url": "https://cdn.shopify.com/s/files/1/0842/8362/1657/collections/honda-nsx.jpg",
+            "content_y_position": "bottom",
+            "content_x_alignment": "left",
+            "image_zoom": 100,
+            "image_x_offset": 50,
+            "image_y_offset": 50,
+            "make_color": "#c0f20c",
+            "make_font_size": 9,
+            "model_color": "#ffffff",
+            "model_font_size": 20,
+            "code_color": "#737373",
+            "code_font_size": 10,
+            "cta_color": "#c0f20c",
+            "cta_font_size": 8,
+            "vtitle_color": "#ffffff",
+            "vtitle_font_size": 11,
+            "card_link": ""
+          }
+        },
+        "chassis_card_DAHQrX": {
+          "type": "chassis_card",
+          "settings": {
+            "override_global_styling": false,
+            "make": "NISSAN",
+            "model": "GT-R",
+            "chassis_code": "R35",
+            "image_url": "https://cdn.shopify.com/s/files/1/0842/8362/1657/collections/nissan-r35-gtr-8162604.jpg?v=1765735271",
+            "content_y_position": "bottom",
+            "content_x_alignment": "left",
+            "image_zoom": 100,
+            "image_x_offset": 50,
+            "image_y_offset": 50,
+            "make_color": "#c0f20c",
+            "make_font_size": 9,
+            "model_color": "#ffffff",
+            "model_font_size": 20,
+            "code_color": "#737373",
+            "code_font_size": 10,
+            "cta_color": "#c0f20c",
+            "cta_font_size": 8,
+            "vtitle_color": "#ffffff",
+            "vtitle_font_size": 11,
+            "card_link": ""
+          }
+        },
+        "chassis_card_WEJyym": {
+          "type": "chassis_card",
+          "settings": {
+            "override_global_styling": false,
+            "make": "NISSAN",
+            "model": "350Z",
+            "chassis_code": "Z33",
+            "image_url": "https://cdn.shopify.com/s/files/1/0842/8362/1657/collections/nissan-370z-3763099.jpg?v=1765735262",
+            "content_y_position": "bottom",
+            "content_x_alignment": "left",
+            "image_zoom": 100,
+            "image_x_offset": 50,
+            "image_y_offset": 50,
+            "make_color": "#c0f20c",
+            "make_font_size": 9,
+            "model_color": "#ffffff",
+            "model_font_size": 20,
+            "code_color": "#737373",
+            "code_font_size": 10,
+            "cta_color": "#c0f20c",
+            "cta_font_size": 8,
+            "vtitle_color": "#ffffff",
+            "vtitle_font_size": 11,
+            "card_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "chassis_card_8UrDTW",
+        "chassis_card_fYzDJc",
+        "chassis_card_WCRYiH",
+        "chassis_card_eJk483",
+        "chassis_card_6bt9yG",
+        "chassis_card_DAHQrX",
+        "chassis_card_WEJyym"
+      ],
+      "name": "Chassis Expand SDS",
+      "settings": {
+        "show_header": true,
+        "heading": "Shop by Vehicle",
+        "subheading": "Respecting the past. Engineering the future.",
+        "meta_label": "30+ chassis / bespoke fitment",
+        "card_height": 625,
+        "card_gap": 12,
+        "border_radius": 9,
+        "cards_padding": 0,
+        "default_expanded_index": 3,
+        "padding_top": 4,
+        "padding_bottom": 36,
+        "header_top_gap": 52,
+        "header_bottom_gap": 16,
+        "bg_color": "#0a0a0b",
+        "heading_font_size_desktop": 48,
+        "heading_font_size_mobile": 28,
+        "subheading_font_size_mobile": 11,
+        "heading_color": "#faf7ed",
+        "subheading_color": "#a3a3a3",
+        "cta_label": "EXPLORE CHASSIS",
+        "card_content_y_position": "bottom",
+        "card_content_x_alignment": "left",
+        "card_image_zoom": 100,
+        "card_image_x_offset": 50,
+        "card_image_y_offset": 50,
+        "card_make_color": "#c0f20c",
+        "card_make_font_size": 9,
+        "card_model_color": "#ffffff",
+        "card_model_font_size": 20,
+        "card_code_color": "#737373",
+        "card_code_font_size": 10,
+        "card_cta_color": "#c0f20c",
+        "card_cta_font_size": 8,
+        "card_vtitle_color": "#ffffff",
+        "card_vtitle_font_size": 11
+      }
+    },
+    "aero_explorer_sds_MFL4GH": {
+      "type": "aero-explorer-sds",
+      "blocks": {
+        "chassis_Bipk8R": {
+          "type": "chassis",
+          "settings": {
+            "tab_label": "NISSAN 350Z Z33",
+            "locked": false,
+            "chassis_image_url": "/cdn/shop/files/350z-side.png",
+            "program_label": "NISSAN 350Z Z33 PROGRAM",
+            "directory_label": "Z33 AERO DIRECTORY",
+            "weight_reduction": "-65.0 KG TOTAL",
+            "downforce_rating": "+160 KG RATING",
+            "kit_label": "ALLOCATE COMPLETE AERO KIT",
+            "kit_price": "13,800",
+            "kit_link": "",
+            "content_padding_top_desktop": 0,
+            "content_padding_bottom_desktop": 0,
+            "content_padding_left_desktop": 24,
+            "content_padding_right_desktop": 24,
+            "content_padding_top_mobile": 0,
+            "content_padding_bottom_mobile": 0,
+            "content_padding_left_mobile": 16,
+            "content_padding_right_mobile": 16
+          }
+        },
+        "chassis_qgjKJq": {
+          "type": "chassis",
+          "settings": {
+            "tab_label": "TOYOTA SUPRA JZA80",
+            "locked": false,
+            "chassis_image_url": "/cdn/shop/files/SUPRA_green3.jpg",
+            "program_label": "TOYOTA SUPRA JZA80 PROGRAM",
+            "directory_label": "JZA80 AERO DIRECTORY",
+            "weight_reduction": "-55.0 KG TOTAL",
+            "downforce_rating": "+145 KG RATING",
+            "kit_label": "ALLOCATE COMPLETE AERO KIT",
+            "kit_price": "9,800",
+            "kit_link": "",
+            "content_padding_top_desktop": 0,
+            "content_padding_bottom_desktop": 0,
+            "content_padding_left_desktop": 24,
+            "content_padding_right_desktop": 24,
+            "content_padding_top_mobile": 0,
+            "content_padding_bottom_mobile": 0,
+            "content_padding_left_mobile": 16,
+            "content_padding_right_mobile": 16
+          }
+        },
+        "chassis_GeHVHM": {
+          "type": "chassis",
+          "settings": {
+            "tab_label": "MAZDA RX-7 FD3S",
+            "locked": true,
+            "chassis_image_url": "",
+            "program_label": "NISSAN 350Z Z33 PROGRAM",
+            "directory_label": "Z33 AERO DIRECTORY",
+            "weight_reduction": "-65.0 KG TOTAL",
+            "downforce_rating": "+160 KG RATING",
+            "kit_label": "ALLOCATE COMPLETE AERO KIT",
+            "kit_price": "13,800",
+            "kit_link": "",
+            "content_padding_top_desktop": 0,
+            "content_padding_bottom_desktop": 0,
+            "content_padding_left_desktop": 24,
+            "content_padding_right_desktop": 24,
+            "content_padding_top_mobile": 0,
+            "content_padding_bottom_mobile": 0,
+            "content_padding_left_mobile": 16,
+            "content_padding_right_mobile": 16
+          }
+        },
+        "chassis_xdDXR3": {
+          "type": "chassis",
+          "settings": {
+            "tab_label": "SKYLINE R34 GTR",
+            "locked": true,
+            "chassis_image_url": "",
+            "program_label": "NISSAN 350Z Z33 PROGRAM",
+            "directory_label": "Z33 AERO DIRECTORY",
+            "weight_reduction": "-65.0 KG TOTAL",
+            "downforce_rating": "+160 KG RATING",
+            "kit_label": "ALLOCATE COMPLETE AERO KIT",
+            "kit_price": "13,800",
+            "kit_link": "",
+            "content_padding_top_desktop": 0,
+            "content_padding_bottom_desktop": 0,
+            "content_padding_left_desktop": 24,
+            "content_padding_right_desktop": 24,
+            "content_padding_top_mobile": 0,
+            "content_padding_bottom_mobile": 0,
+            "content_padding_left_mobile": 16,
+            "content_padding_right_mobile": 16
+          }
+        },
+        "component_bFLri3": {
+          "type": "component",
+          "settings": {
+            "chassis_index": 0,
+            "name": "Carbon Front Bumper Fascia",
+            "price": "2105",
+            "description": "High-downforce front bumper replacement with integrated carbon splitter and enlarged intakes.",
+            "spec_1": "Bespoke prepreg vacuum carbon",
+            "spec_2": "Engineered intake dams for radiator airflow",
+            "spec_3": "Direct bolt-on replacement fitting stock crash bars",
+            "pos_top": 76,
+            "pos_left": 92,
+            "component_image_url": "/cdn/shop/files/350z-hero-0.jpg",
+            "product_link": ""
+          }
+        },
+        "component_iyYrCV": {
+          "type": "component",
+          "settings": {
+            "chassis_index": 0,
+            "name": "Vented Front Fenders",
+            "price": "2805",
+            "description": "Bespoke front fenders adding +50mm track width per side. Sculpted vents alleviate turbulent high-pressure drag inside the wheel wells.",
+            "spec_1": "Weight savings: -4.2kg per fender",
+            "spec_2": "Aerodynamic heat-extraction vents",
+            "spec_3": "Compatible with stock liners",
+            "pos_top": 68,
+            "pos_left": 80,
+            "component_image_url": "/cdn/shop/files/350z-hero-1.jpg",
+            "product_link": ""
+          }
+        },
+        "component_RzC8rw": {
+          "type": "component",
+          "settings": {
+            "chassis_index": 0,
+            "name": "Aerodynamic Side Skirts",
+            "price": "2105",
+            "description": "Extended profile side skirts that manage side airflow, preventing high-pressure drafts from leaking underneath the flat bottom under-tray.",
+            "spec_1": "Grade 5 titanium under-fasteners included",
+            "spec_2": "Vacuum bagged carbon fiber structure",
+            "spec_3": "Designed for optimal ground clearance",
+            "pos_top": 84,
+            "pos_left": 50,
+            "component_image_url": "/cdn/shop/files/350z-hero-8.jpg",
+            "product_link": ""
+          }
+        },
+        "component_rEphHw": {
+          "type": "component",
+          "settings": {
+            "chassis_index": 0,
+            "name": "Widebody Rear Fenders",
+            "price": "3505",
+            "description": "Over-fender rear extensions adding +60mm width. Permits wider track setups and aggressive offsets.",
+            "spec_1": "Ultra-light high-tensile carbon build",
+            "spec_2": "Seamless body flare integration lines",
+            "spec_3": "Bakes in autoclave at 120°C",
+            "pos_top": 66,
+            "pos_left": 24,
+            "component_image_url": "/cdn/shop/files/350z-hero-9.jpg",
+            "product_link": ""
+          }
+        },
+        "component_wH3pGp": {
+          "type": "component",
+          "settings": {
+            "chassis_index": 0,
+            "name": "Diffused Rear Bumper",
+            "price": "2105",
+            "description": "Bespoke rear bumper cover with integrated drag-reduction vents and optimized exhaust exits.",
+            "spec_1": "Autoclave cured prepreg carbon",
+            "spec_2": "Direct bolt-on design",
+            "spec_3": "High UV protective glossy coat",
+            "pos_top": 78,
+            "pos_left": 10,
+            "component_image_url": "/cdn/shop/files/350z-hero-0.jpg",
+            "product_link": ""
+          }
+        },
+        "component_jkHzwW": {
+          "type": "component",
+          "settings": {
+            "chassis_index": 0,
+            "name": "Top Secret GT Wing",
+            "price": "1895",
+            "description": "Dry carbon deck lid spoiler designed specifically for the Z33 chassis to improve rear downforce coefficients at track speeds.",
+            "spec_1": "Calculated foil coordinates",
+            "spec_2": "Subtle trunk layout alignment",
+            "spec_3": "Mounts using reinforced structural backing plates",
+            "pos_top": 63,
+            "pos_left": 16,
+            "component_image_url": "/cdn/shop/files/350z-hero-1.jpg",
+            "product_link": ""
+          }
+        },
+        "component_9j6hbU": {
+          "type": "component",
+          "settings": {
+            "chassis_index": 1,
+            "name": "GT Wing (Track-spec)",
+            "price": "3295",
+            "description": "Adjustable dual-element dry carbon GT wing with CNC-machined 6061-T6 aluminum uprights. Optimizes downforce distribution across the rear axle.",
+            "spec_1": "Adjustable angle of attack (AOA)",
+            "spec_2": "Carbon weave: 3K Twill Prepreg",
+            "spec_3": "Reduces drag while boosting high-speed cornering stability",
+            "pos_top": 48,
+            "pos_left": 19,
+            "component_image_url": "/cdn/shop/files/NK7_6693.jpg",
+            "product_link": ""
+          }
+        },
+        "component_4cYfGU": {
+          "type": "component",
+          "settings": {
+            "chassis_index": 1,
+            "name": "Carbon Rear Diffuser",
+            "price": "2195",
+            "description": "Full venturi-channel rear diffuser designed to extract high-speed airflow under the chassis.",
+            "spec_1": "Optimized strakes for laminar flow",
+            "spec_2": "Seamless fitment with stock rear bumper mounts",
+            "spec_3": "Matte or gloss high-temp resin finishes available",
+            "pos_top": 72,
+            "pos_left": 17,
+            "component_image_url": "/cdn/shop/files/Supra_Grey5.jpg",
+            "product_link": ""
+          }
+        },
+        "component_miJNmj": {
+          "type": "component",
+          "settings": {
+            "chassis_index": 1,
+            "name": "Carbon Side Skirts",
+            "price": "1595",
+            "description": "Extended carbon skirts designed to prevent high-pressure air from rolling under the chassis side profiles.",
+            "spec_1": "Prepreg autoclave cured",
+            "spec_2": "0.5mm precision bolt-on design",
+            "spec_3": "Includes aerospace Grade 5 titanium fasteners",
+            "pos_top": 72,
+            "pos_left": 29,
+            "component_image_url": "/cdn/shop/files/SUPRA_green4.jpg",
+            "product_link": ""
+          }
+        },
+        "component_x8edCg": {
+          "type": "component",
+          "settings": {
+            "chassis_index": 1,
+            "name": "Carbon Ganador Mirrors",
+            "price": "895",
+            "description": "Sleek aerodynamic Ganador-style mirrors crafted in autoclave carbon fiber. Minimizes side-scrim drag coefficient.",
+            "spec_1": "Weight: only 380g per pair",
+            "spec_2": "Integrated anti-glare wide-angle lens",
+            "spec_3": "OEM plug-and-play harness",
+            "pos_top": 52,
+            "pos_left": 32,
+            "component_image_url": "/cdn/shop/files/NK7_5352.jpg",
+            "product_link": ""
+          }
+        },
+        "component_JBtHYU": {
+          "type": "component",
+          "settings": {
+            "chassis_index": 1,
+            "name": "Carbon Fiber Hood (Vented)",
+            "price": "2495",
+            "description": "Vented carbon hood featuring aggressive ducting to vent radiator heat and alleviate high-pressure build-up inside the engine bay.",
+            "spec_1": "Bakes in autoclave at 120°C",
+            "spec_2": "Built-in rain guards included",
+            "spec_3": "Internal skeleton frame retains stock hinge/latch mechanics",
+            "pos_top": 56,
+            "pos_left": 44,
+            "component_image_url": "/cdn/shop/files/NK7_6402.jpg",
+            "product_link": ""
+          }
+        },
+        "component_DdwcDX": {
+          "type": "component",
+          "settings": {
+            "chassis_index": 1,
+            "name": "Carbon Front Splitter",
+            "price": "1895",
+            "description": "Front lip splitter with built-in carbon diffusers. Creates a high-velocity air velocity difference that sucks the front bumper down toward the tarmac.",
+            "spec_1": "Engineered to support up to 150kg downforce",
+            "spec_2": "Flat under-tray layout",
+            "spec_3": "Requires optional adjustable support brackets",
+            "pos_top": 80,
+            "pos_left": 55,
+            "component_image_url": "/cdn/shop/files/NK7_6414.jpg",
+            "product_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "chassis_Bipk8R",
+        "chassis_qgjKJq",
+        "chassis_GeHVHM",
+        "chassis_xdDXR3",
+        "component_bFLri3",
+        "component_iyYrCV",
+        "component_RzC8rw",
+        "component_rEphHw",
+        "component_wH3pGp",
+        "component_jkHzwW",
+        "component_9j6hbU",
+        "component_4cYfGU",
+        "component_miJNmj",
+        "component_x8edCg",
+        "component_JBtHYU",
+        "component_DdwcDX"
+      ],
+      "name": "Aero Explorer SDS",
+      "settings": {
+        "kicker": "002 — HIGH SPEED LABS",
+        "heading": "EXPLORE AERO",
+        "description": "Elite Ti prepreg carbon composite components are 3D laser-scanned and autoclave-cured for precise motorsport performance. Explore specs by hovering or clicking.",
+        "section_image_url": "",
+        "heading_font_size_desktop": 48,
+        "heading_font_size_mobile": 28,
+        "kicker_font_size": 10,
+        "description_font_size": 12,
+        "show_bottom_cta": false,
+        "bottom_cta_label": "SHOP COMPLETE AERO KIT",
+        "bottom_cta_link": "",
+        "full_width": false,
+        "max_width": 1440,
+        "bg_color": "#0a0a0b",
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 40,
+        "padding_left_desktop": 0,
+        "padding_right_desktop": 0,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 20,
+        "padding_left_mobile": 0,
+        "padding_right_mobile": 0,
+        "tab_padding_top": 8,
+        "tab_padding_bottom": 8,
+        "tab_padding_left": 16,
+        "tab_padding_right": 16,
+        "tab_padding_top_mobile": 0,
+        "tab_padding_bottom_mobile": 0,
+        "tab_padding_left_mobile": 12,
+        "tab_padding_right_mobile": 12
+      }
+    },
+    "eti_standard_sds_WtUjpQ": {
+      "type": "eti-standard-sds",
+      "blocks": {
+        "stat_BJ4GcC": {
+          "type": "stat",
+          "settings": {
+            "label": "MATERIAL",
+            "icon_type": "material",
+            "counter_value": "40",
+            "counter_suffix": "%",
+            "counter_unit": "",
+            "counter_decimals": "0",
+            "title": "LIGHTER THAN OEM",
+            "description": "Aerospace-grade carbon construction with a measurable weight reduction over the factory part. Stronger flex, greater fatigue life."
+          }
+        },
+        "stat_3Vcd6c": {
+          "type": "stat",
+          "settings": {
+            "label": "AERO",
+            "icon_type": "aero",
+            "counter_value": "200",
+            "counter_suffix": "",
+            "counter_unit": "KM/H",
+            "counter_decimals": "0",
+            "title": "TRACK-TUNED DOWNFORCE",
+            "description": "Every shape is refined on real cars at real speed. Measurable downforce, reduced drag, no guesswork."
+          }
+        },
+        "stat_hfBkiB": {
+          "type": "stat",
+          "settings": {
+            "label": "FINISH",
+            "icon_type": "finish",
+            "counter_value": "10",
+            "counter_suffix": "",
+            "counter_unit": "YR",
+            "counter_decimals": "0",
+            "title": "BUILT TO LAST",
+            "description": "Marine-grade clearcoat resists yellowing, heat cycling, and daily abuse. Gloss holds for years, not seasons."
+          }
+        },
+        "stat_G7h7NK": {
+          "type": "stat",
+          "settings": {
+            "label": "FITMENT",
+            "icon_type": "fitment",
+            "counter_value": "0.5",
+            "counter_suffix": "",
+            "counter_unit": "MM",
+            "counter_decimals": "1",
+            "title": "OEM-PRECISION FIT",
+            "description": "Made to your chassis, not a catalog template. No heat gun. No sanding guesswork. Bolt on and drive."
+          }
+        }
+      },
+      "block_order": [
+        "stat_BJ4GcC",
+        "stat_3Vcd6c",
+        "stat_hfBkiB",
+        "stat_G7h7NK"
+      ],
+      "name": "ETi Standard SDS",
+      "settings": {
+        "show_header": true,
+        "kicker": "003 — STANDARD",
+        "heading": "THE ETI STANDARD",
+        "title_one_line_mobile": true,
+        "meta_label": "Engineered. Tested. Built to last.",
+        "lede": "<p>Every ETi piece is <strong>bespoke carbon</strong>, made to order against your chassis — not a catalog template. <strong>Race-engineered</strong> for measurable downforce. <strong>OEM-precision fit</strong> for bolt-on, drive-off install. Lighter than the factory part. Stronger under load. Built to outlast your build.</p>",
+        "mobile_grid_layout": "2_col",
+        "show_close": true,
+        "close_tagline": "THE ETI STANDARD ISN'T A FEATURE LIST. IT'S HOW EVERY PART LEAVES THE BENCH.",
+        "close_btn_label": "READ THE ETI PROCESS",
+        "close_btn_link": "",
+        "bg_image_url": "",
+        "bg_image_size": "cover",
+        "bg_image_position": "center center",
+        "bg_image_repeat": "no-repeat",
+        "bg_overlay_opacity": 0,
+        "show_grid_pattern": true,
+        "grid_line_color": "#e0e0dc",
+        "grid_pattern_size": 32,
+        "grid_pattern_opacity": 25,
+        "max_width": 1400,
+        "full_width": false,
+        "counter_beside_icon_desktop": true,
+        "counter_beside_icon_mobile": true,
+        "padding_top": 32,
+        "padding_bottom": 32,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 32,
+        "title_font_size_desktop": 48,
+        "kicker_font_size": 8,
+        "lede_font_size_desktop": 15,
+        "val_font_size_desktop": 50,
+        "card_title_font_size_desktop": 14,
+        "card_desc_font_size_desktop": 16,
+        "card_padding_desktop": 28,
+        "title_font_size_mobile": 32,
+        "lede_font_size_mobile": 10,
+        "val_font_size_mobile": 34,
+        "card_title_font_size_mobile": 12,
+        "card_desc_font_size_mobile": 12,
+        "card_padding_mobile": 20,
+        "bg_color": "#f5f5f3",
+        "accent_color": "#70a400",
+        "heading_color": "#0c0c0d",
+        "kicker_color": "#70a400",
+        "meta_color": "#737373",
+        "rule_color": "#d4d4cf",
+        "lede_color": "#404040",
+        "lede_strong_color": "#000000",
+        "card_bg_color": "transparent",
+        "card_hover_bg_color": "rgba(0, 0, 0, 0.03)",
+        "card_border_color": "#e5e5e0",
+        "card_num_color": "#737373",
+        "icon_color": "#404040",
+        "val_color": "#000000",
+        "unit_color": "#737373",
+        "card_title_color": "#000000",
+        "card_desc_color": "#555555",
+        "close_tagline_color": "#000000",
+        "btn_bg_color": "transparent",
+        "btn_border_color": "#1c1c1e",
+        "btn_text_color": "#000000",
+        "btn_hover_bg_color": "#000000",
+        "btn_hover_border_color": "#000000",
+        "btn_hover_text_color": "#ffffff"
+      }
+    },
+    "material_accordion_sds_LPfWBy": {
+      "type": "material-accordion-sds",
+      "blocks": {
+        "material_ytgUxq": {
+          "type": "material",
+          "settings": {
+            "title": "Fiberglass",
+            "badge": "OEM Prime",
+            "description": "White primer-coated aerodynamic hood. Represents the baseline composite body structure before carbon weaving. Ideal for custom body paint applications.",
+            "spec_weight": "Stock Equivalent",
+            "spec_weave": "GFRP Composite",
+            "spec_finish": "Base Primer",
+            "image_url": "https://cdn.shopify.com/s/files/1/0842/8362/1657/files/Fiberglass_Hood_202606250419.jpeg"
+          }
+        },
+        "material_HjNQyA": {
+          "type": "material",
+          "settings": {
+            "title": "Matte Carbon",
+            "badge": "Dry Carbon",
+            "description": "Dry carbon look with an autoclave-cured 2x2 twill weave. The matte clear coat reduces glare and reflections, focusing strictly on the raw carbon texture.",
+            "spec_weight": "-65% vs stock",
+            "spec_weave": "Pre-preg 2x2",
+            "spec_finish": "Satin Matte",
+            "image_url": "https://cdn.shopify.com/s/files/1/0842/8362/1657/files/Matte_Carbon_Hood_202606250419.jpeg"
+          }
+        },
+        "material_hAHefP": {
+          "type": "material",
+          "settings": {
+            "title": "Gloss Carbon",
+            "badge": "Wet Carbon",
+            "description": "Wet-lay carbon look protected by a high-gloss, UV-resistant gel coat. Reflects the garage spotlights and horizon lines sharply for a deep, metallic shimmer.",
+            "spec_weight": "-55% vs stock",
+            "spec_weave": "3K Twill Weave",
+            "spec_finish": "High-Gloss UV",
+            "image_url": "https://cdn.shopify.com/s/files/1/0842/8362/1657/files/Gloss_Carbon_Hood_202606250419.jpeg"
+          }
+        },
+        "material_raG7E3": {
+          "type": "material",
+          "settings": {
+            "title": "Forged Carbon",
+            "badge": "Compounded",
+            "description": "Constructed using chopped carbon fibers mixed with resin. Gives a randomized, marbled metallic flake aesthetic. Stronger than traditional weaves in complex curves.",
+            "spec_weight": "-70% vs stock",
+            "spec_weave": "Chopped Filament",
+            "spec_finish": "Marbled Polish",
+            "image_url": "https://cdn.shopify.com/s/files/1/0842/8362/1657/files/Forged_Carbon_Hood_202606250419.jpeg"
+          }
+        },
+        "material_YCepqR": {
+          "type": "material",
+          "settings": {
+            "title": "Carbon Kevlar",
+            "badge": "Aramid Weave",
+            "description": "Aramid-infused fiber hybrid woven with carbon. The distinctive yellow basket-weave pattern adds extreme impact resistance and high heat protection.",
+            "spec_weight": "-60% vs stock",
+            "spec_weave": "Aramid-Carbon",
+            "spec_finish": "Yellow Hybrid",
+            "image_url": "https://cdn.shopify.com/s/files/1/0842/8362/1657/files/Kevlar_Carbon_Hood_202606250419.jpeg"
+          }
+        },
+        "matrix_item_ecpFJW": {
+          "type": "matrix_item",
+          "settings": {
+            "tag": "ACCELERATION",
+            "title": "Lightweight Strength",
+            "description": "Carbon cuts weight while keeping serious rigidity. Better speed and sharper handling."
+          }
+        },
+        "matrix_item_J47hKC": {
+          "type": "matrix_item",
+          "settings": {
+            "tag": "TELEMETRY",
+            "title": "Enhanced Aerodynamics",
+            "description": "Shaped to move air clean. Less drag, more downforce, more stability at speed."
+          }
+        },
+        "matrix_item_7EeYgV": {
+          "type": "matrix_item",
+          "settings": {
+            "tag": "CHASSIS",
+            "title": "Long Lasting Durability",
+            "description": "Carbon stands up to UV, heat, moisture, and daily abuse. Built to hold its finish and performance."
+          }
+        },
+        "matrix_item_V6qmzb": {
+          "type": "matrix_item",
+          "settings": {
+            "tag": "FITMENT",
+            "title": "Easy Installation",
+            "description": "Designed for true fitment. Install ready upgrades that improve both function and style."
+          }
+        }
+      },
+      "block_order": [
+        "material_ytgUxq",
+        "material_HjNQyA",
+        "material_hAHefP",
+        "material_raG7E3",
+        "material_YCepqR",
+        "matrix_item_ecpFJW",
+        "matrix_item_J47hKC",
+        "matrix_item_7EeYgV",
+        "matrix_item_V6qmzb"
+      ],
+      "disabled": true,
+      "name": "Material Accordion SDS",
+      "settings": {
+        "heading": "OUR CARBON CATALOG",
+        "card_height": 800,
+        "card_gap": 4,
+        "border_radius": 4,
+        "show_matrix": true,
+        "matrix_heading": "Precision. Power. Performance — Carbon for the Driven",
+        "max_width": 1800,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "bg_color": "#0a0a0c"
+      }
+    },
+    "split_reveal_sds_GxkyTr": {
+      "type": "split-reveal-sds",
+      "blocks": {
+        "story_slide_yUiQrg": {
+          "type": "story_slide",
+          "settings": {
+            "title": "The Garage Origin",
+            "subtitle": "",
+            "body": "ETi started in a private garage with a single focus: creating components we would trust on our own track builds. That pure, uncompromising mindset is what scaled into a global carbon and titanium brand.",
+            "label": "FILE / 2022-04 / THE INITIAL BENCH"
+          }
+        },
+        "story_slide_kTcFtq": {
+          "type": "story_slide",
+          "settings": {
+            "title": "Bangkok Production",
+            "subtitle": "",
+            "body": "Now operating a state-of-the-art facility in Bangkok, Thailand, we pair advanced autoclave curing with skilled hand-finishing. We build every carbon fiber weave to endure the extreme heat and stress of professional motorsports.",
+            "label": "FILE / 2026 / CIRCUIT PROGRAM DEVELOPMENT"
+          }
+        },
+        "story_slide_bRn9WM": {
+          "type": "story_slide",
+          "settings": {
+            "title": "Bespoke Made to Order",
+            "subtitle": "",
+            "body": "We do not believe in mass catalog production. Every single carbon part is layed, cured, and clear-coated to order for your specific chassis, ensuring a vacuum-sealed, flush fitment down to 0.5mm.",
+            "label": "FILE / 2026 / FINISHED WEAVE CHECK"
+          }
+        }
+      },
+      "block_order": [
+        "story_slide_yUiQrg",
+        "story_slide_kTcFtq",
+        "story_slide_bRn9WM"
+      ],
+      "name": "Split Reveal SDS",
+      "settings": {
+        "show_alternative_label": true,
+        "alternative_label_text": "Alternative Layout 004-B: Split Reveal",
+        "image_position": "left",
+        "bg_color": "#000000",
+        "accent_color": "#9cce00",
+        "text_color": "#ffffff",
+        "body_color": "#d4d4d4"
+      }
+    },
+    "locations_globe_sds_kJREij": {
+      "type": "locations-globe-sds",
+      "blocks": {
+        "location_JUhHEj": {
+          "type": "location",
+          "settings": {
+            "type": "atelier",
+            "country": "UNITED STATES",
+            "city": "Elburn, Illinois",
+            "lat": "41.89",
+            "lon": "-88.47",
+            "address": "41W972 Compton Hills Rd\nElburn, IL 60119\nUnited States",
+            "phone": "+1 682 332 2322",
+            "email": "NATE@MYELITETI.COM",
+            "dot_color": ""
+          }
+        },
+        "location_NMm6fg": {
+          "type": "location",
+          "settings": {
+            "type": "atelier",
+            "country": "THAILAND",
+            "city": "Thung Khru, Bangkok",
+            "lat": "13.75",
+            "lon": "100.50",
+            "address": "136/5 Charoen Suk Alley\nThung Khru, Bangkok\n10140",
+            "phone": "+66 8624484553 (WhatsApp)",
+            "email": "NATE@MYELITETI.COM",
+            "dot_color": ""
+          }
+        },
+        "location_NLhzhj": {
+          "type": "location",
+          "settings": {
+            "type": "atelier",
+            "country": "HONG KONG",
+            "city": "Central, Hong Kong",
+            "lat": "22.32",
+            "lon": "114.17",
+            "address": "Suite C, Level 7, World Trust Tower\n58 Stanley Street, Central\nHong Kong",
+            "phone": "",
+            "email": "NATE@MYELITETI.COM",
+            "dot_color": ""
+          }
+        },
+        "location_EiQG7L": {
+          "type": "location",
+          "settings": {
+            "type": "dealer",
+            "country": "JAPAN",
+            "city": "Tokyo Prefecture",
+            "lat": "35.68",
+            "lon": "139.76",
+            "address": "Authorized JDM Distribution Partner\nShibuya-ku, Tokyo, Japan",
+            "phone": "",
+            "email": "DEALERS@MYELITETI.COM",
+            "dot_color": ""
+          }
+        },
+        "location_3FXatj": {
+          "type": "location",
+          "settings": {
+            "type": "dealer",
+            "country": "UNITED KINGDOM",
+            "city": "Greater London",
+            "lat": "51.51",
+            "lon": "-0.13",
+            "address": "Authorized UK Distribution Partner\nLondon, United Kingdom",
+            "phone": "",
+            "email": "DEALERS@MYELITETI.COM",
+            "dot_color": ""
+          }
+        },
+        "location_MyYLLt": {
+          "type": "location",
+          "settings": {
+            "type": "dealer",
+            "country": "GERMANY",
+            "city": "Nürburg",
+            "lat": "50.36",
+            "lon": "6.95",
+            "address": "Authorized European Distribution Partner\nNürburg, Germany",
+            "phone": "",
+            "email": "DEALERS@MYELITETI.COM",
+            "dot_color": ""
+          }
+        },
+        "location_EzPjU7": {
+          "type": "location",
+          "settings": {
+            "type": "dealer",
+            "country": "CANADA",
+            "city": "Vancouver, BC",
+            "lat": "49.28",
+            "lon": "-123.12",
+            "address": "Authorized North America Partner\nVancouver, BC, Canada",
+            "phone": "",
+            "email": "DEALERS@MYELITETI.COM",
+            "dot_color": ""
+          }
+        },
+        "location_GfyJTp": {
+          "type": "location",
+          "settings": {
+            "type": "dealer",
+            "country": "AUSTRALIA",
+            "city": "Sydney, NSW",
+            "lat": "-33.87",
+            "lon": "151.21",
+            "address": "Authorized Oceania Partner\nSydney, NSW, Australia",
+            "phone": "",
+            "email": "DEALERS@MYELITETI.COM",
+            "dot_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "location_JUhHEj",
+        "location_NMm6fg",
+        "location_NLhzhj",
+        "location_EiQG7L",
+        "location_3FXatj",
+        "location_MyYLLt",
+        "location_EzPjU7",
+        "location_GfyJTp"
+      ],
+      "name": "Locations Globe SDS",
+      "settings": {
+        "globe_size_desktop": 530,
+        "globe_size_mobile": 390,
+        "globe_rotation_speed": 3,
+        "enable_drag": true,
+        "show_drag_hint": false,
+        "globe_box_shape": "square",
+        "show_globe_box_bg": true,
+        "globe_box_bg_color": "#080809",
+        "globe_box_border_color": "rgba(255,255,255,0.06)",
+        "panel_bg_color": "#080809",
+        "panel_border_color": "rgba(255,255,255,0.07)",
+        "show_grid_pattern": true,
+        "grid_line_color": "#ffffff",
+        "grid_pattern_size": 44,
+        "grid_pattern_opacity": 5,
+        "subtitle": "004 — GLOBAL ATELIER NETWORK",
+        "title": "OUR LOCATIONS",
+        "title_one_line_mobile": true,
+        "description": "Elite Ti carbon composite and grade 5 titanium components are distributed through our core JDM distribution centers.",
+        "bg_color": "#060606",
+        "heading_color": "#ffffff",
+        "kicker_color": "#c0f20c",
+        "description_color": "#666666",
+        "atelier_color": "#c0f20c",
+        "dealer_color": "#00f0ff",
+        "max_width": 1280,
+        "padding_top": 80,
+        "padding_bottom": 64,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 28,
+        "heading_font_size": 40,
+        "subtitle_font_size": 12,
+        "description_font_size": 12,
+        "heading_font_size_mobile": 28,
+        "subtitle_font_size_mobile": 12,
+        "description_font_size_mobile": 12,
+        "panel_opacity": 100,
+        "panel_border_radius": 4,
+        "panel_min_height": 340,
+        "panel_width_desktop": 360,
+        "panel_padding_v_desktop": 28,
+        "panel_padding_h_desktop": 24,
+        "panel_padding_v_mobile": 20,
+        "panel_padding_h_mobile": 16,
+        "directory_kicker": "ATELIER DIRECTORY",
+        "directory_subheading": "GLOBAL OFFICE DIRECTORY",
+        "directory_desc": "Click a location marker on the globe to display regional addresses, phone and email contacts.",
+        "core_ateliers_label": "CORE ATELIERS",
+        "official_dealers_label": "OFFICIAL DEALERS",
+        "dir_row_font_size": 10,
+        "layout_order": "globe_left",
+        "layout_order_mobile": "globe_top",
+        "globe_offset_x_desktop": -80,
+        "globe_offset_y_desktop": 0,
+        "globe_offset_x_mobile": 0,
+        "globe_offset_y_mobile": 0,
+        "panel_offset_x_desktop": -48,
+        "panel_offset_y_desktop": -4,
+        "panel_offset_x_mobile": 0,
+        "panel_offset_y_mobile": 0,
+        "description_on_right": false,
+        "right_desc_margin_top": 0,
+        "right_desc_margin_bottom": 20,
+        "right_desc_offset_x": 0,
+        "right_desc_offset_y": 0
+      }
+    },
+    "newsletter_sds_G3BeHG": {
+      "type": "newsletter-sds",
+      "name": "Newsletter SDS",
+      "settings": {
+        "protocol_text": "SYS.JOIN_PROTOCOL",
+        "title_line1": "Join the",
+        "title_line2": "Elites.",
+        "subtext": "Exclusive chassis support, telemetry updates, and motorsport priority allocations.",
+        "placeholder": "INITIALIZE: your@email.com",
+        "bg_color": "#030303",
+        "accent_color": "#c0f20c",
+        "heading_font_size_desktop": 62,
+        "heading_font_size_mobile": 28,
+        "heading_one_line_desktop": true,
+        "heading_one_line_mobile": true,
+        "subtext_font_size": 12,
+        "heading_color": "#faf7ed",
+        "subtext_color": "#a3a3a3",
+        "section_padding_top": 28,
+        "section_padding_bottom": 0,
+        "section_padding_top_mobile": 20,
+        "section_padding_bottom_mobile": 0,
+        "desc_padding_top": -20,
+        "desc_padding_bottom": -46,
+        "desc_padding_left": -26,
+        "desc_padding_right": 0,
+        "desc_offset_x": 0,
+        "desc_offset_y": 0,
+        "input_padding_top": 34,
+        "input_padding_bottom": 17,
+        "input_padding_left": 0,
+        "input_padding_right": 0,
+        "input_offset_x": 0,
+        "input_offset_y": 0,
+        "placeholder_offset_x": 0,
+        "placeholder_offset_y": 0
       }
     }
   },
   "order": [
-    "custom_slider_CcC4EL",
-    "custom_collection_jGXYWV",
-    "brand_model_EWgHXn",
-    "custom_featured_wKU4Va",
-    "image_with_content_EGjCcT",
-    "custom_featured_37e8Pd",
-    "image_banner_bYACic",
-    "multicolumn_B8BaLR",
-    "newsletter_X6NMzE",
-    "custom_blogs_EaqzKi",
-    "marquee_nYxtVV"
+    "hero_banner_sds_L6Ue8z",
+    "marquee_sds_A6bTtn",
+    "chassis_expand_sds_YWd4TN",
+    "aero_explorer_sds_MFL4GH",
+    "eti_standard_sds_WtUjpQ",
+    "material_accordion_sds_LPfWBy",
+    "split_reveal_sds_GxkyTr",
+    "locations_globe_sds_kJREij",
+    "newsletter_sds_G3BeHG"
   ]
 }

@@ -1,0 +1,573 @@
+{%- comment -%}
+  Main Titanium SDS Section
+  Replicates the Universal Titanium Products Catalog with interactive filter buttons (All, Universal, Nissan, Toyota, Honda, Mazda).
+{%- endcomment -%}
+
+{{ 'template-collection.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+
+{%- unless section.settings.quick_add == 'none' -%}
+  {{ 'quick-add.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endunless -%}
+
+<style>
+#eti-titanium-{{ section.id }} {
+  background-color: {{ section.settings.bg_color }};
+  color: #ffffff;
+  padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+  font-family: var(--font-body-family), sans-serif;
+  position: relative;
+}
+#eti-titanium-{{ section.id }} .ti-inner {
+  max-width: {{ section.settings.max_width }}px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 48px);
+}
+
+/* Breadcrumbs */
+#eti-titanium-{{ section.id }} .ti-breadcrumb {
+  display: flex;
+  align-items: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #525252;
+  margin-bottom: 32px;
+}
+#eti-titanium-{{ section.id }} .ti-breadcrumb a {
+  color: #737373;
+  text-decoration: none;
+  transition: color 200ms;
+}
+#eti-titanium-{{ section.id }} .ti-breadcrumb a:hover {
+  color: #c0f20c;
+}
+#eti-titanium-{{ section.id }} .ti-breadcrumb-sep {
+  margin: 0 8px;
+  color: #333;
+}
+
+/* Hero */
+#eti-titanium-{{ section.id }} .ti-hero {
+  text-align: left;
+  margin-bottom: 48px;
+  border-bottom: 1px solid #1a1a1a;
+  padding-bottom: 40px;
+}
+#eti-titanium-{{ section.id }} .ti-kicker {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #c0f20c;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+#eti-titanium-{{ section.id }} .ti-title {
+  font-size: clamp(28px, 5.5vw, 56px);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 0;
+  line-height: 1.05;
+  font-family: var(--font-heading-family, sans-serif);
+}
+#eti-titanium-{{ section.id }} .ti-subtitle {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #8a8a8a;
+  max-width: 680px;
+  margin: 16px 0 0;
+}
+
+/* Filter Controls */
+#eti-titanium-{{ section.id }} .ti-filters-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  gap: 16px;
+  border-bottom: 1px solid #111;
+  padding-bottom: 20px;
+}
+#eti-titanium-{{ section.id }} .ti-filters-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #525252;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+#eti-titanium-{{ section.id }} .ti-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+#eti-titanium-{{ section.id }} .ti-filter-btn {
+  padding: 8px 16px;
+  border: 1px solid #1a1a1a;
+  color: #737373;
+  background: transparent;
+  cursor: pointer;
+  transition: all 200ms;
+  font-family: inherit;
+  font-weight: 700;
+}
+#eti-titanium-{{ section.id }} .ti-filter-btn:hover {
+  border-color: #404040;
+  color: #fff;
+}
+#eti-titanium-{{ section.id }} .ti-filter-btn.is-active {
+  background: #c0f20c;
+  border-color: #c0f20c;
+  color: #000;
+}
+
+#eti-titanium-{{ section.id }} .ti-results-count {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: #525252;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Grid layout matching Dawn card styling */
+#eti-titanium-{{ section.id }} .grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+@media (min-width: 768px) {
+  #eti-titanium-{{ section.id }} .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  #eti-titanium-{{ section.id }} .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Prevent Dawn flexbox sizing from squishing grid items inside CSS Grid */
+#eti-titanium-{{ section.id }} .grid__item {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 0 24px 0 !important;
+}
+
+/* Custom JDM Titanium Product Card */
+#eti-titanium-{{ section.id }} .ti-prod-card {
+  position: relative !important;
+  background-color: #0d0d0e;
+  border: 1px solid #1c1c1e;
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+#eti-titanium-{{ section.id }} .ti-prod-card:hover {
+  border-color: {{ section.settings.accent_color | default: '#c0f20c' }} !important;
+  transform: translateY(-2px);
+}
+#eti-titanium-{{ section.id }} .ti-card-link {
+  display: block;
+  text-decoration: none;
+  height: 100%;
+  position: relative;
+}
+#eti-titanium-{{ section.id }} .ti-card-image-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: #000;
+}
+#eti-titanium-{{ section.id }} .ti-card-image-wrap img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+#eti-titanium-{{ section.id }} .ti-prod-card:hover img {
+  transform: scale(1.03);
+}
+
+/* Sale Badge */
+#eti-titanium-{{ section.id }} .ti-sale-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid #1c1c1e;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  font-weight: 700;
+  padding: 4px 8px;
+  letter-spacing: 0.1em;
+  z-index: 5;
+  text-transform: uppercase;
+}
+
+/* Info Overlay at the bottom of the card */
+#eti-titanium-{{ section.id }} .ti-card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 48px 16px 16px 16px;
+  background: linear-gradient(to top, rgba(0,0,0,0.98) 0%, rgba(0,0,0,0.7) 50%, rgba(0,0,0,0) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  z-index: 4;
+}
+#eti-titanium-{{ section.id }} .ti-card-fitment {
+  color: {{ section.settings.accent_color | default: '#c0f20c' }};
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+#eti-titanium-{{ section.id }} .ti-card-title {
+  font-family: var(--font-heading-family), sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: 13px;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin: 0 0 6px 0;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+}
+#eti-titanium-{{ section.id }} .ti-card-price {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+}
+#eti-titanium-{{ section.id }} .ti-price-compare {
+  text-decoration: line-through;
+  color: #525252;
+  margin-right: 4px;
+}
+#eti-titanium-{{ section.id }} .ti-price-current {
+  color: #b0b0b0;
+}
+
+/* Product card styling adjustment */
+.ti-hidden {
+  display: none !important;
+}
+</style>
+
+<section id="eti-titanium-{{ section.id }}">
+  <div class="ti-inner">
+
+    {%- comment -%} 1. Breadcrumbs {%- endcomment -%}
+    <nav class="ti-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="ti-breadcrumb-sep">/</span>
+      <a href="/collections/all">Catalog</a>
+      <span class="ti-breadcrumb-sep">/</span>
+      <span style="color:#fff;">Universal Titanium Products</span>
+    </nav>
+
+    {%- comment -%} 2. Hero Header {%- endcomment -%}
+    <header class="ti-hero">
+      <span class="ti-kicker">{{ section.settings.kicker }}</span>
+      <h1 class="ti-title">{{ section.settings.heading }}</h1>
+      <p class="ti-subtitle">{{ section.settings.subheading }}</p>
+    </header>
+
+    {%- comment -%} 3. Filter Controls {%- endcomment -%}
+    <div class="ti-filters-wrap">
+      <div class="ti-filters-left">
+        <span>Filter by Fitment:</span>
+        <div class="ti-filters" id="ti-filters-{{ section.id }}">
+          <button class="ti-filter-btn is-active" data-filter="all">All</button>
+          <button class="ti-filter-btn" data-filter="universal">Universal</button>
+          <button class="ti-filter-btn" data-filter="nissan">Nissan</button>
+          <button class="ti-filter-btn" data-filter="toyota">Toyota</button>
+          <button class="ti-filter-btn" data-filter="honda">Honda</button>
+          <button class="ti-filter-btn" data-filter="mazda">Mazda</button>
+        </div>
+      </div>
+      <div class="ti-results-count" id="ti-results-{{ section.id }}">— Products</div>
+    </div>
+
+    {%- comment -%} 4. Product Grid {%- endcomment -%}
+    {%- assign titanium_collection = collections[section.settings.collection] | default: collection -%}
+    
+    {%- if titanium_collection != blank and titanium_collection.products_count > 0 -%}
+      <div class="ti-grid-wrap">
+        <ul class="grid" id="ti-grid-{{ section.id }}">
+          {%- paginate titanium_collection.products by 250 -%}
+            {%- for product in titanium_collection.products -%}
+              {%- assign fitment_tag = 'universal' -%}
+              {%- assign fitment_label = 'UNIVERSAL FITMENT' -%}
+              
+              {%- for tag in product.tags -%}
+                {%- assign tag_lower = tag | downcase -%}
+                {%- if tag_lower contains 'skyline' or tag_lower contains 'r32' or tag_lower contains 'r33' or tag_lower contains 'r34' or tag_lower contains 'rb25' or tag_lower contains 'rb26' -%}
+                  {%- assign fitment_tag = 'nissan' -%}
+                  {%- assign fitment_label = 'SKYLINE GTR R32/R33/R34' -%}
+                  {%- break -%}
+                {%- elsif tag_lower contains 'civic' or tag_lower contains 'eg' or tag_lower contains 'ek' or tag_lower contains 'b-series' -%}
+                  {%- assign fitment_tag = 'honda' -%}
+                  {%- assign fitment_label = 'CIVIC EG/EK B-SERIES' -%}
+                  {%- break -%}
+                {%- elsif tag_lower contains 'chaser' or tag_lower contains 'cresta' or tag_lower contains 'mark ii' or tag_lower contains '1jz' -%}
+                  {%- assign fitment_tag = 'toyota' -%}
+                  {%- assign fitment_label = 'CHASER/CRESTA/MARK II' -%}
+                  {%- break -%}
+                {%- elsif tag_lower contains 'nissan' or tag_lower contains '350z' -%}
+                  {%- assign fitment_tag = 'nissan' -%}
+                  {%- assign fitment_label = 'NISSAN FITMENT' -%}
+                {%- elsif tag_lower contains 'toyota' or tag_lower contains 'supra' -%}
+                  {%- assign fitment_tag = 'toyota' -%}
+                  {%- assign fitment_label = 'TOYOTA FITMENT' -%}
+                {%- elsif tag_lower contains 'honda' -%}
+                  {%- assign fitment_tag = 'honda' -%}
+                  {%- assign fitment_label = 'HONDA FITMENT' -%}
+                {%- elsif tag_lower contains 'mazda' or tag_lower contains 'rx7' or tag_lower contains 'rx-7' -%}
+                  {%- assign fitment_tag = 'mazda' -%}
+                  {%- assign fitment_label = 'MAZDA FITMENT' -%}
+                {%- endif -%}
+              {%- endfor -%}
+
+              {%- assign aspect_ratio_padding = '100%' -%}
+              {%- if section.settings.image_ratio == 'portrait' -%}
+                {%- assign aspect_ratio_padding = '133.33%' -%}
+              {%- elsif section.settings.image_ratio == 'adapt' and product.featured_media != blank -%}
+                {%- assign aspect_ratio_padding = 100 | divided_by: product.featured_media.aspect_ratio | append: '%' -%}
+              {%- endif -%}
+
+              <li 
+                class="grid__item ti-prod-card"
+                data-fitment="{{ fitment_tag }}"
+                style="margin-bottom:24px;"
+              >
+                <a href="{{ product.url }}" class="ti-card-link">
+                  <div class="ti-card-image-wrap" style="padding-bottom: {{ aspect_ratio_padding }};">
+                    {%- if product.featured_media -%}
+                      <img 
+                        src="{{ product.featured_media | image_url: width: 533 }}" 
+                        alt="{{ product.featured_media.alt | escape }}"
+                        loading="lazy"
+                        width="533"
+                        height="{{ 533 | divided_by: product.featured_media.aspect_ratio | round }}"
+                        class="ti-card-image"
+                      >
+                    {%- else -%}
+                      {{ 'product-1' | placeholder_svg_tag: 'ti-card-image ti-placeholder' }}
+                    {%- endif -%}
+                    
+                    {%- if product.compare_at_price > product.price -%}
+                      <span class="ti-sale-badge">SALE</span>
+                    {%- endif -%}
+                  </div>
+                  <div class="ti-card-info">
+                    <div class="ti-card-fitment">{{ fitment_label }}</div>
+                    <h3 class="ti-card-title">{{ product.title }}</h3>
+                    <div class="ti-card-price">
+                      {%- if product.compare_at_price > product.price -%}
+                        <span class="ti-price-compare">{{ product.compare_at_price | money }}</span>
+                      {%- endif -%}
+                      <span class="ti-price-current">{{ product.price | money }}</span>
+                    </div>
+                  </div>
+                </a>
+              </li>
+            {%- endfor -%}
+          {%- endpaginate -%}
+        </ul>
+      </div>
+    {%- else -%}
+      <div style="padding: 40px 0; text-align:center; color:#525252;">
+        No products found in the selected titanium collection.
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+<script>
+(function(){
+  var sid = '{{ section.id }}';
+  var filtersWrap = document.getElementById('ti-filters-' + sid);
+  var countEl = document.getElementById('ti-results-' + sid);
+  var cards = document.querySelectorAll('#eti-titanium-' + sid + ' .ti-prod-card');
+
+  function updateResultsCount() {
+    var visibleCards = document.querySelectorAll('#eti-titanium-' + sid + ' .ti-prod-card:not(.ti-hidden)');
+    if (countEl) {
+      countEl.textContent = visibleCards.length + ' PRODUCTS';
+    }
+  }
+
+  if (filtersWrap) {
+    filtersWrap.addEventListener('click', function(e){
+      var btn = e.target.closest('.ti-filter-btn');
+      if (!btn) return;
+      
+      filtersWrap.querySelectorAll('.ti-filter-btn').forEach(function(b){
+        b.classList.remove('is-active');
+      });
+      btn.classList.add('is-active');
+
+      var filterVal = btn.getAttribute('data-filter');
+      cards.forEach(function(card){
+        var fitment = card.getAttribute('data-fitment');
+        if (filterVal === 'all' || fitment === filterVal) {
+          card.classList.remove('ti-hidden');
+        } else {
+          card.classList.add('ti-hidden');
+        }
+      });
+
+      updateResultsCount();
+    });
+  }
+
+  updateResultsCount();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Main Titanium SDS",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Hero kicker label",
+      "default": "GRADE 5 TITANIUM FASTENERS & MANIFOLDS"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Hero heading",
+      "default": "UNIVERSAL TITANIUM PRODUCTS"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Hero subheading",
+      "default": "Exotic burned titanium manifolds, strut bars, key blanks, pulley kits, and exhaust systems. Race engineered strength and weight reduction."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Titanium Collection",
+      "info": "Leave blank to use current page collection."
+    },
+    {
+      "type": "select",
+      "id": "quick_add",
+      "label": "Quick Add style",
+      "default": "standard",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "standard", "label": "Standard" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Layout & Styling"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max content width (px)",
+      "min": 1000,
+      "max": 1800,
+      "step": 20,
+      "default": 1400,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 96,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section background color",
+      "default": "#0a0a0c"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#c0f20c"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Card Image Ratio",
+      "default": "square",
+      "options": [
+        { "value": "square", "label": "Square (1:1)" },
+        { "value": "portrait", "label": "Portrait (3:4)" },
+        { "value": "adapt", "label": "Adapt to Image" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Card Image Fit style",
+      "default": "cover",
+      "options": [
+        { "value": "cover", "label": "Cover (Fill / Crop)" },
+        { "value": "contain", "label": "Contain (Fit entirely without crop)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Main Titanium SDS"
+    }
+  ]
+}
+{% endschema %}

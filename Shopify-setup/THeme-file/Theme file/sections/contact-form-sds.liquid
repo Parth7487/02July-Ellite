@@ -1,0 +1,1078 @@
+{%- comment -%}
+  Contact Form SDS — Full featured contact section matching mockup (Banner, Tabs, Hub Clocks, Forms)
+{%- endcomment -%}
+
+{{ 'component-contact-sds.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sds-scroll-reveal.js' | asset_url }}" defer></script>
+
+<style>
+  #ContactFormSDS-{{ section.id }} {
+    position: relative;
+    overflow: hidden;
+    background-color: {{ section.settings.bg_color }};
+    padding-top: {{ section.settings.section_padding_top }}px;
+    padding-bottom: {{ section.settings.section_padding_bottom }}px;
+  }
+
+  /* Hero Resources Grid Pattern Overlay */
+  #ContactFormSDS-{{ section.id }} .contact-sds__hero-grid {
+    position: absolute;
+    inset: 0;
+    opacity: {{ section.settings.grid_opacity | divided_by: 100.0 }};
+    pointer-events: none;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 40px, {{ section.settings.grid_line_color }} 40px, {{ section.settings.grid_line_color }} 41px), 
+                      repeating-linear-gradient(90deg, transparent, transparent 40px, {{ section.settings.grid_line_color }} 40px, {{ section.settings.grid_line_color }} 41px);
+    z-index: 1;
+  }
+
+  /* Hero Resources Radial Glow Accent */
+  #ContactFormSDS-{{ section.id }} .contact-sds__hero-glow {
+    position: absolute;
+    top: {{ section.settings.glow_top_position }}%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: {{ section.settings.glow_width }}px;
+    height: {{ section.settings.glow_height }}px;
+    background-color: {{ section.settings.glow_color }};
+    border-radius: 50%;
+    filter: blur({{ section.settings.glow_blur }}px);
+    opacity: {{ section.settings.glow_opacity | divided_by: 100.0 }};
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  #ContactFormSDS-{{ section.id }} .contact-sds-container {
+    position: relative;
+    z-index: 10;
+  }
+
+  #ContactFormSDS-{{ section.id }} .contact-sds__title-divider {
+    width: 60px;
+    height: 2px;
+    background-color: {{ section.settings.accent_color }};
+    margin: 16px auto;
+    border-radius: 999px;
+  }
+
+  #ContactFormSDS-{{ section.id }} .contact-sds__subtitle {
+    font-size: {{ section.settings.subtitle_font_size_desktop }}px;
+    color: {{ section.settings.subtitle_color }};
+  }
+  #ContactFormSDS-{{ section.id }} .contact-sds__title {
+    font-size: {{ section.settings.title_part1_font_size_desktop }}px;
+    color: {{ section.settings.heading_color }};
+  }
+  #ContactFormSDS-{{ section.id }} .contact-sds__title span {
+    font-size: {{ section.settings.title_part2_font_size_desktop }}px;
+    color: {{ section.settings.heading_highlight_color }};
+  }
+  #ContactFormSDS-{{ section.id }} .contact-sds__description {
+    font-size: {{ section.settings.description_font_size_desktop }}px;
+    color: {{ section.settings.description_color }};
+  }
+  #ContactFormSDS-{{ section.id }} .contact-sds__form-title {
+    font-size: {{ section.settings.form_title_font_size_desktop }}px;
+  }
+  #ContactFormSDS-{{ section.id }} .contact-sds__grid {
+    gap: {{ section.settings.grid_gap_desktop }}px;
+  }
+  #ContactFormSDS-{{ section.id }} .contact-sds__form-card {
+    padding: {{ section.settings.form_card_padding_desktop }}px;
+  }
+  #ContactFormSDS-{{ section.id }} .contact-sds__input-group {
+    margin-bottom: {{ section.settings.form_field_gap_desktop | default: 16 }}px;
+  }
+  #ContactFormSDS-{{ section.id }} .contact-sds__label-form {
+    font-size: {{ section.settings.form_label_size_desktop | default: 11 }}px;
+  }
+  #ContactFormSDS-{{ section.id }} .contact-sds__input,
+  #ContactFormSDS-{{ section.id }} .contact-sds__select {
+    height: {{ section.settings.form_input_height_desktop | default: 48 }}px !important;
+    font-size: {{ section.settings.form_input_font_size_desktop | default: 13 }}px !important;
+  }
+
+  {%- if section.settings.full_width_section -%}
+    #ContactFormSDS-{{ section.id }} .contact-sds-container {
+      max-width: 100% !important;
+      padding-left: clamp(16px, 4vw, 48px) !important;
+      padding-right: clamp(16px, 4vw, 48px) !important;
+    }
+  {%- endif -%}
+
+  {%- if section.settings.full_width_form -%}
+    #ContactFormSDS-{{ section.id }} .contact-sds__grid {
+      grid-template-columns: 1fr !important;
+    }
+    #ContactFormSDS-{{ section.id }} .contact-sds__left {
+      display: none !important;
+    }
+    #ContactFormSDS-{{ section.id }} .contact-sds__right {
+      width: 100% !important;
+      max-width: {{ section.settings.form_max_width }}px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+    #ContactFormSDS-{{ section.id }} .contact-sds__form-card {
+      width: 100% !important;
+    }
+  {%- endif -%}
+
+  @media (max-width: 767px) {
+    #ContactFormSDS-{{ section.id }} {
+      padding-top: {{ section.settings.section_padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.section_padding_bottom_mobile }}px;
+    }
+    #ContactFormSDS-{{ section.id }} .contact-sds__subtitle {
+      font-size: {{ section.settings.subtitle_font_size_mobile }}px;
+    }
+    #ContactFormSDS-{{ section.id }} .contact-sds__title {
+      font-size: {{ section.settings.title_part1_font_size_mobile }}px;
+    }
+    #ContactFormSDS-{{ section.id }} .contact-sds__title span {
+      font-size: {{ section.settings.title_part2_font_size_mobile }}px;
+    }
+    {%- if section.settings.heading_one_line_mobile -%}
+      #ContactFormSDS-{{ section.id }} .contact-sds__title.one-line-mobile {
+        white-space: nowrap !important;
+        font-size: clamp(14px, 5.5vw, {{ section.settings.title_part1_font_size_mobile }}px) !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    {%- endif -%}
+    {%- if section.settings.general_consultation_one_line_mobile -%}
+      #ContactFormSDS-{{ section.id }} .contact-sds__form-title.one-line-mobile {
+        white-space: nowrap !important;
+        font-size: clamp(14px, 5.5vw, {{ section.settings.form_title_font_size_mobile }}px) !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    {%- endif -%}
+    #ContactFormSDS-{{ section.id }} .contact-sds__description {
+      font-size: {{ section.settings.description_font_size_mobile }}px;
+    }
+    #ContactFormSDS-{{ section.id }} .contact-sds__form-title {
+      font-size: {{ section.settings.form_title_font_size_mobile }}px;
+    }
+    #ContactFormSDS-{{ section.id }} .contact-sds__grid {
+      gap: {{ section.settings.grid_gap_mobile }}px;
+    }
+    #ContactFormSDS-{{ section.id }} .contact-sds__form-card {
+      padding: {{ section.settings.form_card_padding_mobile }}px;
+    }
+    #ContactFormSDS-{{ section.id }} .contact-sds__input-group {
+      margin-bottom: {{ section.settings.form_field_gap_mobile }}px;
+    }
+    #ContactFormSDS-{{ section.id }} .contact-sds__label-form {
+      font-size: {{ section.settings.form_label_size_mobile | default: 10 }}px;
+    }
+    #ContactFormSDS-{{ section.id }} .contact-sds__input,
+    #ContactFormSDS-{{ section.id }} .contact-sds__select {
+      height: {{ section.settings.form_input_height_mobile | default: 44 }}px !important;
+      font-size: {{ section.settings.form_input_font_size_mobile | default: 12 }}px !important;
+    }
+  }
+
+  /* Strict Hidden Step Override to prevent ghost boxes */
+  #ContactFormSDS-{{ section.id }} .contact-sds__step.hidden,
+  #ContactFormSDS-{{ section.id }} .contact-sds__step.hidden * {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+</style>
+
+<contact-sds 
+  id="ContactFormSDS-{{ section.id }}" 
+  class="contact-sds-wrapper"
+  style="
+    --bg-color: {{ section.settings.bg_color }};
+    --accent-color: {{ section.settings.accent_color }};
+    --body-color: {{ section.settings.body_color }};
+  "
+>
+  {%- if section.settings.show_grid_bg -%}
+    <div class="contact-sds__hero-grid" aria-hidden="true"></div>
+  {%- endif -%}
+  
+  {%- if section.settings.show_blur_glow -%}
+    <div class="contact-sds__hero-glow" aria-hidden="true"></div>
+  {%- endif -%}
+
+  <div class="contact-sds-container">
+    
+    <!-- Banner Header & Tab Toggles -->
+    {%- if section.settings.show_header -%}
+      <div class="contact-sds__header sds-reveal">
+        {%- if section.settings.subtitle != blank -%}
+          <span class="contact-sds__subtitle">{{ section.settings.subtitle }}</span>
+        {%- endif -%}
+        <h1 class="contact-sds__title {% if section.settings.heading_one_line_mobile %}one-line-mobile{% endif %}">
+          {{ section.settings.title_part1 }} 
+          {%- if section.settings.title_part2 != blank -%}
+            <span>{{ section.settings.title_part2 }}</span>
+          {%- endif -%}
+        </h1>
+        {%- if section.settings.show_title_divider -%}
+          <div class="contact-sds__title-divider" aria-hidden="true"></div>
+        {%- endif -%}
+        {%- if section.settings.description != blank -%}
+          <p class="contact-sds__description">{{ section.settings.description }}</p>
+        {%- endif -%}
+        
+        <!-- Form Switching Tabs -->
+        {%- if section.settings.show_tabs -%}
+          <div class="contact-sds__tabs-container">
+            <div class="contact-sds__tabs">
+              <button type="button" class="contact-sds__tab-btn {% if section.settings.default_tab == 'inquiry' or section.settings.default_tab == blank %}active{% endif %}" data-tab="inquiry">General Inquiry</button>
+              <button type="button" class="contact-sds__tab-btn {% if section.settings.default_tab == 'bespoke' %}active{% endif %}" data-tab="bespoke">Bespoke Fitment Form</button>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <!-- Main Content Grid -->
+    <div class="contact-sds__grid sds-reveal">
+      
+      <!-- Left Column: Interactive Clocks & Info -->
+      <div class="contact-sds__left">
+        
+        <!-- Live Hub Timezone Clocks Card -->
+        {%- if section.settings.show_hubs -%}
+        <div class="contact-sds__card">
+          <h3 class="contact-sds__card-title">{{ section.settings.hubs_title }}</h3>
+          <div class="contact-sds__hub-list">
+            
+            {%- assign hub_blocks = section.blocks | where: 'type', 'hub' -%}
+            {%- if hub_blocks.size > 0 -%}
+              {%- for block in hub_blocks -%}
+                <button 
+                  type="button" 
+                  class="contact-sds__hub-btn {% if forloop.first %}active{% endif %}" 
+                  data-hub="HUB-{{ forloop.index }}"
+                  data-tz="{{ block.settings.timezone }}"
+                  data-gmt="{{ block.settings.gmt }}"
+                  data-address="{{ block.settings.address }}"
+                  data-email="{{ block.settings.email }}"
+                  data-phone="{{ block.settings.phone }}"
+                  {{ block.shopify_attributes }}
+                >
+                  <div class="contact-sds__hub-meta">
+                    <span class="contact-sds__hub-name">{{ block.settings.name }}</span>
+                    <span class="contact-sds__hub-tz">{{ block.settings.gmt }}</span>
+                  </div>
+                  <div class="contact-sds__hub-time" data-clock="HUB-{{ forloop.index }}" data-tz="{{ block.settings.timezone }}">--:--:--</div>
+                </button>
+              {%- endfor -%}
+            {%- else -%}
+              <!-- Default Fallback Hubs -->
+              <button 
+                type="button" 
+                class="contact-sds__hub-btn active" 
+                data-hub="HK"
+                data-address="{{ section.settings.hk_address }}"
+                data-email="{{ section.settings.hk_email }}"
+                data-phone="{{ section.settings.hk_phone }}"
+              >
+                <div class="contact-sds__hub-meta">
+                  <span class="contact-sds__hub-name">{{ section.settings.hk_name }}</span>
+                  <span class="contact-sds__hub-tz">{{ section.settings.hk_gmt }}</span>
+                </div>
+                <div class="contact-sds__hub-time" data-clock="HK" data-tz="{{ section.settings.hk_timezone }}">--:--:--</div>
+              </button>
+
+              <button 
+                type="button" 
+                class="contact-sds__hub-btn" 
+                data-hub="USA"
+                data-address="{{ section.settings.usa_address }}"
+                data-email="{{ section.settings.usa_email }}"
+                data-phone="{{ section.settings.usa_phone }}"
+              >
+                <div class="contact-sds__hub-meta">
+                  <span class="contact-sds__hub-name">{{ section.settings.usa_name }}</span>
+                  <span class="contact-sds__hub-tz">{{ section.settings.usa_gmt }}</span>
+                </div>
+                <div class="contact-sds__hub-time" data-clock="USA" data-tz="{{ section.settings.usa_timezone }}">--:--:--</div>
+              </button>
+
+              <button 
+                type="button" 
+                class="contact-sds__hub-btn" 
+                data-hub="TH"
+                data-address="{{ section.settings.th_address }}"
+                data-email="{{ section.settings.th_email }}"
+                data-phone="{{ section.settings.th_phone }}"
+              >
+                <div class="contact-sds__hub-meta">
+                  <span class="contact-sds__hub-name">{{ section.settings.th_name }}</span>
+                  <span class="contact-sds__hub-tz">{{ section.settings.th_gmt }}</span>
+                </div>
+                <div class="contact-sds__hub-time" data-clock="TH" data-tz="{{ section.settings.th_timezone }}">--:--:--</div>
+              </button>
+            {%- endif -%}
+
+          </div>
+
+          <!-- Dynamic Info Display Panel -->
+          <div class="contact-sds__hub-details">
+            <div>
+              <span class="contact-sds__details-label">STATION ADDRESS</span>
+              <p class="contact-sds__details-text" id="HubAddress">
+                {%- if hub_blocks.size > 0 -%}{{ hub_blocks.first.settings.address }}{%- else -%}{{ section.settings.hk_address }}{%- endif -%}
+              </p>
+            </div>
+            <div>
+              <span class="contact-sds__details-label">COMMUNICATION</span>
+              <a href="mailto:{%- if hub_blocks.size > 0 -%}{{ hub_blocks.first.settings.email }}{%- else -%}{{ section.settings.hk_email }}{%- endif -%}" class="contact-sds__details-link" id="HubEmail">
+                {%- if hub_blocks.size > 0 -%}{{ hub_blocks.first.settings.email }}{%- else -%}{{ section.settings.hk_email }}{%- endif -%}
+              </a>
+              <a href="tel:{%- if hub_blocks.size > 0 -%}{{ hub_blocks.first.settings.phone }}{%- else -%}{{ section.settings.hk_phone }}{%- endif -%}" class="contact-sds__details-link" id="HubPhone">
+                {%- if hub_blocks.size > 0 -%}{{ hub_blocks.first.settings.phone }}{%- else -%}{{ section.settings.hk_phone }}{%- endif -%}
+              </a>
+            </div>
+          </div>
+        </div>
+        {%- endif -%}
+
+        <!-- Autoclave & Logistics Schedules Card -->
+        {%- if section.settings.show_schedules -%}
+        <div class="contact-sds__card">
+          <h3 class="contact-sds__card-title">{{ section.settings.schedules_title }}</h3>
+          <ul class="contact-sds__value-list">
+            <li class="contact-sds__value-item">
+              <svg class="contact-sds__value-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              <div>
+                <h4 class="contact-sds__value-title">{{ section.settings.value1_title }}</h4>
+                <p class="contact-sds__value-desc">{{ section.settings.value1_desc }}</p>
+              </div>
+            </li>
+            <li class="contact-sds__value-item">
+              <svg class="contact-sds__value-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+              <div>
+                <h4 class="contact-sds__value-title">{{ section.settings.value2_title }}</h4>
+                <p class="contact-sds__value-desc">{{ section.settings.value2_desc }}</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        {%- endif -%}
+
+      </div>
+
+      <!-- Right Column: Tab Panels (Inquiry / Bespoke Forms) -->
+      <div class="contact-sds__right">
+        <div class="contact-sds__form-card">
+          
+          {%- form 'contact', id: 'ContactFormSDS', class: 'contact-sds__form' -%}
+            
+            {%- if form.posted_successfully? -%}
+              <!-- Success Screen -->
+              <div class="contact-sds__success flex flex-col items-center justify-center py-20 text-center">
+                <svg class="w-16 h-16 text-[#c0f20c] mb-6 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <h3 class="font-display text-2xl font-bold uppercase text-white tracking-wider mb-3">DISPATCH SUCCESSFUL</h3>
+                <p class="text-neutral-400 text-xs max-w-sm mb-6 leading-relaxed">
+                  Your query has been securely transmitted. An ETi engineering representative will reply at your registered email address within 12 business hours.
+                </p>
+                <a href="{{ request.path }}" class="contact-sds__back-btn" style="text-decoration:none; display:inline-block; margin-top:20px;">Send Another Message</a>
+              </div>
+            {%- else -%}
+              
+              <!-- Hidden form classifier -->
+              <input type="hidden" name="contact[Form Type]" id="ContactFormType" value="{% if section.settings.default_tab == 'bespoke' %}Bespoke Fitment Request{% else %}General Inquiry{% endif %}">
+
+              <!-- TAB 1: General Inquiry Form -->
+              <div class="contact-sds__field-group {% if section.settings.default_tab == 'bespoke' %}hidden{% endif %}" id="TabGroupInquiry">
+                <h2 class="contact-sds__form-title {% if section.settings.general_consultation_one_line_mobile %}one-line-mobile{% endif %}">{{ section.settings.general_consultation_title }}</h2>
+                <p class="contact-sds__form-desc">{{ section.settings.general_consultation_subtext }}</p>
+                
+                <div class="contact-sds__input-row">
+                  <div class="contact-sds__input-group">
+                    <label class="contact-sds__label-form">Your Name</label>
+                    <input type="text" name="contact[name]" required class="contact-sds__input" placeholder="E.g. Kenji Sato">
+                  </div>
+                  <div class="contact-sds__input-group">
+                    <label class="contact-sds__label-form">Email Address</label>
+                    <input type="email" name="contact[email]" required class="contact-sds__input" placeholder="sato@driftmail.com">
+                  </div>
+                </div>
+
+                <div class="contact-sds__input-group">
+                  <label class="contact-sds__label-form">Subject</label>
+                  <input type="text" name="contact[Subject]" required class="contact-sds__input" placeholder="Autoclave status, Order #1042, etc.">
+                </div>
+
+                <div class="contact-sds__input-group">
+                  <label class="contact-sds__label-form">Message Content</label>
+                  <textarea rows="6" name="contact[body]" required class="contact-sds__textarea" placeholder="Detail your request or build questions here..."></textarea>
+                </div>
+
+                <button type="submit" class="contact-sds__submit mt-6">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                  Dispatch Inquiry
+                </button>
+              </div>
+
+              <!-- TAB 2: Bespoke Fitment Form Stepper -->
+              <div class="contact-sds__field-group {% if section.settings.default_tab == 'inquiry' or section.settings.default_tab == blank %}hidden{% endif %}" id="TabGroupBespoke">
+                
+                <!-- STEP 1: VEHICLE PROFILE -->
+                <div class="contact-sds__step" data-step="1">
+                  <div class="contact-sds__step-header">
+                    <div>
+                      <h2 class="contact-sds__form-title">Bespoke Fitment Request</h2>
+                      <p class="contact-sds__form-desc" style="margin: 0;">Initiate custom engineering for a new chassis pattern.</p>
+                    </div>
+                    <div class="contact-sds__step-counter">STEP <span>1</span> OF 3</div>
+                  </div>
+
+                  <div class="contact-sds__step-banner">
+                    <span class="contact-sds__step-banner-label">STEP 1: VEHICLE PROFILE</span>
+                    <p class="contact-sds__step-banner-text">Please provide the exact year, make, and model / chassis code of your vehicle.</p>
+                  </div>
+
+                  <div class="contact-sds__input-row-3col">
+                    <div class="contact-sds__input-group">
+                      <label class="contact-sds__label-form">Year</label>
+                      <input type="text" id="BespokeYear" class="contact-sds__input" placeholder="E.g. 1999">
+                    </div>
+                    <div class="contact-sds__input-group">
+                      <label class="contact-sds__label-form">Make</label>
+                      <input type="text" id="BespokeMake" class="contact-sds__input" placeholder="E.g. Toyota">
+                    </div>
+                    <div class="contact-sds__input-group">
+                      <label class="contact-sds__label-form">Model / Chassis Code</label>
+                      <input type="text" id="BespokeModel" class="contact-sds__input" placeholder="E.g. Supra RZ (JZA80)">
+                    </div>
+                  </div>
+
+                  <div class="contact-sds__step-actions">
+                    <button type="button" class="contact-sds__next-btn" id="BespokeNext1" style="width: auto;" disabled>
+                      Next Step
+                      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- STEP 2: CONFIGURATION -->
+                <div class="contact-sds__step hidden" data-step="2">
+                  <div class="contact-sds__step-header">
+                    <div>
+                      <h2 class="contact-sds__form-title">Bespoke Fitment Request</h2>
+                      <p class="contact-sds__form-desc" style="margin: 0;">Initiate custom engineering for a new chassis pattern.</p>
+                    </div>
+                    <div class="contact-sds__step-counter">STEP <span>2</span> OF 3</div>
+                  </div>
+
+                  <div class="contact-sds__step-banner">
+                    <span class="contact-sds__step-banner-label">STEP 2: TECHNICAL SPECIFICATION</span>
+                    <p class="contact-sds__step-banner-text">Configure what parts and aesthetics you require for your build.</p>
+                  </div>
+
+                  <div class="contact-sds__input-row">
+                    <div class="contact-sds__input-group">
+                      <label class="contact-sds__label-form">Component Class</label>
+                      <select name="contact[Component Class]" class="contact-sds__select">
+                        <option value="carbon-panel">Bespoke Carbon Panel (Hoods, Wings, Lips)</option>
+                        <option value="titanium-bolts">Titanium Engine Bay / Chassis Hardware Kit</option>
+                        <option value="suspension-bracing">Bespoke Titanium Strut / Bracing System</option>
+                        <option value="custom-dev">Full Aerodynamic Prototype / One-Off Design</option>
+                      </select>
+                    </div>
+                    <div class="contact-sds__input-group">
+                      <label class="contact-sds__label-form">Target Finish</label>
+                      <select name="contact[Target Finish]" class="contact-sds__select">
+                        <option value="burnt">Burnt Titanium (Iridescent accents)</option>
+                        <option value="raw">Raw Titanium (Brushed satin grey)</option>
+                        <option value="matte-carbon">Matte Dry Carbon Weave (12K / 3K)</option>
+                        <option value="gloss-carbon">Gloss UV-Protected Carbon Weave (2x2)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="contact-sds__step-actions contact-sds__step-actions--between">
+                    <button type="button" class="contact-sds__back-btn" data-back="1">Back</button>
+                    <button type="button" class="contact-sds__next-btn" id="BespokeNext2" style="width: auto;">
+                      Next Step
+                      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- STEP 3: DETAILS & DISPATCH -->
+                <div class="contact-sds__step hidden" data-step="3">
+                  <div class="contact-sds__step-header">
+                    <div>
+                      <h2 class="contact-sds__form-title">Bespoke Fitment Request</h2>
+                      <p class="contact-sds__form-desc" style="margin: 0;">Initiate custom engineering for a new chassis pattern.</p>
+                    </div>
+                    <div class="contact-sds__step-counter">STEP <span>3</span> OF 3</div>
+                  </div>
+
+                  <div class="contact-sds__step-banner">
+                    <span class="contact-sds__step-banner-label">STEP 3: VERIFY DISPATCH INFO</span>
+                    <p class="contact-sds__step-banner-text">Describe the specific measurements or design intent and provide your contact info.</p>
+                  </div>
+
+                  <div class="contact-sds__input-row">
+                    <div class="contact-sds__input-group">
+                      <label class="contact-sds__label-form">Full Name</label>
+                      <input type="text" id="BespokeName" class="contact-sds__input" placeholder="E.g. Kenji Sato">
+                    </div>
+                    <div class="contact-sds__input-group">
+                      <label class="contact-sds__label-form">Contact Email</label>
+                      <input type="email" id="BespokeEmail" class="contact-sds__input" placeholder="sato@driftmail.com">
+                    </div>
+                  </div>
+
+                  <div class="contact-sds__input-group">
+                    <label class="contact-sds__label-form">Spec Description & Dimensions</label>
+                    <textarea rows="4" id="BespokeDetails" class="contact-sds__textarea" placeholder="Detail your specs, dimensions, thread sizes, or desired downforce profiles here..."></textarea>
+                  </div>
+
+                  <div class="contact-sds__step-actions contact-sds__step-actions--between">
+                    <button type="button" class="contact-sds__back-btn" data-back="2">Back</button>
+                    <button type="submit" class="contact-sds__submit" id="BespokeSubmitBtn" style="width: auto;" disabled>
+                      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                      Dispatch Spec Sheet
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+
+            {%- endif -%}
+          {%- endform -%}
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</contact-sds>
+
+<script>
+  if (!customElements.get('contact-sds')) {
+    class ContactSDS extends HTMLElement {
+      connectedCallback() {
+        setTimeout(() => {
+          this.initClocks();
+          this.initTabs();
+          this.initStepper();
+        }, 50);
+      }
+
+      initClocks() {
+        const clocks = this.querySelectorAll('[data-clock]');
+        const updateClocks = () => {
+          clocks.forEach(clock => {
+            const tz = clock.getAttribute('data-tz');
+            if (tz) {
+              try {
+                clock.textContent = new Date().toLocaleTimeString('en-US', {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                  second: '2-digit',
+                  hour12: false,
+                  timeZone: tz
+                });
+              } catch(e) {
+                clock.textContent = '--:--:--';
+              }
+            }
+          });
+        };
+        updateClocks();
+        this.clockInterval = setInterval(updateClocks, 1000);
+
+        // Auto-compute GMT offset from IANA timezone if GMT label is blank
+        this.querySelectorAll('.contact-sds__hub-btn').forEach(btn => {
+          const tz = btn.getAttribute('data-tz') || btn.querySelector('[data-tz]')?.getAttribute('data-tz');
+          const existingGmt = (btn.getAttribute('data-gmt') || '').trim();
+          const tzSpan = btn.querySelector('.contact-sds__hub-tz');
+          if (tzSpan && !existingGmt && tz) {
+            try {
+              const fmt = new Intl.DateTimeFormat('en', { timeZone: tz, timeZoneName: 'shortOffset' });
+              const parts = fmt.formatToParts(new Date());
+              const offsetPart = parts.find(p => p.type === 'timeZoneName');
+              if (offsetPart) {
+                tzSpan.textContent = offsetPart.value.replace('UTC', 'GMT');
+              }
+            } catch(e) { /* unsupported timezone */ }
+          }
+        });
+        
+        const hubBtns = this.querySelectorAll('.contact-sds__hub-btn');
+        const addressText = this.querySelector('#HubAddress');
+        const emailLink = this.querySelector('#HubEmail');
+        const phoneLink = this.querySelector('#HubPhone');
+        
+        hubBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            hubBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            const addr = btn.getAttribute('data-address');
+            const email = btn.getAttribute('data-email');
+            const phone = btn.getAttribute('data-phone');
+            
+            if (addressText) addressText.textContent = addr;
+            if (emailLink) {
+              emailLink.textContent = email;
+              emailLink.href = `mailto:${email}`;
+            }
+            if (phoneLink) {
+              phoneLink.textContent = phone;
+              phoneLink.href = `tel:${phone}`;
+            }
+          });
+        });
+      }
+
+      initTabs() {
+        const tabBtns = this.querySelectorAll('.contact-sds__tab-btn');
+        const tabInquiry = this.querySelector('#TabGroupInquiry');
+        const tabBespoke = this.querySelector('#TabGroupBespoke');
+        const formTypeInput = this.querySelector('#ContactFormType');
+        
+        if (!tabBtns.length) return;
+
+        tabBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            tabBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            const tab = btn.getAttribute('data-tab');
+            if (tab === 'inquiry') {
+              if (tabInquiry) tabInquiry.classList.remove('hidden');
+              if (tabBespoke) tabBespoke.classList.add('hidden');
+              if (formTypeInput) formTypeInput.value = "General Inquiry";
+            } else {
+              if (tabInquiry) tabInquiry.classList.add('hidden');
+              if (tabBespoke) tabBespoke.classList.remove('hidden');
+              if (formTypeInput) formTypeInput.value = "Bespoke Fitment Request";
+            }
+          });
+        });
+      }
+
+      initStepper() {
+        const step1 = this.querySelector('.contact-sds__step[data-step="1"]');
+        const step2 = this.querySelector('.contact-sds__step[data-step="2"]');
+        const step3 = this.querySelector('.contact-sds__step[data-step="3"]');
+        
+        const next1 = this.querySelector('#BespokeNext1');
+        const next2 = this.querySelector('#BespokeNext2');
+        const backBtn2 = this.querySelector('.contact-sds__back-btn[data-back="1"]');
+        const backBtn3 = this.querySelector('.contact-sds__back-btn[data-back="2"]');
+        
+        const yearInput = this.querySelector('#BespokeYear');
+        const makeInput = this.querySelector('#BespokeMake');
+        const modelInput = this.querySelector('#BespokeModel');
+        const nameInput = this.querySelector('#BespokeName');
+        const emailInput = this.querySelector('#BespokeEmail');
+        const detailsInput = this.querySelector('#BespokeDetails');
+        const submitBtn = this.querySelector('#BespokeSubmitBtn');
+        
+        const validateStep1 = () => {
+          if (next1 && yearInput && makeInput && modelInput) {
+            next1.disabled = !(yearInput.value.trim() && makeInput.value.trim() && modelInput.value.trim());
+          }
+        };
+
+        const validateStep3 = () => {
+          if (submitBtn && nameInput && emailInput && detailsInput) {
+            submitBtn.disabled = !(nameInput.value.trim() && emailInput.value.trim() && detailsInput.value.trim());
+          }
+        };
+        
+        if (yearInput) yearInput.addEventListener('input', validateStep1);
+        if (makeInput) makeInput.addEventListener('input', validateStep1);
+        if (modelInput) modelInput.addEventListener('input', validateStep1);
+        
+        if (nameInput) nameInput.addEventListener('input', validateStep3);
+        if (emailInput) emailInput.addEventListener('input', validateStep3);
+        if (detailsInput) detailsInput.addEventListener('input', validateStep3);
+        
+        if (next1) {
+          next1.addEventListener('click', () => {
+            if (step1) step1.classList.add('hidden');
+            if (step2) step2.classList.remove('hidden');
+          });
+        }
+        
+        if (next2) {
+          next2.addEventListener('click', () => {
+            if (step2) step2.classList.add('hidden');
+            if (step3) step3.classList.remove('hidden');
+          });
+        }
+        
+        if (backBtn2) {
+          backBtn2.addEventListener('click', () => {
+            if (step2) step2.classList.add('hidden');
+            if (step1) step1.classList.remove('hidden');
+          });
+        }
+        
+        if (backBtn3) {
+          backBtn3.addEventListener('click', () => {
+            if (step3) step3.classList.add('hidden');
+            if (step2) step2.classList.remove('hidden');
+          });
+        }
+      }
+    }
+
+    customElements.define('contact-sds', ContactSDS);
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Contact Form SDS",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero Resources Background & Glow Style"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_grid_bg",
+      "label": "Show Hero Grid Texture",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "grid_line_color",
+      "label": "Grid Line Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "grid_opacity",
+      "label": "Grid Texture Opacity (%)",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "default": 5,
+      "unit": "%"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_blur_glow",
+      "label": "Show Radial Blur Glow Accent",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "glow_color",
+      "label": "Radial Glow Color",
+      "default": "#c0f20c"
+    },
+    {
+      "type": "range",
+      "id": "glow_width",
+      "label": "Glow Width (px)",
+      "min": 200,
+      "max": 1000,
+      "step": 20,
+      "default": 600,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "glow_height",
+      "label": "Glow Height (px)",
+      "min": 100,
+      "max": 600,
+      "step": 20,
+      "default": 360,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "glow_blur",
+      "label": "Glow Blur Amount (px)",
+      "min": 40,
+      "max": 200,
+      "step": 10,
+      "default": 130,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "glow_opacity",
+      "label": "Glow Opacity (%)",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "default": 15,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "glow_top_position",
+      "label": "Glow Vertical Position (%)",
+      "min": 10,
+      "max": 90,
+      "step": 5,
+      "default": 25,
+      "unit": "%"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_title_divider",
+      "label": "Show Accent Line Under Title",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Layout Width Options"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width_section",
+      "label": "Full Width Section Container",
+      "default": false,
+      "info": "Extends section edge-to-edge across the screen viewport."
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width_form",
+      "label": "Make Form Section Full Width (100%)",
+      "default": false,
+      "info": "Spans the form card 100% width across the container in a single column."
+    },
+    {
+      "type": "range",
+      "id": "form_max_width",
+      "label": "Form Max Width when Full Width (px)",
+      "min": 600,
+      "max": 1600,
+      "step": 50,
+      "default": 1200,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_header",
+      "label": "Show Header",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "007 — ENGINEERING SUPPORT",
+      "label": "Subtitle Tag"
+    },
+    {
+      "type": "text",
+      "id": "title_part1",
+      "default": "CONNECT WITH THE",
+      "label": "Heading Title (First Part)"
+    },
+    {
+      "type": "text",
+      "id": "title_part2",
+      "default": "MANUFAKTUR",
+      "label": "Heading Title (Highlighted Part)"
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_one_line_mobile",
+      "label": "Force Main Heading on One Line (Mobile)",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "default": "NEED SUPPORT FOR YOUR BUILD? SUBMIT A CUSTOM FITMENT SPEC SHEET, CONSULT OUR JDM SPECIALISTS, OR TRACK AN AUTOCLAVE SCHEDULE.",
+      "label": "Description Subtext"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tabs",
+      "label": "Show Form Switching Tabs",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "default_tab",
+      "label": "Default Active Tab",
+      "default": "inquiry",
+      "options": [
+        { "value": "inquiry", "label": "General Inquiry" },
+        { "value": "bespoke", "label": "Bespoke Fitment Form" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "General Consultation Form Controls"
+    },
+    {
+      "type": "text",
+      "id": "general_consultation_title",
+      "default": "GENERAL CONSULTATION",
+      "label": "Form Heading Title"
+    },
+    {
+      "type": "textarea",
+      "id": "general_consultation_subtext",
+      "default": "GET IN TOUCH FOR LEAD-TIME UPDATES, FITMENT SUGGESTIONS, OR WHOLESALE INQUIRIES.",
+      "label": "Form Heading Subtext"
+    },
+    {
+      "type": "checkbox",
+      "id": "general_consultation_one_line_mobile",
+      "label": "Force Form Title on One Line (Mobile)",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Form Fields — Desktop"
+    },
+    { "type": "range", "id": "form_field_gap_desktop", "label": "Field Gap — Desktop (px)", "min": 4, "max": 40, "step": 2, "default": 16, "unit": "px" },
+    { "type": "range", "id": "form_label_size_desktop", "label": "Label Font Size — Desktop (px)", "min": 8, "max": 18, "step": 1, "default": 11, "unit": "px" },
+    { "type": "range", "id": "form_input_height_desktop", "label": "Input Height — Desktop (px)", "min": 32, "max": 72, "step": 2, "default": 48, "unit": "px" },
+    { "type": "range", "id": "form_input_font_size_desktop", "label": "Input Font Size — Desktop (px)", "min": 10, "max": 18, "step": 1, "default": 13, "unit": "px" },
+    {
+      "type": "header",
+      "content": "Form Fields — Mobile"
+    },
+    { "type": "range", "id": "form_label_size_mobile", "label": "Label Font Size — Mobile (px)", "min": 8, "max": 16, "step": 1, "default": 10, "unit": "px" },
+    { "type": "range", "id": "form_input_height_mobile", "label": "Input Height — Mobile (px)", "min": 32, "max": 64, "step": 2, "default": 44, "unit": "px" },
+    { "type": "range", "id": "form_input_font_size_mobile", "label": "Input Font Size — Mobile (px)", "min": 10, "max": 16, "step": 1, "default": 12, "unit": "px" },
+    {
+      "type": "header",
+      "content": "Global Hubs (Left Side Cards)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_hubs",
+      "label": "Show Global Hubs & Timezones Card",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "hubs_title",
+      "default": "GLOBAL HUBS & TIMEZONES",
+      "label": "Hubs Card Title"
+    },
+    {
+      "type": "header",
+      "content": "Default Fallback Hubs (if no blocks added)"
+    },
+    { "type": "text", "id": "hk_name", "default": "Hong Kong", "label": "Hub 1 Name" },
+    { "type": "text", "id": "hk_gmt", "default": "GMT+8", "label": "Hub 1 GMT" },
+    { "type": "text", "id": "hk_timezone", "default": "Asia/Hong_Kong", "label": "Hub 1 Timezone ID" },
+    { "type": "textarea", "id": "hk_address", "default": "Unit 402, Kwai Chung Logistics Hub, N.T., Hong Kong SAR", "label": "Hub 1 Address" },
+    { "type": "text", "id": "hk_email", "default": "hk-dispatch@elitetiracing.com", "label": "Hub 1 Email" },
+    { "type": "text", "id": "hk_phone", "default": "+852 3901 8820", "label": "Hub 1 Phone" },
+    { "type": "text", "id": "usa_name", "default": "Los Angeles", "label": "Hub 2 Name" },
+    { "type": "text", "id": "usa_gmt", "default": "GMT-7", "label": "Hub 2 GMT" },
+    { "type": "text", "id": "usa_timezone", "default": "America/Los_Angeles", "label": "Hub 2 Timezone ID" },
+    { "type": "textarea", "id": "usa_address", "default": "1840 S Wilmington Ave, Compton, CA 90220, USA", "label": "Hub 2 Address" },
+    { "type": "text", "id": "usa_email", "default": "usa-orders@elitetiracing.com", "label": "Hub 2 Email" },
+    { "type": "text", "id": "usa_phone", "default": "+1 (310) 555-0194", "label": "Hub 2 Phone" },
+    { "type": "text", "id": "th_name", "default": "Bangkok, TH", "label": "Hub 3 Name" },
+    { "type": "text", "id": "th_gmt", "default": "GMT+7", "label": "Hub 3 GMT" },
+    { "type": "text", "id": "th_timezone", "default": "Asia/Bangkok", "label": "Hub 3 Timezone ID" },
+    { "type": "textarea", "id": "th_address", "default": "88/12 Bang Na Industrial Park, Samut Prakan 10540, Thailand", "label": "Hub 3 Address" },
+    { "type": "text", "id": "th_email", "default": "th-factory@elitetiracing.com", "label": "Hub 3 Email" },
+    { "type": "text", "id": "th_phone", "default": "+66 2 714 8920", "label": "Hub 3 Phone" },
+    {
+      "type": "header",
+      "content": "Schedules Card (Left Side)"
+    },
+    { "type": "checkbox", "id": "show_schedules", "label": "Show Autoclave Schedules Card", "default": true },
+    { "type": "text", "id": "schedules_title", "default": "AUTOCLAVE SCHEDULES & LOGISTICS", "label": "Schedules Title" },
+    { "type": "text", "id": "value1_title", "default": "AUTOCLAVE BATCHING & QUEUE", "label": "Item 1 Title" },
+    { "type": "textarea", "id": "value1_desc", "default": "Carbon prepreg cures run every Tuesday and Friday at 04:00 UTC. Custom 1-of-1 molds require +7 business days lead time.", "label": "Item 1 Description" },
+    { "type": "text", "id": "value2_title", "default": "GLOBAL PRIORITY COURIERS", "label": "Item 2 Title" },
+    { "type": "textarea", "id": "value2_desc", "default": "Titanium exhausts and aero kits are dispatched via DHL Express with signature required and insured transit telemetry.", "label": "Item 2 Description" },
+    {
+      "type": "header",
+      "content": "Section Padding — Desktop"
+    },
+    { "type": "range", "id": "section_padding_top", "label": "Padding Top — Desktop (px)", "min": 0, "max": 160, "step": 4, "default": 40, "unit": "px" },
+    { "type": "range", "id": "section_padding_bottom", "label": "Padding Bottom — Desktop (px)", "min": 0, "max": 160, "step": 4, "default": 80, "unit": "px" },
+    {
+      "type": "header",
+      "content": "Section Padding — Mobile"
+    },
+    { "type": "range", "id": "section_padding_top_mobile", "label": "Padding Top — Mobile (px)", "min": 0, "max": 160, "step": 4, "default": 24, "unit": "px" },
+    { "type": "range", "id": "section_padding_bottom_mobile", "label": "Padding Bottom — Mobile (px)", "min": 0, "max": 160, "step": 4, "default": 40, "unit": "px" },
+    {
+      "type": "header",
+      "content": "Typography Sizes — Desktop"
+    },
+    { "type": "range", "id": "title_part1_font_size_desktop", "label": "Main Heading Size — Desktop (px)", "min": 20, "max": 80, "step": 2, "default": 44, "unit": "px" },
+    { "type": "range", "id": "title_part2_font_size_desktop", "label": "Highlighted Heading Size — Desktop (px)", "min": 20, "max": 80, "step": 2, "default": 44, "unit": "px" },
+    { "type": "range", "id": "subtitle_font_size_desktop", "label": "Subtitle Font Size — Desktop (px)", "min": 8, "max": 18, "step": 1, "default": 11, "unit": "px" },
+    { "type": "range", "id": "description_font_size_desktop", "label": "Description Font Size — Desktop (px)", "min": 10, "max": 20, "step": 1, "default": 12, "unit": "px" },
+    { "type": "range", "id": "form_title_font_size_desktop", "label": "Form Heading Size — Desktop (px)", "min": 16, "max": 40, "step": 2, "default": 24, "unit": "px" },
+    {
+      "type": "header",
+      "content": "Typography Sizes — Mobile"
+    },
+    { "type": "range", "id": "title_part1_font_size_mobile", "label": "Main Heading Size — Mobile (px)", "min": 16, "max": 54, "step": 2, "default": 28, "unit": "px" },
+    { "type": "range", "id": "title_part2_font_size_mobile", "label": "Highlighted Heading Size — Mobile (px)", "min": 16, "max": 54, "step": 2, "default": 28, "unit": "px" },
+    { "type": "range", "id": "subtitle_font_size_mobile", "label": "Subtitle Font Size — Mobile (px)", "min": 8, "max": 16, "step": 1, "default": 10, "unit": "px" },
+    { "type": "range", "id": "description_font_size_mobile", "label": "Description Font Size — Mobile (px)", "min": 9, "max": 18, "step": 1, "default": 11, "unit": "px" },
+    { "type": "range", "id": "form_title_font_size_mobile", "label": "Form Heading Size — Mobile (px)", "min": 14, "max": 32, "step": 1, "default": 20, "unit": "px" },
+    {
+      "type": "header",
+      "content": "Spacing & Gaps — Desktop & Mobile"
+    },
+    { "type": "range", "id": "grid_gap_desktop", "label": "Grid Gap — Desktop (px)", "min": 8, "max": 64, "step": 2, "default": 24, "unit": "px" },
+    { "type": "range", "id": "grid_gap_mobile", "label": "Grid Gap — Mobile (px)", "min": 4, "max": 40, "step": 2, "default": 12, "unit": "px" },
+    { "type": "range", "id": "form_card_padding_desktop", "label": "Form Card Inner Padding — Desktop (px)", "min": 16, "max": 48, "step": 2, "default": 32, "unit": "px" },
+    { "type": "range", "id": "form_card_padding_mobile", "label": "Form Card Inner Padding — Mobile (px)", "min": 8, "max": 32, "step": 2, "default": 16, "unit": "px" },
+    { "type": "range", "id": "form_field_gap_mobile", "label": "Form Field Gap — Mobile (px)", "min": 4, "max": 24, "step": 2, "default": 12, "unit": "px" },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    { "type": "color", "id": "bg_color", "label": "Background Color", "default": "#000000" },
+    { "type": "color", "id": "accent_color", "label": "Accent Color", "default": "#c0f20c" },
+    { "type": "color", "id": "heading_color", "label": "Heading Color", "default": "#faf7ed" },
+    { "type": "color", "id": "heading_highlight_color", "label": "Heading Highlight Color", "default": "#c0f20c" },
+    { "type": "color", "id": "subtitle_color", "label": "Subtitle Color", "default": "#c0f20c" },
+    { "type": "color", "id": "description_color", "label": "Description Color", "default": "#a3a3a3" },
+    { "type": "color", "id": "body_color", "label": "Body Text Color", "default": "#d4d4d4" }
+  ],
+  "blocks": [
+    {
+      "type": "hub",
+      "name": "Global Hub",
+      "settings": [
+        { "type": "text", "id": "name", "default": "Hong Kong", "label": "Hub Station Name" },
+        { "type": "text", "id": "gmt", "label": "GMT Offset Label", "info": "Leave blank to auto-compute from Timezone ID above" },
+        { "type": "text", "id": "timezone", "default": "Asia/Hong_Kong", "label": "IANA Timezone ID", "info": "e.g. Asia/Hong_Kong, America/Los_Angeles, Asia/Bangkok, Europe/London" },
+        { "type": "textarea", "id": "address", "default": "Unit 402, Kwai Chung Logistics Hub, N.T., Hong Kong SAR", "label": "Station Address" },
+        { "type": "text", "id": "email", "default": "hk-dispatch@elitetiracing.com", "label": "Communication Email" },
+        { "type": "text", "id": "phone", "default": "+852 3901 8820", "label": "Communication Phone" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact Form SDS",
+      "blocks": [
+        { "type": "hub", "settings": { "name": "Hong Kong", "timezone": "Asia/Hong_Kong", "address": "Unit 402, Kwai Chung Logistics Hub, N.T., Hong Kong SAR", "email": "hk-dispatch@elitetiracing.com", "phone": "+852 3901 8820" } },
+        { "type": "hub", "settings": { "name": "Los Angeles", "timezone": "America/Los_Angeles", "address": "1840 S Wilmington Ave, Compton, CA 90220, USA", "email": "usa-orders@elitetiracing.com", "phone": "+1 (310) 555-0194" } },
+        { "type": "hub", "settings": { "name": "Bangkok, TH", "timezone": "Asia/Bangkok", "address": "88/12 Bang Na Industrial Park, Samut Prakan 10540, Thailand", "email": "th-factory@elitetiracing.com", "phone": "+66 2 714 8920" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

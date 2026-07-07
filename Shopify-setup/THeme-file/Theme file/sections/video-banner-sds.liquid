@@ -1,0 +1,575 @@
+{%- comment -%}
+  Video Banner SDS — Full-width Responsive Video Banner Section
+{%- endcomment -%}
+
+{{ 'component-video-banner-sds.css' | asset_url | stylesheet_tag }}
+
+{%- assign has_mobile_media = false -%}
+{%- if section.settings.video_mobile != blank or section.settings.video_url_mobile != blank or section.settings.poster_mobile != blank -%}
+  {%- assign has_mobile_media = true -%}
+{%- endif -%}
+
+<style>
+  #VideoBanner-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top_desktop }}px;
+    padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+  }
+  #VideoBanner-{{ section.id }} .video-banner-sds__title {
+    font-size: {{ section.settings.title_font_size_desktop }}px;
+  }
+  @media (max-width: 767px) {
+    #VideoBanner-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+    #VideoBanner-{{ section.id }} .video-banner-sds__title {
+      font-size: {{ section.settings.title_font_size_mobile }}px;
+    }
+  }
+</style>
+
+<video-banner-sds
+  id="VideoBanner-{{ section.id }}"
+  class="video-banner-sds-wrapper"
+  style="
+    --v-accent-color: {{ section.settings.accent_color }};
+    --v-title-color: {{ section.settings.title_color }};
+    --v-desc-color: {{ section.settings.description_color }};
+  "
+>
+  <div class="video-banner-sds 
+    video-banner-sds--desktop-{{ section.settings.desktop_height }}
+    video-banner-sds--desktop-{{ section.settings.desktop_position }}
+    video-banner-sds--mobile-{{ section.settings.mobile_height }}
+    video-banner-sds--mobile-{{ section.settings.mobile_position }}
+    {% if has_mobile_media %}video-banner-sds__has-mobile-media{% endif %}
+  ">
+
+    <!-- Media Background Layer -->
+    <div class="video-banner-sds__media">
+      
+      <!-- DESKTOP MEDIA -->
+      <div class="video-banner-sds__desktop-media">
+        {%- if section.settings.video_desktop != blank -%}
+          {{ section.settings.video_desktop | video_tag: 
+            autoplay: section.settings.autoplay, 
+            loop: section.settings.loop, 
+            muted: section.settings.mute, 
+            controls: false, 
+            playsinline: true,
+            class: 'video-banner-sds__video',
+            poster: section.settings.poster_desktop
+          }}
+        {%- elsif section.settings.video_url_desktop != blank -%}
+          {%- assign video_id = section.settings.video_url_desktop.id -%}
+          {%- assign video_type = section.settings.video_url_desktop.type -%}
+          
+          <div class="video-banner-sds__iframe-wrap">
+            {%- if video_type == 'youtube' -%}
+              <iframe 
+                src="https://www.youtube.com/embed/{{ video_id }}?autoplay=1&mute=1&loop=1&playlist={{ video_id }}&controls=0&showinfo=0&rel=0&enablejsapi=1" 
+                class="video-banner-sds__iframe" 
+                allow="autoplay; encrypted-media" 
+                aria-hidden="true"
+              ></iframe>
+            {%- elsif video_type == 'vimeo' -%}
+              <iframe 
+                src="https://player.vimeo.com/video/{{ video_id }}?autoplay=1&muted=1&loop=1&background=1" 
+                class="video-banner-sds__iframe" 
+                allow="autoplay; encrypted-media" 
+                aria-hidden="true"
+              ></iframe>
+            {%- else -%}
+              <video 
+                src="{{ section.settings.video_url_desktop }}" 
+                class="video-banner-sds__video" 
+                {% if section.settings.autoplay %}autoplay{% endif %} 
+                {% if section.settings.loop %}loop{% endif %} 
+                {% if section.settings.mute %}muted{% endif %} 
+                playsinline
+              ></video>
+            {%- endif -%}
+          </div>
+        {%- elsif section.settings.poster_desktop != blank -%}
+          <img 
+            src="{{ section.settings.poster_desktop | image_url: width: 2000 }}" 
+            alt="{{ section.settings.title | escape }}" 
+            class="video-banner-sds__poster"
+            loading="eager"
+          >
+        {%- else -%}
+          <!-- Default Fallback Video -->
+          <video 
+            src="https://cdn.shopify.com/videos/c/o/v/02120023a9d54e4cae75be869f7f4577.mp4" 
+            class="video-banner-sds__video" 
+            autoplay 
+            loop 
+            muted 
+            playsinline
+          ></video>
+        {%- endif -%}
+      </div>
+
+      <!-- MOBILE MEDIA (If provided) -->
+      {%- if has_mobile_media -%}
+        <div class="video-banner-sds__mobile-media">
+          {%- if section.settings.video_mobile != blank -%}
+            {{ section.settings.video_mobile | video_tag: 
+              autoplay: section.settings.autoplay, 
+              loop: section.settings.loop, 
+              muted: section.settings.mute, 
+              controls: false, 
+              playsinline: true,
+              class: 'video-banner-sds__video',
+              poster: section.settings.poster_mobile
+            }}
+          {%- elsif section.settings.video_url_mobile != blank -%}
+            {%- assign m_video_id = section.settings.video_url_mobile.id -%}
+            {%- assign m_video_type = section.settings.video_url_mobile.type -%}
+            
+            <div class="video-banner-sds__iframe-wrap">
+              {%- if m_video_type == 'youtube' -%}
+                <iframe 
+                  src="https://www.youtube.com/embed/{{ m_video_id }}?autoplay=1&mute=1&loop=1&playlist={{ m_video_id }}&controls=0&showinfo=0&rel=0&enablejsapi=1" 
+                  class="video-banner-sds__iframe" 
+                  allow="autoplay; encrypted-media" 
+                  aria-hidden="true"
+                ></iframe>
+              {%- elsif m_video_type == 'vimeo' -%}
+                <iframe 
+                  src="https://player.vimeo.com/video/{{ m_video_id }}?autoplay=1&muted=1&loop=1&background=1" 
+                  class="video-banner-sds__iframe" 
+                  allow="autoplay; encrypted-media" 
+                  aria-hidden="true"
+                ></iframe>
+              {%- else -%}
+                <video 
+                  src="{{ section.settings.video_url_mobile }}" 
+                  class="video-banner-sds__video" 
+                  {% if section.settings.autoplay %}autoplay{% endif %} 
+                  {% if section.settings.loop %}loop{% endif %} 
+                  {% if section.settings.mute %}muted{% endif %} 
+                  playsinline
+                ></video>
+              {%- endif -%}
+            </div>
+          {%- elsif section.settings.poster_mobile != blank -%}
+            <img 
+              src="{{ section.settings.poster_mobile | image_url: width: 1000 }}" 
+              alt="{{ section.settings.title | escape }}" 
+              class="video-banner-sds__poster"
+              loading="eager"
+            >
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+    </div>
+
+    <!-- Solid / Color Overlay -->
+    <div 
+      class="video-banner-sds__overlay" 
+      style="background-color: {{ section.settings.overlay_color }}; opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"
+    ></div>
+
+    <!-- Optional Gradient & Grid Overlays -->
+    {%- if section.settings.enable_gradient_overlay -%}
+      <div class="video-banner-sds__gradient-overlay"></div>
+    {%- endif -%}
+    {%- if section.settings.enable_grid_overlay -%}
+      <div class="video-banner-sds__grid-overlay"></div>
+    {%- endif -%}
+
+    <!-- Foreground Content Container -->
+    <div class="video-banner-sds__container">
+      <div class="video-banner-sds__content-box">
+        
+        {%- if section.settings.kicker != blank -%}
+          <span class="video-banner-sds__kicker">
+            {{ section.settings.kicker | escape }}
+          </span>
+        {%- endif -%}
+
+        {%- if section.settings.title != blank -%}
+          <h2 class="video-banner-sds__title font-sans">
+            {{ section.settings.title | escape }}
+          </h2>
+        {%- endif -%}
+
+        {%- if section.settings.description != blank -%}
+          <p class="video-banner-sds__description">
+            {{ section.settings.description | escape }}
+          </p>
+        {%- endif -%}
+
+        <!-- CTA Buttons -->
+        {%- if section.settings.primary_btn_label != blank or section.settings.secondary_btn_label != blank -%}
+          <div class="video-banner-sds__btns">
+            {%- if section.settings.primary_btn_label != blank -%}
+              <a href="{{ section.settings.primary_btn_url }}" class="video-banner-sds__btn-primary">
+                {{ section.settings.primary_btn_label | escape }}
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </a>
+            {%- endif -%}
+
+            {%- if section.settings.secondary_btn_label != blank -%}
+              <a href="{{ section.settings.secondary_btn_url }}" class="video-banner-sds__btn-secondary">
+                {{ section.settings.secondary_btn_label | escape }}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+      </div>
+    </div>
+
+    <!-- Optional Floating Mute / Sound Control Button -->
+    {%- if section.settings.show_controls_btn -%}
+      <button type="button" class="video-banner-sds__control-btn" aria-label="Toggle Sound" data-sound-toggle>
+        <svg class="video-banner-sds__icon-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" clip-rule="evenodd"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>
+        <svg class="video-banner-sds__icon-unmuted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:none;"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M18.364 5.636a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+      </button>
+    {%- endif -%}
+
+  </div>
+</video-banner-sds>
+
+<script>
+  if (!customElements.get('video-banner-sds')) {
+    class VideoBannerSDS extends HTMLElement {
+      connectedCallback() {
+        const soundBtn = this.querySelector('[data-sound-toggle]');
+        if (!soundBtn) return;
+
+        const videos = this.querySelectorAll('video');
+        const mutedIcon = this.querySelector('.video-banner-sds__icon-muted');
+        const unmutedIcon = this.querySelector('.video-banner-sds__icon-unmuted');
+
+        soundBtn.addEventListener('click', () => {
+          let isMuted = true;
+          videos.forEach(v => {
+            v.muted = !v.muted;
+            isMuted = v.muted;
+          });
+
+          if (mutedIcon && unmutedIcon) {
+            mutedIcon.style.display = isMuted ? 'block' : 'none';
+            unmutedIcon.style.display = isMuted ? 'none' : 'block';
+          }
+        });
+      }
+    }
+    customElements.define('video-banner-sds', VideoBannerSDS);
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Video Banner SDS",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Desktop Media"
+    },
+    {
+      "type": "video",
+      "id": "video_desktop",
+      "label": "Shopify-hosted Video — Desktop"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url_desktop",
+      "label": "External Video URL — Desktop",
+      "accept": ["youtube", "vimeo"],
+      "info": "YouTube or Vimeo link (used if no Shopify video selected)"
+    },
+    {
+      "type": "image_picker",
+      "id": "poster_desktop",
+      "label": "Poster Image — Desktop (Fallback)"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Media (Optional)"
+    },
+    {
+      "type": "video",
+      "id": "video_mobile",
+      "label": "Shopify-hosted Video — Mobile"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url_mobile",
+      "label": "External Video URL — Mobile",
+      "accept": ["youtube", "vimeo"]
+    },
+    {
+      "type": "image_picker",
+      "id": "poster_mobile",
+      "label": "Poster Image — Mobile (Fallback)"
+    },
+    {
+      "type": "header",
+      "content": "Playback Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Autoplay Video",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "loop",
+      "label": "Loop Video",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "mute",
+      "label": "Mute Video by Default",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_controls_btn",
+      "label": "Show Floating Mute/Unmute Button",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Content & Typography"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker Subline",
+      "default": "HIGH PERFORMANCE CARBON & TITANIUM"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Headline Title",
+      "default": "ENGINEERED FOR PERFECTION"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description Body Text",
+      "default": "Aerospace-grade dry carbon fibre and titanium hardware built for extreme fitment and track demands."
+    },
+    {
+      "type": "text",
+      "id": "primary_btn_label",
+      "label": "Primary Button Label",
+      "default": "EXPLORE CATALOG"
+    },
+    {
+      "type": "url",
+      "id": "primary_btn_url",
+      "label": "Primary Button Link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_btn_label",
+      "label": "Secondary Button Label",
+      "default": "BUILD SPECS"
+    },
+    {
+      "type": "url",
+      "id": "secondary_btn_url",
+      "label": "Secondary Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Layout"
+    },
+    {
+      "type": "select",
+      "id": "desktop_height",
+      "label": "Desktop Height",
+      "options": [
+        { "value": "100vh", "label": "Full Screen (100vh)" },
+        { "value": "75vh", "label": "Three-Quarter Screen (75vh)" },
+        { "value": "600px", "label": "Large (600px)" },
+        { "value": "500px", "label": "Medium (500px)" },
+        { "value": "adapt", "label": "Adapt to Content" }
+      ],
+      "default": "100vh"
+    },
+    {
+      "type": "select",
+      "id": "desktop_position",
+      "label": "Content Position — Desktop",
+      "options": [
+        { "value": "top-left", "label": "Top Left" },
+        { "value": "top-center", "label": "Top Center" },
+        { "value": "top-right", "label": "Top Right" },
+        { "value": "middle-left", "label": "Middle Left" },
+        { "value": "middle-center", "label": "Middle Center" },
+        { "value": "middle-right", "label": "Middle Right" },
+        { "value": "bottom-left", "label": "Bottom Left" },
+        { "value": "bottom-center", "label": "Bottom Center" },
+        { "value": "bottom-right", "label": "Bottom Right" }
+      ],
+      "default": "middle-left"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Layout"
+    },
+    {
+      "type": "select",
+      "id": "mobile_height",
+      "label": "Mobile Height",
+      "options": [
+        { "value": "100vh", "label": "Full Screen (100vh)" },
+        { "value": "75vh", "label": "Three-Quarter Screen (75vh)" },
+        { "value": "500px", "label": "Large (500px)" },
+        { "value": "400px", "label": "Medium (400px)" },
+        { "value": "adapt", "label": "Adapt to Content" }
+      ],
+      "default": "75vh"
+    },
+    {
+      "type": "select",
+      "id": "mobile_position",
+      "label": "Content Position — Mobile",
+      "options": [
+        { "value": "top-center", "label": "Top Center" },
+        { "value": "middle-center", "label": "Middle Center" },
+        { "value": "bottom-center", "label": "Bottom Center" },
+        { "value": "top-left", "label": "Top Left" },
+        { "value": "middle-left", "label": "Middle Left" },
+        { "value": "bottom-left", "label": "Bottom Left" }
+      ],
+      "default": "middle-left"
+    },
+    {
+      "type": "header",
+      "content": "Colors & Overlays"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay Mask Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay Opacity (%)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 40,
+      "unit": "%"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_gradient_overlay",
+      "label": "Enable Gradient Overlay",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_grid_overlay",
+      "label": "Enable 40px Grid Pattern Overlay",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#c0f20c"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Headline Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Color",
+      "default": "#d4d4d4"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_desktop",
+      "label": "Headline Size — Desktop (px)",
+      "min": 24,
+      "max": 120,
+      "step": 2,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_mobile",
+      "label": "Headline Size — Mobile (px)",
+      "min": 18,
+      "max": 72,
+      "step": 2,
+      "default": 36,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding — Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding Top — Desktop (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding Bottom — Desktop (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding — Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top — Mobile (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom — Mobile (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video Banner SDS"
+    }
+  ]
+}
+{% endschema %}

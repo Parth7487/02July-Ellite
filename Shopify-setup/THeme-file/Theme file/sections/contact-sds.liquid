@@ -1,0 +1,1388 @@
+{%- comment -%}
+  Contact SDS section for Shopify Contact Page (Combined Form, Map, Dealers, FAQs)
+{%- endcomment -%}
+
+{{ 'component-contact-sds.css' | asset_url | stylesheet_tag }}
+{{ 'component-locations-globe-sds.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sds-scroll-reveal.js' | asset_url }}" defer></script>
+
+<contact-sds 
+  id="ContactSDS-{{ section.id }}" 
+  class="contact-sds-wrapper"
+  style="
+    --bg-color: {{ section.settings.bg_color }};
+    --accent-color: {{ section.settings.accent_color }};
+    --body-color: {{ section.settings.body_color }};
+  "
+>
+  <div class="contact-sds-container">
+    
+    <!-- Header -->
+    <div class="contact-sds__header sds-reveal">
+      <span class="contact-sds__subtitle">{{ section.settings.subtitle }}</span>
+      <h1 class="contact-sds__title">{{ section.settings.title_part1 }} <span>{{ section.settings.title_part2 }}</span></h1>
+      <p class="contact-sds__description">{{ section.settings.description }}</p>
+      
+      <!-- Tab Toggles -->
+      <div class="contact-sds__tabs-container">
+        <div class="contact-sds__tabs">
+          <button type="button" class="contact-sds__tab-btn active" data-tab="inquiry">General Inquiry</button>
+          <button type="button" class="contact-sds__tab-btn" data-tab="bespoke">Bespoke Fitment Form</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="contact-sds__grid sds-reveal">
+      
+      <!-- Left Column: Interactive Clocks & Info -->
+      <div class="contact-sds__left">
+        
+        <!-- Live Hub Timezone Clocks Card -->
+        <div class="contact-sds__card">
+          <h3 class="contact-sds__card-title">GLOBAL HUBS & TIMEZONES</h3>
+          <div class="contact-sds__hub-list">
+            
+            <!-- Hub 1: HK -->
+            <button 
+              type="button" 
+              class="contact-sds__hub-btn active" 
+              data-hub="HK"
+              data-address="{{ section.settings.hk_address }}"
+              data-email="{{ section.settings.hk_email }}"
+              data-phone="{{ section.settings.hk_phone }}"
+            >
+              <div class="contact-sds__hub-meta">
+                <span class="contact-sds__hub-name">Hong Kong</span>
+                <span class="contact-sds__hub-tz">{{ section.settings.hk_gmt }}</span>
+              </div>
+              <div class="contact-sds__hub-time" data-clock="HK" data-tz="{{ section.settings.hk_timezone }}">--:--:--</div>
+            </button>
+
+            <!-- Hub 2: USA -->
+            <button 
+              type="button" 
+              class="contact-sds__hub-btn" 
+              data-hub="USA"
+              data-address="{{ section.settings.usa_address }}"
+              data-email="{{ section.settings.usa_email }}"
+              data-phone="{{ section.settings.usa_phone }}"
+            >
+              <div class="contact-sds__hub-meta">
+                <span class="contact-sds__hub-name">Los Angeles</span>
+                <span class="contact-sds__hub-tz">{{ section.settings.usa_gmt }}</span>
+              </div>
+              <div class="contact-sds__hub-time" data-clock="USA" data-tz="{{ section.settings.usa_timezone }}">--:--:--</div>
+            </button>
+
+            <!-- Hub 3: TH -->
+            <button 
+              type="button" 
+              class="contact-sds__hub-btn" 
+              data-hub="TH"
+              data-address="{{ section.settings.th_address }}"
+              data-email="{{ section.settings.th_email }}"
+              data-phone="{{ section.settings.th_phone }}"
+            >
+              <div class="contact-sds__hub-meta">
+                <span class="contact-sds__hub-name">Bangkok, TH</span>
+                <span class="contact-sds__hub-tz">{{ section.settings.th_gmt }}</span>
+              </div>
+              <div class="contact-sds__hub-time" data-clock="TH" data-tz="{{ section.settings.th_timezone }}">--:--:--</div>
+            </button>
+
+          </div>
+
+          <!-- Dynamic Info Display Panel -->
+          <div class="contact-sds__hub-details">
+            <div>
+              <span class="contact-sds__details-label">STATION ADDRESS</span>
+              <p class="contact-sds__details-text" id="HubAddress">{{ section.settings.hk_address }}</p>
+            </div>
+            <div>
+              <span class="contact-sds__details-label">COMMUNICATION</span>
+              <a href="mailto:{{ section.settings.hk_email }}" class="contact-sds__details-link" id="HubEmail">{{ section.settings.hk_email }}</a>
+              <a href="tel:{{ section.settings.hk_phone }}" class="contact-sds__details-link" id="HubPhone">{{ section.settings.hk_phone }}</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Autoclave & Logistics Schedules Card -->
+        <div class="contact-sds__card">
+          <h3 class="contact-sds__card-title">AUTOCLAVE SCHEDULES & LOGISTICS</h3>
+          <ul class="contact-sds__value-list">
+            <li class="contact-sds__value-item">
+              <svg class="contact-sds__value-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              <div>
+                <h4 class="contact-sds__value-title">{{ section.settings.value1_title }}</h4>
+                <p class="contact-sds__value-desc">{{ section.settings.value1_desc }}</p>
+              </div>
+            </li>
+            <li class="contact-sds__value-item">
+              <svg class="contact-sds__value-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+              <div>
+                <h4 class="contact-sds__value-title">{{ section.settings.value2_title }}</h4>
+                <p class="contact-sds__value-desc">{{ section.settings.value2_desc }}</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Tab Panels (Inquiry / Bespoke Forms) -->
+      <div class="contact-sds__right">
+        <div class="contact-sds__form-card">
+          
+          {%- form 'contact', id: 'ContactFormSDS', class: 'contact-sds__form' -%}
+            
+            {%- if form.posted_successfully? -%}
+              <!-- Success Screen -->
+              <div class="contact-sds__success flex flex-col items-center justify-center py-20 text-center">
+                <svg class="w-16 h-16 text-[#c0f20c] mb-6 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <h3 class="font-display text-2xl font-bold uppercase text-white tracking-wider mb-3">DISPATCH SUCCESSFUL</h3>
+                <p class="text-neutral-400 text-xs max-w-sm mb-6 leading-relaxed">
+                  Your query has been securely transmitted. An ETi engineering representative will reply at your registered email address within 12 business hours.
+                </p>
+                <a href="{{ request.path }}" class="contact-sds__back-btn" style="text-decoration:none; display:inline-block; margin-top:20px;">Send Another Message</a>
+              </div>
+            {%- else -%}
+              
+              <!-- Hidden form classifier -->
+              <input type="hidden" name="contact[Form Type]" id="ContactFormType" value="General Inquiry">
+
+              <!-- TAB 1: General Inquiry Form -->
+              <div class="contact-sds__field-group" id="TabGroupInquiry">
+                <h2 class="contact-sds__form-title">General Consultation</h2>
+                <p class="contact-sds__form-desc">Get in touch for lead-time updates, fitment suggestions, or wholesale inquiries.</p>
+                
+                <div class="contact-sds__input-row">
+                  <div class="contact-sds__input-group">
+                    <label class="contact-sds__label-form">Your Name</label>
+                    <input type="text" name="contact[name]" required class="contact-sds__input" placeholder="E.g. Kenji Sato">
+                  </div>
+                  <div class="contact-sds__input-group">
+                    <label class="contact-sds__label-form">Email Address</label>
+                    <input type="email" name="contact[email]" required class="contact-sds__input" placeholder="sato@driftmail.com">
+                  </div>
+                </div>
+
+                <div class="contact-sds__input-group">
+                  <label class="contact-sds__label-form">Subject</label>
+                  <input type="text" name="contact[Subject]" required class="contact-sds__input" placeholder="Autoclave status, Order #1042, etc.">
+                </div>
+
+                <div class="contact-sds__input-group">
+                  <label class="contact-sds__label-form">Message Content</label>
+                  <textarea rows="6" name="contact[body]" required class="contact-sds__textarea" placeholder="Detail your request or build questions here..."></textarea>
+                </div>
+
+                <button type="submit" class="contact-sds__submit mt-6">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                  Dispatch Inquiry
+                </button>
+              </div>
+
+              <!-- TAB 2: Bespoke Fitment Form Stepper -->
+              <div class="contact-sds__field-group hidden" id="TabGroupBespoke">
+                
+                <!-- STEP 1: VEHICLE PROFILE -->
+                <div class="contact-sds__step" data-step="1">
+                  <div class="contact-sds__step-header">
+                    <div>
+                      <h2 class="contact-sds__form-title">Bespoke Fitment Request</h2>
+                      <p class="contact-sds__form-desc" style="margin: 0;">Initiate custom engineering for a new chassis pattern.</p>
+                    </div>
+                    <div class="contact-sds__step-counter">STEP <span>1</span> OF 3</div>
+                  </div>
+
+                  <div class="contact-sds__step-banner">
+                    <span class="contact-sds__step-banner-label">STEP 1: VEHICLE PROFILE</span>
+                    <p class="contact-sds__step-banner-text">Please provide the exact year, make, and model / chassis code of your vehicle.</p>
+                  </div>
+
+                  <div class="contact-sds__input-row-3col">
+                    <div class="contact-sds__input-group">
+                      <label class="contact-sds__label-form">Year</label>
+                      <input type="text" id="BespokeYear" class="contact-sds__input" placeholder="E.g. 1999">
+                    </div>
+                    <div class="contact-sds__input-group">
+                      <label class="contact-sds__label-form">Make</label>
+                      <input type="text" id="BespokeMake" class="contact-sds__input" placeholder="E.g. Toyota">
+                    </div>
+                    <div class="contact-sds__input-group">
+                      <label class="contact-sds__label-form">Model / Chassis Code</label>
+                      <input type="text" id="BespokeModel" class="contact-sds__input" placeholder="E.g. Supra RZ (JZA80)">
+                    </div>
+                  </div>
+
+                  <div class="contact-sds__step-actions">
+                    <button type="button" class="contact-sds__next-btn" id="BespokeNext1" style="width: auto;" disabled>
+                      Next Step
+                      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- STEP 2: CONFIGURATION -->
+                <div class="contact-sds__step hidden" data-step="2">
+                  <div class="contact-sds__step-header">
+                    <div>
+                      <h2 class="contact-sds__form-title">Bespoke Fitment Request</h2>
+                      <p class="contact-sds__form-desc" style="margin: 0;">Initiate custom engineering for a new chassis pattern.</p>
+                    </div>
+                    <div class="contact-sds__step-counter">STEP <span>2</span> OF 3</div>
+                  </div>
+
+                  <div class="contact-sds__step-banner">
+                    <span class="contact-sds__step-banner-label">STEP 2: TECHNICAL SPECIFICATION</span>
+                    <p class="contact-sds__step-banner-text">Configure what parts and aesthetics you require for your build.</p>
+                  </div>
+
+                  <div class="contact-sds__input-row">
+                    <div class="contact-sds__input-group">
+                      <label class="contact-sds__label-form">Component Class</label>
+                      <select name="contact[Component Class]" class="contact-sds__select">
+                        <option value="carbon-panel">Bespoke Carbon Panel (Hoods, Wings, Lips)</option>
+                        <option value="titanium-bolts">Titanium Engine Bay / Chassis Hardware Kit</option>
+                        <option value="suspension-bracing">Bespoke Titanium Strut / Bracing System</option>
+                        <option value="custom-dev">Full Aerodynamic Prototype / One-Off Design</option>
+                      </select>
+                    </div>
+                    <div class="contact-sds__input-group">
+                      <label class="contact-sds__label-form">Target Finish</label>
+                      <select name="contact[Target Finish]" class="contact-sds__select">
+                        <option value="burnt">Burnt Titanium (Iridescent accents)</option>
+                        <option value="raw">Raw Titanium (Brushed satin grey)</option>
+                        <option value="matte-carbon">Matte Dry Carbon Weave (12K / 3K)</option>
+                        <option value="gloss-carbon">Gloss UV-Protected Carbon Weave (2x2)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="contact-sds__step-actions contact-sds__step-actions--between">
+                    <button type="button" class="contact-sds__back-btn" data-back="1">Back</button>
+                    <button type="button" class="contact-sds__next-btn" id="BespokeNext2" style="width: auto;">
+                      Next Step
+                      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- STEP 3: DETAILS & DISPATCH -->
+                <div class="contact-sds__step hidden" data-step="3">
+                  <div class="contact-sds__step-header">
+                    <div>
+                      <h2 class="contact-sds__form-title">Bespoke Fitment Request</h2>
+                      <p class="contact-sds__form-desc" style="margin: 0;">Initiate custom engineering for a new chassis pattern.</p>
+                    </div>
+                    <div class="contact-sds__step-counter">STEP <span>3</span> OF 3</div>
+                  </div>
+
+                  <div class="contact-sds__step-banner">
+                    <span class="contact-sds__step-banner-label">STEP 3: VERIFY DISPATCH INFO</span>
+                    <p class="contact-sds__step-banner-text">Describe the specific measurements or design intent and provide your contact info.</p>
+                  </div>
+
+                  <div class="contact-sds__input-row">
+                    <div class="contact-sds__input-group">
+                      <label class="contact-sds__label-form">Full Name</label>
+                      <input type="text" id="BespokeName" class="contact-sds__input" placeholder="E.g. Kenji Sato">
+                    </div>
+                    <div class="contact-sds__input-group">
+                      <label class="contact-sds__label-form">Contact Email</label>
+                      <input type="email" id="BespokeEmail" class="contact-sds__input" placeholder="sato@driftmail.com">
+                    </div>
+                  </div>
+
+                  <div class="contact-sds__input-group">
+                    <label class="contact-sds__label-form">Spec Description & Dimensions</label>
+                    <textarea rows="4" id="BespokeDetails" class="contact-sds__textarea" placeholder="Detail your specs, dimensions, thread sizes, or desired downforce profiles here..."></textarea>
+                  </div>
+
+                  <div class="contact-sds__step-actions contact-sds__step-actions--between">
+                    <button type="button" class="contact-sds__back-btn" data-back="2">Back</button>
+                    <button type="submit" class="contact-sds__submit" id="BespokeSubmitBtn" style="width: auto;" disabled>
+                      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                      Dispatch Spec Sheet
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+
+            {%- endif -%}
+          {%- endform -%}
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 004 - GLOBAL ATELIER MAP SECTION (Embedded directly below Form) -->
+    {%- if section.settings.show_globe -%}
+    <div class="locations-globe-sds" style="margin-top: 80px; padding: 40px 0 0 0; border: none; background: transparent;">
+      <div class="locations-globe-sds__header">
+        <span class="locations-globe-sds__subtitle">004 &mdash; GLOBAL ATELIER NETWORK</span>
+        <h2 class="locations-globe-sds__title">OUR LOCATIONS</h2>
+        <p class="locations-globe-sds__desc">
+          Elite Ti carbon composite and grade 5 titanium components are distributed through our core JDM distribution centers.
+        </p>
+      </div>
+
+      <div class="locations-globe-sds__grid">
+        <!-- Left side canvas globe -->
+        <div class="locations-globe-sds__canvas-column">
+          <div class="locations-globe-sds__globe-box">
+            <div class="locations-globe-sds__canvas-wrapper" id="GlobeWrapper">
+              <canvas class="locations-globe-sds__canvas" id="GlobeCanvas"></canvas>
+              
+              <!-- Projected marker tooltips -->
+              <div id="GlobeMarkers" style="position: absolute; inset: 0; pointer-events: none; z-index: 20;"></div>
+            </div>
+            
+            <div class="locations-globe-sds__helper-tag">
+              <span>DRAG TO ROTATE</span>
+              <span>•</span>
+              <span>SCROLL TO ZOOM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right side list/directory details -->
+        <div class="locations-globe-sds__info-column">
+          <div class="locations-globe-sds__info-box" id="GlobeInfoBox">
+            
+            <!-- List View State -->
+            <div id="GlobeDirState">
+              <span class="locations-globe-sds__section-label">ATELIER DIRECTORY</span>
+              <h4 class="locations-globe-sds__loc-title" style="font-size: 16px;">GLOBAL OFFICE DIRECTORY</h4>
+              <p style="color: #a3a3a3; font-size: 11px; line-height: 1.5; margin: 8px 0 20px 0;">
+                Hover or click a store location dot on the scanline world map to display regional physical addresses, phone lines, and direct email contacts.
+              </p>
+              
+              <div class="locations-globe-sds__dir-section">
+                <span class="locations-globe-sds__dir-title">CORE ATELIERS</span>
+                <div class="locations-globe-sds__dir-list" id="GlobeAteliersList"></div>
+              </div>
+
+              <div class="locations-globe-sds__dir-section" style="margin-top: 24px;">
+                <span class="locations-globe-sds__dir-title">OFFICIAL DEALERS</span>
+                <div class="locations-globe-sds__dir-list" id="GlobeDealersList"></div>
+              </div>
+            </div>
+
+            <!-- Detailed View State -->
+            <div id="GlobeDetailState" class="hidden">
+              <div>
+                <span class="locations-globe-sds__section-label active-accent" id="GlobeDetailLabel">ACTIVE STORE REGION</span>
+                <h4 class="locations-globe-sds__loc-title" id="GlobeDetailCountry">UNITED STATES</h4>
+                <span class="locations-globe-sds__loc-city" id="GlobeDetailCity">Elburn, Illinois</span>
+              </div>
+
+              <div class="locations-globe-sds__details-list">
+                <div class="locations-globe-sds__detail-item">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  <div id="GlobeDetailAddress"></div>
+                </div>
+                <div class="locations-globe-sds__detail-item" id="GlobeDetailContacts" style="flex-direction: column; gap: 8px;"></div>
+              </div>
+
+              <button type="button" class="locations-globe-sds__reset-btn" id="GlobeResetBtn">
+                RESET MAP FOCUS
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    {%- endif -%}
+
+    <!-- Official Dealers Grid -->
+    {%- if section.settings.show_dealers -%}
+    <div class="contact-sds__dealers-section">
+      <div class="contact-sds__header" style="margin-bottom: 24px;">
+        <span class="contact-sds__subtitle">AUTHORIZED PARTNERS</span>
+        <h2 class="contact-sds__title" style="font-size: 28px; margin: 0;">OFFICIAL DEALERS</h2>
+        <p class="contact-sds__description" style="margin-top: 12px;">Purchase authentic Elite Ti components through our trusted global network of authorized tuning shops and distributors.</p>
+      </div>
+
+      <div class="contact-sds__dealers-grid">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'dealer' -%}
+            <div class="contact-sds__dealer-card" {{ block.shopify_attributes }}>
+              <div class="contact-sds__dealer-region">{{ block.settings.region }}</div>
+              <h3 class="contact-sds__dealer-name">{{ block.settings.name }}</h3>
+              <p class="contact-sds__dealer-loc">{{ block.settings.location }}</p>
+              <a href="https://{{ block.settings.url }}" target="_blank" rel="noopener noreferrer" class="contact-sds__dealer-link">
+                {{ block.settings.url }}
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </a>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+    {%- endif -%}
+
+    <!-- FAQ Accordion List -->
+    {%- if section.settings.show_faqs -%}
+    <div class="contact-sds__faq-section">
+      <div class="contact-sds__header" style="margin-bottom: 24px; text-align: center;">
+        <span class="contact-sds__subtitle">FAQ DATABASE</span>
+        <h2 class="contact-sds__title" style="font-size: 28px; margin: 0; text-align: center;">FREQUENT QUESTIONS</h2>
+        
+        <!-- Filter and Search Row -->
+        <div class="contact-sds__faq-controls">
+          <input type="text" class="contact-sds__faq-search" id="FaqSearchInput" placeholder="Search FAQ keywords...">
+          <div class="contact-sds__faq-filters">
+            <button type="button" class="contact-sds__faq-filter-btn active" data-filter="all">ALL</button>
+            {%- assign filter_tab_blocks = section.blocks | where: 'type', 'filter_tab' -%}
+            {%- if filter_tab_blocks.size > 0 -%}
+              {%- for block in filter_tab_blocks -%}
+                <button type="button" class="contact-sds__faq-filter-btn" data-filter="{{ block.settings.filter_value | downcase }}" {{ block.shopify_attributes }}>{{ block.settings.filter_label | uppercase }}</button>
+              {%- endfor -%}
+            {%- else -%}
+              <button type="button" class="contact-sds__faq-filter-btn" data-filter="custom">CUSTOM</button>
+              <button type="button" class="contact-sds__faq-filter-btn" data-filter="shipping">SHIPPING</button>
+              <button type="button" class="contact-sds__faq-filter-btn" data-filter="orders">ORDERS</button>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-sds__faq-list" id="FaqItemsList">
+        {%- assign faq_count = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'faq' -%}
+            {%- assign faq_count = faq_count | plus: 1 -%}
+            <div class="contact-sds__faq-item" data-category="{{ block.settings.category | downcase }}" {{ block.shopify_attributes }}>
+              <button type="button" class="contact-sds__faq-trigger">
+                <span class="contact-sds__faq-q">{{ block.settings.question }}</span>
+                {%- if block.settings.icon == 'circle_question' or block.settings.icon == blank -%}
+                  <svg class="contact-sds__faq-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                {%- elsif block.settings.icon == 'plus' -%}
+                  <svg class="contact-sds__faq-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                {%- else -%}
+                  <svg class="contact-sds__faq-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                {%- endif -%}
+              </button>
+              <div class="contact-sds__faq-content">
+                {{ block.settings.answer }}
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if faq_count == 0 -%}
+          <div class="contact-sds__faq-empty">NO FAQS CONFIGURED YET.</div>
+        {%- endif -%}
+      </div>
+    </div>
+    {%- endif -%}
+
+  </div>
+</contact-sds>
+
+<script>
+  // Lazy load cobe globe script CDN
+  if (!window.createGlobe) {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/cobe';
+    script.onload = () => {
+      document.dispatchEvent(new CustomEvent('cobe-loaded'));
+    };
+    document.head.appendChild(script);
+  }
+
+  // Scoped contact page logic element
+  class ContactSDS extends HTMLElement {
+    connectedCallback() {
+      setTimeout(() => {
+        this.initClocks();
+        this.initTabs();
+        this.initStepper();
+        this.initFAQs();
+        this.initCobeGlobe();
+      }, 50);
+    }
+
+    disconnectedCallback() {
+      if (this.clockInterval) clearInterval(this.clockInterval);
+      if (this.globeDestroyer) this.globeDestroyer();
+    }
+
+    initClocks() {
+      const clocks = this.querySelectorAll('[data-clock]');
+      const updateClocks = () => {
+        clocks.forEach(clock => {
+          const tz = clock.getAttribute('data-tz');
+          if (tz) {
+            clock.textContent = new Date().toLocaleTimeString('en-US', {
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+              hour12: false,
+              timeZone: tz
+            });
+          }
+        });
+      };
+      updateClocks();
+      this.clockInterval = setInterval(updateClocks, 1000);
+      
+      // Dynamic Hub details switcher
+      const hubBtns = this.querySelectorAll('.contact-sds__hub-btn');
+      const addressText = this.querySelector('#HubAddress');
+      const emailLink = this.querySelector('#HubEmail');
+      const phoneLink = this.querySelector('#HubPhone');
+      
+      hubBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          hubBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          
+          const addr = btn.getAttribute('data-address');
+          const email = btn.getAttribute('data-email');
+          const phone = btn.getAttribute('data-phone');
+          
+          if (addressText) addressText.textContent = addr;
+          if (emailLink) {
+            emailLink.textContent = email;
+            emailLink.href = `mailto:${email}`;
+          }
+          if (phoneLink) {
+            phoneLink.textContent = phone;
+            phoneLink.href = `tel:${phone}`;
+          }
+        });
+      });
+    }
+
+    initTabs() {
+      const tabBtns = this.querySelectorAll('.contact-sds__tab-btn');
+      const tabInquiry = this.querySelector('#TabGroupInquiry');
+      const tabBespoke = this.querySelector('#TabGroupBespoke');
+      const formTypeInput = this.querySelector('#ContactFormType');
+      
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          
+          const tab = btn.getAttribute('data-tab');
+          if (tab === 'inquiry') {
+            tabInquiry.classList.remove('hidden');
+            tabBespoke.classList.add('hidden');
+            if (formTypeInput) formTypeInput.value = "General Inquiry";
+          } else {
+            tabInquiry.classList.add('hidden');
+            tabBespoke.classList.remove('hidden');
+            if (formTypeInput) formTypeInput.value = "Bespoke Fitment Request";
+          }
+        });
+      });
+    }
+
+    initStepper() {
+      const step1 = this.querySelector('.contact-sds__step[data-step="1"]');
+      const step2 = this.querySelector('.contact-sds__step[data-step="2"]');
+      const step3 = this.querySelector('.contact-sds__step[data-step="3"]');
+      
+      const next1 = this.querySelector('#BespokeNext1');
+      const next2 = this.querySelector('#BespokeNext2');
+      const backBtn2 = this.querySelector('.contact-sds__back-btn[data-back="1"]');
+      const backBtn3 = this.querySelector('.contact-sds__back-btn[data-back="2"]');
+      
+      const yearInput = this.querySelector('#BespokeYear');
+      const makeInput = this.querySelector('#BespokeMake');
+      const modelInput = this.querySelector('#BespokeModel');
+      const nameInput = this.querySelector('#BespokeName');
+      const emailInput = this.querySelector('#BespokeEmail');
+      const detailsInput = this.querySelector('#BespokeDetails');
+      const submitBtn = this.querySelector('#BespokeSubmitBtn');
+      
+      const validateStep1 = () => {
+        if (next1) {
+          next1.disabled = !(yearInput.value.trim() && makeInput.value.trim() && modelInput.value.trim());
+        }
+      };
+
+      const validateStep3 = () => {
+        if (submitBtn) {
+          submitBtn.disabled = !(nameInput.value.trim() && emailInput.value.trim() && detailsInput.value.trim());
+        }
+      };
+      
+      if (yearInput) yearInput.addEventListener('input', validateStep1);
+      if (makeInput) makeInput.addEventListener('input', validateStep1);
+      if (modelInput) modelInput.addEventListener('input', validateStep1);
+      
+      if (nameInput) nameInput.addEventListener('input', validateStep3);
+      if (emailInput) emailInput.addEventListener('input', validateStep3);
+      if (detailsInput) detailsInput.addEventListener('input', validateStep3);
+      
+      if (next1) {
+        next1.addEventListener('click', () => {
+          step1.classList.add('hidden');
+          step2.classList.remove('hidden');
+        });
+      }
+      
+      if (next2) {
+        next2.addEventListener('click', () => {
+          step2.classList.add('hidden');
+          step3.classList.remove('hidden');
+        });
+      }
+      
+      if (backBtn2) {
+        backBtn2.addEventListener('click', () => {
+          step2.classList.add('hidden');
+          step1.classList.remove('hidden');
+        });
+      }
+      
+      if (backBtn3) {
+        backBtn3.addEventListener('click', () => {
+          step3.classList.add('hidden');
+          step2.classList.remove('hidden');
+        });
+      }
+      
+      // Auto compile on submit
+      const form = this.querySelector('#ContactFormSDS');
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          const formTypeInput = this.querySelector('#ContactFormType');
+          const formType = formTypeInput ? formTypeInput.value : "General Inquiry";
+          
+          if (formType === "Bespoke Fitment Request") {
+            let nameField = form.querySelector('input[name="contact[name]"]');
+            let emailField = form.querySelector('input[name="contact[email]"]');
+            let bodyField = form.querySelector('textarea[name="contact[body]"]');
+            
+            if (!nameField) {
+              nameField = document.createElement('input');
+              nameField.type = 'hidden';
+              nameField.name = 'contact[name]';
+              form.appendChild(nameField);
+            }
+            if (!emailField) {
+              emailField = document.createElement('input');
+              emailField.type = 'hidden';
+              emailField.name = 'contact[email]';
+              form.appendChild(emailField);
+            }
+            if (!bodyField) {
+              bodyField = document.createElement('textarea');
+              bodyField.name = 'contact[body]';
+              bodyField.style.display = 'none';
+              form.appendChild(bodyField);
+            }
+            
+            nameField.value = nameInput.value;
+            emailField.value = emailInput.value;
+            bodyField.value = `Bespoke Fitment Request Specs:\n\n` + 
+                               `Chassis: ${yearInput.value} ${makeInput.value} ${modelInput.value}\n` +
+                               `Component: ${form.querySelector('select[name="contact[Component Class]"]').value}\n` +
+                               `Finish: ${form.querySelector('select[name="contact[Target Finish]"]').value}\n\n` +
+                               `Build Details:\n${detailsInput.value}`;
+          }
+        });
+      }
+    }
+
+    initFAQs() {
+      const faqItems = this.querySelectorAll('.contact-sds__faq-item');
+      faqItems.forEach(item => {
+        const trigger = item.querySelector('.contact-sds__faq-trigger');
+        if (trigger) {
+          trigger.addEventListener('click', () => {
+            const isOpen = item.classList.contains('open');
+            faqItems.forEach(i => i.classList.remove('open'));
+            if (!isOpen) {
+              item.classList.add('open');
+            }
+          });
+        }
+      });
+      
+      const searchInput = this.querySelector('#FaqSearchInput');
+      const filterBtns = this.querySelectorAll('.contact-sds__faq-filter-btn');
+      
+      let activeFilter = 'all';
+      let activeQuery = '';
+      
+      const applyFilter = () => {
+        let visibleCount = 0;
+        faqItems.forEach(item => {
+          const category = item.getAttribute('data-category');
+          const question = item.querySelector('.contact-sds__faq-q').textContent.toLowerCase();
+          const content = item.querySelector('.contact-sds__faq-content').textContent.toLowerCase();
+          
+          const matchesCategory = activeFilter === 'all' || category === activeFilter;
+          const matchesSearch = question.includes(activeQuery) || content.includes(activeQuery);
+          
+          if (matchesCategory && matchesSearch) {
+            item.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            item.classList.add('hidden');
+            item.classList.remove('open');
+          }
+        });
+        
+        const emptyMsg = this.querySelector('.contact-sds__faq-empty');
+        if (visibleCount === 0) {
+          if (!emptyMsg) {
+            const msg = document.createElement('div');
+            msg.className = 'contact-sds__faq-empty';
+            msg.textContent = 'NO MATCHING FAQ DATABASE ENTRIES FOUND.';
+            this.querySelector('#FaqItemsList').appendChild(msg);
+          }
+        } else if (emptyMsg) {
+          emptyMsg.remove();
+        }
+      };
+      
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          activeQuery = e.target.value.toLowerCase().trim();
+          applyFilter();
+        });
+      }
+      
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.getAttribute('data-filter');
+          applyFilter();
+        });
+      });
+    }
+
+    initCobeGlobe() {
+      // 3D WebGL Globe setup matching StoreMap coords
+      this.stores = [
+        { id: 'us', country: 'UNITED STATES', city: 'Elburn, Illinois', address: ['41W972 Compton Hills Rd', 'Elburn, IL 60119', 'United States'], contact: ['+1 682 332 2322', 'NATE@MYELITETI.COM'], lat: 41.89, lon: -88.47, type: 'atelier' },
+        { id: 'th', country: 'THAILAND', city: 'Thung Khru, Bangkok', address: ['136/5 Charoen Suk Alley', 'Thung Khru, Bangkok', '10140'], contact: ['+66 8624484553 (WhatsApp)', 'NATE@MYELITETI.COM'], lat: 13.75, lon: 100.50, type: 'atelier' },
+        { id: 'hk', country: 'HONG KONG', city: 'Central, Hong Kong', address: ['Suite C, Level 7, World Trust Tower', '58 Stanley Street, Central', 'Hong Kong'], contact: ['NATE@MYELITETI.COM'], lat: 22.32, lon: 114.17, type: 'atelier' },
+        { id: 'dealer-jp', country: 'JAPAN', city: 'Tokyo Prefecture', address: ['Authorized JDM Distribution Partner', 'Shibuya-ku, Tokyo, Japan'], contact: ['DEALERS@MYELITETI.COM'], lat: 35.68, lon: 139.76, type: 'dealer' },
+        { id: 'dealer-uk', country: 'UNITED KINGDOM', city: 'Greater London', address: ['Authorized UK Distribution Partner', 'London, United Kingdom'], contact: ['DEALERS@MYELITETI.COM'], lat: 51.51, lon: -0.13, type: 'dealer' },
+        { id: 'dealer-de', country: 'GERMANY', city: 'Nürburg, Rhineland-Palatinate', address: ['Authorized European Distribution Partner', 'Nürburg, Germany'], contact: ['DEALERS@MYELITETI.COM'], lat: 50.36, lon: 6.95, type: 'dealer' },
+        { id: 'dealer-ca', country: 'CANADA', city: 'Vancouver, British Columbia', address: ['Authorized North America Partner', 'Vancouver, BC, Canada'], contact: ['DEALERS@MYELITETI.COM'], lat: 49.28, lon: -123.12, type: 'dealer' },
+        { id: 'dealer-au', country: 'AUSTRALIA', city: 'Sydney, New South Wales', address: ['Authorized Oceania Distribution Partner', 'Sydney, NSW, Australia'], contact: ['DEALERS@MYELITETI.COM'], lat: -33.87, lon: 151.21, type: 'dealer' }
+      ];
+
+      const canvas = this.querySelector('#GlobeCanvas');
+      const container = this.querySelector('#GlobeWrapper');
+      const markersOverlay = this.querySelector('#GlobeMarkers');
+      if (!canvas || !container || !markersOverlay) return;
+
+      this.activeStore = null;
+      this.hoveredStore = null;
+      
+      this.rotationX = 0.2;
+      this.rotationY = 2.5;
+      this.isDragging = false;
+      this.isAutoRotating = true;
+      this.isCentering = false;
+      
+      let startX = 0;
+      let startY = 0;
+      let startRotX = 0;
+      let startRotY = 0;
+      let globe = null;
+      let currentWidth = 0;
+
+      // Populate list directory
+      const ateliersList = this.querySelector('#GlobeAteliersList');
+      const dealersList = this.querySelector('#GlobeDealersList');
+      
+      const createItem = (s) => {
+        const item = document.createElement('div');
+        item.className = `locations-globe-sds__dir-item ${s.type}`;
+        item.setAttribute('data-id', s.id);
+        item.innerHTML = `
+          <span>${s.city.split(',')[0].toUpperCase()}</span>
+          <span>${s.country}</span>
+        `;
+        item.addEventListener('mouseenter', () => { this.hoveredStore = s.id; });
+        item.addEventListener('mouseleave', () => { this.hoveredStore = null; });
+        item.addEventListener('click', () => { this.setGlobeActiveStore(s.id); });
+        return item;
+      };
+
+      this.stores.forEach(s => {
+        if (s.type === 'atelier') {
+          ateliersList.appendChild(createItem(s));
+        } else {
+          dealersList.appendChild(createItem(s));
+        }
+      });
+
+      const resetBtn = this.querySelector('#GlobeResetBtn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          this.setGlobeActiveStore(null);
+        });
+      }
+
+      // Projection mapping
+      const getProjectedCoords = (lat, lon, phi, theta) => {
+        const rLat = (lat * Math.PI) / 180;
+        const rLon = (lon * Math.PI) / 180 - Math.PI;
+        const cosLat = Math.cos(rLat);
+        const sinLat = Math.sin(rLat);
+        const cosLon = Math.cos(rLon);
+        const sinLon = Math.sin(rLon);
+        const ux = -cosLat * cosLon;
+        const uy = sinLat;
+        const uz = cosLat * sinLon;
+        const scale = 0.85;
+        const tX = ux * scale;
+        const tY = uy * scale;
+        const tZ = uz * scale;
+        const cosTheta = Math.cos(theta);
+        const sinTheta = Math.sin(theta);
+        const cosPhi = Math.cos(phi);
+        const sinPhi = Math.sin(phi);
+        const c = cosPhi * tX + sinPhi * tZ;
+        const s = sinPhi * sinTheta * tX + cosTheta * tY - cosPhi * sinTheta * tZ;
+        const x = (c + 1) / 2;
+        const y = (-s + 1) / 2;
+        const depth = -sinPhi * cosTheta * tX + sinTheta * tY + cosPhi * cosTheta * tZ;
+        return { x, y, visible: depth >= 0.08 };
+      };
+
+      // Populate tooltips overlays
+      markersOverlay.innerHTML = this.stores.map(s => {
+        return `
+          <div 
+            data-marker-id="${s.id}" 
+            class="locations-globe-sds__marker locations-globe-sds__marker--${s.type}"
+            style="position: absolute; left: 50%; top: 50%; transform: translate3d(-50%, -50%, 0); opacity: 0; z-index:30;"
+          >
+            <div class="marker-hitbox" style="position: absolute; top: 50%; left: 50%; transform: translate3d(-50%, -50%, 0); width: 32px; height: 32px; border-radius: 50%; cursor: pointer;"></div>
+            <div class="locations-globe-sds__tooltip">
+              ${s.country}
+              <span class="locations-globe-sds__tooltip-arrow"></span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      this.stores.forEach(s => {
+        const markerEl = markersOverlay.querySelector(`[data-marker-id="${s.id}"]`);
+        if (markerEl) {
+          const hitbox = markerEl.querySelector('.marker-hitbox');
+          hitbox.addEventListener('click', (e) => {
+            e.stopPropagation();
+            this.setGlobeActiveStore(this.activeStore === s.id ? null : s.id);
+          });
+          hitbox.addEventListener('mouseenter', () => { this.hoveredStore = s.id; });
+          hitbox.addEventListener('mouseleave', () => { this.hoveredStore = null; });
+        }
+      });
+
+      const updateMarkersOverlay = () => {
+        this.stores.forEach(s => {
+          const coords = getProjectedCoords(s.lat, s.lon, this.rotationY, this.rotationX);
+          const markerEl = markersOverlay.querySelector(`[data-marker-id="${s.id}"]`);
+          if (markerEl) {
+            markerEl.style.left = `${coords.x * 100}%`;
+            markerEl.style.top = `${coords.y * 100}%`;
+            
+            const isActive = this.activeStore === s.id || this.hoveredStore === s.id;
+            if (isActive) {
+              markerEl.classList.add('active');
+            } else {
+              markerEl.classList.remove('active');
+            }
+
+            if (coords.visible) {
+              markerEl.style.opacity = '1';
+              markerEl.style.pointerEvents = 'auto';
+            } else {
+              markerEl.style.opacity = '0';
+              markerEl.style.pointerEvents = 'none';
+            }
+          }
+        });
+      };
+
+      const startGlobe = () => {
+        if (!window.createGlobe) return;
+        const rect = container.getBoundingClientRect();
+        currentWidth = rect.width;
+        if (currentWidth === 0) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
+
+        globe = window.createGlobe(canvas, {
+          devicePixelRatio: dpr,
+          width: currentWidth * dpr,
+          height: currentWidth * dpr,
+          phi: this.rotationY,
+          theta: this.rotationX,
+          dark: 0,
+          diffuse: 1.5,
+          mapSamples: 16000,
+          mapBrightness: 10,
+          baseColor: [1, 1, 1],
+          markerColor: [0.753, 0.949, 0.047],
+          glowColor: [0.94, 0.93, 0.91],
+          markerElevation: 0.05,
+          markers: this.stores.map(s => ({ location: [s.lat, s.lon], size: s.id === this.activeStore ? 0.05 : 0.03 })),
+          onRender: (state) => {
+            if (!this.isDragging) {
+              const targetStore = this.isCentering ? this.stores.find(s => s.id === this.activeStore) : null;
+              if (targetStore) {
+                const targetRotY = - (targetStore.lon * Math.PI / 180);
+                const targetRotX = (targetStore.lat * Math.PI / 180);
+
+                let diffY = targetRotY - this.rotationY;
+                diffY = Math.atan2(Math.sin(diffY), Math.cos(diffY));
+
+                this.rotationY += diffY * 0.05;
+                this.rotationX += (targetRotX - this.rotationX) * 0.05;
+              } else if (this.isAutoRotating) {
+                this.rotationY += 0.0015;
+              }
+            }
+            state.phi = this.rotationY;
+            state.theta = this.rotationX;
+            state.markers = this.stores.map(s => ({
+              location: [s.lat, s.lon],
+              size: (s.id === this.activeStore || s.id === this.hoveredStore) ? 0.05 : 0.03
+            }));
+            updateMarkersOverlay();
+          }
+        });
+        canvas.style.opacity = '1';
+      };
+
+      // Pointer event drag listeners
+      canvas.addEventListener('pointerdown', (e) => {
+        this.isDragging = true;
+        this.isAutoRotating = false;
+        this.isCentering = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        startRotX = this.rotationX;
+        startRotY = this.rotationY;
+        canvas.style.cursor = 'grabbing';
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (this.isDragging) {
+          const deltaX = e.clientX - startX;
+          const deltaY = e.clientY - startY;
+          this.rotationY = startRotY + deltaX * 0.005;
+          this.rotationX = Math.max(-0.6, Math.min(0.6, startRotX + deltaY * 0.005));
+        }
+      });
+
+      const stopDrag = () => {
+        this.isDragging = false;
+        canvas.style.cursor = 'grab';
+        if (this.activeStore === null) this.isAutoRotating = true;
+      };
+
+      canvas.addEventListener('pointerup', stopDrag);
+      canvas.addEventListener('pointerleave', stopDrag);
+
+      const ro = new ResizeObserver((entries) => {
+        if (entries[0]) {
+          const nextWidth = entries[0].contentRect.width;
+          if (nextWidth > 0 && nextWidth !== currentWidth) {
+            if (globe) {
+              globe.destroy();
+            }
+            startGlobe();
+          }
+        }
+      });
+      ro.observe(container);
+
+      if (window.createGlobe) {
+        startGlobe();
+      } else {
+        document.addEventListener('cobe-loaded', startGlobe);
+      }
+
+      this.globeDestroyer = () => {
+        ro.disconnect();
+        if (globe) globe.destroy();
+        document.removeEventListener('cobe-loaded', startGlobe);
+      };
+    }
+
+    setGlobeActiveStore(id) {
+      this.activeStore = id;
+      
+      const infoBox = this.querySelector('#GlobeInfoBox');
+      const directoryState = this.querySelector('#GlobeDirState');
+      const detailState = this.querySelector('#GlobeDetailState');
+
+      const items = this.querySelectorAll('.locations-globe-sds__dir-item');
+      items.forEach(item => {
+        if (item.getAttribute('data-id') === id) {
+          item.classList.add('active');
+        } else {
+          item.classList.remove('active');
+        }
+      });
+
+      if (id === null) {
+        infoBox.className = 'locations-globe-sds__info-box';
+        directoryState.classList.remove('hidden');
+        detailState.classList.add('hidden');
+        this.isCentering = false;
+        this.isAutoRotating = true;
+      } else {
+        const store = this.stores.find(s => s.id === id);
+        if (store) {
+          infoBox.className = `locations-globe-sds__info-box ${store.type}-accent`;
+          directoryState.classList.add('hidden');
+          detailState.classList.remove('hidden');
+          
+          this.isCentering = true;
+          this.isAutoRotating = false;
+
+          const label = this.querySelector('#GlobeDetailLabel');
+          const country = this.querySelector('#GlobeDetailCountry');
+          const city = this.querySelector('#GlobeDetailCity');
+          const addressLines = this.querySelector('#GlobeDetailAddress');
+          const contactsGroup = this.querySelector('#GlobeDetailContacts');
+
+          label.textContent = store.type === 'atelier' ? 'ACTIVE STORE REGION' : 'AUTHORIZED JDM DEALER';
+          country.textContent = store.country;
+          city.textContent = store.city;
+          city.style.color = store.type === 'atelier' ? '#c0f20c' : '#00f0ff';
+
+          addressLines.innerHTML = store.address.map(line => `<div>${line}</div>`).join('');
+          
+          contactsGroup.innerHTML = store.contact.map(line => {
+            let icon = '';
+            if (line.includes('@')) {
+              icon = `<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width:14px; height:14px;"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>`;
+              return `<div class="locations-globe-sds__detail-item" style="gap:12px;">${icon}<a href="mailto:${line}">${line}</a></div>`;
+            } else if (line.includes('WhatsApp')) {
+              icon = `<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width:14px; height:14px;"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>`;
+              return `<div class="locations-globe-sds__detail-item" style="gap:12px;">${icon}<span>${line}</span></div>`;
+            } else {
+              icon = `<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="width:14px; height:14px;"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 00.996.808H12a2 2 0 002-2V5a2 2 0 00-2-2H9a2 2 0 00-2 2v3a2 2 0 002 2h3a2 2 0 002-2V9a2 2 0 00-2-2H7.28a1 1 0 00-.94.725l-.548 2.2a1 1 0 01-.996.808H3a2 2 0 01-2-2V5z"/></svg>`;
+              return `<div class="locations-globe-sds__detail-item" style="gap:12px;">${icon}<a href="tel:${line.replace(/\s+/g,'')}">${line}</a></div>`;
+            }
+          }).join('');
+        }
+      }
+    }
+  }
+
+  customElements.define('contact-sds', ContactSDS);
+</script>
+
+{% schema %}
+{
+  "name": "Contact SDS",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_globe",
+      "label": "Show Embedded Locations Globe",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dealers",
+      "label": "Show Embedded Official Dealers",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_faqs",
+      "label": "Show Embedded FAQ Accordion",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Page Header Content"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "007 — ENGINEERING SUPPORT",
+      "label": "Section Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "title_part1",
+      "default": "CONNECT WITH THE",
+      "label": "Title Prefix"
+    },
+    {
+      "type": "text",
+      "id": "title_part2",
+      "default": "MANUFAKTUR",
+      "label": "Title Suffix (Accent Neon Color)"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "default": "Need support for your build? Submit a custom fitment spec sheet, consult our JDM specialists, or track an autoclave schedule.",
+      "label": "Subtext description"
+    },
+    {
+      "type": "header",
+      "content": "Hub 1 Details (Hong Kong)"
+    },
+    {
+      "type": "text",
+      "id": "hk_gmt",
+      "default": "GMT+8",
+      "label": "GMT Label"
+    },
+    {
+      "type": "text",
+      "id": "hk_timezone",
+      "default": "Asia/Hong_Kong",
+      "label": "IANA Timezone ID"
+    },
+    {
+      "type": "textarea",
+      "id": "hk_address",
+      "default": "Suite C, Level 7, World Trust Tower, 58 Stanley Street, Central, Hong Kong",
+      "label": "Address"
+    },
+    {
+      "type": "text",
+      "id": "hk_email",
+      "default": "pacific@eti-motorsports.com",
+      "label": "Email Address"
+    },
+    {
+      "type": "text",
+      "id": "hk_phone",
+      "default": "+852 2398 8122",
+      "label": "Phone number"
+    },
+    {
+      "type": "header",
+      "content": "Hub 2 Details (Los Angeles)"
+    },
+    {
+      "type": "text",
+      "id": "usa_gmt",
+      "default": "GMT-7",
+      "label": "GMT Label"
+    },
+    {
+      "type": "text",
+      "id": "usa_timezone",
+      "default": "America/Los_Angeles",
+      "label": "IANA Timezone ID"
+    },
+    {
+      "type": "textarea",
+      "id": "usa_address",
+      "default": "1080 S. Grand Avenue, Los Angeles, CA 90015, USA",
+      "label": "Address"
+    },
+    {
+      "type": "text",
+      "id": "usa_email",
+      "default": "usa@eti-motorsports.com",
+      "label": "Email Address"
+    },
+    {
+      "type": "text",
+      "id": "usa_phone",
+      "default": "+1 (213) 559-0820",
+      "label": "Phone number"
+    },
+    {
+      "type": "header",
+      "content": "Hub 3 Details (Bangkok)"
+    },
+    {
+      "type": "text",
+      "id": "th_gmt",
+      "default": "GMT+7",
+      "label": "GMT Label"
+    },
+    {
+      "type": "text",
+      "id": "th_timezone",
+      "default": "Asia/Bangkok",
+      "label": "IANA Timezone ID"
+    },
+    {
+      "type": "textarea",
+      "id": "th_address",
+      "default": "136/5 Charoen Suk Alley, Thung Khru, Bangkok 10140, Thailand",
+      "label": "Address"
+    },
+    {
+      "type": "text",
+      "id": "th_email",
+      "default": "factory@eti-motorsports.com",
+      "label": "Email Address"
+    },
+    {
+      "type": "text",
+      "id": "th_phone",
+      "default": "+66 2 476 1120",
+      "label": "Phone number"
+    },
+    {
+      "type": "header",
+      "content": "Autoclave Value Block 1"
+    },
+    {
+      "type": "text",
+      "id": "value1_title",
+      "default": "ISO-9001 Titanium",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "value1_desc",
+      "default": "We utilize aerospace Grade 5 titanium (Ti-6Al-4V) for all structural hardware.",
+      "label": "Description"
+    },
+    {
+      "type": "header",
+      "content": "Autoclave Value Block 2"
+    },
+    {
+      "type": "text",
+      "id": "value2_title",
+      "default": "Engineering Feedback",
+      "label": "Title"
+    },
+    {
+      "type": "textarea",
+      "id": "value2_desc",
+      "default": "All custom requests are reviewed directly by motorsport layout technicians within 24 hours.",
+      "label": "Description"
+    },
+    {
+      "type": "header",
+      "content": "Colors Customization"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#030303"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#c0f20c"
+    },
+    {
+      "type": "color",
+      "id": "body_color",
+      "label": "Text Color",
+      "default": "#e5e5e5"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "dealer",
+      "name": "Official Dealer",
+      "settings": [
+        {
+          "type": "text",
+          "id": "region",
+          "default": "NORTH AMERICA",
+          "label": "Region"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "default": "Evasive Motorsports",
+          "label": "Dealer Name"
+        },
+        {
+          "type": "text",
+          "id": "location",
+          "default": "Cerritos, CA",
+          "label": "Location Details"
+        },
+        {
+          "type": "text",
+          "id": "url",
+          "default": "evasivemotorsports.com",
+          "label": "Website Domain Only"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "FAQ Entry",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "default": "How does the custom titanium hardware sizing work?",
+          "label": "Question"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "default": "Every custom thread pitch and length is validated by our engineering team...",
+          "label": "Answer"
+        },
+        {
+          "type": "select",
+          "id": "category",
+          "options": [
+            { "value": "orders", "label": "Orders" },
+            { "value": "shipping", "label": "Shipping" },
+            { "value": "custom", "label": "Custom" }
+          ],
+          "default": "custom",
+          "label": "FAQ Category Group"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact SDS",
+      "blocks": [
+        { "type": "dealer", "settings": { "region": "NORTH AMERICA", "name": "Evasive Motorsports", "location": "Cerritos, CA", "url": "evasivemotorsports.com" } },
+        { "type": "dealer", "settings": { "region": "EUROPE", "name": "JDM Distro", "location": "Dublin, Ireland", "url": "jdmdistro.com" } },
+        { "type": "dealer", "settings": { "region": "JAPAN", "name": "Top Secret", "location": "Chiba, Japan", "url": "topsecret-jpn.com" } },
+        { "type": "dealer", "settings": { "region": "AUSTRALIA", "name": "JDMYard", "location": "Sydney, NSW", "url": "jdmyard.com" } },
+        { "type": "faq", "settings": { "category": "custom", "question": "How does the custom titanium hardware sizing work?", "answer": "Every custom thread pitch and length is validated by our engineering team. If you request bespoke studs or bolts, we will request thread pitch measurements (e.g. M12x1.5, M12x1.25) and length specs. We also offer a thread pitch gauge tool with your first order." } },
+        { "type": "faq", "settings": { "category": "custom", "question": "What is the manufacturing lead time for bespoke carbon panels?", "answer": "Because all carbon pieces are laid by hand and autoclaved to order, standard manufacturing takes 4-6 weeks. Custom aerospace-grade weaves or colored kevlar patterns may require 6-8 weeks depending on autoclave schedules." } },
+        { "type": "faq", "settings": { "category": "shipping", "question": "Where do you ship from, and are duties included?", "answer": "We ship worldwide from our distribution centers in Hong Kong, the USA, and Thailand. Standard international orders are shipped DDU (Delivered Duty Unpaid) unless selected otherwise during checkout. Shipping times range from 3-7 business days via DHL Express." } },
+        { "type": "faq", "settings": { "category": "orders", "question": "Can I customize the color finish of titanium kits?", "answer": "Yes. Every titanium order can be configured in Raw Titanium, Burnt Iridescent, 24K Gold, or Royal Purple. Custom color matching for specific engine bay schemes is available upon request through our custom engineering line." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

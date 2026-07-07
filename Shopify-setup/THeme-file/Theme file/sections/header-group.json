@@ -1,0 +1,89 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "custom_liquid_pCMC3b": {
+      "type": "custom-liquid",
+      "disabled": true,
+      "settings": {
+        "custom_liquid": "<!DOCTYPE html>\n\n<html lang=\"en\">\n\n<head>\n\n<meta charset=\"UTF-8\" />\n\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n\n<title>Announcement Bar with Infinite Scroll</title>\n\n<style>\n\n.unique-announcement-bar {\n\nwidth: 100%;\n\nbackground-image: linear-gradient(45deg, #000000, #1a1a1a, #86e140);\n\n\npadding: 6px 0;\n\noverflow: hidden;\n\nwhite-space: nowrap;\n\nposition: relative;\n\nbox-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);\n\n}\n\n.unique-announcement-wrapper {\n\ndisplay: flex;\n\nanimation: unique-scroll-text 35s linear infinite;\n\n}\n\n.unique-announcement-text {\n\ncolor: #fffff9;\n\nfont-size: 16px;\n\nfont-weight: bold;\n\nmargin-right: 25px;\n\n}\n\n@keyframes unique-scroll-text {\n\n0% {\n\ntransform: translateX(0);\n\n}\n\n100% {\n\ntransform: translateX(-100%);\n\n}\n\n}\n\n</style>\n\n</head>\n\n<body>\n\n<div class=\"unique-announcement-bar\">\n\n<div class=\"unique-announcement-wrapper\">\n\n<div class=\"unique-announcement-text\">Upgrade your creation with a touch of Perfection</div>\n\n<div class=\"unique-announcement-text\">SHIPPING WORLDWIDE</div>\n\n<div class=\"unique-announcement-text\">Upgrade your creation with a touch of Perfection</div>\n\n<div class=\"unique-announcement-text\">SHIPPING WORLDWIDE</div>\n\n<div class=\"unique-announcement-text\">Upgrade your creation with a touch of Perfection</div>\n\n<div class=\"unique-announcement-text\">SHIPPING WORLDWIDE</div>\n\n<div class=\"unique-announcement-text\">Upgrade your creation with a touch of Perfection</div>\n\n<div class=\"unique-announcement-text\">SHIPPING WORLDWIDE</div>\n\n<div class=\"unique-announcement-text\">Upgrade your creation with a touch of Perfection</div>\n\n<div class=\"unique-announcement-text\">SHIPPING WORLDWIDE</div>\n\n<div class=\"unique-announcement-text\">Upgrade your creation with a touch of Perfection</div>\n\n<div class=\"unique-announcement-text\">SHIPPING WORLDWIDE</div>\n\n<div class=\"unique-announcement-text\">Upgrade your creation with a touch of Perfection</div>\n\n<div class=\"unique-announcement-text\">SHIPPING WORLDWIDE</div>\n\n<div class=\"unique-announcement-text\">Upgrade your creation with a touch of Perfection</div>\n\n<div class=\"unique-announcement-text\">SHIPPING WORLDWIDE</div>\n\n<div class=\"unique-announcement-text\">Upgrade your creation with a touch of Perfection</div>\n\n<div class=\"unique-announcement-text\">SHIPPING WORLDWIDE</div>\n\n<div class=\"unique-announcement-text\">Upgrade your creation with a touch of Perfection</div>\n\n<div class=\"unique-announcement-text\">SHIPPING WORLDWIDE</div>\n\n<div class=\"unique-announcement-text\">Upgrade your creation with a touch of Perfection</div>\n\n<div class=\"unique-announcement-text\">SHIPPING WORLDWIDE</div>\n\n<div class=\"unique-announcement-text\">Upgrade your creation with a touch of Perfection</div>\n\n<div class=\"unique-announcement-text\">SHIPPING WORLDWIDE</div>\n\n<div class=\"unique-announcement-text\">Upgrade your creation with a touch of Perfection</div>\n\n<div class=\"unique-announcement-text\">SHIPPING WORLDWIDE</div>\n\n<div class=\"unique-announcement-text\">Upgrade your creation with a touch of Perfection</div>\n\n<div class=\"unique-announcement-text\">SHIPPING WORLDWIDE</div>\n\n<div class=\"unique-announcement-text\">Upgrade your creation with a touch of Perfection</div>\n\n<div class=\"unique-announcement-text\">SHIPPING WORLDWIDE</div>\n\n<div class=\"unique-announcement-text\">Upgrade your creation with a touch of Perfection</div>\n\n<div class=\"unique-announcement-text\">SHIPPING WORLDWIDE</div>\n\n</div>\n\n</div>\n\n</body>\n\n</html>",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement-bar-0": {
+          "type": "announcement",
+          "settings": {
+            "text": "Upgrade your creation with a touch of perfection",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "announcement-bar-0"
+      ],
+      "settings": {
+        "auto_rotate": true,
+        "change_slides_speed": 5,
+        "color_scheme": "scheme-6170267e-5847-4de8-9f31-0502839fa7bb",
+        "show_line_separator": true,
+        "show_social": true,
+        "enable_country_selector": false,
+        "enable_language_selector": false
+      }
+    },
+    "header": {
+      "type": "header-sds",
+      "settings": {
+        "logo_width": 140,
+        "mobile_logo_width": 90,
+        "full_width": true,
+        "header_max_width": 2000,
+        "mobile_menu_breakpoint": "1024",
+        "menu": "top-menu-new",
+        "sticky_header_type": "on-scroll-up",
+        "menu_font_size": 13,
+        "menu_link_spacing": 20,
+        "disclosure_button_height": 36,
+        "header_max_height": 86,
+        "mobile_header_height": 76,
+        "icon_style": "jdm",
+        "show_search_icon": true,
+        "show_account_icon": true,
+        "show_cart_icon": true,
+        "mobile_hamburger_position": "left",
+        "show_logo_mobile": true,
+        "show_hamburger_mobile": true,
+        "show_search_mobile": true,
+        "show_account_mobile": true,
+        "show_cart_mobile": true,
+        "show_shop_by_car_mobile": false,
+        "enable_shop_by_car": true,
+        "shop_by_car_menu": "shop-by-car",
+        "enable_country_selector": true,
+        "header_bg_color": "#0a0a0b",
+        "header_border_color": "#141416",
+        "dropdown_bg": "#111112",
+        "dropdown_text_color": "#ffffff"
+      }
+    }
+  },
+  "order": [
+    "custom_liquid_pCMC3b",
+    "announcement-bar",
+    "header"
+  ]
+}

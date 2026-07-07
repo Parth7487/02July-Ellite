@@ -1,37 +1,101 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "contact_banner": {
-      "type": "contact-banner-sds",
-      "settings": {
-        "subtitle": "007 — ENGINEERING SUPPORT",
-        "title_part1": "CONNECT WITH THE",
-        "title_part2": "MANUFAKTUR",
-        "description": "Need support for your build? Submit a custom fitment spec sheet, consult our JDM specialists, or track an autoclave schedule.",
-        "show_tabs": true
-      }
-    },
     "contact_form": {
       "type": "contact-form-sds",
       "settings": {
+        "show_grid_bg": true,
+        "grid_line_color": "#ffffff",
+        "grid_opacity": 5,
+        "show_blur_glow": true,
+        "glow_color": "#c0f20c",
+        "glow_width": 600,
+        "glow_height": 360,
+        "glow_blur": 130,
+        "glow_opacity": 15,
+        "glow_top_position": 25,
+        "show_title_divider": true,
+        "full_width_section": false,
+        "full_width_form": false,
+        "form_max_width": 1200,
+        "show_header": true,
+        "subtitle": "007 — ENGINEERING SUPPORT",
+        "title_part1": "CONNECT WITH THE",
+        "title_part2": "MANUFAKTUR",
+        "heading_one_line_mobile": true,
+        "description": "NEED SUPPORT FOR YOUR BUILD? SUBMIT A CUSTOM FITMENT SPEC SHEET, CONSULT OUR JDM SPECIALISTS, OR TRACK AN AUTOCLAVE SCHEDULE.",
+        "show_tabs": true,
+        "default_tab": "inquiry",
+        "general_consultation_title": "GENERAL CONSULTATION",
+        "general_consultation_subtext": "GET IN TOUCH FOR LEAD-TIME UPDATES, FITMENT SUGGESTIONS, OR WHOLESALE INQUIRIES.",
+        "general_consultation_one_line_mobile": true,
+        "form_field_gap_desktop": 16,
+        "form_label_size_desktop": 11,
+        "form_input_height_desktop": 48,
+        "form_input_font_size_desktop": 13,
+        "form_label_size_mobile": 10,
+        "form_input_height_mobile": 44,
+        "form_input_font_size_mobile": 12,
+        "show_hubs": true,
+        "hubs_title": "GLOBAL HUBS & TIMEZONES",
+        "hk_name": "Hong Kong",
         "hk_gmt": "GMT+8",
         "hk_timezone": "Asia/Hong_Kong",
         "hk_address": "Suite C, Level 7, World Trust Tower, 58 Stanley Street, Central, Hong Kong",
         "hk_email": "pacific@eti-motorsports.com",
         "hk_phone": "+852 2398 8122",
+        "usa_name": "Los Angeles",
         "usa_gmt": "GMT-7",
         "usa_timezone": "America/Los_Angeles",
         "usa_address": "1080 S. Grand Avenue, Los Angeles, CA 90015, USA",
         "usa_email": "usa@eti-motorsports.com",
         "usa_phone": "+1 (213) 559-0820",
+        "th_name": "Bangkok, TH",
         "th_gmt": "GMT+7",
         "th_timezone": "Asia/Bangkok",
         "th_address": "136/5 Charoen Suk Alley, Thung Khru, Bangkok 10140, Thailand",
         "th_email": "factory@eti-motorsports.com",
         "th_phone": "+66 2 476 1120",
+        "show_schedules": true,
+        "schedules_title": "AUTOCLAVE SCHEDULES & LOGISTICS",
         "value1_title": "ISO-9001 Titanium",
         "value1_desc": "We utilize aerospace Grade 5 titanium (Ti-6Al-4V) for all structural hardware.",
         "value2_title": "Engineering Feedback",
-        "value2_desc": "All custom requests are reviewed directly by motorsport layout technicians within 24 hours."
+        "value2_desc": "All custom requests are reviewed directly by motorsport layout technicians within 24 hours.",
+        "section_padding_top": 40,
+        "section_padding_bottom": 80,
+        "section_padding_top_mobile": 24,
+        "section_padding_bottom_mobile": 40,
+        "title_part1_font_size_desktop": 44,
+        "title_part2_font_size_desktop": 44,
+        "subtitle_font_size_desktop": 11,
+        "description_font_size_desktop": 12,
+        "form_title_font_size_desktop": 24,
+        "title_part1_font_size_mobile": 28,
+        "title_part2_font_size_mobile": 28,
+        "subtitle_font_size_mobile": 10,
+        "description_font_size_mobile": 11,
+        "form_title_font_size_mobile": 20,
+        "grid_gap_desktop": 24,
+        "grid_gap_mobile": 12,
+        "form_card_padding_desktop": 32,
+        "form_card_padding_mobile": 16,
+        "form_field_gap_mobile": 12,
+        "bg_color": "#000000",
+        "accent_color": "#c0f20c",
+        "heading_color": "#faf7ed",
+        "heading_highlight_color": "#c0f20c",
+        "subtitle_color": "#c0f20c",
+        "description_color": "#a3a3a3",
+        "body_color": "#d4d4d4"
       }
     },
     "locations_globe": {
@@ -47,7 +111,8 @@
             "lon": "-88.47",
             "address": "41W972 Compton Hills Rd\nElburn, IL 60119\nUnited States",
             "phone": "+1 682 332 2322",
-            "email": "NATE@MYELITETI.COM"
+            "email": "NATE@MYELITETI.COM",
+            "dot_color": ""
           }
         },
         "loc_2": {
@@ -60,7 +125,8 @@
             "lon": "100.50",
             "address": "136/5 Charoen Suk Alley\nThung Khru, Bangkok\n10140",
             "phone": "+66 8624484553 (WhatsApp)",
-            "email": "NATE@MYELITETI.COM"
+            "email": "NATE@MYELITETI.COM",
+            "dot_color": ""
           }
         },
         "loc_3": {
@@ -73,7 +139,8 @@
             "lon": "114.17",
             "address": "Suite C, Level 7, World Trust Tower\n58 Stanley Street, Central\nHong Kong",
             "phone": "",
-            "email": "NATE@MYELITETI.COM"
+            "email": "NATE@MYELITETI.COM",
+            "dot_color": ""
           }
         },
         "loc_4": {
@@ -86,7 +153,8 @@
             "lon": "139.76",
             "address": "Authorized JDM Distribution Partner\nShibuya-ku, Tokyo, Japan",
             "phone": "",
-            "email": "DEALERS@MYELITETI.COM"
+            "email": "DEALERS@MYELITETI.COM",
+            "dot_color": ""
           }
         },
         "loc_5": {
@@ -99,7 +167,8 @@
             "lon": "-0.13",
             "address": "Authorized UK Distribution Partner\nLondon, United Kingdom",
             "phone": "",
-            "email": "DEALERS@MYELITETI.COM"
+            "email": "DEALERS@MYELITETI.COM",
+            "dot_color": ""
           }
         },
         "loc_6": {
@@ -112,7 +181,8 @@
             "lon": "6.95",
             "address": "Authorized European Distribution Partner\nNürburg, Germany",
             "phone": "",
-            "email": "DEALERS@MYELITETI.COM"
+            "email": "DEALERS@MYELITETI.COM",
+            "dot_color": ""
           }
         },
         "loc_7": {
@@ -125,7 +195,8 @@
             "lon": "-123.12",
             "address": "Authorized North America Partner\nVancouver, BC, Canada",
             "phone": "",
-            "email": "DEALERS@MYELITETI.COM"
+            "email": "DEALERS@MYELITETI.COM",
+            "dot_color": ""
           }
         },
         "loc_8": {
@@ -138,7 +209,8 @@
             "lon": "151.21",
             "address": "Authorized Oceania Partner\nSydney, NSW, Australia",
             "phone": "",
-            "email": "DEALERS@MYELITETI.COM"
+            "email": "DEALERS@MYELITETI.COM",
+            "dot_color": ""
           }
         }
       },
@@ -153,11 +225,71 @@
         "loc_8"
       ],
       "settings": {
+        "globe_size_desktop": 360,
+        "globe_size_mobile": 280,
+        "globe_rotation_speed": 3,
+        "enable_drag": true,
+        "show_drag_hint": true,
+        "globe_box_shape": "square",
+        "show_globe_box_bg": true,
+        "globe_box_bg_color": "#080809",
+        "globe_box_border_color": "#ffffff0f",
+        "panel_bg_color": "#ffffff08",
+        "panel_border_color": "#ffffff12",
+        "show_grid_pattern": true,
+        "grid_line_color": "#ffffff",
+        "grid_pattern_size": 32,
+        "grid_pattern_opacity": 25,
         "subtitle": "004 — GLOBAL ATELIER NETWORK",
         "title": "OUR LOCATIONS",
+        "title_one_line_mobile": true,
         "description": "Elite Ti carbon composite and grade 5 titanium components are distributed through our core JDM distribution centers.",
+        "bg_color": "#060606",
+        "heading_color": "#ffffff",
+        "kicker_color": "#c0f20c",
+        "description_color": "#666666",
         "atelier_color": "#c0f20c",
-        "dealer_color": "#00f0ff"
+        "dealer_color": "#00f0ff",
+        "max_width": 1280,
+        "padding_top": 80,
+        "padding_bottom": 64,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48,
+        "heading_font_size": 36,
+        "subtitle_font_size": 10,
+        "description_font_size": 11,
+        "heading_font_size_mobile": 28,
+        "subtitle_font_size_mobile": 10,
+        "description_font_size_mobile": 11,
+        "panel_opacity": 100,
+        "panel_border_radius": 4,
+        "panel_min_height": 340,
+        "panel_width_desktop": 360,
+        "panel_padding_v_desktop": 28,
+        "panel_padding_h_desktop": 24,
+        "panel_padding_v_mobile": 20,
+        "panel_padding_h_mobile": 16,
+        "directory_kicker": "ATELIER DIRECTORY",
+        "directory_subheading": "GLOBAL OFFICE DIRECTORY",
+        "directory_desc": "Click a location marker on the globe to display regional addresses, phone and email contacts.",
+        "core_ateliers_label": "CORE ATELIERS",
+        "official_dealers_label": "OFFICIAL DEALERS",
+        "dir_row_font_size": 10,
+        "layout_order": "globe_left",
+        "layout_order_mobile": "globe_top",
+        "globe_offset_x_desktop": 0,
+        "globe_offset_y_desktop": 0,
+        "globe_offset_x_mobile": 0,
+        "globe_offset_y_mobile": 0,
+        "panel_offset_x_desktop": 0,
+        "panel_offset_y_desktop": 0,
+        "panel_offset_x_mobile": 0,
+        "panel_offset_y_mobile": 0,
+        "description_on_right": false,
+        "right_desc_margin_top": 0,
+        "right_desc_margin_bottom": 20,
+        "right_desc_offset_x": 0,
+        "right_desc_offset_y": 0
       }
     },
     "dealers_grid": {
@@ -209,7 +341,35 @@
       "settings": {
         "subtitle": "AUTHORIZED PARTNERS",
         "title": "OFFICIAL DEALERS",
-        "description": "Purchase authentic Elite Ti components through our trusted global network of authorized tuning shops and distributors."
+        "heading_one_line_mobile": true,
+        "description": "Purchase authentic Elite Ti components through our trusted global network of authorized tuning shops and distributors.",
+        "text_align": "center",
+        "section_padding_top": 60,
+        "section_padding_bottom": 60,
+        "section_padding_top_mobile": 32,
+        "section_padding_bottom_mobile": 32,
+        "grid_gap_desktop": 24,
+        "grid_gap_mobile": 12,
+        "header_margin_bottom_desktop": 32,
+        "header_margin_bottom_mobile": 16,
+        "card_padding_desktop": 24,
+        "card_padding_mobile": 16,
+        "heading_font_size_desktop": 36,
+        "heading_font_size_mobile": 28,
+        "subtitle_font_size": 11,
+        "description_font_size": 13,
+        "region_font_size": 10,
+        "dealer_name_font_size": 20,
+        "location_font_size": 10,
+        "link_font_size": 10,
+        "heading_color": "#faf7ed",
+        "subtitle_color": "#00f0ff",
+        "description_color": "#a3a3a3",
+        "region_color": "#00f0ff",
+        "dealer_name_color": "#faf7ed",
+        "location_color": "#a3a3a3",
+        "bg_color": "#030303",
+        "accent_color": "#00f0ff"
       }
     },
     "faq_accordion": {
@@ -218,33 +378,37 @@
         "faq_1": {
           "type": "faq",
           "settings": {
-            "category": "custom",
             "question": "How does the custom titanium hardware sizing work?",
-            "answer": "Every custom thread pitch and length is validated by our engineering team. If you request bespoke studs or bolts, we will request thread pitch measurements (e.g. M12x1.5, M12x1.25) and length specs. We also offer a thread pitch gauge tool with your first order."
+            "answer": "Every custom thread pitch and length is validated by our engineering team. If you request bespoke studs or bolts, we will request thread pitch measurements (e.g. M12x1.5, M12x1.25) and length specs. We also offer a thread pitch gauge tool with your first order.",
+            "category": "custom",
+            "icon": "circle_question"
           }
         },
         "faq_2": {
           "type": "faq",
           "settings": {
-            "category": "custom",
             "question": "What is the manufacturing lead time for bespoke carbon panels?",
-            "answer": "Because all carbon pieces are laid by hand and autoclaved to order, standard manufacturing takes 4-6 weeks. Custom aerospace-grade weaves or colored kevlar patterns may require 6-8 weeks depending on autoclave schedules."
+            "answer": "Because all carbon pieces are laid by hand and autoclaved to order, standard manufacturing takes 4-6 weeks. Custom aerospace-grade weaves or colored kevlar patterns may require 6-8 weeks depending on autoclave schedules.",
+            "category": "custom",
+            "icon": "circle_question"
           }
         },
         "faq_3": {
           "type": "faq",
           "settings": {
-            "category": "shipping",
             "question": "Where do you ship from, and are duties included?",
-            "answer": "We ship worldwide from our distribution centers in Hong Kong, the USA, and Thailand. Standard international orders are shipped DDU (Delivered Duty Unpaid) unless selected otherwise during checkout. Shipping times range from 3-7 business days via DHL Express."
+            "answer": "We ship worldwide from our distribution centers in Hong Kong, the USA, and Thailand. Standard international orders are shipped DDU (Delivered Duty Unpaid) unless selected otherwise during checkout. Shipping times range from 3-7 business days via DHL Express.",
+            "category": "shipping",
+            "icon": "circle_question"
           }
         },
         "faq_4": {
           "type": "faq",
           "settings": {
-            "category": "orders",
             "question": "Can I customize the color finish of titanium kits?",
-            "answer": "Yes. Every titanium order can be configured in Raw Titanium, Burnt Iridescent, 24K Gold, or Royal Purple. Custom color matching for specific engine bay schemes is available upon request through our custom engineering line."
+            "answer": "Yes. Every titanium order can be configured in Raw Titanium, Burnt Iridescent, 24K Gold, or Royal Purple. Custom color matching for specific engine bay schemes is available upon request through our custom engineering line.",
+            "category": "orders",
+            "icon": "circle_question"
           }
         }
       },
@@ -257,7 +421,36 @@
       "settings": {
         "subtitle": "FAQ DATABASE",
         "title": "FREQUENT QUESTIONS",
-        "enable_filters": true
+        "description": "Search or filter common questions regarding bespoke custom components, international shipping, and order status.",
+        "heading_one_line": true,
+        "enable_search": true,
+        "search_placeholder": "SEARCH FAQ KEYWORDS...",
+        "enable_filters": true,
+        "section_padding_top": 60,
+        "section_padding_bottom": 60,
+        "section_padding_top_mobile": 32,
+        "section_padding_bottom_mobile": 32,
+        "heading_font_size": 36,
+        "subtitle_font_size_desktop": 11,
+        "question_font_size_desktop": 16,
+        "answer_font_size_desktop": 13,
+        "heading_font_size_mobile": 28,
+        "subtitle_font_size_mobile": 10,
+        "question_font_size_mobile": 13,
+        "answer_font_size_mobile": 11,
+        "question_font_weight": "700",
+        "item_gap_desktop": 16,
+        "item_gap_mobile": 10,
+        "card_padding_desktop": 20,
+        "card_padding_mobile": 14,
+        "bg_color": "#000000",
+        "accent_color": "#c0f20c",
+        "heading_color": "#faf7ed",
+        "subtitle_color": "#c0f20c",
+        "question_color": "#ffffff",
+        "answer_color": "#a3a3a3",
+        "card_bg_color": "#0b0b0c",
+        "card_border_color": "#1c1c1e"
       }
     },
     "newsletter": {
@@ -266,12 +459,39 @@
         "protocol_text": "SYS.JOIN_PROTOCOL",
         "title_line1": "Join the",
         "title_line2": "Elites.",
-        "subtext": "Exclusive chassis support, telemetry updates, and motorsport priority allocations."
+        "subtext": "Exclusive chassis support, telemetry updates, and motorsport priority allocations.",
+        "placeholder": "INITIALIZE: your@email.com",
+        "bg_color": "#030303",
+        "accent_color": "#c0f20c",
+        "heading_font_size_desktop": 72,
+        "heading_font_size_mobile": 42,
+        "heading_one_line_desktop": false,
+        "heading_one_line_mobile": false,
+        "subtext_font_size": 12,
+        "heading_color": "#faf7ed",
+        "subtext_color": "#a3a3a3",
+        "section_padding_top": 0,
+        "section_padding_bottom": 0,
+        "section_padding_top_mobile": 0,
+        "section_padding_bottom_mobile": 0,
+        "desc_padding_top": 0,
+        "desc_padding_bottom": 0,
+        "desc_padding_left": 0,
+        "desc_padding_right": 0,
+        "desc_offset_x": 0,
+        "desc_offset_y": 0,
+        "input_padding_top": 0,
+        "input_padding_bottom": 0,
+        "input_padding_left": 0,
+        "input_padding_right": 0,
+        "input_offset_x": 0,
+        "input_offset_y": 0,
+        "placeholder_offset_x": 0,
+        "placeholder_offset_y": 0
       }
     }
   },
   "order": [
-    "contact_banner",
     "contact_form",
     "locations_globe",
     "dealers_grid",

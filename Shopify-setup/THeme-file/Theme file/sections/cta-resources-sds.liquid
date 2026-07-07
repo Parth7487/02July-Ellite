@@ -1,0 +1,418 @@
+{%- comment -%}
+  CTA Resources SDS Section
+{%- endcomment -%}
+
+{{ 'component-resources-sds.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sds-scroll-reveal.js' | asset_url }}" defer></script>
+
+<style>
+  #CTAResources-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top_mobile | default: 80 }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile | default: 80 }}px;
+  }
+  
+  /* Primary Button style overrides */
+  #CTAResources-{{ section.id }} .resources-sds-bottom-cta__btn-primary {
+    background-color: {{ section.settings.primary_btn_bg | default: '#c0f20c' }} !important;
+    color: {{ section.settings.primary_btn_text | default: '#000000' }} !important;
+    border-radius: {{ section.settings.primary_btn_radius | default: 4 }}px !important;
+    font-size: {{ section.settings.primary_btn_font_size_mobile | default: 10 }}px !important;
+    padding: {{ section.settings.primary_btn_padding_mobile | default: '14px 32px' }} !important;
+    {% if section.settings.primary_btn_width_mobile == 'full' %}
+      width: 100% !important;
+    {% else %}
+      width: auto !important;
+    {% endif %}
+  }
+  #CTAResources-{{ section.id }} .resources-sds-bottom-cta__btn-primary:hover {
+    background-color: {{ section.settings.primary_btn_bg_hover | default: '#aacc00' }} !important;
+    color: {{ section.settings.primary_btn_text_hover | default: '#000000' }} !important;
+  }
+
+  /* Secondary Button style overrides */
+  #CTAResources-{{ section.id }} .resources-sds-bottom-cta__btn-secondary {
+    background-color: {{ section.settings.secondary_btn_bg | default: 'transparent' }} !important;
+    color: {{ section.settings.secondary_btn_text | default: '#a3a3a3' }} !important;
+    border: 1px solid {{ section.settings.secondary_btn_border | default: '#1c1c1f' }} !important;
+    border-radius: {{ section.settings.secondary_btn_radius | default: 4 }}px !important;
+    font-size: {{ section.settings.secondary_btn_font_size_mobile | default: 10 }}px !important;
+    padding: {{ section.settings.secondary_btn_padding_mobile | default: '14px 32px' }} !important;
+    {% if section.settings.secondary_btn_width_mobile == 'full' %}
+      width: 100% !important;
+    {% else %}
+      width: auto !important;
+    {% endif %}
+  }
+  #CTAResources-{{ section.id }} .resources-sds-bottom-cta__btn-secondary:hover {
+    background-color: {{ section.settings.secondary_btn_bg_hover | default: 'transparent' }} !important;
+    color: {{ section.settings.secondary_btn_text_hover | default: '#ffffff' }} !important;
+    border-color: {{ section.settings.secondary_btn_border_hover | default: 'rgba(192, 242, 12, 0.4)' }} !important;
+  }
+
+  @media screen and (min-width: 768px) {
+    #CTAResources-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_desktop | default: 80 }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop | default: 80 }}px;
+    }
+    #CTAResources-{{ section.id }} .resources-sds-bottom-cta__btn-primary {
+      font-size: {{ section.settings.primary_btn_font_size_desktop | default: 10 }}px !important;
+      padding: {{ section.settings.primary_btn_padding_desktop | default: '14px 32px' }} !important;
+      {% if section.settings.primary_btn_width_desktop == 'full' %}
+        width: 100% !important;
+      {% else %}
+        width: auto !important;
+      {% endif %}
+    }
+    #CTAResources-{{ section.id }} .resources-sds-bottom-cta__btn-secondary {
+      font-size: {{ section.settings.secondary_btn_font_size_desktop | default: 10 }}px !important;
+      padding: {{ section.settings.secondary_btn_padding_desktop | default: '14px 32px' }} !important;
+      {% if section.settings.secondary_btn_width_desktop == 'full' %}
+        width: 100% !important;
+      {% else %}
+        width: auto !important;
+      {% endif %}
+    }
+  }
+</style>
+
+<cta-resources-sds 
+  id="CTAResources-{{ section.id }}" 
+  class="resources-sds-bottom-cta"
+  style="
+    --accent-color: {{ section.settings.accent_color }};
+  "
+>
+  <!-- Grid background -->
+  <div class="resources-sds-grid-bg"></div>
+  <!-- Blur Glow -->
+  <div class="resources-sds-glow-bg"></div>
+
+  <div class="resources-sds-bottom-cta__container sds-reveal">
+    <span class="resources-sds__kicker">{{ section.settings.kicker | escape }}</span>
+    <h2>{{ section.settings.title_part1 }} <span>{{ section.settings.title_part2 }}</span></h2>
+    <p>{{ section.settings.description | escape }}</p>
+    
+    <div class="resources-sds-bottom-cta__btns">
+      {%- if section.settings.primary_btn_label != blank -%}
+        <a href="{{ section.settings.primary_btn_url }}" class="resources-sds-bottom-cta__btn-primary">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+          </svg>
+          {{ section.settings.primary_btn_label | escape }}
+        </a>
+      {%- endif -%}
+      
+      {%- if section.settings.secondary_btn_label != blank -%}
+        <a href="{{ section.settings.secondary_btn_url }}" class="resources-sds-bottom-cta__btn-secondary">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          {{ section.settings.secondary_btn_label | escape }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</cta-resources-sds>
+
+{% schema %}
+{
+  "name": "CTA Resources SDS",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Section Kicker",
+      "default": "DIRECT LINE"
+    },
+    {
+      "type": "text",
+      "id": "title_part1",
+      "label": "Heading Part 1",
+      "default": "READY TO"
+    },
+    {
+      "type": "text",
+      "id": "title_part2",
+      "label": "Heading Part 2 (Accent)",
+      "default": "BUILD?"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description text",
+      "default": "Custom builds, wholesale accounts, sponsorship, or just a question — we reply fast."
+    },
+    {
+      "type": "text",
+      "id": "primary_btn_label",
+      "label": "Primary Button Label",
+      "default": "GET IN TOUCH"
+    },
+    {
+      "type": "url",
+      "id": "primary_btn_url",
+      "label": "Primary Button Destination"
+    },
+    {
+      "type": "text",
+      "id": "secondary_btn_label",
+      "label": "Secondary Button Label",
+      "default": "ABOUT US"
+    },
+    {
+      "type": "url",
+      "id": "secondary_btn_url",
+      "label": "Secondary Button Destination"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#c0f20c"
+    },
+    {
+      "type": "header",
+      "content": "Section Layout Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding (Desktop)",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding (Desktop)",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "label": "Top Padding (Mobile)",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "label": "Bottom Padding (Mobile)",
+      "default": 48
+    },
+    {
+      "type": "header",
+      "content": "Primary Button Customization"
+    },
+    {
+      "type": "color",
+      "id": "primary_btn_bg",
+      "label": "Background Color",
+      "default": "#c0f20c"
+    },
+    {
+      "type": "color",
+      "id": "primary_btn_text",
+      "label": "Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "primary_btn_bg_hover",
+      "label": "Hover Background Color",
+      "default": "#aacc00"
+    },
+    {
+      "type": "color",
+      "id": "primary_btn_text_hover",
+      "label": "Hover Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "primary_btn_radius",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Border Radius",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "primary_btn_font_size_desktop",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Font Size (Desktop)",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "primary_btn_font_size_mobile",
+      "min": 8,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Font Size (Mobile)",
+      "default": 10
+    },
+    {
+      "type": "text",
+      "id": "primary_btn_padding_desktop",
+      "label": "Padding (Desktop)",
+      "default": "14px 32px"
+    },
+    {
+      "type": "text",
+      "id": "primary_btn_padding_mobile",
+      "label": "Padding (Mobile)",
+      "default": "14px 32px"
+    },
+    {
+      "type": "select",
+      "id": "primary_btn_width_desktop",
+      "label": "Button Width (Desktop)",
+      "options": [
+        { "value": "auto", "label": "Auto" },
+        { "value": "full", "label": "Full Width" }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "select",
+      "id": "primary_btn_width_mobile",
+      "label": "Button Width (Mobile)",
+      "options": [
+        { "value": "auto", "label": "Auto" },
+        { "value": "full", "label": "Full Width" }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Button Customization"
+    },
+    {
+      "type": "color",
+      "id": "secondary_btn_bg",
+      "label": "Background Color",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "secondary_btn_text",
+      "label": "Text Color",
+      "default": "#a3a3a3"
+    },
+    {
+      "type": "color",
+      "id": "secondary_btn_border",
+      "label": "Border Color",
+      "default": "#1c1c1f"
+    },
+    {
+      "type": "color",
+      "id": "secondary_btn_bg_hover",
+      "label": "Hover Background Color",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "secondary_btn_text_hover",
+      "label": "Hover Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "secondary_btn_border_hover",
+      "label": "Hover Border Color",
+      "default": "rgba(192, 242, 12, 0.4)"
+    },
+    {
+      "type": "range",
+      "id": "secondary_btn_radius",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Border Radius",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "secondary_btn_font_size_desktop",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Font Size (Desktop)",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "secondary_btn_font_size_mobile",
+      "min": 8,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Font Size (Mobile)",
+      "default": 10
+    },
+    {
+      "type": "text",
+      "id": "secondary_btn_padding_desktop",
+      "label": "Padding (Desktop)",
+      "default": "14px 32px"
+    },
+    {
+      "type": "text",
+      "id": "secondary_btn_padding_mobile",
+      "label": "Padding (Mobile)",
+      "default": "14px 32px"
+    },
+    {
+      "type": "select",
+      "id": "secondary_btn_width_desktop",
+      "label": "Button Width (Desktop)",
+      "options": [
+        { "value": "auto", "label": "Auto" },
+        { "value": "full", "label": "Full Width" }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "select",
+      "id": "secondary_btn_width_mobile",
+      "label": "Button Width (Mobile)",
+      "options": [
+        { "value": "auto", "label": "Auto" },
+        { "value": "full", "label": "Full Width" }
+      ],
+      "default": "auto"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CTA Resources SDS"
+    }
+  ]
+}
+{% endschema %}

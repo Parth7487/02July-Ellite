@@ -1,0 +1,448 @@
+{%- comment -%}
+  Chassis Upgrades SDS Section
+  Replicates RECOMMENDED CHASSIS UPGRADES / ATELIER PLUGS
+{%- endcomment -%}
+
+<style>
+.rcu-wrapper {
+  background-color: #050506;
+  padding: {{ section.settings.padding_top }}px 24px {{ section.settings.padding_bottom }}px;
+  border-top: 1px solid #141416;
+}
+.rcu-container {
+  max-width: {{ section.settings.max_width }}px;
+  margin: 0 auto;
+}
+/* Header */
+.rcu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 1px solid #141416;
+  padding-bottom: 24px;
+  margin-bottom: 40px;
+  gap: 16px;
+}
+.rcu-header-left {
+  text-align: left;
+}
+.rcu-kicker {
+  font-family: monospace;
+  font-size: 9px;
+  color: var(--accent-color, #c0f20c);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 8px;
+}
+.rcu-title {
+  font-family: 'Sakana-Regular', sans-serif !important;
+  font-style: italic !important;
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.1;
+}
+@media screen and (min-width: 768px) {
+  .rcu-title { font-size: 28px; }
+}
+.rcu-subtitle {
+  font-family: monospace;
+  font-size: 9px;
+  color: #525252;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Grid */
+.rcu-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media screen and (min-width: 640px) {
+  .rcu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media screen and (min-width: 1024px) {
+  .rcu-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Product Card */
+.rcu-card {
+  background-color: rgba(10, 10, 11, 0.4);
+  border: 1px solid #141416;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+.rcu-card:hover {
+  border-color: rgba(192, 242, 12, 0.4);
+}
+.rcu-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Photo Block */
+.rcu-photo-block {
+  aspect-ratio: 16 / 9;
+  position: relative;
+  overflow: hidden;
+  background-color: #0f0f11;
+  border: 1px solid rgba(20, 20, 22, 0.6);
+}
+.rcu-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.rcu-card:hover .rcu-img {
+  transform: scale(1.03);
+}
+.rcu-chassis-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 6px;
+  background-color: rgba(0,0,0,0.8);
+  border: 1px solid #202023;
+  color: #737373;
+  font-family: monospace;
+  font-size: 7px;
+  tracking: 0.15em;
+  text-transform: uppercase;
+}
+
+.rcu-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.rcu-product-title {
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: bold;
+  color: #ffffff;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  height: 32px;
+  overflow: hidden;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+.rcu-card:hover .rcu-product-title {
+  color: var(--accent-color, #c0f20c);
+}
+.rcu-price {
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--accent-color, #c0f20c);
+}
+
+/* Allocate Button */
+.rcu-btn {
+  width: 100%;
+  height: 36px;
+  background-color: #0f0f11;
+  border: 1px solid #202023;
+  color: #a3a3a3;
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  transition: all 0.3s ease;
+}
+.rcu-btn:hover {
+  background-color: var(--accent-color, #c0f20c);
+  color: #000000;
+  border-color: transparent;
+}
+.rcu-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+</style>
+
+<div class="rcu-wrapper" style="--accent-color: {{ section.settings.accent_color }};">
+  <div class="rcu-container">
+    
+    <!-- Header -->
+    <div class="rcu-header">
+      <div class="rcu-header-left">
+        <span class="rcu-kicker">{{ section.settings.kicker | escape }}</span>
+        <h2 class="rcu-title">{{ section.settings.heading | escape }}</h2>
+      </div>
+      <div class="rcu-subtitle">
+        {{ section.settings.subheading | escape }}
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="rcu-grid">
+      {%- for block in section.blocks -%}
+        {%- assign p = block.settings.product -%}
+        
+        {%- assign title = block.settings.title_override -%}
+        {%- assign price = block.settings.price_override -%}
+        {%- assign img_url = block.settings.image_override | img_url: '800x' -%}
+        {%- assign variant_id = '' -%}
+
+        {%- if p != blank -%}
+          {%- if title == blank -%}{%- assign title = p.title -%}{%- endif -%}
+          {%- if price == blank -%}{%- assign price = p.price | money -%}{%- endif -%}
+          {%- if block.settings.image_override == blank -%}{%- assign img_url = p.featured_image | img_url: '800x' -%}{%- endif -%}
+          {%- assign variant_id = p.first_available_variant.id -%}
+        {%- else -%}
+          {%- if title == blank -%}{%- assign title = 'RECOMMENDED JDM UPGRADE' -%}{%- endif -%}
+          {%- if price == blank -%}{%- assign price = '$999.00' -%}{%- endif -%}
+        {%- endif -%}
+
+        <div class="rcu-card" {{ block.shopify_attributes }}>
+          <div class="rcu-card-content">
+            <!-- Photo Block -->
+            <div class="rcu-photo-block">
+              {%- if img_url != blank and img_url != '/images/clear.png' -%}
+                <img class="rcu-img" src="{{ img_url }}" alt="{{ title | escape }}" loading="lazy">
+              {%- else -%}
+                {{ 'product-3' | placeholder_svg_tag: 'rcu-img' }}
+              {%- endif -%}
+              <div class="rcu-chassis-badge">
+                {{ block.settings.chassis | escape }}
+              </div>
+            </div>
+
+            <!-- Info -->
+            <div class="rcu-info">
+              <h4 class="rcu-product-title">{{ title | escape }}</h4>
+              <span class="rcu-price">{{ price }}</span>
+            </div>
+          </div>
+
+          <!-- Allocate Button -->
+          <button 
+            class="rcu-btn rcu-allocate-btn" 
+            data-variant-id="{{ variant_id }}"
+            data-title="{{ title | escape }}"
+          >
+            <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            QUICK ALLOCATE
+          </button>
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const allocateBtns = document.querySelectorAll('.rcu-allocate-btn');
+
+  allocateBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const variantId = btn.dataset.variantId;
+      const title = btn.dataset.title;
+
+      if (!variantId) {
+        alert('This is a demo product block. Connect a real Shopify product in the settings to add it to the cart!');
+        return;
+      }
+
+      // Add to cart via AJAX
+      btn.disabled = true;
+      btn.innerText = 'ALLOCATING...';
+
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          items: [{ id: parseInt(variantId), quantity: 1 }]
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        btn.innerText = 'ALLOCATED ✓';
+        btn.style.backgroundColor = '#22c55e';
+        btn.style.color = '#ffffff';
+        
+        // Dispatch cart update event so the theme cart drawer updates dynamically
+        document.dispatchEvent(new CustomEvent('cart:updated', { bubbles: true }));
+        
+        // Optional redirect to cart
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg> QUICK ALLOCATE`;
+          btn.style.backgroundColor = '';
+          btn.style.color = '';
+          window.location.href = '/cart';
+        }, 1000);
+      })
+      .catch(err => {
+        console.error('Error adding product to cart:', err);
+        btn.disabled = false;
+        btn.innerText = 'FAILED';
+      });
+    });
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Chassis Upgrades SDS",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "ATELIER PLUGS"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "RECOMMENDED CHASSIS UPGRADES"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "COMPATIBLE CHASSIS ADDITIONS"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#c0f20c"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 800,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "label": "Max Width",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_upgrade",
+      "name": "Upgrade Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        },
+        {
+          "type": "text",
+          "id": "chassis",
+          "label": "Chassis/Category Label",
+          "default": "NISSAN 350Z / GENERAL"
+        },
+        {
+          "type": "header",
+          "content": "Custom Overrides (Optional)"
+        },
+        {
+          "type": "text",
+          "id": "title_override",
+          "label": "Title Override"
+        },
+        {
+          "type": "text",
+          "id": "price_override",
+          "label": "Price Override"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_override",
+          "label": "Image Override"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Chassis Upgrades SDS",
+      "blocks": [
+        {
+          "type": "product_upgrade",
+          "settings": {
+            "chassis": "NISSAN 350Z / GENERAL",
+            "title_override": "AUTOCLAVE CARBON GANADOR STYLE MIRRORS",
+            "price_override": "$895"
+          }
+        },
+        {
+          "type": "product_upgrade",
+          "settings": {
+            "chassis": "NISSAN 350Z (Z33)",
+            "title_override": "ELITE TITANIUM EXHAUST CATBACK SYSTEM",
+            "price_override": "$2,495"
+          }
+        },
+        {
+          "type": "product_upgrade",
+          "settings": {
+            "chassis": "GENERAL JDM FITTINGS",
+            "title_override": "BURNT TITANIUM LOCK BOLTS SET (AEROSPACE GRADE 5)",
+            "price_override": "$185"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

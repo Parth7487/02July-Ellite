@@ -1,0 +1,679 @@
+{%- comment -%}
+  Product Description Tabs SDS Section
+  Replicates the premium JDM Tabbed Product Description layout.
+  Collapses into inline accordions on mobile, and side-by-side tabs on desktop.
+{%- endcomment -%}
+
+<style>
+#eti-desc-tabs-{{ section.id }} {
+  background-color: {{ section.settings.bg_color }};
+  color: #fafaf7;
+  padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+  font-family: var(--font-body-family), sans-serif;
+  border-top: 1px solid #1a1a1a;
+  border-bottom: 1px solid #1a1a1a;
+}
+#eti-desc-tabs-{{ section.id }} .dt-inner {
+  max-width: {{ section.settings.max_width }}px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 48px);
+}
+
+/* Header */
+#eti-desc-tabs-{{ section.id }} .dt-head {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid #1a1a1a;
+  padding-bottom: 24px;
+  margin-bottom: 40px;
+  gap: 12px;
+}
+@media (min-width: 768px) {
+  #eti-desc-tabs-{{ section.id }} .dt-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+#eti-desc-tabs-{{ section.id }} .dt-kicker {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #c0f20c;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+#eti-desc-tabs-{{ section.id }} .dt-title {
+  font-size: 24px;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 0;
+  letter-spacing: 0.05em;
+  font-family: var(--font-heading-family, sans-serif);
+}
+#eti-desc-tabs-{{ section.id }} .dt-spec-id {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: #525252;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+/* 2-Column Tabs Grid */
+#eti-desc-tabs-{{ section.id }} .dt-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  #eti-desc-tabs-{{ section.id }} .dt-grid {
+    grid-template-columns: 4fr 8fr;
+  }
+}
+
+/* Left sidebar tab buttons */
+#eti-desc-tabs-{{ section.id }} .dt-tabs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#eti-desc-tabs-{{ section.id }} .dt-tab-btn {
+  height: 48px;
+  padding: 0 20px;
+  text-align: left;
+  background: transparent;
+  border: 1px solid #1a1a1a;
+  color: #737373;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 250ms ease;
+}
+#eti-desc-tabs-{{ section.id }} .dt-tab-btn:hover {
+  border-color: #404040;
+  color: #fff;
+  background: rgba(255,255,255,0.01);
+}
+#eti-desc-tabs-{{ section.id }} .dt-tab-btn.is-active {
+  background: #c0f20c;
+  border-color: #c0f20c;
+  color: #000;
+  font-weight: 800;
+}
+#eti-desc-tabs-{{ section.id }} .dt-tab-btn-arrow {
+  display: none;
+  font-size: 14px;
+}
+@media (min-width: 1024px) {
+  #eti-desc-tabs-{{ section.id }} .dt-tab-btn-arrow {
+    display: inline-block;
+  }
+}
+
+/* Right content panel (Desktop) */
+#eti-desc-tabs-{{ section.id }} .dt-panel {
+  display: none;
+  background: rgba(5,5,6,0.5);
+  border: 1px solid #1a1a1a;
+  padding: 40px;
+  min-height: 280px;
+  position: relative;
+  backdrop-filter: blur(12px);
+}
+@media (min-width: 1024px) {
+  #eti-desc-tabs-{{ section.id }} .dt-panel.is-active {
+    display: block;
+  }
+}
+#eti-desc-tabs-{{ section.id }} .dt-panel-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, rgba(192,242,12,0.6), transparent);
+}
+
+/* Inline content panels (Mobile accordion) */
+#eti-desc-tabs-{{ section.id }} .dt-panel-mobile {
+  border: 1px solid #1a1a1a;
+  border-top: 0;
+  background: rgba(5,5,6,0.3);
+  padding: 24px;
+  margin-top: -8px;
+  margin-bottom: 12px;
+  display: none;
+}
+@media (max-width: 1023px) {
+  #eti-desc-tabs-{{ section.id }} .dt-panel-mobile.is-active {
+    display: block;
+  }
+}
+
+/* Panel Typography */
+#eti-desc-tabs-{{ section.id }} .dt-panel-kicker {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  color: #c0f20c;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 12px;
+}
+#eti-desc-tabs-{{ section.id }} .dt-panel-title {
+  font-size: 16px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #fff;
+  margin: 0 0 16px;
+  font-family: var(--font-heading-family, sans-serif);
+}
+#eti-desc-tabs-{{ section.id }} .dt-panel-desc {
+  font-size: 12px;
+  color: #b0b0b0;
+  line-height: 1.75;
+  margin: 0;
+  font-family: var(--font-body-family, sans-serif);
+}
+#eti-desc-tabs-{{ section.id }} .dt-panel-desc strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Bullets List */
+#eti-desc-tabs-{{ section.id }} .dt-bullets {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+@media (min-width: 768px) {
+  #eti-desc-tabs-{{ section.id }} .dt-bullets {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+#eti-desc-tabs-{{ section.id }} .dt-bullet-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: #a0a0a0;
+}
+#eti-desc-tabs-{{ section.id }} .dt-bullet-dot {
+  width: 5px;
+  height: 5px;
+  background: #c0f20c;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Features checklist */
+#eti-desc-tabs-{{ section.id }} .dt-features {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+#eti-desc-tabs-{{ section.id }} .dt-feature-item {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+}
+#eti-desc-tabs-{{ section.id }} .dt-feature-check {
+  color: #c0f20c;
+  font-weight: bold;
+  font-size: 12px;
+}
+#eti-desc-tabs-{{ section.id }} .dt-feature-title {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+}
+#eti-desc-tabs-{{ section.id }} .dt-feature-desc {
+  display: block;
+  font-size: 11px;
+  color: #737373;
+  line-height: 1.6;
+  margin-top: 2px;
+}
+
+/* Materials Cards */
+#eti-desc-tabs-{{ section.id }} .dt-materials-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+@media (min-width: 768px) {
+  #eti-desc-tabs-{{ section.id }} .dt-materials-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+#eti-desc-tabs-{{ section.id }} .dt-material-card {
+  padding: 16px;
+  background: #0d0d0e;
+  border: 1px solid #1a1a1a;
+  border-radius: 2px;
+}
+#eti-desc-tabs-{{ section.id }} .dt-material-title {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+#eti-desc-tabs-{{ section.id }} .dt-material-desc {
+  display: block;
+  font-size: 10px;
+  color: #737373;
+  line-height: 1.6;
+}
+
+/* Callout badge for dispatch */
+#eti-desc-tabs-{{ section.id }} .dt-callout {
+  margin-top: 20px;
+  padding: 16px 20px;
+  background: rgba(192,242,12,0.05);
+  border: 1px dashed rgba(192,242,12,0.25);
+  font-size: 11px;
+  line-height: 1.7;
+  color: #d0d0d0;
+}
+</style>
+
+<section id="eti-desc-tabs-{{ section.id }}">
+  <div class="dt-inner">
+
+    {%- comment -%} 1. Header Row {%- endcomment -%}
+    <div class="dt-head">
+      <div>
+        <span class="dt-kicker">{{ section.settings.kicker }}</span>
+        <h2 class="dt-title">Product Description</h2>
+      </div>
+      <span class="dt-spec-id">SPECIFICATION SPEC-ID: {{ product.vendor | slice: 0, 3 | uppercase }}-{{ product.id | slice: -4, 4 }}</span>
+    </div>
+
+    {%- comment -%} 2. Content Grid {%- endcomment -%}
+    <div class="dt-grid">
+      
+      {%- comment -%} Left column tab buttons {%- endcomment -%}
+      <div class="dt-tabs-list">
+        
+        {%- comment -%} 01. Overview Tab Button {%- endcomment -%}
+        <button class="dt-tab-btn is-active" data-tab-id="overview">
+          <span>01 / Overview</span>
+          <span class="dt-tab-btn-arrow">&rarr;</span>
+        </button>
+        {%- comment -%} Mobile panel {%- endcomment -%}
+        <div class="dt-panel-mobile is-active" data-tab-id="overview">
+          <span class="dt-panel-kicker">CHASSIS OUTLINE</span>
+          <h3 class="dt-panel-title">{{ product.title | escape }}</h3>
+          <div class="dt-panel-desc">
+            {{ product.description }}
+          </div>
+        </div>
+
+        {%- comment -%} 02. Included Panels / Inventory Tab Button {%- endcomment -%}
+        <button class="dt-tab-btn" data-tab-id="panels">
+          <span>02 / Included Panels</span>
+          <span class="dt-tab-btn-arrow">&rarr;</span>
+        </button>
+        {%- comment -%} Mobile panel {%- endcomment -%}
+        <div class="dt-panel-mobile" data-tab-id="panels">
+          <span class="dt-panel-kicker">CHASSIS INVENTORY</span>
+          <h3 class="dt-panel-title">Parts Included in Spec</h3>
+          <div class="dt-bullets">
+            {%- if section.settings.inventory_bullets != blank -%}
+              {%- assign bullets = section.settings.inventory_bullets | split: ',' -%}
+              {%- for bullet in bullets -%}
+                <div class="dt-bullet-item">
+                  <div class="dt-bullet-dot"></div>
+                  <span>{{ bullet | strip | uppercase }}</span>
+                </div>
+              {%- endfor -%}
+            {%- else -%}
+              <div class="dt-bullet-item"><div class="dt-bullet-dot"></div><span>FRONT BUMPER</span></div>
+              <div class="dt-bullet-item"><div class="dt-bullet-dot"></div><span>FRONT FENDER (+50MM)</span></div>
+              <div class="dt-bullet-item"><div class="dt-bullet-dot"></div><span>FUEL COVER</span></div>
+              <div class="dt-bullet-item"><div class="dt-bullet-dot"></div><span>REAR BUMPER</span></div>
+              <div class="dt-bullet-item"><div class="dt-bullet-dot"></div><span>REAR FENDER (+60MM)</span></div>
+              <div class="dt-bullet-item"><div class="dt-bullet-dot"></div><span>SIDE SKIRTS</span></div>
+              <div class="dt-bullet-item"><div class="dt-bullet-dot"></div><span>GT WING UPGRADE</span></div>
+            {%- endif -%}
+          </div>
+        </div>
+
+        {%- comment -%} 03. Key Features Tab Button {%- endcomment -%}
+        <button class="dt-tab-btn" data-tab-id="features">
+          <span>03 / Key Features</span>
+          <span class="dt-tab-btn-arrow">&rarr;</span>
+        </button>
+        {%- comment -%} Mobile panel {%- endcomment -%}
+        <div class="dt-panel-mobile" data-tab-id="features">
+          <span class="dt-panel-kicker">ENGINEERING SPECIFICATIONS</span>
+          <h3 class="dt-panel-title">Key Aerodynamic Features</h3>
+          <div class="dt-features">
+            <div class="dt-feature-item">
+              <span class="dt-feature-check">✔️</span>
+              <div>
+                <span class="dt-feature-title">Widebody Stance</span>
+                <span class="dt-feature-desc">Lower, wider, and meaner posture optimizing general vehicle track widths.</span>
+              </div>
+            </div>
+            <div class="dt-feature-item">
+              <span class="dt-feature-check">✔️</span>
+              <div>
+                <span class="dt-feature-title">Fender Clearance</span>
+                <span class="dt-feature-desc">Extended fender flares permitting wider performance wheel and tire compounds.</span>
+              </div>
+            </div>
+            <div class="dt-feature-item">
+              <span class="dt-feature-check">✔️</span>
+              <div>
+                <span class="dt-feature-title">Flow Congruence</span>
+                <span class="dt-feature-desc">Designed meticulously to glide seamlessly with natural factory aerodynamic profile lines.</span>
+              </div>
+            </div>
+            <div class="dt-feature-item">
+              <span class="dt-feature-check">✔️</span>
+              <div>
+                <span class="dt-feature-title">Downforce Profile</span>
+                <span class="dt-feature-desc">Drag-reduction profiles optimized for track speed, drift angles, and high-performance stability.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {%- comment -%} 04. Materials Available Tab Button {%- endcomment -%}
+        <button class="dt-tab-btn" data-tab-id="materials">
+          <span>04 / Materials Available</span>
+          <span class="dt-tab-btn-arrow">&rarr;</span>
+        </button>
+        {%- comment -%} Mobile panel {%- endcomment -%}
+        <div class="dt-panel-mobile" data-tab-id="materials">
+          <span class="dt-panel-kicker">COMPOSITE COMPOSITIONS</span>
+          <h3 class="dt-panel-title">Composite Structures</h3>
+          <div class="dt-materials-grid">
+            <div class="dt-material-card">
+              <span class="dt-material-title">Fiberglass (FRP)</span>
+              <span class="dt-material-desc">Lightweight structural composite base, shipped ready to paint to any color.</span>
+            </div>
+            <div class="dt-material-card">
+              <span class="dt-material-title">Matte / Gloss Carbon</span>
+              <span class="dt-material-desc">Premium vacuum-infused autoclave carbon fiber. Ready to bolt-on, no paint needed.</span>
+            </div>
+            <div class="dt-material-card">
+              <span class="dt-material-title">Forged Carbon</span>
+              <span class="dt-material-desc">High-rigidity marbled carbon layout giving a premium structured finish.</span>
+            </div>
+            <div class="dt-material-card">
+              <span class="dt-material-title">Kevlar Composite</span>
+              <span class="dt-material-desc">Ultra-lightweight aramid-weave core featuring maximum impact resistance.</span>
+            </div>
+          </div>
+        </div>
+
+        {%- comment -%} 05. Lead Time Tab Button {%- endcomment -%}
+        <button class="dt-tab-btn" data-tab-id="leadtime">
+          <span>05 / Lead Time &amp; Dispatch</span>
+          <span class="dt-tab-btn-arrow">&rarr;</span>
+        </button>
+        {%- comment -%} Mobile panel {%- endcomment -%}
+        <div class="dt-panel-mobile" data-tab-id="leadtime">
+          <span class="dt-panel-kicker">PRODUCTION CALENDAR</span>
+          <h3 class="dt-panel-title">Lead Time &amp; Shipment</h3>
+          <p class="dt-panel-desc">
+            Most Elite Ti components are built to order to ensure weave consistency and quality. Estimated production timeline is 3–5 weeks depending on your selected configuration, chassis spec, and weave finish.
+          </p>
+          <div class="dt-callout">
+            🔥 Transform your vehicle into a true showstopper with our custom composite components &mdash; built for those who demand maximum presence on the street and the track. Order today!
+          </div>
+        </div>
+
+      </div>
+
+      {%- comment -%} Right column panels container (Desktop only) {%- endcomment -%}
+      <div class="dt-panels-container">
+        
+        {%- comment -%} 01. Overview Panel {%- endcomment -%}
+        <div class="dt-panel is-active" data-panel-id="overview">
+          <div class="dt-panel-accent"></div>
+          <span class="dt-panel-kicker">CHASSIS OUTLINE</span>
+          <h3 class="dt-panel-title">{{ product.title | escape }}</h3>
+          <div class="dt-panel-desc">
+            {{ product.description }}
+          </div>
+        </div>
+
+        {%- comment -%} 02. Panels Inventory Panel {%- endcomment -%}
+        <div class="dt-panel" data-panel-id="panels">
+          <div class="dt-panel-accent"></div>
+          <span class="dt-panel-kicker">CHASSIS INVENTORY</span>
+          <h3 class="dt-panel-title">Parts Included in Spec</h3>
+          <div class="dt-bullets">
+            {%- if section.settings.inventory_bullets != blank -%}
+              {%- assign bullets = section.settings.inventory_bullets | split: ',' -%}
+              {%- for bullet in bullets -%}
+                <div class="dt-bullet-item">
+                  <div class="dt-bullet-dot"></div>
+                  <span>{{ bullet | strip | uppercase }}</span>
+                </div>
+              {%- endfor -%}
+            {%- else -%}
+              <div class="dt-bullet-item"><div class="dt-bullet-dot"></div><span>FRONT BUMPER</span></div>
+              <div class="dt-bullet-item"><div class="dt-bullet-dot"></div><span>FRONT FENDER (+50MM)</span></div>
+              <div class="dt-bullet-item"><div class="dt-bullet-dot"></div><span>FUEL COVER</span></div>
+              <div class="dt-bullet-item"><div class="dt-bullet-dot"></div><span>REAR BUMPER</span></div>
+              <div class="dt-bullet-item"><div class="dt-bullet-dot"></div><span>REAR FENDER (+60MM)</span></div>
+              <div class="dt-bullet-item"><div class="dt-bullet-dot"></div><span>SIDE SKIRTS</span></div>
+              <div class="dt-bullet-item"><div class="dt-bullet-dot"></div><span>GT WING UPGRADE</span></div>
+            {%- endif -%}
+          </div>
+        </div>
+
+        {%- comment -%} 03. Key Features Panel {%- endcomment -%}
+        <div class="dt-panel" data-panel-id="features">
+          <div class="dt-panel-accent"></div>
+          <span class="dt-panel-kicker">ENGINEERING SPECIFICATIONS</span>
+          <h3 class="dt-panel-title">Key Aerodynamic Features</h3>
+          <div class="dt-features">
+            <div class="dt-feature-item">
+              <span class="dt-feature-check">✔️</span>
+              <div>
+                <span class="dt-feature-title">Widebody Stance</span>
+                <span class="dt-feature-desc">Lower, wider, and meaner posture optimizing general vehicle track widths.</span>
+              </div>
+            </div>
+            <div class="dt-feature-item">
+              <span class="dt-feature-check">✔️</span>
+              <div>
+                <span class="dt-feature-title">Fender Clearance</span>
+                <span class="dt-feature-desc">Extended fender flares permitting wider performance wheel and tire compounds.</span>
+              </div>
+            </div>
+            <div class="dt-feature-item">
+              <span class="dt-feature-check">✔️</span>
+              <div>
+                <span class="dt-feature-title">Flow Congruence</span>
+                <span class="dt-feature-desc">Designed meticulously to glide seamlessly with natural factory aerodynamic profile lines.</span>
+              </div>
+            </div>
+            <div class="dt-feature-item">
+              <span class="dt-feature-check">✔️</span>
+              <div>
+                <span class="dt-feature-title">Downforce Profile</span>
+                <span class="dt-feature-desc">Drag-reduction profiles optimized for track speed, drift angles, and high-performance stability.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {%- comment -%} 04. Materials Available Panel {%- endcomment -%}
+        <div class="dt-panel" data-panel-id="materials">
+          <div class="dt-panel-accent"></div>
+          <span class="dt-panel-kicker">COMPOSITE COMPOSITIONS</span>
+          <h3 class="dt-panel-title">Composite Structures</h3>
+          <div class="dt-materials-grid">
+            <div class="dt-material-card">
+              <span class="dt-material-title">Fiberglass (FRP)</span>
+              <span class="dt-material-desc">Lightweight structural composite base, shipped ready to paint to any color.</span>
+            </div>
+            <div class="dt-material-card">
+              <span class="dt-material-title">Matte / Gloss Carbon</span>
+              <span class="dt-material-desc">Premium vacuum-infused autoclave carbon fiber. Ready to bolt-on, no paint needed.</span>
+            </div>
+            <div class="dt-material-card">
+              <span class="dt-material-title">Forged Carbon</span>
+              <span class="dt-material-desc">High-rigidity marbled carbon layout giving a premium structured finish.</span>
+            </div>
+            <div class="dt-material-card">
+              <span class="dt-material-title">Kevlar Composite</span>
+              <span class="dt-material-desc">Ultra-lightweight aramid-weave core featuring maximum impact resistance.</span>
+            </div>
+          </div>
+        </div>
+
+        {%- comment -%} 05. Lead Time Panel {%- endcomment -%}
+        <div class="dt-panel" data-panel-id="leadtime">
+          <div class="dt-panel-accent"></div>
+          <span class="dt-panel-kicker">PRODUCTION CALENDAR</span>
+          <h3 class="dt-panel-title">Lead Time &amp; Shipment</h3>
+          <p class="dt-panel-desc">
+            Most Elite Ti components are built to order to ensure weave consistency and quality. Estimated production timeline is 3–5 weeks depending on your selected configuration, chassis spec, and weave finish.
+          </p>
+          <div class="dt-callout">
+            🔥 Transform your vehicle into a true showstopper with our custom composite components &mdash; built for those who demand maximum presence on the street and the track. Order today!
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function(){
+  var sid = '{{ section.id }}';
+  var buttons = document.querySelectorAll('#eti-desc-tabs-' + sid + ' .dt-tab-btn');
+  var panels = document.querySelectorAll('#eti-desc-tabs-' + sid + ' .dt-panel');
+  var mobilePanels = document.querySelectorAll('#eti-desc-tabs-' + sid + ' .dt-panel-mobile');
+
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var tabId = btn.getAttribute('data-tab-id');
+      
+      // Desktop active button toggle
+      buttons.forEach(function(b){ b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+
+      // Desktop panels swap
+      panels.forEach(function(p){
+        p.classList.toggle('is-active', p.getAttribute('data-panel-id') === tabId);
+      });
+
+      // Mobile panels accordion toggle (on mobile clicking acts as a dropdown accordion toggle)
+      mobilePanels.forEach(function(mp){
+        if (mp.getAttribute('data-tab-id') === tabId) {
+          var isCurrentlyActive = mp.classList.contains('is-active');
+          // Collapse all mobile panels first
+          mobilePanels.forEach(function(p){ p.classList.remove('is-active'); });
+          
+          if (!isCurrentlyActive) {
+            mp.classList.add('is-active');
+          } else {
+            // If they clicked the button again on mobile, toggle it off
+            btn.classList.remove('is-active');
+          }
+        }
+      });
+    });
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Product Description Tabs",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Section kicker label",
+      "default": "ATELIER ARCHIVES"
+    },
+    {
+      "type": "text",
+      "id": "inventory_bullets",
+      "label": "Inventory list items (comma separated override)",
+      "info": "E.g. Front Bumper, Front Fender, Side Skirts. If blank, lists widebody panels."
+    },
+    {
+      "type": "header",
+      "content": "Layout & Style"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max content width (px)",
+      "min": 1000,
+      "max": 1800,
+      "step": 20,
+      "default": 1400,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 96,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section background color",
+      "default": "#0a0a0c"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Description Tabs"
+    }
+  ]
+}
+{% endschema %}

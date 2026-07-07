@@ -1,0 +1,1886 @@
+{%- comment -%}
+  Aero Explorer SDS — Interactive Car Hotspot Section
+  Replicates InteractiveCarExplorer.tsx (002 — HIGH SPEED LABS)
+{%- endcomment -%}
+
+<style>
+#eti-aero-{{ section.id }} {
+  background: {{ section.settings.bg_color }};
+  border-top: 1px solid #1a1a1a;
+  padding: var(--aex-pad-top, 96px) var(--aex-pad-right, 0px) var(--aex-pad-bottom, 96px) var(--aex-pad-left, 0px);
+  position: relative;
+  overflow: hidden;
+}
+@media (max-width: 767px) {
+  #eti-aero-{{ section.id }} {
+    {%- if section.settings.padding_top_mobile < 0 -%}
+      margin-top: {{ section.settings.padding_top_mobile }}px !important;
+      padding-top: 0px !important;
+    {%- endif -%}
+    {%- if section.settings.padding_bottom_mobile < 0 -%}
+      margin-bottom: {{ section.settings.padding_bottom_mobile }}px !important;
+      padding-bottom: 0px !important;
+    {%- endif -%}
+  }
+}
+
+/* ─── MAIN SECTION IMAGE (background) ─── */
+#eti-aero-{{ section.id }} .aex-main-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+#eti-aero-{{ section.id }} .aex-main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.18;
+}
+#eti-aero-{{ section.id }} .aex-main-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(10,10,11,0.85) 0%, rgba(10,10,11,0.6) 40%, rgba(10,10,11,0.9) 100%);
+  pointer-events: none;
+}
+
+/* Subtle grid overlay */
+#eti-aero-{{ section.id }}::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 50px, #333 50px, #333 51px),
+    repeating-linear-gradient(90deg, transparent, transparent 50px, #333 50px, #333 51px);
+}
+
+#eti-aero-{{ section.id }} .aex-inner {
+  max-width: {%- if section.settings.full_width -%}100%{%- else -%}{{ section.settings.max_width | default: 1400 }}px{%- endif -%};
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── HEADER ─── */
+#eti-aero-{{ section.id }} .aex-header {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-bottom: 1px solid #1a1a1a;
+  padding-bottom: 40px;
+  margin-bottom: 64px;
+}
+@media (min-width: 1024px) {
+  #eti-aero-{{ section.id }} .aex-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+#eti-aero-{{ section.id }} .aex-kicker {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace, var(--font-body-family);
+  font-size: var(--aex-kicker-size, 10px);
+  letter-spacing: 0.3em;
+  color: #c0f20c;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+#eti-aero-{{ section.id }} .aex-title {
+  font-size: var(--aex-heading-size, 48px);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #fafaf7;
+  margin: 0;
+  font-family: var(--font-heading-family, sans-serif);
+}
+#eti-aero-{{ section.id }} .aex-desc {
+  color: #737373;
+  font-size: var(--aex-desc-size, 12px);
+  line-height: 1.7;
+  margin: 12px 0 0;
+  max-width: 560px;
+}
+
+/* ─── MOBILE OVERRIDES ─── */
+@media (max-width: 767px) {
+  #eti-aero-{{ section.id }} {
+    padding: var(--aex-pad-top-m, var(--aex-pad-top, 48px)) var(--aex-pad-right-m, var(--aex-pad-right, 0px)) var(--aex-pad-bottom-m, var(--aex-pad-bottom, 48px)) var(--aex-pad-left-m, var(--aex-pad-left, 0px));
+  }
+  #eti-aero-{{ section.id }} .aex-title {
+    font-size: var(--aex-heading-size-m, 28px);
+  }
+  #eti-aero-{{ section.id }} .aex-panel-content {
+    padding-top: var(--aex-tab-pad-top-m, var(--aex-tab-pad-top, 0px));
+    padding-bottom: var(--aex-tab-pad-bottom-m, var(--aex-tab-pad-bottom, 0px));
+    padding-left: var(--aex-tab-pad-left-m, var(--aex-tab-pad-left, 16px));
+    padding-right: var(--aex-tab-pad-right-m, var(--aex-tab-pad-right, 16px));
+  }
+  #eti-aero-{{ section.id }} .aex-tab {
+    padding: var(--aex-tab-btn-pad-top-m, var(--aex-tab-btn-pad-top, 6px)) var(--aex-tab-btn-pad-right-m, var(--aex-tab-btn-pad-right, 12px)) var(--aex-tab-btn-pad-bottom-m, var(--aex-tab-btn-pad-bottom, 6px)) var(--aex-tab-btn-pad-left-m, var(--aex-tab-btn-pad-left, 12px));
+  }
+}
+
+/* ─── PER-CHASSIS TAB CONTENT PADDING ─── */
+#eti-aero-{{ section.id }} .aex-panel-content {
+  padding-top: var(--aex-tab-pad-top, 0px);
+  padding-bottom: var(--aex-tab-pad-bottom, 0px);
+  padding-left: var(--aex-tab-pad-left, 24px);
+  padding-right: var(--aex-tab-pad-right, 24px);
+}
+
+/* Chassis selector tabs */
+#eti-aero-{{ section.id }} .aex-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: 'IBM Plex Mono', monospace, var(--font-body-family);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+#eti-aero-{{ section.id }} .aex-tab {
+  padding: var(--aex-tab-btn-pad-top, 8px) var(--aex-tab-btn-pad-right, 16px) var(--aex-tab-btn-pad-bottom, 8px) var(--aex-tab-btn-pad-left, 16px);
+  border: 1px solid #1f1f1f;
+  color: #737373;
+  background: transparent;
+  cursor: pointer;
+  transition: all 200ms;
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  font-weight: 700;
+}
+#eti-aero-{{ section.id }} .aex-tab:hover {
+  border-color: #404040;
+  color: #fff;
+}
+#eti-aero-{{ section.id }} .aex-tab.is-active {
+  background: #c0f20c;
+  border-color: #c0f20c;
+  color: #000;
+}
+#eti-aero-{{ section.id }} .aex-tab.is-locked {
+  color: #404040;
+  border-color: #111;
+  cursor: not-allowed;
+}
+#eti-aero-{{ section.id }} .aex-tab.is-locked .lock-badge {
+  font-size: 8px;
+  background: #111;
+  padding: 2px 5px;
+  border-radius: 3px;
+  color: #555;
+  font-weight: 400;
+  letter-spacing: 0;
+  margin-left: 6px;
+}
+
+/* ─── MAIN GRID ─── */
+#eti-aero-{{ section.id }} .aex-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  #eti-aero-{{ section.id }} .aex-grid {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+/* ─── IMAGE + HOTSPOTS ─── */
+#eti-aero-{{ section.id }} .aex-image-wrap {
+  position: relative;
+  aspect-ratio: 16/9;
+  background: #050505;
+  border: 1px solid #1a1a1a;
+  overflow: hidden;
+}
+#eti-aero-{{ section.id }} .aex-chassis-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.82;
+  transition: opacity 500ms;
+}
+#eti-aero-{{ section.id }} .aex-image-wrap:hover .aex-chassis-img {
+  opacity: 0.87;
+}
+#eti-aero-{{ section.id }} .aex-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 50%, rgba(0,0,0,0.3) 100%);
+  pointer-events: none;
+}
+
+/* Hotspot buttons */
+#eti-aero-{{ section.id }} .aex-hotspot {
+  position: absolute;
+  z-index: 20;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  transform: translate(-50%, -50%);
+}
+#eti-aero-{{ section.id }} .aex-hotspot__ring {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(192,242,12,0.6);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  animation: eti-ping 1.5s cubic-bezier(0,0,0.2,1) infinite;
+  pointer-events: none;
+}
+@keyframes eti-ping {
+  0% { transform: translate(-50%,-50%) scale(1); opacity: 0.6; }
+  75%, 100% { transform: translate(-50%,-50%) scale(2); opacity: 0; }
+}
+#eti-aero-{{ section.id }} .aex-hotspot.is-active .aex-hotspot__ring { display: none; }
+#eti-aero-{{ section.id }} .aex-hotspot__dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #555;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(4px);
+  transition: all 300ms;
+  position: relative;
+  z-index: 1;
+}
+#eti-aero-{{ section.id }} .aex-hotspot:hover .aex-hotspot__dot,
+#eti-aero-{{ section.id }} .aex-hotspot.is-active .aex-hotspot__dot {
+  background: #c0f20c;
+  border-color: #c0f20c;
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(192,242,12,0.8);
+}
+#eti-aero-{{ section.id }} .aex-hotspot__icon {
+  width: 14px;
+  height: 14px;
+  color: #fff;
+  transition: color 300ms;
+  pointer-events: none;
+}
+#eti-aero-{{ section.id }} .aex-hotspot:hover .aex-hotspot__icon,
+#eti-aero-{{ section.id }} .aex-hotspot.is-active .aex-hotspot__icon {
+  color: #000;
+}
+/* Label tooltip */
+#eti-aero-{{ section.id }} .aex-hotspot__label {
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: #c0f20c;
+  color: #000;
+  font-family: 'IBM Plex Mono', monospace, var(--font-body-family);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 3px 8px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms;
+  display: none;
+}
+@media (min-width: 768px) {
+  #eti-aero-{{ section.id }} .aex-hotspot__label { display: block; }
+}
+#eti-aero-{{ section.id }} .aex-hotspot.is-active .aex-hotspot__label { opacity: 1; }
+
+/* Status bar */
+#eti-aero-{{ section.id }} .aex-statusbar {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #1a1a1a;
+  padding-bottom: 12px;
+  font-family: 'IBM Plex Mono', monospace, var(--font-body-family);
+  font-size: 9px;
+}
+#eti-aero-{{ section.id }} .aex-statusbar__left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #525252;
+}
+#eti-aero-{{ section.id }} .aex-pulse {
+  width: 6px; height: 6px;
+  background: #c0f20c;
+  border-radius: 50%;
+  animation: eti-ping 1.5s infinite;
+  display: inline-block;
+}
+#eti-aero-{{ section.id }} .aex-statusbar__right {
+  color: #c0f20c;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+}
+
+/* ─── SIDE PANEL ─── */
+#eti-aero-{{ section.id }} .aex-panel {
+  border: 1px solid #1a1a1a;
+  background: #050505;
+}
+/* Detail card */
+#eti-aero-{{ section.id }} .aex-detail {
+  border-top: 2px solid #c0f20c;
+  display: none;
+}
+#eti-aero-{{ section.id }} .aex-detail.is-visible { display: block; }
+#eti-aero-{{ section.id }} .aex-detail__img {
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: #111;
+  position: relative;
+  border-bottom: 1px solid #050505;
+}
+#eti-aero-{{ section.id }} .aex-detail__img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 500ms;
+}
+#eti-aero-{{ section.id }} .aex-detail__img:hover img { transform: scale(1.05); }
+#eti-aero-{{ section.id }} .aex-detail__img::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, #050505, transparent, transparent);
+  pointer-events: none;
+}
+#eti-aero-{{ section.id }} .aex-detail__body { padding: 24px; }
+#eti-aero-{{ section.id }} .aex-detail__kicker {
+  font-family: 'IBM Plex Mono', monospace, var(--font-body-family);
+  font-size: 9px;
+  color: #525252;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  display: block;
+}
+#eti-aero-{{ section.id }} .aex-detail__name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fafaf7;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 4px 0 0;
+  font-family: var(--font-heading-family, sans-serif);
+}
+#eti-aero-{{ section.id }} .aex-detail__price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 12px;
+}
+#eti-aero-{{ section.id }} .aex-detail__price strong {
+  font-family: 'IBM Plex Mono', monospace, var(--font-body-family);
+  font-size: 24px;
+  font-weight: 700;
+  color: #c0f20c;
+}
+#eti-aero-{{ section.id }} .aex-detail__price span {
+  font-family: 'IBM Plex Mono', monospace, var(--font-body-family);
+  font-size: 10px;
+  color: #525252;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+#eti-aero-{{ section.id }} .aex-detail__desc {
+  color: #737373;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 12px;
+}
+#eti-aero-{{ section.id }} .aex-specs {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid #1a1a1a;
+  padding: 16px;
+  margin-top: 16px;
+}
+#eti-aero-{{ section.id }} .aex-specs__label {
+  font-family: 'IBM Plex Mono', monospace, var(--font-body-family);
+  font-size: 9px;
+  color: #c0f20c;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  display: block;
+  margin-bottom: 12px;
+}
+#eti-aero-{{ section.id }} .aex-specs__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 8px;
+}
+#eti-aero-{{ section.id }} .aex-specs__dot {
+  width: 6px; height: 6px;
+  background: #c0f20c;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+#eti-aero-{{ section.id }} .aex-specs__text {
+  font-size: 11px;
+  color: #e5e5e5;
+  line-height: 1.5;
+}
+#eti-aero-{{ section.id }} .aex-btn-primary {
+  width: 100%;
+  height: 44px;
+  background: #c0f20c;
+  color: #000;
+  border: 0;
+  font-family: 'IBM Plex Mono', monospace, var(--font-body-family);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+  transition: background 200ms;
+  text-decoration: none;
+}
+#eti-aero-{{ section.id }} .aex-btn-primary:hover { background: #aacc00; }
+#eti-aero-{{ section.id }} .aex-btn-secondary {
+  width: 100%;
+  height: 44px;
+  border: 1px solid #1f1f1f;
+  color: #b0b0b0;
+  background: transparent;
+  font-family: 'IBM Plex Mono', monospace, var(--font-body-family);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 200ms;
+}
+#eti-aero-{{ section.id }} .aex-btn-secondary:hover { border-color: #404040; color: #fff; }
+
+/* Default panel (no selection) */
+#eti-aero-{{ section.id }} .aex-default {
+  padding: 24px;
+}
+#eti-aero-{{ section.id }} .aex-default__kicker {
+  font-family: 'IBM Plex Mono', monospace, var(--font-body-family);
+  font-size: 9px;
+  color: #c0f20c;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  display: block;
+}
+#eti-aero-{{ section.id }} .aex-default__title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 4px 0 8px;
+  font-family: var(--font-heading-family, sans-serif);
+}
+#eti-aero-{{ section.id }} .aex-default__hint {
+  font-size: 10px;
+  color: #b0b0b0;
+  line-height: 1.6;
+}
+/* Component list in default state */
+#eti-aero-{{ section.id }} .aex-list {
+  border-top: 1px solid #1a1a1a;
+  border-bottom: 1px solid #1a1a1a;
+  padding: 12px 0;
+  margin-top: 16px;
+}
+#eti-aero-{{ section.id }} .aex-list__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  cursor: pointer;
+  transition: all 200ms;
+}
+#eti-aero-{{ section.id }} .aex-list__item:hover,
+#eti-aero-{{ section.id }} .aex-list__item.is-hovered {
+  background: rgba(255,255,255,0.03);
+}
+#eti-aero-{{ section.id }} .aex-list__left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#eti-aero-{{ section.id }} .aex-list__bullet {
+  width: 6px; height: 6px;
+  background: #525252;
+  transition: background 200ms;
+}
+#eti-aero-{{ section.id }} .aex-list__item:hover .aex-list__bullet,
+#eti-aero-{{ section.id }} .aex-list__item.is-hovered .aex-list__bullet { background: #c0f20c; }
+#eti-aero-{{ section.id }} .aex-list__name {
+  font-family: 'IBM Plex Mono', monospace, var(--font-body-family);
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #e5e5e5;
+  transition: color 200ms;
+}
+#eti-aero-{{ section.id }} .aex-list__item:hover .aex-list__name,
+#eti-aero-{{ section.id }} .aex-list__item.is-hovered .aex-list__name { color: #c0f20c; font-weight: 700; }
+#eti-aero-{{ section.id }} .aex-list__price {
+  font-family: 'IBM Plex Mono', monospace, var(--font-body-family);
+  font-size: 11px;
+  color: #c0f20c;
+  font-weight: 700;
+}
+/* Telemetry */
+#eti-aero-{{ section.id }} .aex-telem {
+  border: 1px solid #1a1a1a;
+  background: #050505;
+  padding: 16px;
+  margin-top: 16px;
+  font-family: 'IBM Plex Mono', monospace, var(--font-body-family);
+  font-size: 9px;
+}
+#eti-aero-{{ section.id }} .aex-telem__label {
+  color: #737373;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 12px;
+}
+#eti-aero-{{ section.id }} .aex-telem__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+#eti-aero-{{ section.id }} .aex-telem__key { color: #525252; text-transform: uppercase; display: block; }
+#eti-aero-{{ section.id }} .aex-telem__val { color: #fff; text-transform: uppercase; font-weight: 700; display: block; margin-top: 2px; }
+
+/* Bottom CTA */
+#eti-aero-{{ section.id }} .aex-bottom-cta {
+  margin-top: 64px;
+  text-align: center;
+}
+#eti-aero-{{ section.id }} .aex-bottom-cta a,
+#eti-aero-{{ section.id }} .aex-bottom-cta button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 32px;
+  border: 1px solid rgba(192,242,12,0.6);
+  color: #c0f20c;
+  font-family: 'IBM Plex Mono', monospace, var(--font-body-family);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 300ms;
+}
+#eti-aero-{{ section.id }} .aex-bottom-cta a:hover,
+#eti-aero-{{ section.id }} .aex-bottom-cta button:hover {
+  background: #c0f20c;
+  border-color: #c0f20c;
+  color: #000;
+}
+</style>
+
+<section
+  id="eti-aero-{{ section.id }}"
+  aria-label="{{ section.settings.heading }}"
+  style="
+    --aex-pad-top: {{ section.settings.padding_top_desktop | default: 96 }}px;
+    --aex-pad-bottom: {{ section.settings.padding_bottom_desktop | default: 96 }}px;
+    --aex-pad-left: {{ section.settings.padding_left_desktop | default: 0 }}px;
+    --aex-pad-right: {{ section.settings.padding_right_desktop | default: 0 }}px;
+    --aex-pad-top-m: {{ section.settings.padding_top_mobile | default: 48 }}px;
+    --aex-pad-bottom-m: {{ section.settings.padding_bottom_mobile | default: 48 }}px;
+    --aex-pad-left-m: {{ section.settings.padding_left_mobile | default: 0 }}px;
+    --aex-pad-right-m: {{ section.settings.padding_right_mobile | default: 0 }}px;
+    --aex-heading-size: {{ section.settings.heading_font_size_desktop | default: 48 }}px;
+    --aex-heading-size-m: {{ section.settings.heading_font_size_mobile | default: 28 }}px;
+    --aex-kicker-size: {{ section.settings.kicker_font_size | default: 10 }}px;
+    --aex-desc-size: {{ section.settings.description_font_size | default: 12 }}px;
+    --aex-tab-btn-pad-top: {{ section.settings.tab_padding_top | default: 8 }}px;
+    --aex-tab-btn-pad-bottom: {{ section.settings.tab_padding_bottom | default: 8 }}px;
+    --aex-tab-btn-pad-left: {{ section.settings.tab_padding_left | default: 16 }}px;
+    --aex-tab-btn-pad-right: {{ section.settings.tab_padding_right | default: 16 }}px;
+    --aex-tab-btn-pad-top-m: {{ section.settings.tab_padding_top_mobile | default: 6 }}px;
+    --aex-tab-btn-pad-bottom-m: {{ section.settings.tab_padding_bottom_mobile | default: 6 }}px;
+    --aex-tab-btn-pad-left-m: {{ section.settings.tab_padding_left_mobile | default: 12 }}px;
+    --aex-tab-btn-pad-right-m: {{ section.settings.tab_padding_right_mobile | default: 12 }}px;
+  "
+>
+  {%- comment -%} MAIN SECTION IMAGE (background) {%- endcomment -%}
+  {%- if section.settings.section_image != blank -%}
+    <div class="aex-main-image">
+      <img
+        src="{{ section.settings.section_image | img_url: '2000x' }}"
+        alt="{{ section.settings.heading | escape }}"
+        loading="lazy"
+      >
+    </div>
+  {%- elsif section.settings.section_image_url != blank -%}
+    <div class="aex-main-image">
+      <img
+        src="{{ section.settings.section_image_url }}"
+        alt="{{ section.settings.heading | escape }}"
+        loading="lazy"
+      >
+    </div>
+  {%- endif -%}
+
+  <div class="aex-inner">
+
+    {%- comment -%} HEADER {%- endcomment -%}
+    <div class="aex-header">
+      <div>
+        <span class="aex-kicker">{{ section.settings.kicker }}</span>
+        <h2 class="aex-title">{{ section.settings.heading }}</h2>
+        <p class="aex-desc">{{ section.settings.description }}</p>
+      </div>
+      <div class="aex-tabs" id="aex-tabs-{{ section.id }}">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'chassis' -%}
+            <button
+              class="aex-tab{% if forloop.index0 == 0 %} is-active{% endif %}{% if block.settings.locked %} is-locked{% endif %}"
+              data-chassis-idx="{{ forloop.index0 }}"
+              data-tab-pad-top-d="{{ block.settings.content_padding_top_desktop | default: 0 }}"
+              data-tab-pad-bottom-d="{{ block.settings.content_padding_bottom_desktop | default: 0 }}"
+              data-tab-pad-left-d="{{ block.settings.content_padding_left_desktop | default: 24 }}"
+              data-tab-pad-right-d="{{ block.settings.content_padding_right_desktop | default: 24 }}"
+              data-tab-pad-top-m="{{ block.settings.content_padding_top_mobile | default: 0 }}"
+              data-tab-pad-bottom-m="{{ block.settings.content_padding_bottom_mobile | default: 0 }}"
+              data-tab-pad-left-m="{{ block.settings.content_padding_left_mobile | default: 16 }}"
+              data-tab-pad-right-m="{{ block.settings.content_padding_right_mobile | default: 16 }}"
+              {% if block.settings.locked %}disabled aria-disabled="true"{% endif %}
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.tab_label }}
+              {%- if block.settings.locked -%}<span class="lock-badge">LOCK</span>{%- endif -%}
+            </button>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- comment -%} Build JS data from blocks {%- endcomment -%}
+    {%- assign chassis_count = 0 -%}
+    {%- assign component_count = 0 -%}
+
+    <div class="aex-grid">
+
+      {%- comment -%} LEFT: Image + hotspots {%- endcomment -%}
+      <div>
+        <div class="aex-image-wrap" id="aex-imgwrap-{{ section.id }}" style="position:relative;">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'chassis' -%}
+              {%- if block.settings.chassis_image != blank -%}
+                <img
+                  class="aex-chassis-img{% if forloop.index0 != 0 %} aex-hidden{% endif %}"
+                  data-chassis-img="{{ forloop.index0 }}"
+                  src="{{ block.settings.chassis_image | img_url: '1600x' }}"
+                  alt="{{ block.settings.tab_label | escape }}"
+                  {% if forloop.index0 == 0 %}loading="eager"{% else %}loading="lazy"{% endif %}
+                  style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.82;transition:opacity 500ms;{% if forloop.index0 != 0 %}display:none;{% endif %}"
+                >
+              {%- elsif block.settings.chassis_image_url != blank -%}
+                <img
+                  class="aex-chassis-img{% if forloop.index0 != 0 %} aex-hidden{% endif %}"
+                  data-chassis-img="{{ forloop.index0 }}"
+                  src="{{ block.settings.chassis_image_url }}"
+                  alt="{{ block.settings.tab_label | escape }}"
+                  loading="lazy"
+                  style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.82;transition:opacity 500ms;{% if forloop.index0 != 0 %}display:none;{% endif %}"
+                >
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+
+          <div class="aex-vignette"></div>
+
+          {%- comment -%} Hotspot buttons — rendered per component block {%- endcomment -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'component' -%}
+              <button
+                class="aex-hotspot"
+                data-component-idx="{{ forloop.index0 }}"
+                data-chassis-ref="{{ block.settings.chassis_index }}"
+                style="top:{{ block.settings.pos_top }}%;left:{{ block.settings.pos_left }}%;{% unless block.settings.chassis_index == 0 %}display:none;{% endunless %}"
+                aria-label="{{ block.settings.name }}"
+                {{ block.shopify_attributes }}
+              >
+                <span class="aex-hotspot__ring"></span>
+                <span class="aex-hotspot__dot">
+                  <svg class="aex-hotspot__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                </span>
+                <span class="aex-hotspot__label">{{ block.settings.name }}</span>
+              </button>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        <div class="aex-statusbar">
+          <div class="aex-statusbar__left">
+            <span class="aex-pulse"></span>
+            <span id="aex-chassis-label-{{ section.id }}">
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'chassis' and forloop.index0 == 0 -%}
+                  {{ block.settings.program_label }}
+                {%- endif -%}
+              {%- endfor -%}
+            </span>
+            <span style="color:#333;">|</span>
+            <span id="aex-comp-count-{{ section.id }}">— SCHEMATICS LOADED</span>
+          </div>
+          <span class="aex-statusbar__right">HOVER HOTSPOTS TO DISCLOSE SPECS</span>
+        </div>
+      </div>
+
+      {%- comment -%} RIGHT: Side panel {%- endcomment -%}
+      <div class="aex-panel" id="aex-panel-{{ section.id }}">
+       <div class="aex-panel-content" id="aex-panel-content-{{ section.id }}">
+
+        {%- comment -%} DEFAULT STATE (no selection) {%- endcomment -%}
+        <div class="aex-default" id="aex-default-{{ section.id }}">
+          <span class="aex-default__kicker">PROGRAM METADATA</span>
+          <h3 class="aex-default__title" id="aex-dir-title-{{ section.id }}">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'chassis' and forloop.index0 == 0 -%}
+                {{ block.settings.directory_label }}
+              {%- endif -%}
+            {%- endfor -%}
+          </h3>
+          <p class="aex-default__hint">Select a component from the list or click an image hotspot to load technical specs.</p>
+          <div class="aex-list" id="aex-list-{{ section.id }}">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'component' -%}
+                <div
+                  class="aex-list__item"
+                  data-list-idx="{{ forloop.index0 }}"
+                  data-chassis-ref="{{ block.settings.chassis_index }}"
+                  style="{% unless block.settings.chassis_index == 0 %}display:none;{% endunless %}"
+                >
+                  <div class="aex-list__left">
+                    <div class="aex-list__bullet"></div>
+                    <span class="aex-list__name">{{ block.settings.name }}</span>
+                  </div>
+                  <span class="aex-list__price">${{ block.settings.price }}</span>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+
+          <div class="aex-telem">
+            <span class="aex-telem__label">CHASSIS TEST TELEMETRY</span>
+            <div class="aex-telem__grid">
+              <div>
+                <span class="aex-telem__key">Material Level</span>
+                <span class="aex-telem__val">3K TWILL PREPREG</span>
+              </div>
+              <div>
+                <span class="aex-telem__key">Curing Method</span>
+                <span class="aex-telem__val">AUTOCLAVE 120°C</span>
+              </div>
+              <div>
+                <span class="aex-telem__key">Weight Reduction</span>
+                <span class="aex-telem__val" id="aex-weight-{{ section.id }}">
+                  {%- for block in section.blocks -%}
+                    {%- if block.type == 'chassis' and forloop.index0 == 0 -%}{{ block.settings.weight_reduction }}{%- endif -%}
+                  {%- endfor -%}
+                </span>
+              </div>
+              <div>
+                <span class="aex-telem__key">Downforce (200kph)</span>
+                <span class="aex-telem__val" id="aex-downforce-{{ section.id }}">
+                  {%- for block in section.blocks -%}
+                    {%- if block.type == 'chassis' and forloop.index0 == 0 -%}{{ block.settings.downforce_rating }}{%- endif -%}
+                  {%- endfor -%}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {%- assign first_chassis_kit_link = '' -%}
+          {%- assign first_chassis_kit_price = '' -%}
+          {%- assign first_chassis_kit_label = '' -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'chassis' and forloop.index0 == 0 -%}
+              {%- assign first_chassis_kit_link = block.settings.kit_link -%}
+              {%- assign first_chassis_kit_price = block.settings.kit_price -%}
+              {%- assign first_chassis_kit_label = block.settings.kit_label -%}
+            {%- endif -%}
+          {%- endfor -%}
+          <a class="aex-btn-primary" href="{{ first_chassis_kit_link | default: '#' }}" id="aex-kit-btn-{{ section.id }}">
+            🛒 {{ first_chassis_kit_label | default: 'ALLOCATE COMPLETE AERO KIT' }}{% if first_chassis_kit_price != blank %} — ${{ first_chassis_kit_price }}{% endif %}
+          </a>
+        </div>
+
+        {%- comment -%} DETAIL STATE (component selected) {%- endcomment -%}
+        <div class="aex-detail" id="aex-detail-{{ section.id }}">
+          <div class="aex-detail__img" id="aex-detail-img-{{ section.id }}">
+            <img src="" alt="" id="aex-detail-imgel-{{ section.id }}">
+          </div>
+          <div class="aex-detail__body">
+            <span class="aex-detail__kicker">SELECTED SCHEMATIC</span>
+            <h3 class="aex-detail__name" id="aex-detail-name-{{ section.id }}"></h3>
+            <div class="aex-detail__price">
+              <strong id="aex-detail-price-{{ section.id }}"></strong>
+              <span>USD EXCL. TAX</span>
+            </div>
+            <p class="aex-detail__desc" id="aex-detail-desc-{{ section.id }}"></p>
+            <div class="aex-specs">
+              <span class="aex-specs__label">COMPOSITE DATA METRICS</span>
+              <div id="aex-specs-list-{{ section.id }}"></div>
+            </div>
+            <a class="aex-btn-primary" href="#" id="aex-detail-link-{{ section.id }}">🛒 ALLOCATE COMPONENT</a>
+            <button class="aex-btn-secondary" id="aex-close-{{ section.id }}">CLOSE SCHEMATIC OVERVIEW</button>
+          </div>
+        </div>
+
+       </div>{%- comment -%} .aex-panel-content {%- endcomment -%}
+      </div>
+    </div>
+
+    {%- comment -%} BOTTOM CTA {%- endcomment -%}
+    {%- if section.settings.show_bottom_cta -%}
+      <div class="aex-bottom-cta" id="aex-bottom-{{ section.id }}">
+        <a href="{{ section.settings.bottom_cta_link | default: '#' }}" id="aex-bottom-link-{{ section.id }}">
+          {{ section.settings.bottom_cta_label | default: 'SHOP COMPLETE AERO KIT' }}
+        </a>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+<script>
+(function(){
+  var sid = '{{ section.id }}';
+
+  // Build chassis data from Liquid blocks
+  var chassisData = [];
+  var componentData = [];
+
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'chassis' -%}
+    chassisData.push({
+      idx: {{ forloop.index0 }},
+      tabLabel: {{ block.settings.tab_label | json }},
+      programLabel: {{ block.settings.program_label | json }},
+      directoryLabel: {{ block.settings.directory_label | json }},
+      weightReduction: {{ block.settings.weight_reduction | json }},
+      downforceRating: {{ block.settings.downforce_rating | json }},
+      kitLink: {{ block.settings.kit_link | default: '#' | json }},
+      kitPrice: {{ block.settings.kit_price | json }},
+      kitLabel: {{ block.settings.kit_label | json }}
+    });
+    {%- endif -%}
+    {%- if block.type == 'component' -%}
+    componentData.push({
+      idx: {{ forloop.index0 }},
+      chassisRef: {{ block.settings.chassis_index | default: 0 }},
+      name: {{ block.settings.name | json }},
+      price: {{ block.settings.price | json }},
+      description: {{ block.settings.description | json }},
+      specs: [
+        {{ block.settings.spec_1 | json }},
+        {{ block.settings.spec_2 | json }},
+        {{ block.settings.spec_3 | json }}
+      ].filter(Boolean),
+      posTop: {{ block.settings.pos_top | default: 50 }},
+      posLeft: {{ block.settings.pos_left | default: 50 }},
+      imageUrl: {{ block.settings.component_image_url | default: '' | json }},
+      productLink: {{ block.settings.product_link | default: '#' | json }}
+    });
+    {%- endif -%}
+  {%- endfor -%}
+
+  var currentChassis = 0;
+  var currentComponent = null;
+
+  // DOM refs
+  var tabsEl        = document.getElementById('aex-tabs-' + sid);
+  var chassisLabel  = document.getElementById('aex-chassis-label-' + sid);
+  var compCount     = document.getElementById('aex-comp-count-' + sid);
+  var dirTitle      = document.getElementById('aex-dir-title-' + sid);
+  var weightEl      = document.getElementById('aex-weight-' + sid);
+  var downforceEl   = document.getElementById('aex-downforce-' + sid);
+  var kitBtn        = document.getElementById('aex-kit-btn-' + sid);
+  var defaultEl     = document.getElementById('aex-default-' + sid);
+  var detailEl      = document.getElementById('aex-detail-' + sid);
+  var detailImg     = document.getElementById('aex-detail-imgel-' + sid);
+  var detailName    = document.getElementById('aex-detail-name-' + sid);
+  var detailPrice   = document.getElementById('aex-detail-price-' + sid);
+  var detailDesc    = document.getElementById('aex-detail-desc-' + sid);
+  var specsList     = document.getElementById('aex-specs-list-' + sid);
+  var detailLink    = document.getElementById('aex-detail-link-' + sid);
+  var closeBtn      = document.getElementById('aex-close-' + sid);
+
+  function getCompsForChassis(chIdx) {
+    return componentData.filter(function(c){ return c.chassisRef == chIdx; });
+  }
+
+  function switchChassis(chIdx) {
+    currentChassis = chIdx;
+    currentComponent = null;
+
+    // tabs
+    var activeTabBtn = null;
+    tabsEl.querySelectorAll('.aex-tab').forEach(function(t, i){
+      t.classList.toggle('is-active', i == chIdx);
+      if (i == chIdx) activeTabBtn = t;
+    });
+
+    // Apply per-chassis-tab content padding via CSS variables
+    var panelContent = document.getElementById('aex-panel-content-' + sid);
+    if (panelContent && activeTabBtn) {
+      var sectionEl = document.getElementById('eti-aero-' + sid);
+      sectionEl.style.setProperty('--aex-tab-pad-top', (activeTabBtn.getAttribute('data-tab-pad-top-d') || '0') + 'px');
+      sectionEl.style.setProperty('--aex-tab-pad-bottom', (activeTabBtn.getAttribute('data-tab-pad-bottom-d') || '0') + 'px');
+      sectionEl.style.setProperty('--aex-tab-pad-left', (activeTabBtn.getAttribute('data-tab-pad-left-d') || '24') + 'px');
+      sectionEl.style.setProperty('--aex-tab-pad-right', (activeTabBtn.getAttribute('data-tab-pad-right-d') || '24') + 'px');
+      sectionEl.style.setProperty('--aex-tab-pad-top-m', (activeTabBtn.getAttribute('data-tab-pad-top-m') || '0') + 'px');
+      sectionEl.style.setProperty('--aex-tab-pad-bottom-m', (activeTabBtn.getAttribute('data-tab-pad-bottom-m') || '0') + 'px');
+      sectionEl.style.setProperty('--aex-tab-pad-left-m', (activeTabBtn.getAttribute('data-tab-pad-left-m') || '16') + 'px');
+      sectionEl.style.setProperty('--aex-tab-pad-right-m', (activeTabBtn.getAttribute('data-tab-pad-right-m') || '16') + 'px');
+    }
+
+    // images
+    document.querySelectorAll('[data-chassis-img]').forEach(function(img){
+      img.style.display = parseInt(img.getAttribute('data-chassis-img')) === chIdx ? '' : 'none';
+    });
+
+    // hotspots
+    document.querySelectorAll('[data-chassis-ref]').forEach(function(el){
+      if (!el.classList.contains('aex-list__item') && !el.classList.contains('aex-hotspot')) return;
+      el.style.display = parseInt(el.getAttribute('data-chassis-ref')) === chIdx ? '' : 'none';
+      el.classList.remove('is-active');
+    });
+
+    // list items
+    document.querySelectorAll('.aex-list__item').forEach(function(el){
+      el.style.display = parseInt(el.getAttribute('data-chassis-ref')) === chIdx ? '' : 'none';
+    });
+
+    // telemetry
+    var ch = chassisData[chIdx];
+    if (ch) {
+      if (chassisLabel) chassisLabel.textContent = ch.programLabel;
+      if (dirTitle) dirTitle.textContent = ch.directoryLabel;
+      if (weightEl) weightEl.textContent = ch.weightReduction;
+      if (downforceEl) downforceEl.textContent = ch.downforceRating;
+      var kitLabel = ch.kitLabel || 'ALLOCATE COMPLETE AERO KIT';
+      if (ch.kitPrice) kitLabel += ' — $' + ch.kitPrice;
+      if (kitBtn) { kitBtn.textContent = '🛒 ' + kitLabel; kitBtn.href = ch.kitLink || '#'; }
+    }
+
+    // component count
+    var comps = getCompsForChassis(chIdx);
+    if (compCount) compCount.textContent = comps.length + ' SCHEMATICS LOADED';
+
+    showDefault();
+  }
+
+  function showDefault() {
+    if (defaultEl) defaultEl.style.display = '';
+    if (detailEl) detailEl.classList.remove('is-visible');
+    document.querySelectorAll('.aex-hotspot').forEach(function(h){ h.classList.remove('is-active'); });
+    currentComponent = null;
+  }
+
+  function showComponent(comp) {
+    currentComponent = comp.idx;
+
+    if (defaultEl) defaultEl.style.display = 'none';
+    if (detailEl) detailEl.classList.add('is-visible');
+
+    if (detailName) detailName.textContent = comp.name;
+    if (detailPrice) detailPrice.textContent = '$' + Number(comp.price).toLocaleString();
+    if (detailDesc) detailDesc.textContent = comp.description;
+    if (detailImg && comp.imageUrl) {
+      detailImg.src = comp.imageUrl;
+      detailImg.alt = comp.name;
+    }
+    if (detailLink) detailLink.href = comp.productLink || '#';
+
+    if (specsList) {
+      specsList.innerHTML = comp.specs.map(function(s){
+        return '<div class="aex-specs__item"><div class="aex-specs__dot"></div><span class="aex-specs__text">' + s + '</span></div>';
+      }).join('');
+    }
+
+    // activate hotspot
+    document.querySelectorAll('.aex-hotspot').forEach(function(h){
+      h.classList.toggle('is-active', parseInt(h.getAttribute('data-component-idx')) === comp.idx);
+    });
+  }
+
+  // Tab clicks
+  if (tabsEl) {
+    tabsEl.addEventListener('click', function(e){
+      var btn = e.target.closest('.aex-tab');
+      if (!btn || btn.classList.contains('is-locked')) return;
+      var idx = parseInt(btn.getAttribute('data-chassis-idx'));
+      switchChassis(idx);
+    });
+  }
+
+  // Hotspot clicks
+  document.querySelectorAll('[data-component-idx]').forEach(function(el){
+    el.addEventListener('click', function(){
+      var idx = parseInt(el.getAttribute('data-component-idx'));
+      var comp = componentData[idx];
+      if (!comp) return;
+      if (currentComponent === idx) {
+        showDefault();
+      } else {
+        showComponent(comp);
+      }
+    });
+  });
+
+  // List item clicks
+  document.querySelectorAll('.aex-list__item').forEach(function(el){
+    el.addEventListener('click', function(){
+      var idx = parseInt(el.getAttribute('data-list-idx'));
+      var comp = componentData[idx];
+      if (comp) showComponent(comp);
+    });
+  });
+
+  // Close button
+  if (closeBtn) closeBtn.addEventListener('click', showDefault);
+
+  // Init
+  switchChassis(0);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Aero Explorer SDS",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker label",
+      "default": "002 — HIGH SPEED LABS"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "EXPLORE AERO"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description text",
+      "default": "Elite Ti prepreg carbon composite components are 3D laser-scanned and autoclave-cured for precise motorsport performance. Explore specs by hovering or clicking."
+    },
+    {
+      "type": "header",
+      "content": "Section Main Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "section_image",
+      "label": "Main background image (upload)"
+    },
+    {
+      "type": "url",
+      "id": "section_image_url",
+      "label": "Main background image URL (fallback)"
+    },
+    {
+      "type": "header",
+      "content": "Typography — Heading"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_desktop",
+      "label": "Heading Font Size — Desktop (px)",
+      "min": 24,
+      "max": 120,
+      "step": 2,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_mobile",
+      "label": "Heading Font Size — Mobile (px)",
+      "min": 16,
+      "max": 72,
+      "step": 2,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "kicker_font_size",
+      "label": "Kicker Font Size (px)",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "description_font_size",
+      "label": "Description Font Size (px)",
+      "min": 10,
+      "max": 22,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Bottom CTA"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bottom_cta",
+      "label": "Show Bottom CTA button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "bottom_cta_label",
+      "label": "Bottom CTA label",
+      "default": "SHOP COMPLETE AERO KIT"
+    },
+    {
+      "type": "url",
+      "id": "bottom_cta_link",
+      "label": "Bottom CTA link"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Style"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Make section full width",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max content width (px)",
+      "min": 800,
+      "max": 1800,
+      "step": 20,
+      "default": 1400,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#0a0a0b"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding — Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding Top — Desktop (px)",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 96,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding Bottom — Desktop (px)",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 96,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_left_desktop",
+      "label": "Padding Left — Desktop (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_right_desktop",
+      "label": "Padding Right — Desktop (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding — Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top — Mobile (px)",
+      "min": -100,
+      "max": 120,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom — Mobile (px)",
+      "min": -100,
+      "max": 120,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_left_mobile",
+      "label": "Padding Left — Mobile (px)",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_right_mobile",
+      "label": "Padding Right — Mobile (px)",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Chassis Tabs Padding — Desktop"
+    },
+    {
+      "type": "range",
+      "id": "tab_padding_top",
+      "label": "Tab Button Padding Top — Desktop (px)",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "tab_padding_bottom",
+      "label": "Tab Button Padding Bottom — Desktop (px)",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "tab_padding_left",
+      "label": "Tab Button Padding Left — Desktop (px)",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "tab_padding_right",
+      "label": "Tab Button Padding Right — Desktop (px)",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Chassis Tabs Padding — Mobile"
+    },
+    {
+      "type": "range",
+      "id": "tab_padding_top_mobile",
+      "label": "Tab Button Padding Top — Mobile (px)",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 6,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "tab_padding_bottom_mobile",
+      "label": "Tab Button Padding Bottom — Mobile (px)",
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "default": 6,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "tab_padding_left_mobile",
+      "label": "Tab Button Padding Left — Mobile (px)",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "tab_padding_right_mobile",
+      "label": "Tab Button Padding Right — Mobile (px)",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "chassis",
+      "name": "Chassis (Tab)",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Tab"
+        },
+        {
+          "type": "text",
+          "id": "tab_label",
+          "label": "Tab button label",
+          "default": "NISSAN 350Z Z33"
+        },
+        {
+          "type": "checkbox",
+          "id": "locked",
+          "label": "Lock this chassis (show LOCK badge)",
+          "default": false
+        },
+        {
+          "type": "header",
+          "content": "Chassis Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "chassis_image",
+          "label": "Chassis image (upload)"
+        },
+        {
+          "type": "url",
+          "id": "chassis_image_url",
+          "label": "Chassis image URL (fallback)"
+        },
+        {
+          "type": "header",
+          "content": "Panel Metadata"
+        },
+        {
+          "type": "text",
+          "id": "program_label",
+          "label": "Program label (status bar)",
+          "default": "NISSAN 350Z Z33 PROGRAM"
+        },
+        {
+          "type": "text",
+          "id": "directory_label",
+          "label": "Directory title (side panel)",
+          "default": "Z33 AERO DIRECTORY"
+        },
+        {
+          "type": "text",
+          "id": "weight_reduction",
+          "label": "Weight reduction stat",
+          "default": "-65.0 KG TOTAL"
+        },
+        {
+          "type": "text",
+          "id": "downforce_rating",
+          "label": "Downforce rating stat",
+          "default": "+160 KG RATING"
+        },
+        {
+          "type": "header",
+          "content": "Kit CTA"
+        },
+        {
+          "type": "text",
+          "id": "kit_label",
+          "label": "Kit CTA label",
+          "default": "ALLOCATE COMPLETE AERO KIT"
+        },
+        {
+          "type": "text",
+          "id": "kit_price",
+          "label": "Kit price (display only, e.g. 13,800)",
+          "default": "13,800"
+        },
+        {
+          "type": "url",
+          "id": "kit_link",
+          "label": "Kit product link"
+        },
+        {
+          "type": "header",
+          "content": "Tab Content Padding — Desktop"
+        },
+        {
+          "type": "range",
+          "id": "content_padding_top_desktop",
+          "label": "Content Padding Top — Desktop (px)",
+          "min": 0,
+          "max": 120,
+          "step": 4,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "content_padding_bottom_desktop",
+          "label": "Content Padding Bottom — Desktop (px)",
+          "min": 0,
+          "max": 120,
+          "step": 4,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "content_padding_left_desktop",
+          "label": "Content Padding Left — Desktop (px)",
+          "min": 0,
+          "max": 120,
+          "step": 4,
+          "default": 24,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "content_padding_right_desktop",
+          "label": "Content Padding Right — Desktop (px)",
+          "min": 0,
+          "max": 120,
+          "step": 4,
+          "default": 24,
+          "unit": "px"
+        },
+        {
+          "type": "header",
+          "content": "Tab Content Padding — Mobile"
+        },
+        {
+          "type": "range",
+          "id": "content_padding_top_mobile",
+          "label": "Content Padding Top — Mobile (px)",
+          "min": 0,
+          "max": 80,
+          "step": 4,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "content_padding_bottom_mobile",
+          "label": "Content Padding Bottom — Mobile (px)",
+          "min": 0,
+          "max": 80,
+          "step": 4,
+          "default": 0,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "content_padding_left_mobile",
+          "label": "Content Padding Left — Mobile (px)",
+          "min": 0,
+          "max": 60,
+          "step": 4,
+          "default": 16,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "content_padding_right_mobile",
+          "label": "Content Padding Right — Mobile (px)",
+          "min": 0,
+          "max": 60,
+          "step": 4,
+          "default": 16,
+          "unit": "px"
+        }
+      ]
+    },
+    {
+      "type": "component",
+      "name": "Aero Component",
+      "limit": 20,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Component Info"
+        },
+        {
+          "type": "range",
+          "id": "chassis_index",
+          "label": "Belongs to chassis tab (0 = first)",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "default": 0,
+          "info": "Set this to match the position of the chassis tab this component belongs to."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Component name",
+          "default": "GT Wing (Track-spec)"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price (display, e.g. 3295)",
+          "default": "3295"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Adjustable dual-element dry carbon GT wing with CNC-machined 6061-T6 aluminum uprights."
+        },
+        {
+          "type": "text",
+          "id": "spec_1",
+          "label": "Spec line 1"
+        },
+        {
+          "type": "text",
+          "id": "spec_2",
+          "label": "Spec line 2"
+        },
+        {
+          "type": "text",
+          "id": "spec_3",
+          "label": "Spec line 3"
+        },
+        {
+          "type": "header",
+          "content": "Hotspot Position (% from top-left of image)"
+        },
+        {
+          "type": "range",
+          "id": "pos_top",
+          "label": "Hotspot top position (%)",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "pos_left",
+          "label": "Hotspot left position (%)",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "default": 50
+        },
+        {
+          "type": "header",
+          "content": "Panel Image & Link"
+        },
+        {
+          "type": "url",
+          "id": "component_image_url",
+          "label": "Component panel image URL"
+        },
+        {
+          "type": "url",
+          "id": "product_link",
+          "label": "Product page link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Aero Explorer SDS",
+      "category": "Elite TI — Custom",
+      "blocks": [
+        {
+          "type": "chassis",
+          "settings": {
+            "tab_label": "NISSAN 350Z Z33",
+            "program_label": "NISSAN 350Z Z33 PROGRAM",
+            "directory_label": "Z33 AERO DIRECTORY",
+            "weight_reduction": "-65.0 KG TOTAL",
+            "downforce_rating": "+160 KG RATING",
+            "kit_label": "ALLOCATE COMPLETE AERO KIT",
+            "kit_price": "13,800",
+            "chassis_image_url": "/cdn/shop/files/350z-side.png"
+          }
+        },
+        {
+          "type": "chassis",
+          "settings": {
+            "tab_label": "TOYOTA SUPRA JZA80",
+            "program_label": "TOYOTA SUPRA JZA80 PROGRAM",
+            "directory_label": "JZA80 AERO DIRECTORY",
+            "weight_reduction": "-55.0 KG TOTAL",
+            "downforce_rating": "+145 KG RATING",
+            "kit_label": "ALLOCATE COMPLETE AERO KIT",
+            "kit_price": "9,800",
+            "chassis_image_url": "/cdn/shop/files/SUPRA_green3.jpg"
+          }
+        },
+        {
+          "type": "chassis",
+          "settings": {
+            "tab_label": "MAZDA RX-7 FD3S",
+            "locked": true
+          }
+        },
+        {
+          "type": "chassis",
+          "settings": {
+            "tab_label": "SKYLINE R34 GTR",
+            "locked": true
+          }
+        },
+        {
+          "type": "component",
+          "settings": {
+            "chassis_index": 0,
+            "name": "Carbon Front Bumper Fascia",
+            "price": "2105",
+            "description": "High-downforce front bumper replacement with integrated carbon splitter and enlarged intakes.",
+            "spec_1": "Bespoke prepreg vacuum carbon",
+            "spec_2": "Engineered intake dams for radiator airflow",
+            "spec_3": "Direct bolt-on replacement fitting stock crash bars",
+            "pos_top": 76,
+            "pos_left": 92,
+            "component_image_url": "/cdn/shop/files/350z-hero-0.jpg"
+          }
+        },
+        {
+          "type": "component",
+          "settings": {
+            "chassis_index": 0,
+            "name": "Vented Front Fenders",
+            "price": "2805",
+            "description": "Bespoke front fenders adding +50mm track width per side. Sculpted vents alleviate turbulent high-pressure drag inside the wheel wells.",
+            "spec_1": "Weight savings: -4.2kg per fender",
+            "spec_2": "Aerodynamic heat-extraction vents",
+            "spec_3": "Compatible with stock liners",
+            "pos_top": 68,
+            "pos_left": 80,
+            "component_image_url": "/cdn/shop/files/350z-hero-1.jpg"
+          }
+        },
+        {
+          "type": "component",
+          "settings": {
+            "chassis_index": 0,
+            "name": "Aerodynamic Side Skirts",
+            "price": "2105",
+            "description": "Extended profile side skirts that manage side airflow, preventing high-pressure drafts from leaking underneath the flat bottom under-tray.",
+            "spec_1": "Grade 5 titanium under-fasteners included",
+            "spec_2": "Vacuum bagged carbon fiber structure",
+            "spec_3": "Designed for optimal ground clearance",
+            "pos_top": 84,
+            "pos_left": 50,
+            "component_image_url": "/cdn/shop/files/350z-hero-8.jpg"
+          }
+        },
+        {
+          "type": "component",
+          "settings": {
+            "chassis_index": 0,
+            "name": "Widebody Rear Fenders",
+            "price": "3505",
+            "description": "Over-fender rear extensions adding +60mm width. Permits wider track setups and aggressive offsets.",
+            "spec_1": "Ultra-light high-tensile carbon build",
+            "spec_2": "Seamless body flare integration lines",
+            "spec_3": "Bakes in autoclave at 120°C",
+            "pos_top": 66,
+            "pos_left": 24,
+            "component_image_url": "/cdn/shop/files/350z-hero-9.jpg"
+          }
+        },
+        {
+          "type": "component",
+          "settings": {
+            "chassis_index": 0,
+            "name": "Diffused Rear Bumper",
+            "price": "2105",
+            "description": "Bespoke rear bumper cover with integrated drag-reduction vents and optimized exhaust exits.",
+            "spec_1": "Autoclave cured prepreg carbon",
+            "spec_2": "Direct bolt-on design",
+            "spec_3": "High UV protective glossy coat",
+            "pos_top": 78,
+            "pos_left": 10,
+            "component_image_url": "/cdn/shop/files/350z-hero-0.jpg"
+          }
+        },
+        {
+          "type": "component",
+          "settings": {
+            "chassis_index": 0,
+            "name": "Top Secret GT Wing",
+            "price": "1895",
+            "description": "Dry carbon deck lid spoiler designed specifically for the Z33 chassis to improve rear downforce coefficients at track speeds.",
+            "spec_1": "Calculated foil coordinates",
+            "spec_2": "Subtle trunk layout alignment",
+            "spec_3": "Mounts using reinforced structural backing plates",
+            "pos_top": 63,
+            "pos_left": 16,
+            "component_image_url": "/cdn/shop/files/350z-hero-1.jpg"
+          }
+        },
+        {
+          "type": "component",
+          "settings": {
+            "chassis_index": 1,
+            "name": "GT Wing (Track-spec)",
+            "price": "3295",
+            "description": "Adjustable dual-element dry carbon GT wing with CNC-machined 6061-T6 aluminum uprights. Optimizes downforce distribution across the rear axle.",
+            "spec_1": "Adjustable angle of attack (AOA)",
+            "spec_2": "Carbon weave: 3K Twill Prepreg",
+            "spec_3": "Reduces drag while boosting high-speed cornering stability",
+            "pos_top": 48,
+            "pos_left": 19,
+            "component_image_url": "/cdn/shop/files/NK7_6693.jpg"
+          }
+        },
+        {
+          "type": "component",
+          "settings": {
+            "chassis_index": 1,
+            "name": "Carbon Rear Diffuser",
+            "price": "2195",
+            "description": "Full venturi-channel rear diffuser designed to extract high-speed airflow under the chassis.",
+            "spec_1": "Optimized strakes for laminar flow",
+            "spec_2": "Seamless fitment with stock rear bumper mounts",
+            "spec_3": "Matte or gloss high-temp resin finishes available",
+            "pos_top": 72,
+            "pos_left": 17,
+            "component_image_url": "/cdn/shop/files/Supra_Grey5.jpg"
+          }
+        },
+        {
+          "type": "component",
+          "settings": {
+            "chassis_index": 1,
+            "name": "Carbon Side Skirts",
+            "price": "1595",
+            "description": "Extended carbon skirts designed to prevent high-pressure air from rolling under the chassis side profiles.",
+            "spec_1": "Prepreg autoclave cured",
+            "spec_2": "0.5mm precision bolt-on design",
+            "spec_3": "Includes aerospace Grade 5 titanium fasteners",
+            "pos_top": 72,
+            "pos_left": 29,
+            "component_image_url": "/cdn/shop/files/SUPRA_green4.jpg"
+          }
+        },
+        {
+          "type": "component",
+          "settings": {
+            "chassis_index": 1,
+            "name": "Carbon Ganador Mirrors",
+            "price": "895",
+            "description": "Sleek aerodynamic Ganador-style mirrors crafted in autoclave carbon fiber. Minimizes side-scrim drag coefficient.",
+            "spec_1": "Weight: only 380g per pair",
+            "spec_2": "Integrated anti-glare wide-angle lens",
+            "spec_3": "OEM plug-and-play harness",
+            "pos_top": 52,
+            "pos_left": 32,
+            "component_image_url": "/cdn/shop/files/NK7_5352.jpg"
+          }
+        },
+        {
+          "type": "component",
+          "settings": {
+            "chassis_index": 1,
+            "name": "Carbon Fiber Hood (Vented)",
+            "price": "2495",
+            "description": "Vented carbon hood featuring aggressive ducting to vent radiator heat and alleviate high-pressure build-up inside the engine bay.",
+            "spec_1": "Bakes in autoclave at 120°C",
+            "spec_2": "Built-in rain guards included",
+            "spec_3": "Internal skeleton frame retains stock hinge/latch mechanics",
+            "pos_top": 56,
+            "pos_left": 44,
+            "component_image_url": "/cdn/shop/files/NK7_6402.jpg"
+          }
+        },
+        {
+          "type": "component",
+          "settings": {
+            "chassis_index": 1,
+            "name": "Carbon Front Splitter",
+            "price": "1895",
+            "description": "Front lip splitter with built-in carbon diffusers. Creates a high-velocity air velocity difference that sucks the front bumper down toward the tarmac.",
+            "spec_1": "Engineered to support up to 150kg downforce",
+            "spec_2": "Flat under-tray layout",
+            "spec_3": "Requires optional adjustable support brackets",
+            "pos_top": 80,
+            "pos_left": 55,
+            "component_image_url": "/cdn/shop/files/NK7_6414.jpg"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

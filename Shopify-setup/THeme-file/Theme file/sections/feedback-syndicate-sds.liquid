@@ -1,0 +1,414 @@
+{%- comment -%}
+  Feedback Syndicate SDS Section
+  Replicates ATELIER PROOFS - THE FEEDBACK SYNDICATE
+{%- endcomment -%}
+
+<style>
+.fbs-wrapper {
+  background-color: #050506;
+  padding: {{ section.settings.padding_top }}px 24px {{ section.settings.padding_bottom }}px;
+  border-top: 1px solid #141416;
+}
+.fbs-container {
+  max-width: {{ section.settings.max_width }}px;
+  margin: 0 auto;
+}
+/* Header */
+.fbs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 1px solid #141416;
+  padding-bottom: 24px;
+  margin-bottom: 40px;
+  gap: 16px;
+}
+.fbs-header-left {
+  text-align: left;
+}
+.fbs-kicker {
+  font-family: monospace;
+  font-size: 9px;
+  color: var(--accent-color, #c0f20c);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 8px;
+}
+.fbs-title {
+  font-family: 'Sakana-Regular', sans-serif !important;
+  font-style: italic !important;
+  font-weight: 900;
+  font-size: 24px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.1;
+}
+@media screen and (min-width: 768px) {
+  .fbs-title { font-size: 32px; }
+}
+.fbs-subtitle {
+  font-family: monospace;
+  font-size: 9px;
+  color: #525252;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Grid */
+.fbs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+@media screen and (min-width: 768px) {
+  .fbs-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Review Card */
+.fbs-card {
+  background-color: rgba(10, 10, 11, 0.4);
+  border: 1px solid #141416;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.fbs-card:hover {
+  border-color: #262626;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.fbs-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.fbs-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.fbs-stars {
+  display: flex;
+  gap: 2px;
+  color: var(--accent-color, #c0f20c);
+  font-size: 11px;
+}
+.fbs-verified-tag {
+  font-family: monospace;
+  font-size: 8px;
+  color: #737373;
+  background-color: #0f0f11;
+  border: 1px solid #202023;
+  padding: 2px 6px;
+  border-radius: 2px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+.fbs-review-text {
+  font-family: monospace;
+  font-size: 11px;
+  color: #a3a3a3;
+  line-height: 1.6;
+  margin: 0;
+  font-style: italic;
+}
+
+.fbs-card-bottom {
+  border-top: 1px solid rgba(20, 20, 22, 0.6);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.fbs-author-name {
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: bold;
+  color: #ffffff;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.fbs-author-chassis {
+  font-family: monospace;
+  font-size: 8.5px;
+  color: var(--accent-color, #c0f20c);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+</style>
+
+<div class="fbs-wrapper" style="--accent-color: {{ section.settings.accent_color }};">
+  <div class="fbs-container">
+    
+    <!-- Header -->
+    <div class="fbs-header">
+      <div class="fbs-header-left">
+        <span class="fbs-kicker">{{ section.settings.kicker | escape }}</span>
+        <h2 class="fbs-title">{{ section.settings.heading | escape }}</h2>
+      </div>
+      <div class="fbs-subtitle" id="FbsSubtitle">
+        {{ section.settings.subheading | escape }}
+      </div>
+    </div>
+
+    <!-- Review Grid -->
+    <div class="fbs-grid" id="FbsGrid">
+      {%- for block in section.blocks -%}
+        <div class="fbs-card" {{ block.shopify_attributes }}>
+          <div class="fbs-card-top">
+            <div class="fbs-card-header">
+              <div class="fbs-stars">
+                {%- for i in (1..5) -%}
+                  {%- if i <= block.settings.stars -%}
+                    ★
+                  {%- else -%}
+                    ☆
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+              <span class="fbs-verified-tag">VERIFIED</span>
+            </div>
+            <p class="fbs-review-text">"{{ block.settings.review | escape }}"</p>
+          </div>
+          <div class="fbs-card-bottom">
+            <span class="fbs-author-name">{{ block.settings.name | escape }}</span>
+            <span class="fbs-author-chassis">{{ block.settings.chassis | escape }}</span>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // ── Connected Backend Integration ──
+  // Check if Judge.me (or any Shopify reviews app) has loaded data onto the page.
+  // We scan the DOM for real customer reviews and inject them into our custom layout.
+  
+  function parseBackendReviews() {
+    // 1. Look for Judge.me widget reviews
+    const jdgmReviews = document.querySelectorAll('.jdgm-rev');
+    if (jdgmReviews.length > 0) {
+      const parsedReviews = [];
+      
+      jdgmReviews.forEach((revEl) => {
+        if (parsedReviews.length >= 3) return; // Keep maximum 3 for layout
+
+        const author = revEl.querySelector('.jdgm-rev__author')?.textContent?.trim() || 'Anonymous';
+        const rating = parseInt(revEl.querySelector('.jdgm-rev__rating')?.getAttribute('data-score')) || 5;
+        const text = revEl.querySelector('.jdgm-rev__body')?.textContent?.trim() || '';
+        
+        // Use default product vendor/title as fallback chassis if no custom field is found
+        const chassisFallback = '{{ product.title | escape }}';
+        
+        if (text) {
+          parsedReviews.push({
+            name: author.toUpperCase(),
+            chassis: chassisFallback.toUpperCase(),
+            review: text,
+            stars: rating
+          });
+        }
+      });
+
+      if (parsedReviews.length > 0) {
+        renderReviews(parsedReviews);
+      }
+    }
+  }
+
+  function renderReviews(reviews) {
+    const grid = document.getElementById('FbsGrid');
+    if (!grid) return;
+
+    grid.innerHTML = '';
+    reviews.forEach(rev => {
+      let starHtml = '';
+      for (let i = 1; i <= 5; i++) {
+        starHtml += i <= rev.stars ? '★' : '☆';
+      }
+
+      const card = document.createElement('div');
+      card.className = 'fbs-card';
+      card.innerHTML = `
+        <div class="fbs-card-top">
+          <div class="fbs-card-header">
+            <div class="fbs-stars">${starHtml}</div>
+            <span class="fbs-verified-tag">VERIFIED</span>
+          </div>
+          <p class="fbs-review-text">"${rev.review}"</p>
+        </div>
+        <div class="fbs-card-bottom">
+          <span class="fbs-author-name">${rev.name}</span>
+          <span class="fbs-author-chassis">${rev.chassis}</span>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    // Update subtitle to reflect live counts
+    const subtitle = document.getElementById('FbsSubtitle');
+    if (subtitle) {
+      subtitle.textContent = 'LIVE FEEDBACK REVIEWS';
+    }
+  }
+
+  // Poll for reviews to handle delayed Widget API loading
+  let attempts = 0;
+  const pollInterval = setInterval(() => {
+    parseBackendReviews();
+    attempts++;
+    if (attempts > 30) clearInterval(pollInterval); // Stop polling after 15 seconds
+  }, 500);
+});
+</script>
+
+{% schema %}
+{
+  "name": "Feedback Syndicate SDS",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "ATELIER PROOFS"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "THE FEEDBACK SYNDICATE"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "VERIFIED CHASSIS OWNERS"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#c0f20c"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 800,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "label": "Max Width",
+      "default": 1200
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Customer Name",
+          "default": "MARCUS V. (JAPAN)"
+        },
+        {
+          "type": "text",
+          "id": "chassis",
+          "label": "Chassis Info",
+          "default": "NISSAN 350Z (Z33)"
+        },
+        {
+          "type": "textarea",
+          "id": "review",
+          "label": "Review Text",
+          "default": "The carbon weave alignment on the rear flares is absolute perfection. Bolted directly onto OEM mounts with 0.5mm tolerance. The gloss finish catches streetlights beautifully."
+        },
+        {
+          "type": "range",
+          "id": "stars",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Rating Stars",
+          "default": 5
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Feedback Syndicate SDS",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "name": "MARCUS V. (JAPAN)",
+            "chassis": "NISSAN 350Z (Z33)",
+            "review": "The carbon weave alignment on the rear flares is absolute perfection. Bolted directly onto OEM mounts with 0.5mm tolerance. The gloss finish catches streetlights beautifully.",
+            "stars": 5
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "name": "NATE K. (UNITED STATES)",
+            "chassis": "TOYOTA SUPRA (A90)",
+            "review": "Tested at Road America at 240km/h. Downforce is real, chassis feels rock solid. The autoclave prepreg holds up under track heat.",
+            "stars": 5
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "name": "SOMCHAI P. (THAILAND)",
+            "chassis": "NISSAN 350Z (Z33)",
+            "review": "Wide fenders allowed me to run 11J -25 offsets in the back. Best widebody quality on the market, hands down. Forged carbon finish gets compliments everywhere.",
+            "stars": 5
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

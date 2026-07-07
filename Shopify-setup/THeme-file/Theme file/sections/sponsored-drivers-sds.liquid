@@ -1,0 +1,475 @@
+{%- comment -%}
+  Sponsored Drivers SDS Section
+{%- endcomment -%}
+
+<style>
+.sds-drivers-wrapper {
+  padding: 96px 0;
+  background-color: #0a0a0b;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid #141416;
+}
+.sds-drivers-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.02;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 30px, #fff 30px, #fff 31px), 
+                    repeating-linear-gradient(90deg, transparent, transparent 30px, #fff 30px, #fff 31px);
+}
+.sds-drivers-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 10;
+}
+.sds-drivers-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+.sds-drivers-kicker {
+  font-family: monospace;
+  font-size: 9px;
+  color: var(--accent-color, #c0f20c);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 16px;
+}
+.sds-drivers-heading {
+  font-family: 'Sakana-Regular', sans-serif !important;
+  font-style: italic !important;
+  font-weight: bold;
+  font-size: 24px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  max-width: 800px;
+  margin: 0 auto 16px auto;
+  line-height: 1.3;
+}
+@media screen and (min-width: 768px) {
+  .sds-drivers-heading {
+    font-size: 32px;
+  }
+}
+.sds-drivers-desc {
+  color: #a3a3a3;
+  font-family: sans-serif;
+  font-size: 14px;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* CAROUSEL */
+.sds-drivers-carousel-box {
+  margin-top: 32px;
+  border: 1px solid #141416;
+  background-color: #0a0a0b;
+  border-radius: 24px;
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+}
+@media screen and (min-width: 768px) {
+  .sds-drivers-carousel-box {
+    padding: 48px;
+  }
+}
+
+.sds-drivers-carousel {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: center;
+}
+@media screen and (min-width: 768px) {
+  .sds-drivers-carousel {
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+}
+
+.sds-drivers-images {
+  position: relative;
+  height: 384px;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+.sds-drivers-image-card {
+  position: absolute;
+  inset: 0;
+  transform-origin: bottom center;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform, opacity, z-index;
+  cursor: grab;
+}
+.sds-drivers-image-card:active {
+  cursor: grabbing;
+}
+.sds-drivers-image-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 24px;
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+  border: 1px solid #141416;
+}
+
+.sds-drivers-info-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+}
+.sds-drivers-slide-info {
+  display: none;
+  animation: sdsFadeUp 0.3s ease-out forwards;
+}
+.sds-drivers-slide-info.is-active {
+  display: block;
+}
+
+@keyframes sdsFadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sds-drivers-name {
+  font-family: 'Sakana-Regular', sans-serif !important;
+  font-style: italic !important;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin: 0 0 4px 0;
+}
+.sds-drivers-designation {
+  font-family: monospace;
+  font-size: 10px;
+  color: var(--accent-color, #c0f20c);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: bold;
+  margin: 0 0 24px 0;
+}
+.sds-drivers-quote {
+  color: #a3a3a3;
+  font-family: sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 32px 0;
+}
+.sds-drivers-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  border-top: 1px solid #141416;
+  padding-top: 24px;
+}
+.sds-drivers-stat-label {
+  font-family: monospace;
+  font-size: 9px;
+  color: #737373;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 4px;
+}
+.sds-drivers-stat-val {
+  font-family: monospace;
+  font-size: 12px;
+  color: #fafaf7;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: bold;
+  display: block;
+}
+
+.sds-drivers-nav {
+  display: none;
+  gap: 16px;
+  margin-top: 40px;
+}
+@media screen and (min-width: 768px) {
+  .sds-drivers-nav {
+    display: flex;
+  }
+}
+.sds-drivers-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #141416;
+  border: 1px solid #262626;
+  color: #a3a3a3;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.sds-drivers-nav-btn:hover {
+  background-color: var(--accent-color, #c0f20c);
+  border-color: transparent;
+  color: #000000;
+}
+.sds-drivers-nav-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.sds-drivers-footer-text {
+  text-align: center;
+  font-family: sans-serif;
+  font-size: 14px;
+  color: #a3a3a3;
+  margin-top: 64px;
+  line-height: 1.6;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+</style>
+
+<div 
+  id="SdsDrivers-{{ section.id }}" 
+  class="sds-drivers-wrapper"
+  style="--accent-color: {{ section.settings.accent_color }};"
+>
+  <div class="sds-drivers-grid"></div>
+  
+  <div class="sds-drivers-container">
+    <div class="sds-drivers-header">
+      <span class="sds-drivers-kicker">{{ section.settings.kicker | escape }}</span>
+      <h2 class="sds-drivers-heading">{{ section.settings.title | escape }}</h2>
+      <p class="sds-drivers-desc">{{ section.settings.description | escape }}</p>
+    </div>
+
+    <div class="sds-drivers-carousel-box" id="SdsCarousel-{{ section.id }}">
+      <div class="sds-drivers-carousel">
+        
+        <!-- Left: Image Stack -->
+        <div class="sds-drivers-images" id="SdsCarouselImages-{{ section.id }}">
+          {%- for block in section.blocks -%}
+            {%- assign rot = forloop.index | modulo: 21 | minus: 10 -%}
+            <div class="sds-drivers-image-card" data-index="{{ forloop.index0 }}" data-rot="{{ rot }}">
+              {%- if block.settings.image != blank -%}
+                <img src="{{ block.settings.image | img_url: '800x' }}" alt="{{ block.settings.title | escape }}">
+              {%- else -%}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <!-- Right: Text Content -->
+        <div class="sds-drivers-info-container">
+          <div id="SdsCarouselContent-{{ section.id }}">
+            {%- for block in section.blocks -%}
+              <div class="sds-drivers-slide-info {% if forloop.first %}is-active{% endif %}" data-index="{{ forloop.index0 }}">
+                <h3 class="sds-drivers-name">{{ block.settings.title | escape }}</h3>
+                <p class="sds-drivers-designation">{{ block.settings.designation | escape }}</p>
+                <p class="sds-drivers-quote">{{ block.settings.quote | escape }}</p>
+
+                <div class="sds-drivers-stats">
+                  {%- if block.settings.stat_1_label != blank -%}
+                  <div>
+                    <span class="sds-drivers-stat-label">{{ block.settings.stat_1_label | escape }}</span>
+                    <span class="sds-drivers-stat-val">{{ block.settings.stat_1_val | escape }}</span>
+                  </div>
+                  {%- endif -%}
+                  {%- if block.settings.stat_2_label != blank -%}
+                  <div>
+                    <span class="sds-drivers-stat-label">{{ block.settings.stat_2_label | escape }}</span>
+                    <span class="sds-drivers-stat-val">{{ block.settings.stat_2_val | escape }}</span>
+                  </div>
+                  {%- endif -%}
+                  {%- if block.settings.stat_3_label != blank -%}
+                  <div>
+                    <span class="sds-drivers-stat-label">{{ block.settings.stat_3_label | escape }}</span>
+                    <span class="sds-drivers-stat-val">{{ block.settings.stat_3_val | escape }}</span>
+                  </div>
+                  {%- endif -%}
+                  {%- if block.settings.stat_4_label != blank -%}
+                  <div>
+                    <span class="sds-drivers-stat-label">{{ block.settings.stat_4_label | escape }}</span>
+                    <span class="sds-drivers-stat-val">{{ block.settings.stat_4_val | escape }}</span>
+                  </div>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+
+          <div class="sds-drivers-nav">
+            <button class="sds-drivers-nav-btn sds-nav-prev" aria-label="Previous">
+              <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+            </button>
+            <button class="sds-drivers-nav-btn sds-nav-next" aria-label="Next">
+              <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <p class="sds-drivers-footer-text">{{ section.settings.footer_text | escape }}</p>
+  </div>
+</div>
+
+<script src="{{ 'sponsored-drivers-sds.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Sponsored Drivers SDS",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "SPONSORED DRIVERS"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Our sponsored drivers represent the best in JDM, drift, and time attack culture."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "They test, push, and prove the quality of every Elite Ti product."
+    },
+    {
+      "type": "textarea",
+      "id": "footer_text",
+      "label": "Footer Text",
+      "default": "Every partnership reflects our dedication to performance, craftsmanship, and authenticity."
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#c0f20c"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "driver",
+      "name": "Driver",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Driver Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name",
+          "default": "Driver Name"
+        },
+        {
+          "type": "text",
+          "id": "designation",
+          "label": "Designation / Discipline",
+          "default": "Time Attack Driver"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Bio / Quote",
+          "default": "This is a brief description of the driver and their car build."
+        },
+        {
+          "type": "header",
+          "content": "Stat 1"
+        },
+        {
+          "type": "text",
+          "id": "stat_1_label",
+          "label": "Label",
+          "default": "CHASSIS"
+        },
+        {
+          "type": "text",
+          "id": "stat_1_val",
+          "label": "Value",
+          "default": "FD3S RX-7"
+        },
+        {
+          "type": "header",
+          "content": "Stat 2"
+        },
+        {
+          "type": "text",
+          "id": "stat_2_label",
+          "label": "Label",
+          "default": "CLASS"
+        },
+        {
+          "type": "text",
+          "id": "stat_2_val",
+          "label": "Value",
+          "default": "UNLIMITED RWD"
+        },
+        {
+          "type": "header",
+          "content": "Stat 3"
+        },
+        {
+          "type": "text",
+          "id": "stat_3_label",
+          "label": "Label"
+        },
+        {
+          "type": "text",
+          "id": "stat_3_val",
+          "label": "Value"
+        },
+        {
+          "type": "header",
+          "content": "Stat 4"
+        },
+        {
+          "type": "text",
+          "id": "stat_4_label",
+          "label": "Label"
+        },
+        {
+          "type": "text",
+          "id": "stat_4_val",
+          "label": "Value"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sponsored Drivers SDS",
+      "blocks": [
+        {
+          "type": "driver"
+        },
+        {
+          "type": "driver"
+        },
+        {
+          "type": "driver"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

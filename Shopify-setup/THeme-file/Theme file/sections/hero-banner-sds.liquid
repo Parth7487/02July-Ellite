@@ -1,0 +1,1078 @@
+{%- comment -%}
+  Custom JDM Hero Banner SDS Section
+  Supports desktop & mobile images, rolling text marquee, stats row, and advanced mobile layout settings.
+{%- endcomment -%}
+
+<style>
+#eti-hero-{{ section.id }} {
+  position: relative;
+  background-color: #030303;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  /* Use clip instead of overflow:hidden — overflow:hidden breaks position:sticky on parents */
+  clip-path: inset(0);
+}
+{%- if section.settings.enable_sticky_parallax -%}
+#shopify-section-{{ section.id }} {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  /* Positive z-index so the hero sits in a defined layer */
+  z-index: 1;
+  will-change: transform;
+}
+#eti-hero-{{ section.id }} {
+  z-index: 1;
+}
+/* Sections after the hero must have higher z-index to scroll over it */
+#shopify-section-{{ section.id }} ~ section,
+#shopify-section-{{ section.id }} ~ div {
+  position: relative;
+  z-index: 2;
+}
+{%- endif -%}
+
+/* 1. Scrolling Marquee */
+.hero-marquee-{{ section.id }} {
+  background-color: {{ section.settings.marquee_bg }};
+  color: {{ section.settings.marquee_color }};
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+}
+.hero-marquee-track {
+  display: inline-block;
+  animation: marquee-scroll 25s linear infinite;
+  padding-left: 100%;
+}
+.hero-marquee-item {
+  display: inline-block;
+  padding-right: 40px;
+}
+@keyframes marquee-scroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-100%, 0, 0); }
+}
+
+/* 2. Hero Body */
+.hero-body-{{ section.id }} {
+  position: relative;
+  width: 100%;
+  min-height: {{ section.settings.desktop_height }}px;
+  display: flex;
+  align-items: center;
+  padding: 64px 0;
+}
+@media (max-width: 767px) {
+  .hero-body-{{ section.id }} {
+    {%- if section.settings.mobile_height == '16-9' -%}
+      min-height: unset;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      padding: 0;
+    {%- elsif section.settings.mobile_height == '4-3' -%}
+      min-height: unset;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      padding: 0;
+    {%- else -%}
+      min-height: {{ section.settings.mobile_height }};
+      padding: {{ section.settings.mobile_padding_top }}px 0 {{ section.settings.mobile_padding_bottom }}px;
+    {%- endif -%}
+  }
+}
+
+/* Background Image Overlay */
+.hero-bg-{{ section.id }} {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+.hero-bg-img-desktop {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale({{ section.settings.desktop_image_zoom | divided_by: 100.0 | default: 1.0 }});
+  object-position: {{ section.settings.desktop_image_x_offset | default: 50 }}% {{ section.settings.desktop_image_y_offset | default: 50 }}%;
+  transform-origin: center center;
+}
+.hero-bg-img-mobile {
+  display: none;
+}
+@media (max-width: 767px) {
+  {%- if mobile_image != blank -%}
+    .hero-bg-img-desktop {
+      display: none;
+    }
+    .hero-bg-img-mobile {
+      width: 100%;
+      height: 100%;
+      object-fit: {{ section.settings.mobile_image_fit | default: 'cover' }};
+      display: block;
+      transform: scale({{ section.settings.mobile_image_zoom | divided_by: 100.0 | default: 1.0 }});
+      object-position: {{ section.settings.mobile_image_x_offset | default: 50 }}% {{ section.settings.mobile_image_y_offset | default: 50 }}%;
+      transform-origin: center center;
+    }
+  {%- endif -%}
+}
+
+/* Color tint overlay */
+.hero-tint-{{ section.id }} {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  background-color: {{ section.settings.overlay_color }};
+  opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+}
+
+/* Content Layout */
+.hero-container-{{ section.id }} {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: {{ section.settings.max_width }}px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.hero-main-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+  margin-top: {{ section.settings.desktop_content_margin_top | default: 40 }}px;
+  margin-bottom: {{ section.settings.desktop_content_margin_bottom | default: 0 }}px;
+  padding-left: {{ section.settings.desktop_content_padding_left | default: 0 }}px;
+  padding-right: {{ section.settings.desktop_content_padding_right | default: 0 }}px;
+}
+@media (min-width: 990px) {
+  .hero-main-content {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+/* Kicker */
+.hero-kicker-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.hero-kicker-line {
+  width: 20px;
+  height: 1px;
+  background-color: #c0f20c;
+}
+.hero-kicker {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #c0f20c;
+}
+
+/* Titles */
+.hero-title {
+  font-size: {{ section.settings.desktop_title_size | default: 64 }}px;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #fff;
+  line-height: 0.95;
+  margin: 0 0 16px 0;
+  font-family: var(--font-heading-family, sans-serif);
+  letter-spacing: -0.01em;
+}
+.hero-title-highlight {
+  color: {{ section.settings.title_highlight_color }};
+  font-style: italic;
+}
+
+/* Description */
+.hero-subtitle {
+  font-size: {{ section.settings.desktop_subtitle_size | default: 14 }}px;
+  color: #b0b0b0;
+  line-height: 1.6;
+  max-width: 520px;
+  margin: 0 0 32px 0;
+}
+
+/* Buttons Right column on Desktop */
+.hero-actions-col {
+  display: flex;
+  flex-direction: column;
+  gap: {{ section.settings.desktop_buttons_gap | default: 16 }}px;
+  align-items: {%- if section.settings.desktop_buttons_align == 'right' -%}flex-end{%- elsif section.settings.desktop_buttons_align == 'center' -%}center{%- else -%}flex-start{%- endif -%};
+  margin-top: {{ section.settings.desktop_buttons_margin_top | default: 16 }}px;
+}
+@media (min-width: 990px) {
+  .hero-actions-col {
+    flex-direction: row;
+    align-items: center;
+    justify-content: {%- if section.settings.desktop_buttons_align == 'right' -%}flex-end{%- elsif section.settings.desktop_buttons_align == 'center' -%}center{%- else -%}flex-start{%- endif -%};
+  }
+}
+
+.hero-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: {{ section.settings.desktop_button_padding_y | default: 12 }}px {{ section.settings.desktop_button_padding_x | default: 28 }}px;
+  border: 1px solid #fff;
+  background: transparent;
+  color: #fff;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: {{ section.settings.desktop_button_size | default: 10 }}px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+  transition: all 250ms ease;
+  cursor: pointer;
+}
+.hero-btn-primary:hover {
+  background: #fff;
+  color: #000;
+}
+
+.hero-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #a0a0a0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: {{ section.settings.desktop_button_size | default: 10 }}px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid #404040;
+  transition: all 200ms ease;
+}
+.hero-btn-secondary:hover {
+  color: #fff;
+  border-color: #fff;
+}
+
+/* Bottom Stats Row */
+.hero-stats-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 24px;
+  margin-top: 64px;
+}
+@media (min-width: 768px) {
+  .hero-stats-row {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  {%- if section.settings.mobile_hide_stats -%}
+    .hero-stats-row {
+      display: none !important;
+    }
+  {%- endif -%}
+}
+
+.hero-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.hero-stat-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  color: #525252;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+.hero-stat-val {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Mobile Specific Adjustable Layout Styles */
+@media (max-width: 767px) {
+  .hero-main-content {
+    text-align: {{ section.settings.mobile_text_align }};
+    margin-top: {{ section.settings.mobile_content_margin_top | default: 20 }}px;
+    margin-bottom: {{ section.settings.mobile_content_margin_bottom | default: 0 }}px;
+    padding-left: {{ section.settings.mobile_content_padding_left | default: 0 }}px;
+    padding-right: {{ section.settings.mobile_content_padding_right | default: 0 }}px;
+  }
+  .hero-kicker-wrap {
+    justify-content: {%- if section.settings.mobile_text_align == 'center' -%}center{%- else -%}flex-start{%- endif -%};
+  }
+  .hero-title {
+    font-size: {{ section.settings.mobile_title_size }}px;
+  }
+  .hero-subtitle {
+    font-size: {{ section.settings.mobile_subtitle_size }}px;
+    margin-left: {%- if section.settings.mobile_text_align == 'center' -%}auto{%- else -%}0{%- endif -%};
+    margin-right: {%- if section.settings.mobile_text_align == 'center' -%}auto{%- else -%}0{%- endif -%};
+  }
+  .hero-actions-col {
+    display: flex;
+    flex-direction: column;
+    gap: {{ section.settings.mobile_buttons_gap | default: 12 }}px;
+    align-items: {%- if section.settings.mobile_buttons_align == 'center' -%}center{%- elsif section.settings.mobile_buttons_align == 'right' -%}flex-end{%- else -%}flex-start{%- endif -%};
+    margin-top: {{ section.settings.mobile_buttons_margin_top | default: 12 }}px;
+    width: 100%;
+  }
+  .hero-btn-primary {
+    font-size: {{ section.settings.mobile_button_size | default: 9 }}px;
+    padding: {{ section.settings.mobile_button_padding_y | default: 10 }}px {{ section.settings.mobile_button_padding_x | default: 24 }}px;
+  }
+  .hero-btn-secondary {
+    font-size: {{ section.settings.mobile_button_size | default: 9 }}px;
+  }
+}
+</style>
+
+<div id="eti-hero-{{ section.id }}">
+  
+  {%- comment -%} 1. Announcement Rolling Marquee {%- endcomment -%}
+  {%- if section.settings.show_marquee and section.settings.marquee_text != blank -%}
+    <div class="hero-marquee-{{ section.id }}">
+      <div class="hero-marquee-track">
+        <span class="hero-marquee-item">{{ section.settings.marquee_text }}</span>
+        <span class="hero-marquee-item">{{ section.settings.marquee_text }}</span>
+        <span class="hero-marquee-item">{{ section.settings.marquee_text }}</span>
+        <span class="hero-marquee-item">{{ section.settings.marquee_text }}</span>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} 2. Hero Body {%- endcomment -%}
+  <div class="hero-body-{{ section.id }}">
+    
+    {%- comment -%} Background images with fallback between desktop and mobile {%- endcomment -%}
+    {%- assign desktop_image = section.settings.image_desktop | default: section.settings.image_mobile -%}
+    {%- assign mobile_image = section.settings.image_mobile | default: section.settings.image_desktop -%}
+    <div class="hero-bg-{{ section.id }}">
+      {%- if desktop_image != blank -%}
+        <img class="hero-bg-img-desktop" src="{{ desktop_image | img_url: '2000x' }}" alt="{{ section.settings.title_line_1 | escape }}" loading="eager">
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'hero-bg-img-desktop' }}
+      {%- endif -%}
+      
+      {%- if mobile_image != blank -%}
+        <img class="hero-bg-img-mobile" src="{{ mobile_image | img_url: '800x' }}" alt="{{ section.settings.title_line_1 | escape }}" loading="eager">
+      {%- endif -%}
+    </div>
+    
+    {%- comment -%} Overlay tint {%- endcomment -%}
+    <div class="hero-tint-{{ section.id }}"></div>
+
+    {%- comment -%} Content {%- endcomment -%}
+    <div class="hero-container-{{ section.id }}">
+      
+      {%- if section.settings.show_content -%}
+      <div class="hero-main-content">
+        
+        <div>
+          {%- if section.settings.kicker != blank -%}
+            <div class="hero-kicker-wrap">
+              <div class="hero-kicker-line"></div>
+              <span class="hero-kicker">{{ section.settings.kicker }}</span>
+            </div>
+          {%- endif -%}
+          
+          <h2 class="hero-title">
+            {{ section.settings.title_line_1 | escape }}<br>
+            <span class="hero-title-highlight">{{ section.settings.title_line_2 | escape }}</span>
+          </h2>
+          
+          {%- if section.settings.subtitle != blank -%}
+            <p class="hero-subtitle">{{ section.settings.subtitle | escape }}</p>
+          {%- endif -%}
+        </div>
+
+        <div class="hero-actions-col">
+          {%- if section.settings.button_1_label != blank -%}
+            <a class="hero-btn-primary" href="{{ section.settings.button_1_link | default: '/collections/all' }}">
+              {{ section.settings.button_1_label }} &nbsp;&rarr;
+            </a>
+          {%- endif -%}
+          
+          {%- if section.settings.button_2_label != blank -%}
+            <a class="hero-btn-secondary" href="{{ section.settings.button_2_link | default: '/pages/about' }}">
+              {{ section.settings.button_2_label }} &nbsp;&rarr;
+            </a>
+          {%- endif -%}
+        </div>
+
+      </div>
+      {%- endif -%}
+
+      {%- comment -%} Footer Stats Row {%- endcomment -%}
+      {%- if section.settings.show_stats -%}
+      <div class="hero-stats-row">
+        {%- if section.settings.stat_1_val != blank -%}
+          <div class="hero-stat-item">
+            <span class="hero-stat-label">{{ section.settings.stat_1_label | escape }}</span>
+            <span class="hero-stat-val">{{ section.settings.stat_1_val | escape }}</span>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.stat_2_val != blank -%}
+          <div class="hero-stat-item">
+            <span class="hero-stat-label">{{ section.settings.stat_2_label | escape }}</span>
+            <span class="hero-stat-val">{{ section.settings.stat_2_val | escape }}</span>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.stat_3_val != blank -%}
+          <div class="hero-stat-item">
+            <span class="hero-stat-label">{{ section.settings.stat_3_label | escape }}</span>
+            <span class="hero-stat-val">{{ section.settings.stat_3_val | escape }}</span>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.stat_4_val != blank -%}
+          <div class="hero-stat-item">
+            <span class="hero-stat-label">{{ section.settings.stat_4_label | escape }}</span>
+            <span class="hero-stat-val">{{ section.settings.stat_4_val | escape }}</span>
+          </div>
+        {%- endif -%}
+      </div>
+      {%- endif -%}
+
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "SDS Hero Banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content Visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_content",
+      "label": "Show All Text & Buttons",
+      "default": true,
+      "info": "Toggle OFF to hide all titles, description, and buttons — shows only the background image."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stats",
+      "label": "Show Stats Row",
+      "default": true,
+      "info": "Toggle OFF to hide the bottom stats bar (grade 5 titanium, orders, etc.)"
+    },
+    {
+      "type": "header",
+      "content": "Announcement Marquee"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_marquee",
+      "label": "Show Announcement Marquee",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "marquee_text",
+      "label": "Marquee Rolling Text",
+      "default": "THE MANUFACTUR FOR JDM • BUILT FOR THE DRIVEN • BESPOKE CARBON • TITANIUM HARDWARE • MADE TO ORDER • "
+    },
+    {
+      "type": "color",
+      "id": "marquee_bg",
+      "label": "Marquee Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "marquee_color",
+      "label": "Marquee Text Color",
+      "default": "#fafaf7"
+    },
+    {
+      "type": "header",
+      "content": "Images & Overlay"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Desktop Image (Landscape)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile Image (Vertical/Square)"
+    },
+    {
+      "type": "header",
+      "content": "Image Zoom & Positioning (Desktop)"
+    },
+    {
+      "type": "range",
+      "id": "desktop_image_zoom",
+      "label": "Desktop Image Zoom (%)",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "default": 100,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "desktop_image_x_offset",
+      "label": "Desktop Image Horiz. Move (Left/Right)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "desktop_image_y_offset",
+      "label": "Desktop Image Vert. Move (Up/Down)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Image Zoom & Positioning (Mobile)"
+    },
+    {
+      "type": "range",
+      "id": "mobile_image_zoom",
+      "label": "Mobile Image Zoom (%)",
+      "min": 100,
+      "max": 200,
+      "step": 5,
+      "default": 100,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "mobile_image_x_offset",
+      "label": "Mobile Image Horiz. Move (Left/Right)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "mobile_image_y_offset",
+      "label": "Mobile Image Vert. Move (Up/Down)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 50,
+      "unit": "%"
+    },
+    {
+      "type": "select",
+      "id": "mobile_image_fit",
+      "label": "Mobile Image Fit",
+      "default": "cover",
+      "options": [
+        { "value": "cover", "label": "Cover (Fill & Crop)" },
+        { "value": "contain", "label": "Contain (Show Full Image)" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay Opacity (%)",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "default": 30,
+      "unit": "%"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay Color Tint",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Hero Content"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker text",
+      "default": "ENGINEERED FOR THE DRIVEN"
+    },
+    {
+      "type": "text",
+      "id": "title_line_1",
+      "label": "Title Line 1",
+      "default": "CARBON. TITANIUM."
+    },
+    {
+      "type": "text",
+      "id": "title_line_2",
+      "label": "Title Line 2 (Highlighted)",
+      "default": "PRECISION."
+    },
+    {
+      "type": "color",
+      "id": "title_highlight_color",
+      "label": "Line 2 Highlight Color",
+      "default": "#c0f20c"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle / Description",
+      "default": "Aerospace-grade composites and titanium hardware, built for JDM and time attack. Lighter, stronger, faster."
+    },
+    {
+      "type": "text",
+      "id": "button_1_label",
+      "label": "Primary Button Label",
+      "default": "SHOP THE BUILD"
+    },
+    {
+      "type": "url",
+      "id": "button_1_link",
+      "label": "Primary Button Link"
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "Secondary Link Label",
+      "default": "OUR PROCESS"
+    },
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "Secondary Link Link"
+    },
+    {
+      "type": "header",
+      "content": "Footer Stats Row"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_label",
+      "label": "Stat 1 Label",
+      "default": "ESTABLISHED"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_val",
+      "label": "Stat 1 Value",
+      "default": "2022"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_label",
+      "label": "Stat 2 Label",
+      "default": "LOCATIONS"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_val",
+      "label": "Stat 2 Value",
+      "default": "HK • USA • TH"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_label",
+      "label": "Stat 3 Label",
+      "default": "FITMENTS"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_val",
+      "label": "Stat 3 Value",
+      "default": "30+ Chassis"
+    },
+    {
+      "type": "text",
+      "id": "stat_4_label",
+      "label": "Stat 4 Label",
+      "default": "BUILD"
+    },
+    {
+      "type": "text",
+      "id": "stat_4_val",
+      "label": "Stat 4 Value",
+      "default": "Bespoke • Made to Order"
+    },
+    {
+      "type": "header",
+      "content": "Desktop & Mobile Layout Options"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max Width (px)",
+      "min": 1000,
+      "max": 1800,
+      "step": 20,
+      "default": 1400,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desktop_height",
+      "label": "Desktop Min Height (px)",
+      "min": 400,
+      "max": 1000,
+      "step": 50,
+      "default": 750,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Sizing & Spacing"
+    },
+    {
+      "type": "range",
+      "id": "desktop_title_size",
+      "label": "Desktop Title Font Size (px)",
+      "min": 32,
+      "max": 100,
+      "step": 2,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desktop_subtitle_size",
+      "label": "Desktop Subtitle Font Size (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desktop_content_margin_top",
+      "label": "Desktop Text Block Margin Top (px)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desktop_content_margin_bottom",
+      "label": "Desktop Text Block Margin Bottom (px)",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desktop_content_padding_left",
+      "label": "Desktop Shift Content Right (Padding Left) (px)",
+      "min": 0,
+      "max": 300,
+      "step": 5,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desktop_content_padding_right",
+      "label": "Desktop Shift Content Left (Padding Right) (px)",
+      "min": 0,
+      "max": 300,
+      "step": 5,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Buttons Sizing & Spacing"
+    },
+    {
+      "type": "range",
+      "id": "desktop_button_size",
+      "label": "Desktop Button Font Size (px)",
+      "min": 8,
+      "max": 24,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desktop_button_padding_y",
+      "label": "Desktop Button Thickness (Padding Y) (px)",
+      "min": 4,
+      "max": 30,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desktop_button_padding_x",
+      "label": "Desktop Button Width (Padding X) (px)",
+      "min": 10,
+      "max": 60,
+      "step": 1,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desktop_buttons_gap",
+      "label": "Desktop Buttons Spacing (Gap) (px)",
+      "min": 8,
+      "max": 60,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desktop_buttons_margin_top",
+      "label": "Desktop Buttons Spacing Top (px)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "desktop_buttons_align",
+      "label": "Desktop Buttons Alignment",
+      "default": "right",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_height",
+      "label": "Mobile Min Height",
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": "Auto / Content Height" },
+        { "value": "16-9", "label": "Landscape (16:9 Aspect Ratio)" },
+        { "value": "4-3", "label": "Landscape (4:3 Aspect Ratio)" },
+        { "value": "50vh", "label": "50% Viewport Height" },
+        { "value": "70vh", "label": "70% Viewport Height" },
+        { "value": "90vh", "label": "90% Viewport Height" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_text_align",
+      "label": "Mobile Text Alignment",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "label": "Mobile Padding Top (px)",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "label": "Mobile Padding Bottom (px)",
+      "min": 20,
+      "max": 120,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_title_size",
+      "label": "Mobile Title Size (px)",
+      "min": 24,
+      "max": 54,
+      "step": 2,
+      "default": 34,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_subtitle_size",
+      "label": "Mobile Subtitle Font Size (px)",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_content_margin_top",
+      "label": "Mobile Text Block Margin Top (px)",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_content_margin_bottom",
+      "label": "Mobile Text Block Margin Bottom (px)",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_content_padding_left",
+      "label": "Mobile Shift Content Right (Padding Left) (px)",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_content_padding_right",
+      "label": "Mobile Shift Content Left (Padding Right) (px)",
+      "min": 0,
+      "max": 150,
+      "step": 5,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Buttons Sizing & Spacing"
+    },
+    {
+      "type": "range",
+      "id": "mobile_button_size",
+      "label": "Mobile Button Font Size (px)",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "default": 9,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_button_padding_y",
+      "label": "Mobile Button Thickness (Padding Y) (px)",
+      "min": 4,
+      "max": 24,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_button_padding_x",
+      "label": "Mobile Button Width (Padding X) (px)",
+      "min": 10,
+      "max": 50,
+      "step": 1,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_buttons_gap",
+      "label": "Mobile Buttons Spacing (Gap) (px)",
+      "min": 8,
+      "max": 48,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "mobile_buttons_margin_top",
+      "label": "Mobile Buttons Spacing Top (px)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "mobile_buttons_align",
+      "label": "Mobile Buttons Alignment",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_hide_stats",
+      "label": "Hide Stats Row on Mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_parallax",
+      "label": "Enable Sticky Parallax Overlap Effect",
+      "default": false,
+      "info": "Pins the hero banner at the top so that the section below it scrolls over it."
+    }
+  ],
+  "presets": [
+    {
+      "name": "SDS Hero Banner"
+    }
+  ]
+}
+{% endschema %}

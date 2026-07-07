@@ -1,0 +1,677 @@
+{%- comment -%}
+  Newsletter SDS section with WebGL Particle Vortex Background
+{%- endcomment -%}
+
+{{ 'component-newsletter-sds.css' | asset_url | stylesheet_tag }}
+
+<style>
+  #Newsletter-{{ section.id }} {
+    padding-top: var(--nl-section-padding-top, 0px);
+    padding-bottom: var(--nl-section-padding-bottom, 0px);
+  }
+  #Newsletter-{{ section.id }} .newsletter-sds__title {
+    font-size: var(--nl-heading-size-desktop, 72px);
+    color: var(--nl-heading-color, #faf7ed);
+  }
+  #Newsletter-{{ section.id }} .nl-one-line-desktop {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    display: block !important;
+  }
+  #Newsletter-{{ section.id }} .nl-one-line-desktop .newsletter-sds__title-line-1,
+  #Newsletter-{{ section.id }} .nl-one-line-desktop .newsletter-sds__title-line-2 {
+    display: inline !important;
+    white-space: nowrap !important;
+  }
+  #Newsletter-{{ section.id }} .newsletter-sds__subtext {
+    font-size: var(--nl-subtext-size, 12px);
+    color: var(--nl-subtext-color, #a3a3a3);
+    padding-top: var(--nl-desc-pad-top, 0px);
+    padding-bottom: var(--nl-desc-pad-bottom, 0px);
+    padding-left: var(--nl-desc-pad-left, 0px);
+    padding-right: var(--nl-desc-pad-right, 0px);
+    transform: translate(var(--nl-desc-offset-x, 0px), var(--nl-desc-offset-y, 0px));
+    display: block;
+  }
+  #Newsletter-{{ section.id }} .newsletter-sds__form {
+    transform: translate(var(--nl-input-offset-x, 0px), var(--nl-input-offset-y, 0px));
+  }
+  #Newsletter-{{ section.id }} .newsletter-sds__input {
+    padding-top: var(--nl-input-pad-top, 0px) !important;
+    padding-bottom: var(--nl-input-pad-bottom, 0px) !important;
+    padding-left: var(--nl-input-pad-left, 0px) !important;
+    padding-right: var(--nl-input-pad-right, 0px) !important;
+  }
+  #Newsletter-{{ section.id }} .newsletter-sds__input::placeholder {
+    position: relative;
+    left: var(--nl-placeholder-offset-x, 0px);
+    top: var(--nl-placeholder-offset-y, 0px);
+  }
+  @media (max-width: 767px) {
+    #Newsletter-{{ section.id }} {
+      {%- if section.settings.section_padding_top_mobile < 0 -%}
+        margin-top: {{ section.settings.section_padding_top_mobile }}px !important;
+        padding-top: 0px !important;
+      {%- else -%}
+        padding-top: var(--nl-section-padding-top-mobile, 0px) !important;
+      {%- endif -%}
+      {%- if section.settings.section_padding_bottom_mobile < 0 -%}
+        margin-bottom: {{ section.settings.section_padding_bottom_mobile }}px !important;
+        padding-bottom: 0px !important;
+      {%- else -%}
+        padding-bottom: var(--nl-section-padding-bottom-mobile, 0px) !important;
+      {%- endif -%}
+    }
+    #Newsletter-{{ section.id }} .newsletter-sds__title {
+      font-size: var(--nl-heading-size-mobile, 42px);
+    }
+    #Newsletter-{{ section.id }} .nl-one-line-mobile {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+    }
+    #Newsletter-{{ section.id }} .nl-one-line-mobile .newsletter-sds__title-line-1,
+    #Newsletter-{{ section.id }} .nl-one-line-mobile .newsletter-sds__title-line-2 {
+      display: inline;
+      white-space: nowrap;
+    }
+  }
+</style>
+
+<newsletter-sds 
+  id="Newsletter-{{ section.id }}" 
+  class="newsletter-sds-wrapper"
+  style="
+    --nl-bg-color: {{ section.settings.bg_color }};
+    --nl-accent-color: {{ section.settings.accent_color }};
+    --nl-heading-size-desktop: {{ section.settings.heading_font_size_desktop }}px;
+    --nl-heading-size-mobile: {{ section.settings.heading_font_size_mobile }}px;
+    --nl-heading-color: {{ section.settings.heading_color }};
+    --nl-subtext-color: {{ section.settings.subtext_color }};
+    --nl-subtext-size: {{ section.settings.subtext_font_size }}px;
+    --nl-section-padding-top: {{ section.settings.section_padding_top }}px;
+    --nl-section-padding-bottom: {{ section.settings.section_padding_bottom }}px;
+    --nl-section-padding-top-mobile: {{ section.settings.section_padding_top_mobile | default: section.settings.section_padding_top }}px;
+    --nl-section-padding-bottom-mobile: {{ section.settings.section_padding_bottom_mobile | default: section.settings.section_padding_bottom }}px;
+    --nl-desc-pad-top: {{ section.settings.desc_padding_top | default: 0 }}px;
+    --nl-desc-pad-bottom: {{ section.settings.desc_padding_bottom | default: 0 }}px;
+    --nl-desc-pad-left: {{ section.settings.desc_padding_left | default: 0 }}px;
+    --nl-desc-pad-right: {{ section.settings.desc_padding_right | default: 0 }}px;
+    --nl-desc-offset-x: {{ section.settings.desc_offset_x | default: 0 }}px;
+    --nl-desc-offset-y: {{ section.settings.desc_offset_y | default: 0 }}px;
+    --nl-input-pad-top: {% if section.settings.input_padding_top != 0 %}{{ section.settings.input_padding_top }}{% else %}16{% endif %}px;
+    --nl-input-pad-bottom: {% if section.settings.input_padding_bottom != 0 %}{{ section.settings.input_padding_bottom }}{% else %}16{% endif %}px;
+    --nl-input-pad-left: {% if section.settings.input_padding_left != 0 %}{{ section.settings.input_padding_left }}{% else %}20{% endif %}px;
+    --nl-input-pad-right: {% if section.settings.input_padding_right != 0 %}{{ section.settings.input_padding_right }}{% else %}20{% endif %}px;
+    --nl-input-offset-x: {{ section.settings.input_offset_x | default: 0 }}px;
+    --nl-input-offset-y: {{ section.settings.input_offset_y | default: 0 }}px;
+    --nl-placeholder-offset-x: {{ section.settings.placeholder_offset_x | default: 0 }}px;
+    --nl-placeholder-offset-y: {{ section.settings.placeholder_offset_y | default: 0 }}px;
+  "
+>
+  <!-- Background Overlays -->
+  <div class="newsletter-sds__sweep"></div>
+  <div class="newsletter-sds__noise-overlay"></div>
+  
+  <!-- WebGL Scoped Canvas Container -->
+  <div class="newsletter-sds__webgl-container" id="WebGLVortex-{{ section.id }}"></div>
+
+  <div class="newsletter-sds-container">
+    
+    <!-- Left Column: Branding Typography -->
+    <div class="newsletter-sds__left">
+      <div class="newsletter-sds__badge-row">
+        <span class="newsletter-sds__dot"></span>
+        <span>{{ section.settings.protocol_text }}</span>
+      </div>
+      
+      <h2 class="newsletter-sds__title {% if section.settings.heading_one_line_mobile %}nl-one-line-mobile{% endif %} {% if section.settings.heading_one_line_desktop %}nl-one-line-desktop{% endif %}">
+        <span class="newsletter-sds__title-line-1">{{ section.settings.title_line1 }}&nbsp;</span><span class="newsletter-sds__title-line-2">{{ section.settings.title_line2 }}</span>
+      </h2>
+    </div>
+
+    <!-- Right Column: Form Description & Input -->
+    <div class="newsletter-sds__right">
+      <p class="newsletter-sds__subtext">
+        {{ section.settings.subtext }} <span>NO SPAM.</span>
+      </p>
+
+      {%- form 'customer', class: 'newsletter-sds__form-wrapper' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        
+        {%- if form.posted_successfully? -%}
+          <div class="newsletter-sds__success">
+            <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            INITIALIZATION COMPLETED. EXCLUSIVE SPECIFICATIONS SECURED.
+          </div>
+        {%- else -%}
+          <div class="newsletter-sds__form">
+            <input 
+              type="email" 
+              name="contact[email]" 
+              id="NewsletterForm-{{ section.id }}" 
+              class="newsletter-sds__input" 
+              value="{{ form.email }}"
+              placeholder="{{ section.settings.placeholder }}" 
+              required
+              autocorrect="off"
+              autocapitalize="off"
+            >
+            <button type="submit" class="newsletter-sds__btn" name="commit" id="Subscribe-{{ section.id }}" aria-label="Subscribe">
+              <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+              </svg>
+            </button>
+          </div>
+          {%- if form.errors -%}
+            <small class="newsletter-sds__error font-mono text-[9px] text-red-500 mt-2 block">
+              {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+            </small>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+
+    </div>
+
+  </div>
+</newsletter-sds>
+
+<script>
+  // Dynamically load Three.js if not available
+  if (!window.THREE) {
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    script.onload = () => {
+      document.dispatchEvent(new CustomEvent('three-loaded'));
+    };
+    document.head.appendChild(script);
+  }
+
+  class NewsletterSDS extends HTMLElement {
+    connectedCallback() {
+      if (window.THREE) {
+        this.initWebGL();
+      } else {
+        document.addEventListener('three-loaded', () => this.initWebGL());
+      }
+    }
+
+    disconnectedCallback() {
+      if (this.destroyWebGL) {
+        this.destroyWebGL();
+      }
+    }
+
+    initWebGL() {
+      const container = this.querySelector('.newsletter-sds__webgl-container');
+      if (!container) return;
+
+      const THREE = window.THREE;
+      const scene = new THREE.Scene();
+      
+      const camera = new THREE.PerspectiveCamera(
+        60,
+        container.clientWidth / container.clientHeight,
+        0.1,
+        1000
+      );
+      camera.position.z = 30;
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      const particleCount = 2000;
+      const geometry = new THREE.BufferGeometry();
+      const positions = new Float32Array(particleCount * 3);
+      const sizes = new Float32Array(particleCount);
+
+      for (let i = 0; i < particleCount; i++) {
+        const i3 = i * 3;
+        const radius = Math.random() * 40 + 5;
+        const theta = Math.random() * Math.PI * 2;
+        const y = (Math.random() - 0.5) * 60;
+
+        positions[i3] = Math.cos(theta) * radius;
+        positions[i3 + 1] = y;
+        positions[i3 + 2] = Math.sin(theta) * radius;
+        sizes[i] = Math.random() * 2;
+      }
+
+      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
+
+      const material = new THREE.ShaderMaterial({
+        uniforms: {
+          time: { value: 0 },
+          color1: { value: new THREE.Color(0x88929c) }, // Titanium Silver
+          color2: { value: new THREE.Color(0xc0f20c) }, // JDM Lime Green (matches website theme)
+        },
+        vertexShader: `
+          uniform float time;
+          attribute float size;
+          varying vec3 vPos;
+          void main() {
+              vPos = position;
+              vec3 pos = position;
+              pos.x += sin(time * 2.0 + position.y * 0.1) * 2.0;
+              pos.z += cos(time * 1.5 + position.y * 0.1) * 2.0;
+              
+              vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+              gl_PointSize = size * (30.0 / -mvPosition.z);
+              gl_Position = projectionMatrix * mvPosition;
+          }
+        `,
+        fragmentShader: `
+          varying vec3 vPos;
+          uniform vec3 color1;
+          uniform vec3 color2;
+          void main() {
+              float dist = length(gl_PointCoord - vec2(0.5));
+              if (dist > 0.5) discard;
+              
+              float mixVal = (vPos.y + 30.0) / 60.0;
+              vec3 finalColor = mix(color1, color2, clamp(mixVal, 0.0, 1.0) * 0.5);
+              
+              float alpha = 1.0 - (dist * 2.0);
+              gl_FragColor = vec4(finalColor, alpha * 0.6);
+          }
+        `,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      });
+
+      const particles = new THREE.Points(geometry, material);
+      particles.rotation.x = Math.PI / 4;
+      particles.rotation.z = Math.PI / 8;
+      scene.add(particles);
+
+      let mouseX = 0;
+      let targetX = 0;
+
+      const handleMouseMove = (event) => {
+        const rect = container.getBoundingClientRect();
+        mouseX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      };
+
+      const resetMouse = () => {
+        mouseX = 0;
+      };
+
+      this.addEventListener('mousemove', handleMouseMove);
+      this.addEventListener('mouseleave', resetMouse);
+
+      const clock = new THREE.Clock();
+      let animId;
+
+      const animate = () => {
+        animId = requestAnimationFrame(animate);
+        const elapsedTime = clock.getElapsedTime();
+
+        material.uniforms.time.value = elapsedTime;
+        particles.rotation.y = elapsedTime * 0.05;
+
+        targetX = mouseX * 0.2;
+        particles.rotation.y += (targetX - particles.rotation.y) * 0.05;
+        camera.position.x += (mouseX * 5 - camera.position.x) * 0.05;
+        camera.lookAt(scene.position);
+
+        renderer.render(scene, camera);
+      };
+      
+      animate();
+
+      // Handle Resizing
+      const ro = new ResizeObserver(() => {
+        if (container.clientWidth && container.clientHeight) {
+          camera.aspect = container.clientWidth / container.clientHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(container.clientWidth, container.clientHeight);
+        }
+      });
+      ro.observe(container);
+
+      // Clean up helper
+      this.destroyWebGL = () => {
+        cancelAnimationFrame(animId);
+        ro.disconnect();
+        this.removeEventListener('mousemove', handleMouseMove);
+        this.removeEventListener('mouseleave', resetMouse);
+        renderer.dispose();
+        geometry.dispose();
+        material.dispose();
+        if (container.contains(renderer.domElement)) {
+          container.removeChild(renderer.domElement);
+        }
+      };
+    }
+  }
+
+  customElements.define('newsletter-sds', NewsletterSDS);
+</script>
+
+{% schema %}
+{
+  "name": "Newsletter SDS",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "protocol_text",
+      "default": "SYS.JOIN_PROTOCOL",
+      "label": "Protocol Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "title_line1",
+      "default": "Join the",
+      "label": "Heading Line 1"
+    },
+    {
+      "type": "text",
+      "id": "title_line2",
+      "default": "Elites.",
+      "label": "Heading Line 2"
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "default": "Exclusive chassis support, telemetry updates, and motorsport priority allocations.",
+      "label": "Description Text"
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "default": "INITIALIZE: your@email.com",
+      "label": "Input Placeholder"
+    },
+    {
+      "type": "header",
+      "content": "Colors Customization"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#030303"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#c0f20c"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_desktop",
+      "label": "Heading Font Size — Desktop (px)",
+      "min": 24,
+      "max": 120,
+      "step": 2,
+      "default": 72,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_mobile",
+      "label": "Heading Font Size — Mobile (px)",
+      "min": 18,
+      "max": 72,
+      "step": 2,
+      "default": 42,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_one_line_desktop",
+      "label": "Force heading to one line on desktop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_one_line_mobile",
+      "label": "Force heading to one line on mobile",
+      "default": false,
+      "info": "Keeps JOIN THE ELITES. on a single line. Use with smaller mobile font size."
+    },
+    {
+      "type": "range",
+      "id": "subtext_font_size",
+      "label": "Subtext Font Size (px)",
+      "min": 10,
+      "max": 22,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#faf7ed"
+    },
+    {
+      "type": "color",
+      "id": "subtext_color",
+      "label": "Subtext Color",
+      "default": "#a3a3a3"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding — Desktop"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Section Padding Top — Desktop (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Section Padding Bottom — Desktop (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding — Mobile"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top_mobile",
+      "label": "Section Padding Top — Mobile (px)",
+      "min": -100,
+      "max": 120,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom_mobile",
+      "label": "Section Padding Bottom — Mobile (px)",
+      "min": -100,
+      "max": 120,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Description Text — Padding & Position"
+    },
+    {
+      "type": "range",
+      "id": "desc_padding_top",
+      "label": "Padding Top",
+      "min": -60,
+      "max": 120,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desc_padding_bottom",
+      "label": "Padding Bottom",
+      "min": -60,
+      "max": 120,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desc_padding_left",
+      "label": "Padding Left",
+      "min": -60,
+      "max": 120,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desc_padding_right",
+      "label": "Padding Right",
+      "min": -60,
+      "max": 120,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desc_offset_x",
+      "label": "X Offset (move left / right)",
+      "min": -200,
+      "max": 200,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desc_offset_y",
+      "label": "Y Offset (move up / down)",
+      "min": -200,
+      "max": 200,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Input Field — Padding & Position"
+    },
+    {
+      "type": "range",
+      "id": "input_padding_top",
+      "label": "Input Padding Top",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "input_padding_bottom",
+      "label": "Input Padding Bottom",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "input_padding_left",
+      "label": "Input Padding Left",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "input_padding_right",
+      "label": "Input Padding Right",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "input_offset_x",
+      "label": "Input X Offset (move left / right)",
+      "min": -200,
+      "max": 200,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "input_offset_y",
+      "label": "Input Y Offset (move up / down)",
+      "min": -200,
+      "max": 200,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Placeholder Text Offsets"
+    },
+    {
+      "type": "range",
+      "id": "placeholder_offset_x",
+      "label": "Placeholder X Offset (move left / right)",
+      "min": -100,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "placeholder_offset_y",
+      "label": "Placeholder Y Offset (move up / down)",
+      "min": -100,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter SDS"
+    }
+  ]
+}
+{% endschema %}

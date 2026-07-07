@@ -1,0 +1,381 @@
+{%- comment -%}
+  Marquee SDS section for Shopify
+{%- endcomment -%}
+
+{{ 'component-marquee-sds.css' | asset_url | stylesheet_tag }}
+
+<style>
+  #Marquee-{{ section.id }} .marquee-sds__item {
+    border-radius: var(--marquee-radius-tl, 8px) var(--marquee-radius-tr, 8px) var(--marquee-radius-br, 8px) var(--marquee-radius-bl, 8px) !important;
+  }
+  @media (max-width: 767px) {
+    #Marquee-{{ section.id }} .marquee-sds__name {
+      font-size: {{ section.settings.font_size_mobile }}px !important;
+    }
+    #Marquee-{{ section.id }} .marquee-sds__item {
+      gap: {{ section.settings.gap_mobile }}px !important;
+      padding: {{ section.settings.padding_vertical_mobile | default: 4 }}px {{ section.settings.padding_horizontal_mobile | default: 10 }}px !important;
+    }
+    #Marquee-{{ section.id }} .marquee-sds__list {
+      gap: {{ section.settings.gap_mobile }}px !important;
+    }
+    #Marquee-{{ section.id }} .marquee-sds__logo-wrapper {
+      width: {{ section.settings.item_height_mobile }}px !important;
+      height: {{ section.settings.item_height_mobile }}px !important;
+    }
+    #Marquee-{{ section.id }} .marquee-sds__logo {
+      width: {{ section.settings.item_height_mobile }}px !important;
+      height: {{ section.settings.item_height_mobile }}px !important;
+    }
+    #Marquee-{{ section.id }} .marquee-sds-wrapper {
+      --marquee-padding-v: {{ section.settings.padding_vertical_mobile }}px;
+      --marquee-padding-h: {{ section.settings.padding_horizontal_mobile | default: 10 }}px;
+    }
+  }
+</style>
+
+<div 
+  id="Marquee-{{ section.id }}" 
+  class="marquee-sds-wrapper"
+  style="
+    --marquee-bg: {{ section.settings.bg_color }}; 
+    --marquee-border: {{ section.settings.border_color }};
+    --marquee-capsule-bg: {{ section.settings.capsule_bg }};
+    --marquee-capsule-border: {{ section.settings.capsule_border }};
+    --marquee-text-color: {{ section.settings.text_color }};
+    --marquee-speed: {{ section.settings.speed }}s;
+    --marquee-direction: {% if section.settings.direction == 'right' %}reverse{% else %}normal{% endif %};
+    --marquee-gap: {{ section.settings.gap }}px;
+    --marquee-font-size: {{ section.settings.font_size }}px;
+    --marquee-padding-v: {{ section.settings.padding_vertical }}px;
+    --marquee-padding-h: {{ section.settings.padding_horizontal | default: 12 }}px;
+    --marquee-radius-tl: {{ section.settings.capsule_radius_tl | default: 8 }}px;
+    --marquee-radius-tr: {{ section.settings.capsule_radius_tr | default: 8 }}px;
+    --marquee-radius-br: {{ section.settings.capsule_radius_br | default: 8 }}px;
+    --marquee-radius-bl: {{ section.settings.capsule_radius_bl | default: 8 }}px;
+  "
+>
+  <div class="marquee-sds {% if section.settings.fade_edges %}fade-edges{% endif %} {% if section.settings.pause_on_hover %}pause-on-hover{% endif %}">
+    <div class="marquee-sds__track">
+      
+      <!-- Loop 1 -->
+      <div class="marquee-sds__list">
+        {%- for block in section.blocks -%}
+          {%- assign logo_url = block.settings.logo | image_url: width: 100 -%}
+          {%- if block.settings.logo == blank -%}
+            {%- assign name_clean = block.settings.name | downcase | replace: ' ', '-' -%}
+            {%- if name_clean == 'mercedes-benz' or name_clean == 'benz' -%}
+              {%- assign name_clean = 'mercedes-benz' -%}
+            {%- endif -%}
+            {%- assign logo_url = 'https://raw.githubusercontent.com/filippofilip95/car-logos-dataset/master/logos/thumb/' | append: name_clean | append: '.png' -%}
+          {%- endif -%}
+          <div class="marquee-sds__item" {{ block.shopify_attributes }}>
+            <div class="marquee-sds__logo-wrapper">
+              <img 
+                src="{{ logo_url }}" 
+                class="marquee-sds__logo" 
+                alt="{{ block.settings.name }}" 
+                width="20" 
+                height="20"
+                loading="lazy"
+                onerror="this.style.display='none';"
+              />
+            </div>
+            <span class="marquee-sds__name">
+              {{ block.settings.name | escape }}
+            </span>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <!-- Loop 2 (Identical Copy for Infinite Scrolling) -->
+      <div class="marquee-sds__list" aria-hidden="true">
+        {%- for block in section.blocks -%}
+          {%- assign logo_url = block.settings.logo | image_url: width: 100 -%}
+          {%- if block.settings.logo == blank -%}
+            {%- assign name_clean = block.settings.name | downcase | replace: ' ', '-' -%}
+            {%- if name_clean == 'mercedes-benz' or name_clean == 'benz' -%}
+              {%- assign name_clean = 'mercedes-benz' -%}
+            {%- endif -%}
+            {%- assign logo_url = 'https://raw.githubusercontent.com/filippofilip95/car-logos-dataset/master/logos/thumb/' | append: name_clean | append: '.png' -%}
+          {%- endif -%}
+          <div class="marquee-sds__item">
+            <div class="marquee-sds__logo-wrapper">
+              <img 
+                src="{{ logo_url }}" 
+                class="marquee-sds__logo" 
+                alt="{{ block.settings.name }}" 
+                width="20" 
+                height="20"
+                loading="lazy"
+                onerror="this.style.display='none';"
+              />
+            </div>
+            <span class="marquee-sds__name">
+              {{ block.settings.name | escape }}
+            </span>
+          </div>
+        {%- endfor -%}
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Marquee SDS",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "speed",
+      "min": 5,
+      "max": 100,
+      "step": 5,
+      "default": 30,
+      "unit": "s",
+      "label": "Scroll Speed"
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "options": [
+        {
+          "value": "left",
+          "label": "Scroll Left"
+        },
+        {
+          "value": "right",
+          "label": "Scroll Right"
+        }
+      ],
+      "default": "left",
+      "label": "Scroll Direction"
+    },
+    {
+      "type": "checkbox",
+      "id": "fade_edges",
+      "default": true,
+      "label": "Fade Edges (Blur Masks)"
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "default": false,
+      "label": "Pause on Hover"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "default": 11,
+      "unit": "px",
+      "label": "Brand Name Font Size"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "min": 8,
+      "max": 60,
+      "step": 2,
+      "default": 24,
+      "unit": "px",
+      "label": "Gap Between Items"
+    },
+    {
+      "type": "range",
+      "id": "padding_vertical",
+      "min": 2,
+      "max": 40,
+      "step": 2,
+      "default": 6,
+      "unit": "px",
+      "label": "Vertical Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal",
+      "min": 2,
+      "max": 60,
+      "step": 2,
+      "default": 12,
+      "unit": "px",
+      "label": "Horizontal Padding"
+    },
+    {
+      "type": "header",
+      "content": "Capsule Border Radius (Corners)"
+    },
+    {
+      "type": "range",
+      "id": "capsule_radius_tl",
+      "label": "Top-Left Corner Radius (px)",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "capsule_radius_tr",
+      "label": "Top-Right Corner Radius (px)",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "capsule_radius_br",
+      "label": "Bottom-Right Corner Radius (px)",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "capsule_radius_bl",
+      "label": "Bottom-Left Corner Radius (px)",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Sizing (Overrides)"
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "min": 7,
+      "max": 20,
+      "step": 1,
+      "default": 10,
+      "unit": "px",
+      "label": "Brand Name Font Size — Mobile"
+    },
+    {
+      "type": "range",
+      "id": "gap_mobile",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 16,
+      "unit": "px",
+      "label": "Gap Between Items — Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_vertical_mobile",
+      "min": 2,
+      "max": 30,
+      "step": 2,
+      "default": 4,
+      "unit": "px",
+      "label": "Vertical Padding — Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal_mobile",
+      "min": 2,
+      "max": 45,
+      "step": 1,
+      "default": 10,
+      "unit": "px",
+      "label": "Horizontal Padding — Mobile"
+    },
+    {
+      "type": "range",
+      "id": "item_height_mobile",
+      "min": 16,
+      "max": 60,
+      "step": 2,
+      "default": 28,
+      "unit": "px",
+      "label": "Logo / Item Size — Mobile"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#030303"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "rgba(255, 255, 255, 0.05)"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#a3a3a3"
+    },
+    {
+      "type": "color",
+      "id": "capsule_bg",
+      "label": "Capsule Background",
+      "default": "#0a0a0b"
+    },
+    {
+      "type": "color",
+      "id": "capsule_border",
+      "label": "Capsule Border",
+      "default": "rgba(255, 255, 255, 0.03)"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "default": "MAZDA",
+          "label": "Brand Name"
+        },
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Brand Logo"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marquee SDS",
+      "blocks": [
+        { "type": "brand", "settings": { "name": "FORD" } },
+        { "type": "brand", "settings": { "name": "TESLA" } },
+        { "type": "brand", "settings": { "name": "MAZDA" } },
+        { "type": "brand", "settings": { "name": "TOYOTA" } },
+        { "type": "brand", "settings": { "name": "NISSAN" } },
+        { "type": "brand", "settings": { "name": "MITSUBISHI" } },
+        { "type": "brand", "settings": { "name": "HONDA" } },
+        { "type": "brand", "settings": { "name": "SUBARU" } },
+        { "type": "brand", "settings": { "name": "BMW" } },
+        { "type": "brand", "settings": { "name": "MERCEDES-BENZ" } },
+        { "type": "brand", "settings": { "name": "PORSCHE" } },
+        { "type": "brand", "settings": { "name": "LAMBORGHINI" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

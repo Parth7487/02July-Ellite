@@ -1,0 +1,395 @@
+{%- comment -%}
+  Blogs Resources SDS Section (Dynamic Shopify Blog Integration with Fallback Mocks)
+{%- endcomment -%}
+
+{{ 'component-resources-sds.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sds-scroll-reveal.js' | asset_url }}" defer></script>
+
+<style>
+  #BlogsResources-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top_mobile | default: 96 }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile | default: 96 }}px;
+    {% if section.settings.remove_overlap %}
+      margin-top: 0 !important;
+      position: relative;
+      z-index: 1;
+    {% endif %}
+  }
+  #BlogsResources-{{ section.id }} .resources-sds-blogs__img-box {
+    height: {{ section.settings.card_img_height_mobile | default: 150 }}px;
+  }
+  #BlogsResources-{{ section.id }} .resources-sds-blogs__card-title {
+    font-size: {{ section.settings.card_title_font_size | default: 14 }}px;
+  }
+  #BlogsResources-{{ section.id }} .resources-sds-blogs__excerpt {
+    font-size: {{ section.settings.card_excerpt_font_size | default: 11 }}px;
+  }
+
+  /* Overlay and Grayscale controls */
+  #BlogsResources-{{ section.id }} .resources-sds-blogs__img-box img {
+    opacity: {{ section.settings.image_default_opacity | default: 70 | divided_by: 100.0 }};
+    {% if section.settings.remove_grayscale %}
+      filter: none;
+    {% else %}
+      filter: grayscale(100%);
+    {% endif %}
+  }
+  #BlogsResources-{{ section.id }} .resources-sds-blogs__card:hover .resources-sds-blogs__img-box img {
+    opacity: 1;
+    filter: none;
+  }
+  #BlogsResources-{{ section.id }} .resources-sds-blogs__gradient {
+    opacity: {{ section.settings.overlay_opacity | default: 100 | divided_by: 100.0 }};
+  }
+
+  @media screen and (min-width: 768px) {
+    #BlogsResources-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_desktop | default: 96 }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop | default: 96 }}px;
+    }
+    #BlogsResources-{{ section.id }} .resources-sds-blogs__img-box {
+      height: {{ section.settings.card_img_height_desktop | default: 176 }}px;
+    }
+  }
+</style>
+
+<blogs-resources-sds 
+  id="BlogsResources-{{ section.id }}" 
+  class="resources-sds-blogs-wrapper"
+  style="
+    --accent-color: {{ section.settings.accent_color }};
+  "
+>
+  <!-- Grid background -->
+  <div class="resources-sds-grid-bg"></div>
+
+  <div class="resources-sds-blogs__container">
+    
+    <!-- Blogs Header -->
+    <div class="resources-sds-blogs__header-row sds-reveal">
+      <div class="resources-sds-blogs__header-left">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        <div>
+          <span class="resources-sds__kicker">{{ section.settings.kicker | escape }}</span>
+          <h2 class="resources-sds__heading">{{ section.settings.title_part1 }} <span>{{ section.settings.title_part2 }}</span></h2>
+        </div>
+      </div>
+      
+      {%- assign blog_url = blogs[section.settings.blog].url -%}
+      {%- if blog_url == blank -%}{%- assign blog_url = "/blogs/news" -%}{%- endif -%}
+      <a href="{{ blog_url }}" class="resources-sds-blogs__view-all">
+        {{ section.settings.view_all_label | escape }}
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Articles Grid -->
+    <div class="resources-sds-blogs__grid">
+      {%- assign blog_handle = section.settings.blog -%}
+      {%- assign articles_rendered = 0 -%}
+      {%- assign limit_val = section.settings.post_limit | default: 3 -%}
+      
+      {%- if blog_handle != blank and blogs[blog_handle].articles.size > 0 -%}
+        {%- for article in blogs[blog_handle].articles limit: limit_val -%}
+          {%- assign articles_rendered = articles_rendered | plus: 1 -%}
+          <a href="{{ article.url }}" class="resources-sds-blogs__card">
+            <div class="resources-sds-blogs__img-box">
+              {%- if article.image -%}
+                <img src="{{ article.image | image_url: width: 600 }}" alt="{{ article.title | escape }}" loading="lazy">
+              {%- else -%}
+                <div class="w-full h-full bg-neutral-900"></div>
+              {%- endif -%}
+              <div class="resources-sds-blogs__gradient"></div>
+              <span class="resources-sds-blogs__tag">
+                {%- if article.tags.size > 0 -%}{{ article.tags[0] }}{%- else -%}ARTICLE{%- endif -%}
+              </span>
+            </div>
+            
+            <div class="resources-sds-blogs__info">
+              <div class="resources-sds-blogs__meta">
+                <span class="resources-sds-blogs__read-time">
+                  {{ article.published_at | time_tag: format: 'date' }}
+                </span>
+                <span class="resources-sds-blogs__line"></span>
+              </div>
+              <h3 class="resources-sds-blogs__card-title">{{ article.title | escape }}</h3>
+              <p class="resources-sds-blogs__excerpt">
+                {%- if article.excerpt.size > 0 -%}
+                  {{ article.excerpt | strip_html | truncatewords: 16 }}
+                {%- else -%}
+                  {{ article.content | strip_html | truncatewords: 16 }}
+                {%- endif -%}
+              </p>
+              <div class="resources-sds-blogs__read-link">
+                READ ARTICLE
+                <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+              </div>
+            </div>
+          </a>
+        {%- endfor -%}
+      {%- endif -%}
+
+      <!-- Render Mocks if no real articles exist -->
+      {%- if articles_rendered == 0 -%}
+        {%- if limit_val >= 1 -%}
+        <!-- Mock 1 -->
+        <a href="/blogs/news" class="resources-sds-blogs__card">
+          <div class="resources-sds-blogs__img-box">
+            <img src="{{ 'r34-carbon-hood-weave-detail.jpg' | asset_url }}" alt="FD3S Aero Guide" onerror="this.style.display='none';">
+            <div class="resources-sds-blogs__gradient"></div>
+            <span class="resources-sds-blogs__tag">AERO GUIDE</span>
+          </div>
+          <div class="resources-sds-blogs__info">
+            <div class="resources-sds-blogs__meta">
+              <span class="resources-sds-blogs__read-time">8 MIN READ</span>
+              <span class="resources-sds-blogs__line"></span>
+            </div>
+            <h3 class="resources-sds-blogs__card-title">FD3S RX-7 Body Kit Styles: RE Amemiya vs Knight Sports vs Veilside</h3>
+            <p class="resources-sds-blogs__excerpt">Choosing aero for the ultimate JDM canvas: comparing RE Amemiya, Knight Sports, and Veilside styles for the FD3S.</p>
+            <div class="resources-sds-blogs__read-link">
+              READ ARTICLE
+              <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </div>
+          </div>
+        </a>
+        {%- endif -%}
+
+        {%- if limit_val >= 2 -%}
+        <!-- Mock 2 -->
+        <a href="/blogs/news" class="resources-sds-blogs__card">
+          <div class="resources-sds-blogs__img-box">
+            <img src="{{ 'r34-carbon-hood-weave-detail.jpg' | asset_url }}" alt="R34 Buyer's Guide" onerror="this.style.display='none';">
+            <div class="resources-sds-blogs__gradient"></div>
+            <span class="resources-sds-blogs__tag">BUYER'S GUIDE</span>
+          </div>
+          <div class="resources-sds-blogs__info">
+            <div class="resources-sds-blogs__meta">
+              <span class="resources-sds-blogs__read-time">10 MIN READ</span>
+              <span class="resources-sds-blogs__line"></span>
+            </div>
+            <h3 class="resources-sds-blogs__card-title">R34 Skyline GT-R Carbon Aero: The Buyer's Guide</h3>
+            <p class="resources-sds-blogs__excerpt">Full breakdown of dry carbon hood options, front lips, and full aero kits for the BNR34 GT-R platform.</p>
+            <div class="resources-sds-blogs__read-link">
+              READ ARTICLE
+              <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </div>
+          </div>
+        </a>
+        {%- endif -%}
+
+        {%- if limit_val >= 3 -%}
+        <!-- Mock 3 -->
+        <a href="/blogs/news" class="resources-sds-blogs__card">
+          <div class="resources-sds-blogs__img-box">
+            <img src="{{ 'r34-carbon-hood-weave-detail.jpg' | asset_url }}" alt="Motorsports Program" onerror="this.style.display='none';">
+            <div class="resources-sds-blogs__gradient"></div>
+            <span class="resources-sds-blogs__tag">MOTORSPORTS</span>
+          </div>
+          <div class="resources-sds-blogs__info">
+            <div class="resources-sds-blogs__meta">
+              <span class="resources-sds-blogs__read-time">6 MIN READ</span>
+              <span class="resources-sds-blogs__line"></span>
+            </div>
+            <h3 class="resources-sds-blogs__card-title">ETi Motorsports: The Driver Sponsorship Program</h3>
+            <p class="resources-sds-blogs__excerpt">How we partner with Mad Mike, Rob Dahm, and Jon Wong — and what that means for product development and testing.</p>
+            <div class="resources-sds-blogs__read-link">
+              READ ARTICLE
+              <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </div>
+          </div>
+        </a>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+
+  </div>
+</blogs-resources-sds>
+
+{% schema %}
+{
+  "name": "Blogs Resources SDS",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Section Kicker",
+      "default": "FROM THE ARCHIVES"
+    },
+    {
+      "type": "text",
+      "id": "title_part1",
+      "label": "Heading Part 1",
+      "default": "BLOG"
+    },
+    {
+      "type": "text",
+      "id": "title_part2",
+      "label": "Heading Part 2 (Accent)",
+      "default": "POSTS"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog Source"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View All Link Label",
+      "default": "VIEW ALL POSTS"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#c0f20c"
+    },
+    {
+      "type": "header",
+      "content": "Section Layout Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding (Desktop)",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding (Desktop)",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "label": "Top Padding (Mobile)",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "label": "Bottom Padding (Mobile)",
+      "default": 96
+    },
+    {
+      "type": "checkbox",
+      "id": "remove_overlap",
+      "label": "Remove Top Overlap / Margin",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Card & Grid Sizing"
+    },
+    {
+      "type": "range",
+      "id": "post_limit",
+      "min": 1,
+      "max": 12,
+      "step": 1,
+      "label": "How many posts to show",
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "card_img_height_desktop",
+      "min": 100,
+      "max": 400,
+      "step": 5,
+      "unit": "px",
+      "label": "Card Image Height (Desktop)",
+      "default": 175
+    },
+    {
+      "type": "range",
+      "id": "card_img_height_mobile",
+      "min": 80,
+      "max": 300,
+      "step": 5,
+      "unit": "px",
+      "label": "Card Image Height (Mobile)",
+      "default": 150
+    },
+    {
+      "type": "range",
+      "id": "card_title_font_size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Card Title Font Size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "card_excerpt_font_size",
+      "min": 8,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Card Excerpt Font Size",
+      "default": 11
+    },
+    {
+      "type": "header",
+      "content": "Card Image Overlay & Effects"
+    },
+    {
+      "type": "checkbox",
+      "id": "remove_grayscale",
+      "label": "Remove Image Grayscale Filter",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "image_default_opacity",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Default Image Opacity (Before Hover)",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Gradient Overlay Opacity",
+      "default": 100
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blogs Resources SDS"
+    }
+  ]
+}
+{% endschema %}

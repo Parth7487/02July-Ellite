@@ -1,0 +1,80 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "link_list_kU3g7N": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Menu Links",
+            "menu": "menu-links"
+          }
+        },
+        "link_list_a67MyC": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Shop By Vehicle",
+            "menu": "shop-by-vehicle"
+          }
+        },
+        "link_list_4fy4HB": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Quick Links",
+            "menu": "quick-links"
+          }
+        },
+        "link_list_hQjey7": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Supports",
+            "menu": "my-account"
+          }
+        }
+      },
+      "block_order": [
+        "link_list_kU3g7N",
+        "link_list_a67MyC",
+        "link_list_4fy4HB",
+        "link_list_hQjey7"
+      ],
+      "disabled": true,
+      "settings": {
+        "left_heading": "United States",
+        "address": "6204 Lou St, Crystal Lake, IL 60014\nUnited States",
+        "mid_label": "Thailand",
+        "mid_subtext": "136/5 Charoen Suk Alley, Thung Khru, Bangkok 10140",
+        "right_label": "HONG KONG",
+        "right_subtext": "SUITE C, LEVEL 7, WORLD TRUST TOWER, 50 STANLEY STREET,CENTRAL HONG KONG",
+        "color_scheme": "accent-1",
+        "footer_image": "shopify://shop_images/32_a75372e2-9756-43be-8de3-d84c76a4a4a6.png",
+        "newsletter_enable": false,
+        "newsletter_heading": "JOIN THE ELITES NOW!",
+        "enable_follow_on_shop": true,
+        "show_social": false,
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "payment_enable": true,
+        "footertext": "<p><a href=\"tel:+1 602 332 2322\" title=\"tel:+1 602 332 2322\"><strong>+1 602 332 2322</strong></a><br/><a href=\"tel:+66 0624484553\" title=\"tel:+66 0624484553\"><strong>+66 0624484553 (WhatsApp)</strong></a><br/><a href=\"mailto:nate@myeliteti.com\" title=\"mailto:nate@myeliteti.com\">nate@myeliteti.com</a><br/><br/><br/></p>",
+        "show_policy": true,
+        "margin_top": 0,
+        "padding_top": 36,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

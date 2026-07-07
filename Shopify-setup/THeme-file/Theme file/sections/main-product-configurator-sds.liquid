@@ -1,0 +1,1084 @@
+{%- comment -%}
+  Main Product Configurator SDS Section
+  Replicates the premium JDM Customizer / Configurator page from App.tsx with exact mockup layout.
+  Includes interactive component selectors, dynamic material option values from Shopify Admin,
+  4-column spec/finish button grids (Matte, Gloss, Forged, Kevlar), specs review panel, and AJAX cart properties.
+{%- endcomment -%}
+
+<style>
+#eti-configurator-{{ section.id }} {
+  background-color: {{ section.settings.bg_color }};
+  color: #fafaf7;
+  padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+  font-family: var(--font-body-family), sans-serif;
+  border-top: 1px solid #1a1a1a;
+  position: relative;
+}
+#eti-configurator-{{ section.id }} .cfg-inner {
+  max-width: {{ section.settings.max_width }}px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 48px);
+}
+
+/* Breadcrumbs */
+#eti-configurator-{{ section.id }} .cfg-breadcrumb {
+  display: flex;
+  align-items: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #525252;
+  margin-bottom: 24px;
+}
+#eti-configurator-{{ section.id }} .cfg-breadcrumb a {
+  color: #737373;
+  text-decoration: none;
+  transition: color 200ms;
+}
+#eti-configurator-{{ section.id }} .cfg-breadcrumb a:hover {
+  color: #c0f20c;
+}
+#eti-configurator-{{ section.id }} .cfg-breadcrumb-sep {
+  margin: 0 8px;
+  color: #333;
+}
+
+/* Header */
+#eti-configurator-{{ section.id }} .cfg-header {
+  text-align: left;
+  margin-bottom: 40px;
+}
+#eti-configurator-{{ section.id }} .cfg-kicker {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #c0f20c;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+#eti-configurator-{{ section.id }} .cfg-title {
+  font-size: clamp(24px, 5vw, 44px);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 0;
+  line-height: 1.1;
+  font-family: var(--font-heading-family, sans-serif);
+}
+#eti-configurator-{{ section.id }} .cfg-subtitle {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #737373;
+  margin-top: 8px;
+}
+
+/* 2-Column Grid */
+#eti-configurator-{{ section.id }} .cfg-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  #eti-configurator-{{ section.id }} .cfg-grid {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+/* ─── LEFT: PREVIEW ─── */
+#eti-configurator-{{ section.id }} .cfg-preview-wrap {
+  position: sticky;
+  top: 40px;
+}
+#eti-configurator-{{ section.id }} .cfg-viewer {
+  position: relative;
+  aspect-ratio: 16/10;
+  background: #050506;
+  border: 1px solid #1a1a1a;
+  overflow: hidden;
+}
+#eti-configurator-{{ section.id }} .cfg-view-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+  transition: opacity 300ms;
+}
+#eti-configurator-{{ section.id }} .cfg-view-label {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: #c0f20c;
+  background: rgba(0,0,0,0.85);
+  border: 1px solid #1a1a1a;
+  padding: 4px 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+}
+/* Thumbnails */
+#eti-configurator-{{ section.id }} .cfg-thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+#eti-configurator-{{ section.id }} .cfg-thumb {
+  aspect-ratio: 16/10;
+  border: 1px solid #1a1a1a;
+  background: #050506;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+  padding: 0;
+}
+#eti-configurator-{{ section.id }} .cfg-thumb.is-active {
+  border-color: #c0f20c;
+  box-shadow: 0 0 10px rgba(192,242,12,0.3);
+}
+#eti-configurator-{{ section.id }} .cfg-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.6;
+  transition: opacity 200ms;
+}
+#eti-configurator-{{ section.id }} .cfg-thumb.is-active img,
+#eti-configurator-{{ section.id }} .cfg-thumb:hover img {
+  opacity: 0.95;
+}
+
+/* ─── RIGHT: BUILDER CONFIG ─── */
+#eti-configurator-{{ section.id }} .cfg-section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+#eti-configurator-{{ section.id }} .cfg-section-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: #c0f20c;
+  font-weight: 700;
+}
+#eti-configurator-{{ section.id }} .cfg-section-text {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: #fff;
+}
+
+/* Cards / Accordion */
+#eti-configurator-{{ section.id }} .cfg-item {
+  border: 1px solid #1a1a1a;
+  background: #080809;
+  margin-bottom: 12px;
+  transition: border-color 200ms;
+}
+#eti-configurator-{{ section.id }} .cfg-item.is-selected {
+  border-color: #333;
+}
+#eti-configurator-{{ section.id }} .cfg-item-head {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+}
+#eti-configurator-{{ section.id }} .cfg-item-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+/* Custom Checkbox */
+#eti-configurator-{{ section.id }} .cfg-checkbox {
+  width: 18px;
+  height: 18px;
+  border: 1px solid #404040;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 200ms;
+}
+#eti-configurator-{{ section.id }} .cfg-item.is-selected .cfg-checkbox {
+  background: #c0f20c;
+  border-color: #c0f20c;
+}
+#eti-configurator-{{ section.id }} .cfg-checkbox-svg {
+  width: 10px;
+  height: 10px;
+  color: #000;
+  display: none;
+}
+#eti-configurator-{{ section.id }} .cfg-item.is-selected .cfg-checkbox-svg {
+  display: block;
+}
+
+#eti-configurator-{{ section.id }} .cfg-item-name {
+  font-size: 13px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fff;
+}
+#eti-configurator-{{ section.id }} .cfg-item-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  color: #c0f20c;
+  background: rgba(192,242,12,0.1);
+  padding: 2px 6px;
+  border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-left: 8px;
+}
+#eti-configurator-{{ section.id }} .cfg-item-price {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #c0f20c;
+}
+
+/* Expanded Content */
+#eti-configurator-{{ section.id }} .cfg-item-body {
+  padding: 0 20px 20px;
+  border-top: 1px solid #141415;
+  display: none;
+}
+#eti-configurator-{{ section.id }} .cfg-item.is-selected .cfg-item-body {
+  display: block;
+}
+
+/* Material option buttons row */
+#eti-configurator-{{ section.id }} .cfg-toggle-row {
+  display: flex;
+  background: #000;
+  padding: 4px;
+  border-radius: 6px;
+  border: 1px solid #1a1a1a;
+  max-width: 240px;
+  margin-top: 16px;
+}
+#eti-configurator-{{ section.id }} .cfg-toggle-btn {
+  flex: 1;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  color: #737373;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition: all 200ms;
+}
+#eti-configurator-{{ section.id }} .cfg-toggle-btn:hover {
+  color: #fff;
+}
+#eti-configurator-{{ section.id }} .cfg-toggle-btn.is-active {
+  background: #2a2a2a;
+  color: #c0f20c;
+  border-radius: 4px;
+}
+
+/* Option Header Sublabel */
+#eti-configurator-{{ section.id }} .cfg-option-label {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  color: #525252;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin: 16px 0 8px;
+}
+
+/* Finish buttons grid */
+#eti-configurator-{{ section.id }} .cfg-finish-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+#eti-configurator-{{ section.id }} .cfg-finish-btn {
+  height: 44px;
+  background: transparent;
+  border: 1px solid #1a1a1a;
+  border-radius: 4px;
+  color: #737373;
+  font-family: 'IBM Plex Mono', monospace;
+  text-align: left;
+  padding: 0 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: all 200ms;
+}
+#eti-configurator-{{ section.id }} .cfg-finish-btn:hover {
+  border-color: #404040;
+  color: #fff;
+}
+#eti-configurator-{{ section.id }} .cfg-finish-btn.is-active {
+  border-color: #c0f20c;
+  color: #fff;
+  background: rgba(192,242,12,0.02);
+}
+#eti-configurator-{{ section.id }} .cfg-finish-name {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+#eti-configurator-{{ section.id }} .cfg-finish-cost {
+  font-size: 8px;
+  color: #525252;
+  margin-top: 2px;
+}
+#eti-configurator-{{ section.id }} .cfg-finish-btn.is-active .cfg-finish-cost {
+  color: #c0f20c;
+}
+
+/* Hardware selector */
+#eti-configurator-{{ section.id }} .cfg-select {
+  background: #050506;
+  border: 1px solid #1a1a1a;
+  color: #fafaf7;
+  height: 36px;
+  padding: 0 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  width: 100%;
+  border-radius: 0;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23525252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 10px;
+}
+#eti-configurator-{{ section.id }} .cfg-select:focus {
+  border-color: #c0f20c;
+  outline: none;
+}
+
+/* ─── REVIEW BUILD SPECS ─── */
+#eti-configurator-{{ section.id }} .cfg-review {
+  background: #050506;
+  border: 1px solid #1a1a1a;
+  padding: 24px;
+  margin-top: 32px;
+}
+#eti-configurator-{{ section.id }} .cfg-review-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 12px;
+}
+#eti-configurator-{{ section.id }} .cfg-review-key {
+  color: #737373;
+}
+#eti-configurator-{{ section.id }} .cfg-review-val {
+  font-family: 'IBM Plex Mono', monospace;
+  color: #fff;
+}
+#eti-configurator-{{ section.id }} .cfg-review-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-top: 1px solid #1a1a1a;
+  padding-top: 16px;
+  margin-top: 16px;
+}
+#eti-configurator-{{ section.id }} .cfg-review-total-key {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: #737373;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+#eti-configurator-{{ section.id }} .cfg-review-total-val {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 32px;
+  font-weight: 700;
+  color: #c0f20c;
+}
+
+/* CTA Buttons */
+#eti-configurator-{{ section.id }} .cfg-add-btn {
+  width: 100%;
+  height: 52px;
+  background: #c0f20c;
+  color: #000;
+  border: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+  transition: background 200ms;
+}
+#eti-configurator-{{ section.id }} .cfg-add-btn:hover {
+  background: #aacc00;
+}
+#eti-configurator-{{ section.id }} .cfg-add-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+#eti-configurator-{{ section.id }} .cfg-custom-btn {
+  width: 100%;
+  height: 48px;
+  border: 1px solid #1a1a1a;
+  background: transparent;
+  color: #fafaf7;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  transition: all 200ms;
+  text-decoration: none;
+}
+#eti-configurator-{{ section.id }} .cfg-custom-btn:hover {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}
+</style>
+
+<section id="eti-configurator-{{ section.id }}">
+  <div class="cfg-inner">
+
+    {%- comment -%} 1. Breadcrumbs {%- endcomment -%}
+    <nav class="cfg-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="cfg-breadcrumb-sep">/</span>
+      <a href="/collections/all">Vehicles</a>
+      <span class="cfg-breadcrumb-sep">/</span>
+      <span style="color:#fff;">{{ product.vendor | escape }}</span>
+    </nav>
+
+    {%- comment -%} 2. Hero Title {%- endcomment -%}
+    <header class="cfg-header">
+      <span class="cfg-kicker">{{ product.vendor | uppercase }} SPECIFICATION</span>
+      <h1 class="cfg-title">{{ product.title | escape }}</h1>
+      <p class="cfg-subtitle">
+        {%- if product.metafields.custom.specs_subtitle != blank -%}
+          {{ product.metafields.custom.specs_subtitle }}
+        {%- else -%}
+          PREPREG CARBON • REINFORCING CORE • IN-LAB GLASS CURING MATRICES
+        {%- endif -%}
+      </p>
+    </header>
+
+    {%- comment -%} 3. Grid Workspace {%- endcomment -%}
+    <div class="cfg-grid">
+      
+      {%- comment -%} Left Preview Column {%- endcomment -%}
+      <div class="cfg-preview-wrap">
+        <div class="cfg-viewer">
+          {%- if product.images.size > 0 -%}
+            <img 
+              id="cfg-main-img-{{ section.id }}" 
+              class="cfg-view-img" 
+              src="{{ product.images[0] | img_url: '1200x' }}" 
+              alt="{{ product.title | escape }}"
+            >
+          {%- else -%}
+            {{ 'image' | placeholder_svg_tag: 'cfg-view-img' }}
+          {%- endif -%}
+          <span class="cfg-view-label" id="cfg-img-label-{{ section.id }}">{{ product.title | escape }} - View 1</span>
+        </div>
+
+        {%- if product.images.size > 1 -%}
+          <div class="cfg-thumbs">
+            {%- for img in product.images limit: 4 -%}
+              <button 
+                class="cfg-thumb{% if forloop.first %} is-active{% endif %}" 
+                data-img-src="{{ img | img_url: '1200x' }}" 
+                data-view-label="{{ product.title | escape }} - View {{ forloop.index }}"
+                aria-label="View {{ forloop.index }}"
+              >
+                <img src="{{ img | img_url: '300x' }}" alt="View {{ forloop.index }}" loading="lazy">
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} Right Options Column {%- endcomment -%}
+      <div>
+        
+        {%- comment -%} Section 01: Select Components {%- endcomment -%}
+        <div class="cfg-section-title">
+          <span class="cfg-section-num">01</span>
+          <span class="cfg-section-text">Select Components</span>
+        </div>
+
+        <div id="cfg-components-list-{{ section.id }}">
+          
+          {%- comment -%} Complete kit block first {%- endcomment -%}
+          <div class="cfg-item is-selected" id="cfg-item-complete-{{ section.id }}">
+            <div class="cfg-item-head" id="cfg-head-complete-{{ section.id }}">
+              <div class="cfg-item-left">
+                <div class="cfg-checkbox">
+                  <svg class="cfg-checkbox-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </div>
+                <div>
+                  <span class="cfg-item-name">Complete Kit &mdash; All Components</span>
+                  <span class="cfg-item-tag">10% KIT DISCOUNT</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {%- comment -%} Dynamic component blocks {%- endcomment -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'component' -%}
+              <div class="cfg-item is-selected" data-cfg-block="{{ block.id }}" {{ block.shopify_attributes }}>
+                <div class="cfg-item-head cfg-comp-toggle">
+                  <div class="cfg-item-left">
+                    <div class="cfg-checkbox">
+                      <svg class="cfg-checkbox-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                        <polyline points="20 6 9 17 4 12"/>
+                      </svg>
+                    </div>
+                    <span class="cfg-item-name">{{ block.settings.title }}</span>
+                  </div>
+                  <span class="cfg-item-price" data-base-price="{{ block.settings.price }}">${{ block.settings.price }}</span>
+                </div>
+
+                <div class="cfg-item-body">
+                  {%- comment -%} Dynamic Material selection from Product Option values {%- endcomment -%}
+                  {%- assign has_material_option = false -%}
+                  {%- for option in product.options_with_values -%}
+                    {%- assign opt_name = option.name | downcase -%}
+                    {%- if opt_name == 'material' or opt_name == 'type' or opt_name == 'finish' -%}
+                      {%- assign has_material_option = true -%}
+                      <div class="cfg-toggle-row">
+                        {%- for val in option.values -%}
+                          <button 
+                            class="cfg-toggle-btn {% if forloop.first %}is-active{% endif %} cfg-mat-btn" 
+                            data-material="{{ val | downcase | escape }}"
+                          >
+                            {{ val | escape }}
+                          </button>
+                        {%- endfor -%}
+                      </div>
+                    {%- endif -%}
+                  {%- endfor -%}
+
+                  {%- if has_material_option == false -%}
+                    {%- comment -%} Fallback material buttons row {%- endcomment -%}
+                    <div class="cfg-toggle-row">
+                      <button class="cfg-toggle-btn is-active cfg-mat-btn" data-material="carbon">Carbon</button>
+                      <button class="cfg-toggle-btn cfg-mat-btn" data-material="frp">FRP</button>
+                    </div>
+                  {%- endif -%}
+
+                  {%- comment -%} Finish specification block {%- endcomment -%}
+                  <span class="cfg-option-label">Fiber Specification &amp; Finish</span>
+                  <div class="cfg-finish-grid">
+                    <button class="cfg-finish-btn is-active cfg-finish-btn-control" data-finish="matte" data-charge="standard">
+                      <span class="cfg-finish-name">MATTE</span>
+                      <span class="cfg-finish-cost">Standard</span>
+                    </button>
+                    <button class="cfg-finish-btn cfg-finish-btn-control" data-finish="gloss" data-charge="standard">
+                      <span class="cfg-finish-name">GLOSS</span>
+                      <span class="cfg-finish-cost">Standard</span>
+                    </button>
+                    <button class="cfg-finish-btn cfg-finish-btn-control" data-finish="forged" data-charge="forged">
+                      <span class="cfg-finish-name">FORGED</span>
+                      <span class="cfg-finish-cost">+10%</span>
+                    </button>
+                    <button class="cfg-finish-btn cfg-finish-btn-control" data-finish="kevlar" data-charge="kevlar">
+                      <span class="cfg-finish-name">KEVLAR</span>
+                      <span class="cfg-finish-cost">+12%</span>
+                    </button>
+                  </div>
+
+                  {%- comment -%} Hardware selector dropdown {%- endcomment -%}
+                  <span class="cfg-option-label">Hardware Trim</span>
+                  <select class="cfg-select cfg-hardware-select">
+                    <option value="steel">Stainless Steel Fasteners</option>
+                    <option value="titanium" data-upcharge="{{ section.settings.titanium_upcharge }}">Exotic Titanium Fasteners (+${{ section.settings.titanium_upcharge }})</option>
+                  </select>
+
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+
+        </div>
+
+        {%- comment -%} Section 02: Review Build Specs {%- endcomment -%}
+        <div class="cfg-section-title" style="margin-top: 48px;">
+          <span class="cfg-section-num">02</span>
+          <span class="cfg-section-text">Review Build Specs</span>
+        </div>
+
+        <div class="cfg-review">
+          <div id="cfg-review-rows-{{ section.id }}">
+            {%- comment -%} Filled dynamically by JS {%- endcomment -%}
+          </div>
+          
+          <div class="cfg-review-row" id="cfg-discount-row-{{ section.id }}" style="display:none; color: #c0f20c;">
+            <span class="cfg-review-key" style="color: #c0f20c;">10% Complete Kit Discount</span>
+            <span class="cfg-review-val" id="cfg-discount-val-{{ section.id }}">&minus;$0.00</span>
+          </div>
+
+          <div class="cfg-review-total-row">
+            <span class="cfg-review-total-key">Total Configured Spec</span>
+            <span class="cfg-review-total-val" id="cfg-total-price-{{ section.id }}">$0.00</span>
+          </div>
+        </div>
+
+        {%- comment -%} Add build to cart form {%- endcomment -%}
+        <button class="cfg-add-btn" id="cfg-add-btn-{{ section.id }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          Add Build to Cart
+        </button>
+
+        {%- if section.settings.show_custom_finish -%}
+          <a class="cfg-custom-btn" href="{{ section.settings.custom_finish_link | default: '/pages/contact' }}">
+            Want a Custom Finish
+          </a>
+        {%- endif -%}
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function(){
+  var sid = '{{ section.id }}';
+  
+  // Left Column Image Swapper
+  var mainImg = document.getElementById('cfg-main-img-' + sid);
+  var imgLabel = document.getElementById('cfg-img-label-' + sid);
+  var thumbs = document.querySelectorAll('#eti-configurator-' + sid + ' .cfg-thumb');
+
+  thumbs.forEach(function(th){
+    th.addEventListener('click', function(){
+      thumbs.forEach(function(t){ t.classList.remove('is-active'); });
+      th.classList.add('is-active');
+      var src = th.getAttribute('data-img-src');
+      var label = th.getAttribute('data-view-label');
+      if (mainImg) mainImg.src = src;
+      if (imgLabel) imgLabel.textContent = label;
+    });
+  });
+
+  // Builder Config Logic
+  var items = document.querySelectorAll('#eti-configurator-' + sid + ' .cfg-item[data-cfg-block]');
+  var completeItem = document.getElementById('cfg-item-complete-' + sid);
+  var reviewRows = document.getElementById('cfg-review-rows-' + sid);
+  var discountRow = document.getElementById('cfg-discount-row-' + sid);
+  var discountVal = document.getElementById('cfg-discount-val-' + sid);
+  var totalPriceEl = document.getElementById('cfg-total-price-' + sid);
+  var addToCartBtn = document.getElementById('cfg-add-btn-' + sid);
+
+  // Setup expandable accordion & selection clicks
+  items.forEach(function(item){
+    var toggleHead = item.querySelector('.cfg-comp-toggle');
+    toggleHead.addEventListener('click', function(e){
+      if (e.target.closest('.cfg-checkbox')) {
+        item.classList.toggle('is-selected');
+        checkCompleteKitStatus();
+      } else {
+        if (item.classList.contains('is-selected')) {
+          // just toggle expand/collapse state in standard way
+        } else {
+          item.classList.add('is-selected');
+          checkCompleteKitStatus();
+        }
+      }
+      recalculatePrice();
+    });
+
+    // Material toggles (FRP vs Carbon or custom option value)
+    var matBtns = item.querySelectorAll('.cfg-mat-btn');
+    matBtns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        matBtns.forEach(function(b){ b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        recalculatePrice();
+      });
+    });
+
+    // Finish buttons grid clicks
+    var finishBtns = item.querySelectorAll('.cfg-finish-btn-control');
+    finishBtns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        finishBtns.forEach(function(b){ b.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        recalculatePrice();
+      });
+    });
+
+    // Option changes
+    item.querySelectorAll('select').forEach(function(sel){
+      sel.addEventListener('change', recalculatePrice);
+    });
+  });
+
+  // Complete kit toggle click
+  if (completeItem) {
+    completeItem.addEventListener('click', function(){
+      var makeSelected = !completeItem.classList.contains('is-selected');
+      completeItem.classList.toggle('is-selected', makeSelected);
+
+      items.forEach(function(item){
+        item.classList.toggle('is-selected', makeSelected);
+      });
+      recalculatePrice();
+    });
+  }
+
+  function checkCompleteKitStatus() {
+    var allSelected = true;
+    items.forEach(function(item){
+      if (!item.classList.contains('is-selected')) allSelected = false;
+    });
+    if (completeItem) {
+      completeItem.classList.toggle('is-selected', allSelected);
+    }
+  }
+
+  function recalculatePrice() {
+    var subtotal = 0;
+    var reviewHtml = '';
+    var selectedCount = 0;
+
+    items.forEach(function(item){
+      if (item.classList.contains('is-selected')) {
+        selectedCount++;
+        var blockId = item.getAttribute('data-cfg-block');
+        var name = item.querySelector('.cfg-item-name').textContent;
+        var basePrice = parseFloat(item.querySelector('.cfg-item-price').getAttribute('data-base-price') || '0');
+        
+        var matBtn = item.querySelector('.cfg-mat-btn.is-active');
+        var material = matBtn ? matBtn.getAttribute('data-material') : 'carbon';
+        var activeFinishBtn = item.querySelector('.cfg-finish-btn-control.is-active');
+        var finishCharge = activeFinishBtn ? activeFinishBtn.getAttribute('data-charge') : 'standard';
+        var hardware = item.querySelector('.cfg-hardware-select').value;
+
+        // Calculate item upcharges
+        var itemPrice = basePrice;
+        
+        // If material contains frp or fiberglass, apply the 15% discount
+        if (material.indexOf('frp') !== -1 || material.indexOf('fiberglass') !== -1) {
+          itemPrice = Math.round(basePrice * 0.85);
+        }
+
+        // Apply finish premium upcharges
+        if (finishCharge === 'forged') {
+          itemPrice += Math.round(basePrice * 0.10); // +10%
+        } else if (finishCharge === 'kevlar') {
+          itemPrice += Math.round(basePrice * 0.12); // +12%
+        }
+
+        if (hardware === 'titanium') {
+          var upcharge = parseFloat(item.querySelector('.cfg-hardware-select option[value="titanium"]').getAttribute('data-upcharge') || '0');
+          itemPrice += upcharge;
+        }
+
+        subtotal += itemPrice;
+
+        // Add to review list
+        var matLabel = matBtn ? matBtn.textContent.trim() : 'Carbon';
+        var finishLabel = activeFinishBtn ? activeFinishBtn.querySelector('.cfg-finish-name').textContent.trim() : 'MATTE';
+        var hwLabel = hardware === 'titanium' ? 'Titanium' : 'Steel';
+
+        reviewHtml += '<div class="cfg-review-row">' +
+          '<span class="cfg-review-key">' + name + ' (' + matLabel + ' - ' + finishLabel + ' - ' + hwLabel + ')</span>' +
+          '<span class="cfg-review-val">$' + itemPrice.toLocaleString() + '</span>' +
+        '</div>';
+      }
+    });
+
+    reviewRows.innerHTML = reviewHtml;
+
+    // Apply complete kit discount if all items are selected
+    var finalTotal = subtotal;
+    var isComplete = (selectedCount > 0 && selectedCount === items.length);
+
+    if (isComplete && completeItem && completeItem.classList.contains('is-selected')) {
+      var discount = Math.round(subtotal * 0.10);
+      finalTotal = subtotal - discount;
+      if (discountRow) {
+        discountRow.style.display = 'flex';
+        discountVal.textContent = '-$' + discount.toLocaleString();
+      }
+    } else {
+      if (discountRow) discountRow.style.display = 'none';
+    }
+
+    if (totalPriceEl) {
+      totalPriceEl.textContent = '$' + finalTotal.toLocaleString();
+    }
+  }
+
+  // Checkout AJAX Integration
+  if (addToCartBtn) {
+    addToCartBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      
+      var properties = {};
+      var count = 0;
+
+      items.forEach(function(item){
+        if (item.classList.contains('is-selected')) {
+          count++;
+          var name = item.querySelector('.cfg-item-name').textContent;
+          var matBtn = item.querySelector('.cfg-mat-btn.is-active');
+          var matLabel = matBtn ? matBtn.textContent.trim() : 'Carbon';
+          var activeFinishBtn = item.querySelector('.cfg-finish-btn-control.is-active');
+          var finishLabel = activeFinishBtn ? activeFinishBtn.querySelector('.cfg-finish-name').textContent.trim() : 'MATTE';
+          var hardwareLabel = item.querySelector('.cfg-hardware-select option:checked').textContent;
+
+          var specString = matLabel + ' (' + finishLabel + ', ' + hardwareLabel + ')';
+          properties[name] = specString;
+        }
+      });
+
+      if (count === 0) {
+        alert('Please select at least one component to configure your build.');
+        return;
+      }
+
+      properties['Kit Status'] = (count === items.length) ? 'Complete Kit (10% Discount Applied)' : 'Partial Panel Selection';
+      properties['Total Configured Price'] = totalPriceEl.textContent;
+
+      // Add to Shopify Cart via AJAX API
+      addToCartBtn.disabled = true;
+      addToCartBtn.textContent = 'Allocating Build...';
+
+      var formData = {
+        'items': [{
+          'id': {{ product.first_available_variant.id | default: 0 }},
+          'quantity': 1,
+          'properties': properties
+        }]
+      };
+
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      })
+      .then(function(response){
+        return response.json();
+      })
+      .then(function(data){
+        // Redirect to Cart page to checkout
+        window.location.href = '/cart';
+      })
+      .catch(function(error){
+        console.error('Error adding build:', error);
+        addToCartBtn.disabled = false;
+        addToCartBtn.textContent = 'Add Build to Cart';
+        alert('There was an error adding the configuration to the cart. Please try again.');
+      });
+    });
+  }
+
+  // Initial Calculation
+  recalculatePrice();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Main Product Configurator",
+  "settings": [
+    {
+      "type": "range",
+      "id": "titanium_upcharge",
+      "label": "Titanium fasteners upcharge ($)",
+      "min": 0,
+      "max": 500,
+      "step": 5,
+      "default": 100,
+      "unit": "$"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_custom_finish",
+      "label": "Show Custom Finish CTA link",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "custom_finish_link",
+      "label": "Custom finish contact page link"
+    },
+    {
+      "type": "select",
+      "id": "quick_add",
+      "label": "Quick Add style",
+      "default": "standard",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "standard", "label": "Standard" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Layout & Style"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max content width (px)",
+      "min": 1000,
+      "max": 1800,
+      "step": 20,
+      "default": 1400,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 96,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section background color",
+      "default": "#0a0a0c"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "component",
+      "name": "Configurable Component",
+      "limit": 10,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Component name",
+          "default": "Front Bumper"
+        },
+        {
+          "type": "number",
+          "id": "price",
+          "label": "Base Price ($)",
+          "default": 990
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Main Product Configurator",
+      "blocks": [
+        {
+          "type": "component",
+          "settings": {
+            "title": "Front Bumper",
+            "price": 995
+          }
+        },
+        {
+          "type": "component",
+          "settings": {
+            "title": "Front Fender",
+            "price": 2225
+          }
+        },
+        {
+          "type": "component",
+          "settings": {
+            "title": "Side Skirt",
+            "price": 1395
+          }
+        },
+        {
+          "type": "component",
+          "settings": {
+            "title": "Rear Flares",
+            "price": 2195
+          }
+        },
+        {
+          "type": "component",
+          "settings": {
+            "title": "Rear Bumper",
+            "price": 1895
+          }
+        },
+        {
+          "type": "component",
+          "settings": {
+            "title": "GT Wing",
+            "price": 2495
+          }
+        },
+        {
+          "type": "component",
+          "settings": {
+            "title": "Ganador Mirrors",
+            "price": 895
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

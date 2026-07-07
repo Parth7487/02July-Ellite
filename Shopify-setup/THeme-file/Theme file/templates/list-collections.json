@@ -11,6 +11,7 @@
   "sections": {
     "main": {
       "type": "main-list-collections",
+      "disabled": true,
       "settings": {
         "title": "All Collections",
         "sort": "alphabetical",
@@ -18,9 +19,98 @@
         "columns_desktop": 4,
         "columns_mobile": "2"
       }
+    },
+    "main_catalog_sds_LPkP3T": {
+      "type": "main-catalog-sds",
+      "blocks": {
+        "category_DwUNrP": {
+          "type": "category",
+          "settings": {
+            "kicker": "Featured Style",
+            "title": "Body Kits",
+            "description": "Full widebody programmes — Top Secret, Ridox, Tamon, TRD 3000GT, Akuma. Buy complete or shop a single panel.",
+            "collection": "",
+            "product_type": ""
+          }
+        },
+        "category_h9Wigw": {
+          "type": "category",
+          "settings": {
+            "kicker": "Individual Pieces",
+            "title": "Aero & Body Panels",
+            "description": "Front bumpers, rear bumpers, fenders, side skirts, diffusers, canards, wings, spoilers, lips — each available in your finish.",
+            "collection": "",
+            "product_type": ""
+          }
+        },
+        "category_knEFxM": {
+          "type": "category",
+          "settings": {
+            "kicker": "Atelier Plugs",
+            "title": "Interior",
+            "description": "Premium carbon fiber steering wheel replacements, interior panel overlay kits, cluster surrounds, and JDM spec shifts.",
+            "collection": "",
+            "product_type": ""
+          }
+        },
+        "category_x438JQ": {
+          "type": "category",
+          "settings": {
+            "kicker": "Front-End Flow",
+            "title": "Hoods, Trunks & Cowls",
+            "description": "Lightweight autoclave-cured vented hood panels, trunk lids, wing extensions, and scuttle replacements.",
+            "collection": "",
+            "product_type": ""
+          }
+        },
+        "category_3HqpNq": {
+          "type": "category",
+          "settings": {
+            "kicker": "Bay Dress Up",
+            "title": "Engine Bay",
+            "description": "Dry carbon spark plug covers, engine covers, radiator air cooling guides, and fuse covers.",
+            "collection": "",
+            "product_type": ""
+          }
+        },
+        "category_6LHFmz": {
+          "type": "category",
+          "settings": {
+            "kicker": "Exotic Metals",
+            "title": "Titanium",
+            "description": "Exotic burnt titanium turbo manifolds, hardware accessories, wheel bolts, and exhaust systems.",
+            "collection": "",
+            "product_type": ""
+          }
+        }
+      },
+      "block_order": [
+        "category_DwUNrP",
+        "category_h9Wigw",
+        "category_knEFxM",
+        "category_x438JQ",
+        "category_3HqpNq",
+        "category_6LHFmz"
+      ],
+      "name": "Main Catalog SDS",
+      "settings": {
+        "kicker": "MADE TO ORDER · BESPOKE CARBON · TITANIUM",
+        "heading": "ALL PRODUCTS",
+        "subheading": "Precision fit. Real carbon & exotic titanium. Built for high performance standards.",
+        "quick_add": "standard",
+        "max_width": 1400,
+        "padding_top": 64,
+        "padding_bottom": 96,
+        "bg_color": "#0a0a0c",
+        "accent_color": "#c0f20c",
+        "image_ratio": "square",
+        "image_fit": "cover",
+        "products_limit": 48
+      }
     }
   },
   "order": [
+    "main_catalog_sds_LPkP3T",
     "main"
   ]
 }

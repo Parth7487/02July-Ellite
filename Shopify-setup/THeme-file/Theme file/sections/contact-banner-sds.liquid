@@ -1,0 +1,298 @@
+{%- comment -%}
+  Contact Banner SDS — Standalone header section for contact page with Hero Resources background
+{%- endcomment -%}
+
+{{ 'component-contact-sds.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sds-scroll-reveal.js' | asset_url }}" defer></script>
+
+<style>
+  #ContactBanner-{{ section.id }} {
+    position: relative;
+    overflow: hidden;
+    background-color: {{ section.settings.bg_color }};
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px 0;
+  }
+
+  /* Hero Resources Grid Overlay */
+  #ContactBanner-{{ section.id }} .contact-sds__hero-grid {
+    position: absolute;
+    inset: 0;
+    opacity: {{ section.settings.grid_opacity | divided_by: 100.0 }};
+    pointer-events: none;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 40px, {{ section.settings.grid_line_color }} 40px, {{ section.settings.grid_line_color }} 41px), 
+                      repeating-linear-gradient(90deg, transparent, transparent 40px, {{ section.settings.grid_line_color }} 40px, {{ section.settings.grid_line_color }} 41px);
+    z-index: 1;
+  }
+
+  /* Hero Resources Radial Glow Accent */
+  #ContactBanner-{{ section.id }} .contact-sds__hero-glow {
+    position: absolute;
+    top: {{ section.settings.glow_top_position }}%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: {{ section.settings.glow_width }}px;
+    height: {{ section.settings.glow_height }}px;
+    background-color: {{ section.settings.glow_color }};
+    border-radius: 50%;
+    filter: blur({{ section.settings.glow_blur }}px);
+    opacity: {{ section.settings.glow_opacity | divided_by: 100.0 }};
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  #ContactBanner-{{ section.id }} .contact-sds-container {
+    position: relative;
+    z-index: 10;
+  }
+
+  #ContactBanner-{{ section.id }} .contact-sds__title-divider {
+    width: 60px;
+    height: 2px;
+    background-color: {{ section.settings.accent_color }};
+    margin: 16px auto;
+    border-radius: 999px;
+  }
+</style>
+
+<div id="ContactBanner-{{ section.id }}" class="contact-sds-wrapper" style="--bg-color: {{ section.settings.bg_color }}; --accent-color: {{ section.settings.accent_color }};">
+  {%- if section.settings.show_grid_bg -%}
+    <div class="contact-sds__hero-grid" aria-hidden="true"></div>
+  {%- endif -%}
+  
+  {%- if section.settings.show_blur_glow -%}
+    <div class="contact-sds__hero-glow" aria-hidden="true"></div>
+  {%- endif -%}
+
+  <div class="contact-sds-container">
+    <div class="contact-sds__header sds-reveal">
+      <span class="contact-sds__subtitle">{{ section.settings.subtitle }}</span>
+      <h1 class="contact-sds__title">{{ section.settings.title_part1 }} <span>{{ section.settings.title_part2 }}</span></h1>
+      {%- if section.settings.show_title_divider -%}
+        <div class="contact-sds__title-divider" aria-hidden="true"></div>
+      {%- endif -%}
+      <p class="contact-sds__description">{{ section.settings.description }}</p>
+      
+      {%- if section.settings.show_tabs -%}
+      <!-- Tab Toggles to switch form views -->
+      <div class="contact-sds__tabs-container">
+        <div class="contact-sds__tabs">
+          <button type="button" class="contact-sds__tab-btn active" data-tab="inquiry">General Inquiry</button>
+          <button type="button" class="contact-sds__tab-btn" data-tab="bespoke">Bespoke Fitment Form</button>
+        </div>
+      </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest('[data-tab]');
+    if (!btn) return;
+    var tab = btn.getAttribute('data-tab');
+    if (!tab) return;
+
+    document.querySelectorAll('[data-tab]').forEach(function(el) {
+      if (el.getAttribute('data-tab') === tab) {
+        el.classList.add('active');
+      } else {
+        el.classList.remove('active');
+      }
+    });
+
+    var inquiryPanel = document.querySelector('.contact-sds__form-inquiry-panel');
+    var bespokePanel = document.querySelector('.contact-sds__form-bespoke-panel');
+    var activeTabField = document.querySelector('#ActiveTabField');
+
+    if (tab === 'inquiry') {
+      if (inquiryPanel) inquiryPanel.classList.remove('hidden');
+      if (bespokePanel) bespokePanel.classList.add('hidden');
+      if (activeTabField) activeTabField.value = 'General Inquiry';
+    } else {
+      if (inquiryPanel) inquiryPanel.classList.add('hidden');
+      if (bespokePanel) bespokePanel.classList.remove('hidden');
+      if (activeTabField) activeTabField.value = 'Bespoke Spec sheet';
+    }
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "Contact Banner SDS",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero Resources Background & Glow Style"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_grid_bg",
+      "label": "Show Hero Grid Texture",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "grid_line_color",
+      "label": "Grid Line Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "grid_opacity",
+      "label": "Grid Texture Opacity (%)",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "default": 5,
+      "unit": "%"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_blur_glow",
+      "label": "Show Radial Blur Glow Accent",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "glow_color",
+      "label": "Radial Glow Color",
+      "default": "#c0f20c"
+    },
+    {
+      "type": "range",
+      "id": "glow_width",
+      "label": "Glow Width (px)",
+      "min": 200,
+      "max": 1000,
+      "step": 20,
+      "default": 600,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "glow_height",
+      "label": "Glow Height (px)",
+      "min": 100,
+      "max": 600,
+      "step": 20,
+      "default": 360,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "glow_blur",
+      "label": "Glow Blur Amount (px)",
+      "min": 40,
+      "max": 200,
+      "step": 10,
+      "default": 130,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "glow_opacity",
+      "label": "Glow Opacity (%)",
+      "min": 1,
+      "max": 50,
+      "step": 1,
+      "default": 15,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "glow_top_position",
+      "label": "Glow Vertical Position (%)",
+      "min": 10,
+      "max": 90,
+      "step": 5,
+      "default": 50,
+      "unit": "%"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_title_divider",
+      "label": "Show Accent Line Under Title",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Content & Typography"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "007 — ENGINEERING SUPPORT",
+      "label": "Section Subtitle"
+    },
+    {
+      "type": "text",
+      "id": "title_part1",
+      "default": "CONNECT WITH THE",
+      "label": "Title Prefix"
+    },
+    {
+      "type": "text",
+      "id": "title_part2",
+      "default": "MANUFAKTUR",
+      "label": "Title Suffix (Accent)"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "default": "Need support for your build? Submit a custom fitment spec sheet, consult our JDM specialists, or track an autoclave schedule.",
+      "label": "Subtext Description"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tabs",
+      "label": "Show Form Switching Tabs",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing & Colors"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 80,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#080809"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#c0f20c"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact Banner SDS"
+    }
+  ]
+}
+{% endschema %}

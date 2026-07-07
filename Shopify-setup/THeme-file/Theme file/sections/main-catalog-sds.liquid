@@ -1,0 +1,935 @@
+{%- comment -%}
+  Main Catalog SDS Section
+  Replicates the Elite TI Catalog experience with ModelFinder, Category navigation, and divided sections.
+{%- endcomment -%}
+
+{{ 'template-collection.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+
+{%- unless section.settings.quick_add == 'none' -%}
+  {{ 'quick-add.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endunless -%}
+
+<style>
+#eti-catalog-{{ section.id }} {
+  background-color: {{ section.settings.bg_color }};
+  color: #ffffff;
+  padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+  font-family: var(--font-body-family), sans-serif;
+}
+#eti-catalog-{{ section.id }} .cat-inner {
+  max-width: {{ section.settings.max_width }}px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 48px);
+}
+
+/* Breadcrumbs */
+#eti-catalog-{{ section.id }} .cat-breadcrumb {
+  display: flex;
+  align-items: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #525252;
+  margin-bottom: 32px;
+}
+#eti-catalog-{{ section.id }} .cat-breadcrumb a {
+  color: #737373;
+  text-decoration: none;
+  transition: color 200ms;
+}
+#eti-catalog-{{ section.id }} .cat-breadcrumb a:hover {
+  color: #c0f20c;
+}
+#eti-catalog-{{ section.id }} .cat-breadcrumb-sep {
+  margin: 0 8px;
+  color: #333;
+}
+
+/* Hero */
+#eti-catalog-{{ section.id }} .cat-hero {
+  text-align: left;
+  margin-bottom: 48px;
+}
+#eti-catalog-{{ section.id }} .cat-kicker {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #c0f20c;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+#eti-catalog-{{ section.id }} .cat-title {
+  font-size: clamp(32px, 6vw, 64px);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 0;
+  line-height: 1.05;
+  font-family: var(--font-heading-family, sans-serif);
+}
+#eti-catalog-{{ section.id }} .cat-subtitle {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #8a8a8a;
+  max-width: 600px;
+  margin: 16px 0 0;
+}
+
+/* Model Finder Widget */
+#eti-catalog-{{ section.id }} .cat-finder {
+  border: 1px solid #1a1a1a;
+  background-color: #050506;
+  padding: 32px 24px;
+  margin-bottom: 48px;
+}
+#eti-catalog-{{ section.id }} .cat-finder-title {
+  font-size: 14px;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: #fff;
+  margin: 0 0 4px;
+  text-align: center;
+}
+#eti-catalog-{{ section.id }} .cat-finder-sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: #525252;
+  text-transform: uppercase;
+  margin: 0 0 20px;
+  text-align: center;
+}
+#eti-catalog-{{ section.id }} .cat-finder-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 768px) {
+  #eti-catalog-{{ section.id }} .cat-finder-grid {
+    grid-template-columns: 1.5fr 1.5fr 1fr;
+  }
+}
+#eti-catalog-{{ section.id }} .cat-finder-select {
+  background: #0d0d0e;
+  border: 1px solid #1a1a1a;
+  color: #fff;
+  height: 44px;
+  padding: 0 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  width: 100%;
+  border-radius: 0;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23525252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 12px;
+}
+#eti-catalog-{{ section.id }} .cat-finder-select:focus {
+  border-color: #c0f20c;
+  outline: none;
+}
+#eti-catalog-{{ section.id }} .cat-finder-btn {
+  background: #c0f20c;
+  color: #000;
+  border: 0;
+  height: 44px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  transition: background 200ms;
+}
+#eti-catalog-{{ section.id }} .cat-finder-btn:hover {
+  background: #aacc00;
+}
+
+/* Category Navigation */
+#eti-catalog-{{ section.id }} .cat-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10, 10, 11, 0.95);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid #1a1a1a;
+  border-bottom: 1px solid #1a1a1a;
+  margin: 0 -24px 48px;
+  padding: 0 24px;
+}
+#eti-catalog-{{ section.id }} .cat-nav-inner {
+  max-width: {{ section.settings.max_width }}px;
+  margin: 0 auto;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none; /* Firefox */
+  gap: 32px;
+}
+#eti-catalog-{{ section.id }} .cat-nav-inner::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+#eti-catalog-{{ section.id }} .cat-nav-link {
+  color: #737373;
+  text-decoration: none;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 20px 0;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all 200ms;
+}
+#eti-catalog-{{ section.id }} .cat-nav-link:hover,
+#eti-catalog-{{ section.id }} .cat-nav-link.is-active {
+  color: #c0f20c;
+  border-bottom-color: #c0f20c;
+}
+
+/* Categories blocks */
+#eti-catalog-{{ section.id }} .cat-sec {
+  border-top: 1px solid #1a1a1a;
+  padding-top: 48px;
+  margin-bottom: 64px;
+}
+#eti-catalog-{{ section.id }} .cat-sec-head {
+  text-align: left;
+  margin-bottom: 32px;
+}
+#eti-catalog-{{ section.id }} .cat-sec-kicker {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: #525252;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  margin-bottom: 6px;
+}
+#eti-catalog-{{ section.id }} .cat-sec-title {
+  font-size: 24px;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 0;
+  letter-spacing: 0.05em;
+  font-family: var(--font-heading-family, sans-serif);
+}
+#eti-catalog-{{ section.id }} .cat-sec-desc {
+  font-size: 12px;
+  color: #8a8a8a;
+  margin: 8px 0 0;
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+/* Product list grid overrides to keep Dawn card styles but match JDM colors */
+#eti-catalog-{{ section.id }} .grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 16px !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+@media (min-width: 768px) {
+  #eti-catalog-{{ section.id }} .grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+@media (min-width: 1024px) {
+  #eti-catalog-{{ section.id }} .grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+
+/* Prevent Dawn flexbox sizing from squishing grid items inside CSS Grid */
+#eti-catalog-{{ section.id }} .grid__item {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 0 24px 0 !important;
+}
+
+/* Card overrides to match premium SDS catalog theme */
+#eti-catalog-{{ section.id }} .card-wrapper {
+  background: transparent !important;
+  height: 100%;
+}
+#eti-catalog-{{ section.id }} .card {
+  background-color: #0d0d0e !important;
+  border: 1px solid #1c1c1e !important;
+  border-radius: 4px !important;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+#eti-catalog-{{ section.id }} .card:hover {
+  border-color: {{ section.settings.accent_color | default: '#c0f20c' }} !important;
+  transform: translateY(-2px);
+}
+#eti-catalog-{{ section.id }} .card__inner {
+  background-color: transparent !important;
+}
+#eti-catalog-{{ section.id }} .card__inner .card__content {
+  background-color: transparent !important;
+  padding: 0 !important;
+}
+#eti-catalog-{{ section.id }} .card > .card__content {
+  padding: 16px !important;
+  background-color: #0d0d0e !important;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+#eti-catalog-{{ section.id }} .media img {
+  object-fit: {{ section.settings.image_fit | default: 'cover' }} !important;
+}
+#eti-catalog-{{ section.id }} .card__heading {
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: #ffffff !important;
+  line-height: 1.4 !important;
+  margin: 0 0 8px 0;
+}
+#eti-catalog-{{ section.id }} .card__heading a {
+  color: #ffffff !important;
+  text-decoration: none;
+}
+#eti-catalog-{{ section.id }} .card__heading a:hover {
+  color: {{ section.settings.accent_color | default: '#c0f20c' }} !important;
+}
+#eti-catalog-{{ section.id }} .price {
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: 11px !important;
+  color: #888888 !important;
+}
+#eti-catalog-{{ section.id }} .price__container {
+  color: #888888 !important;
+}
+#eti-catalog-{{ section.id }} .quick-add {
+  margin-top: 12px !important;
+}
+#eti-catalog-{{ section.id }} .quick-add__submit {
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: 10px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.15em !important;
+  font-weight: 700 !important;
+  border-radius: 0 !important;
+  height: 40px !important;
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: none !important;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+#eti-catalog-{{ section.id }} .quick-add__submit:hover {
+  background-color: {{ section.settings.accent_color | default: '#c0f20c' }} !important;
+  color: #000000 !important;
+}
+
+/* Custom view all button */
+#eti-catalog-{{ section.id }} .cat-view-all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 48px;
+  border: 1px solid #1a1a1a;
+  background: transparent;
+  color: #b0b0b0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  margin-top: 32px;
+  transition: all 200ms;
+}
+#eti-catalog-{{ section.id }} .cat-view-all:hover {
+  border-color: #404040;
+  color: #fff;
+}
+
+/* Hidden elements */
+.cat-hidden {
+  display: none !important;
+}
+</style>
+
+<section id="eti-catalog-{{ section.id }}">
+  <div class="cat-inner">
+
+    {%- comment -%} 1. Breadcrumbs {%- endcomment -%}
+    <nav class="cat-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span class="cat-breadcrumb-sep">/</span>
+      <a href="/collections/all">Catalog</a>
+      <span class="cat-breadcrumb-sep">/</span>
+      <span style="color:#fff;">All Products</span>
+    </nav>
+
+    {%- comment -%} 2. Hero Header {%- endcomment -%}
+    <header class="cat-hero">
+      <span class="cat-kicker">{{ section.settings.kicker }}</span>
+      <h1 class="cat-title">{{ section.settings.heading }}</h1>
+      <p class="cat-subtitle">{{ section.settings.subheading }}</p>
+    </header>
+
+    {%- comment -%} 3. Model Finder Widget {%- endcomment -%}
+    <div class="cat-finder">
+      <h2 class="cat-finder-title">Shop by Vehicle</h2>
+      <p class="cat-finder-sub">Select brand and model to find custom fitment composite upgrades</p>
+      <div class="cat-finder-grid">
+        <select class="cat-finder-select" id="cat-brand-select-{{ section.id }}" aria-label="Select Brand">
+          <option value="all">Select Brand (All)</option>
+          <option value="nissan">Nissan</option>
+          <option value="toyota">Toyota</option>
+          <option value="mazda">Mazda</option>
+          <option value="honda">Honda</option>
+        </select>
+        <select class="cat-finder-select" id="cat-model-select-{{ section.id }}" aria-label="Select Model">
+          <option value="all">Select Model (All)</option>
+          <option value="350z" data-brand="nissan">Nissan 350Z (Z33)</option>
+          <option value="r34" data-brand="nissan">Nissan Skyline GT-R (R34)</option>
+          <option value="supra" data-brand="toyota">Toyota Supra (JZA80/A90)</option>
+          <option value="rx7" data-brand="mazda">Mazda RX-7 (FD3S)</option>
+          <option value="civic" data-brand="honda">Honda Civic</option>
+        </select>
+        <button class="cat-finder-btn" id="cat-finder-btn-{{ section.id }}">Search Catalog</button>
+      </div>
+    </div>
+
+    {%- comment -%} 4. Sticky Category Nav {%- endcomment -%}
+    <nav class="cat-nav" aria-label="Category navigation">
+      <div class="cat-nav-inner">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'category' -%}
+            {%- assign category_collection = collections[block.settings.collection] -%}
+            {%- if category_collection != blank and category_collection.products_count > 0 -%}
+              <a href="#cat-sec-{{ block.id }}" class="cat-nav-link{% if forloop.first %} is-active{% endif %}">
+                {{ block.settings.title }}
+              </a>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </nav>
+
+    {%- comment -%} 5. Divided Sections {%- endcomment -%}
+    <div id="cat-sections-wrapper-{{ section.id }}">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'category' -%}
+          {%- assign category_collection = collections[block.settings.collection] -%}
+          {%- if category_collection == blank and block.settings.product_type != blank -%}
+            {%- assign category_collection = collections['all'] -%}
+          {%- endif -%}
+          
+          {%- if category_collection != blank and category_collection.products_count > 0 -%}
+            {%- comment -%} Determine if any products in this block match the active filter tags {%- endcomment -%}
+            {%- assign matching_products_count = 0 -%}
+            {%- paginate category_collection.products by 250 -%}
+              {%- for product in category_collection.products -%}
+                {%- assign tag_match = true -%}
+                
+                {%- if block.settings.collection == blank and block.settings.product_type != blank -%}
+                  {%- assign type_lower = product.type | downcase -%}
+                  {%- assign filter_type_lower = block.settings.product_type | downcase -%}
+                  {%- unless type_lower == filter_type_lower -%}
+                    {%- assign tag_match = false -%}
+                  {%- endunless -%}
+                {%- endif -%}
+
+                {%- if tag_match and current_tags != blank -%}
+                  {%- assign tag_match = false -%}
+                  {%- for req_tag in current_tags -%}
+                    {%- assign req_tag_lower = req_tag | downcase -%}
+                    {%- for p_tag in product.tags -%}
+                      {%- assign p_tag_lower = p_tag | downcase -%}
+                      {%- if p_tag_lower == req_tag_lower -%}
+                        {%- assign tag_match = true -%}
+                        {%- break -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                    {%- if tag_match -%}{%- break -%}{%- endif -%}
+                  {%- endfor -%}
+                {%- endif -%}
+
+                {%- if tag_match -%}
+                  {%- assign matching_products_count = matching_products_count | plus: 1 -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endpaginate -%}
+
+            <section class="cat-sec{% if matching_products_count == 0 %} cat-hidden{% endif %}" id="cat-sec-{{ block.id }}" {{ block.shopify_attributes }}>
+              <div class="cat-sec-head">
+                <span class="cat-sec-kicker">{{ block.settings.kicker }}</span>
+                <h2 class="cat-sec-title">{{ block.settings.title }}</h2>
+                <p class="cat-sec-desc">{{ block.settings.description }}</p>
+              </div>
+
+              <div class="cat-grid-wrap">
+                <ul class="grid" id="grid-{{ block.id }}">
+                  {%- assign rendered_count = 0 -%}
+                  {%- paginate category_collection.products by 250 -%}
+                    {%- for product in category_collection.products -%}
+                      {%- assign tag_match = true -%}
+                      
+                      {%- if block.settings.collection == blank and block.settings.product_type != blank -%}
+                        {%- assign type_lower = product.type | downcase -%}
+                        {%- assign filter_type_lower = block.settings.product_type | downcase -%}
+                        {%- unless type_lower == filter_type_lower -%}
+                          {%- assign tag_match = false -%}
+                        {%- endunless -%}
+                      {%- endif -%}
+
+                      {%- if tag_match and current_tags != blank -%}
+                        {%- assign tag_match = false -%}
+                        {%- for req_tag in current_tags -%}
+                          {%- assign req_tag_lower = req_tag | downcase -%}
+                          {%- for p_tag in product.tags -%}
+                            {%- assign p_tag_lower = p_tag | downcase -%}
+                            {%- if p_tag_lower == req_tag_lower -%}
+                              {%- assign tag_match = true -%}
+                              {%- break -%}
+                            {%- endif -%}
+                          {%- endfor -%}
+                          {%- if tag_match -%}{%- break -%}{%- endif -%}
+                        {%- endfor -%}
+                      {%- endif -%}
+
+                      {%- if tag_match -%}
+                        {%- assign rendered_count = rendered_count | plus: 1 -%}
+                        {%- assign max_products = section.settings.products_limit | default: 48 -%}
+                        {%- if current_tags != blank -%}
+                          {%- assign max_products = 250 -%}
+                        {%- endif -%}
+                        
+                        {%- if rendered_count <= max_products -%}
+                          {%- assign brand_tag = 'other' -%}
+                          {%- assign model_tag = 'other' -%}
+                          
+                          {%- for tag in product.tags -%}
+                            {%- assign tag_lower = tag | downcase -%}
+                            {%- if tag_lower contains 'nissan' or tag_lower contains '350z' or tag_lower contains 'r34' or tag_lower contains 'skyline' -%}
+                              {%- assign brand_tag = 'nissan' -%}
+                            {%- elsif tag_lower contains 'toyota' or tag_lower contains 'supra' -%}
+                              {%- assign brand_tag = 'toyota' -%}
+                            {%- elsif tag_lower contains 'mazda' or tag_lower contains 'rx7' or tag_lower contains 'rx-7' -%}
+                              {%- assign brand_tag = 'mazda' -%}
+                            {%- elsif tag_lower contains 'honda' or tag_lower contains 'civic' -%}
+                              {%- assign brand_tag = 'honda' -%}
+                            {%- endif -%}
+
+                            {%- if tag_lower contains '350z' -%}
+                              {%- assign model_tag = '350z' -%}
+                            {%- elsif tag_lower contains 'r34' or tag_lower contains 'skyline' -%}
+                              {%- assign model_tag = 'r34' -%}
+                            {%- elsif tag_lower contains 'supra' -%}
+                              {%- assign model_tag = 'supra' -%}
+                            {%- elsif tag_lower contains 'rx7' or tag_lower contains 'rx-7' -%}
+                              {%- assign model_tag = 'rx7' -%}
+                            {%- elsif tag_lower contains 'civic' -%}
+                              {%- assign model_tag = 'civic' -%}
+                            {%- endif -%}
+                          {%- endfor -%}
+
+                          <li 
+                            class="grid__item cat-prod-card"
+                            data-brand="{{ brand_tag }}"
+                            data-model="{{ model_tag }}"
+                            style="margin-bottom:24px;"
+                          >
+                            {% render 'card-product',
+                              card_product: product,
+                              media_aspect_ratio: section.settings.image_ratio | default: 'square',
+                              show_secondary_image: true,
+                              show_vendor: false,
+                              show_rating: false,
+                              quick_add: section.settings.quick_add,
+                              section_id: section.id
+                            %}
+                          </li>
+                        {%- endif -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endpaginate -%}
+                </ul>
+              </div>
+
+              {%- if matching_products_count > max_products -%}
+                <a href="{{ category_collection.url }}{% if current_tags != blank %}/{{ current_tags | join: '+' }}{% endif %}" class="cat-view-all" style="text-decoration:none; display:flex; align-items:center; justify-content:center;">
+                  View All {{ matching_products_count }} {{ block.settings.title }}
+                </a>
+              {%- endif -%}
+            </section>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function(){
+  var sid = '{{ section.id }}';
+  
+  // Brand selection cascading model options
+  var brandSelect = document.getElementById('cat-brand-select-' + sid);
+  var modelSelect = document.getElementById('cat-model-select-' + sid);
+  var finderBtn = document.getElementById('cat-finder-btn-' + sid);
+
+  if (brandSelect && modelSelect) {
+    brandSelect.addEventListener('change', function(){
+      var brand = brandSelect.value;
+      modelSelect.value = 'all';
+      Array.from(modelSelect.options).forEach(function(opt){
+        var optBrand = opt.getAttribute('data-brand');
+        if (brand === 'all' || !optBrand || optBrand === brand) {
+          opt.style.display = '';
+        } else {
+          opt.style.display = 'none';
+        }
+      });
+    });
+  }
+
+  // Handle Search Filtering via Shopify AJAX Section Rendering API
+  if (finderBtn) {
+    var wrapper = document.getElementById('cat-sections-wrapper-' + sid);
+    
+    finderBtn.addEventListener('click', function(){
+      var brandVal = brandSelect.value;
+      var modelVal = modelSelect.value;
+      
+      // Determine filter tag
+      var filterTag = '';
+      if (modelVal !== 'all') {
+        filterTag = modelVal;
+      } else if (brandVal !== 'all') {
+        filterTag = brandVal;
+      }
+      
+      // Construct URL
+      var fetchUrl = '/collections/all';
+      if (filterTag) {
+        fetchUrl += '/' + filterTag;
+      }
+      fetchUrl += '?section_id=' + sid;
+      
+      // Show loading state
+      finderBtn.disabled = true;
+      var originalBtnText = finderBtn.textContent;
+      finderBtn.textContent = 'SEARCHING...';
+      if (wrapper) {
+        wrapper.style.opacity = '0.4';
+        wrapper.style.transition = 'opacity 0.25s ease';
+      }
+      
+      fetch(fetchUrl)
+        .then(function(res) { return res.text(); })
+        .then(function(html) {
+          var parser = new DOMParser();
+          var doc = parser.parseFromString(html, 'text/html');
+          var newWrapper = doc.getElementById('cat-sections-wrapper-' + sid);
+          
+          if (newWrapper && wrapper) {
+            wrapper.innerHTML = newWrapper.innerHTML;
+            
+            // Re-evaluate sticky nav links active state based on visible/hidden sections
+            var nav = document.querySelector('#eti-catalog-' + sid + ' .cat-nav');
+            if (nav) {
+              var navLinks = nav.querySelectorAll('.cat-nav-link');
+              var firstVisibleLink = null;
+              navLinks.forEach(function(link){
+                var targetId = link.getAttribute('href').substring(1);
+                var targetEl = wrapper.querySelector('#' + targetId);
+                if (targetEl && !targetEl.classList.contains('cat-hidden')) {
+                  link.style.display = '';
+                  if (!firstVisibleLink) firstVisibleLink = link;
+                } else {
+                  link.style.display = 'none';
+                }
+              });
+              
+              // Reset active link styling
+              navLinks.forEach(function(nl){ nl.classList.remove('is-active'); });
+              if (firstVisibleLink) {
+                firstVisibleLink.classList.add('is-active');
+              }
+            }
+          }
+        })
+        .catch(function(err) {
+          console.error('Error fetching search results:', err);
+        })
+        .finally(function() {
+          finderBtn.disabled = false;
+          finderBtn.textContent = originalBtnText;
+          if (wrapper) {
+            wrapper.style.opacity = '1';
+          }
+        });
+    });
+  }
+
+  // Smooth scroll & category active states
+  var navLinks = document.querySelectorAll('#eti-catalog-' + sid + ' .cat-nav-link');
+  navLinks.forEach(function(link){
+    link.addEventListener('click', function(e){
+      e.preventDefault();
+      var targetId = link.getAttribute('href').substring(1);
+      var targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        window.scrollTo({
+          top: targetEl.offsetTop - 80,
+          behavior: 'smooth'
+        });
+        navLinks.forEach(function(nl){ nl.classList.remove('is-active'); });
+        link.classList.add('is-active');
+      }
+    });
+  });
+
+  // Watch scroll to update active category tab
+  window.addEventListener('scroll', function(){
+    var scrollPos = window.scrollY + 120;
+    var sections = document.querySelectorAll('#eti-catalog-' + sid + ' .cat-sec:not(.cat-hidden)');
+    sections.forEach(function(sec){
+      if (scrollPos >= sec.offsetTop && scrollPos < (sec.offsetTop + sec.offsetHeight)) {
+        var id = sec.getAttribute('id');
+        navLinks.forEach(function(link){
+          link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Main Catalog SDS",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Hero kicker label",
+      "default": "MADE TO ORDER · BESPOKE CARBON · TITANIUM"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Hero heading",
+      "default": "ALL PRODUCTS"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Hero subheading",
+      "default": "Precision fit. Real carbon & exotic titanium. Built for high performance standards."
+    },
+    {
+      "type": "select",
+      "id": "quick_add",
+      "label": "Quick Add style",
+      "default": "standard",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "standard", "label": "Standard" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Layout & Styling"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max content width (px)",
+      "min": 1000,
+      "max": 1800,
+      "step": 20,
+      "default": 1400,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 96,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section background color",
+      "default": "#0a0a0c"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#c0f20c"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Card Image Ratio",
+      "default": "square",
+      "options": [
+        { "value": "square", "label": "Square (1:1)" },
+        { "value": "portrait", "label": "Portrait (3:4)" },
+        { "value": "adapt", "label": "Adapt to Image" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Card Image Fit style",
+      "default": "cover",
+      "options": [
+        { "value": "cover", "label": "Cover (Fill / Crop)" },
+        { "value": "contain", "label": "Contain (Fit entirely without crop)" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "products_limit",
+      "label": "Products to show per category (no filter)",
+      "min": 8,
+      "max": 100,
+      "step": 4,
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Catalog Category Section",
+      "settings": [
+        {
+          "type": "text",
+          "id": "kicker",
+          "label": "Kicker label",
+          "default": "Featured Style"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category title",
+          "default": "Body Kits"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Category description",
+          "default": "Full widebody programmes — Top Secret, Ridox, Tamon, TRD 3000GT, Akuma."
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Backend Collection"
+        },
+        {
+          "type": "text",
+          "id": "product_type",
+          "label": "Or Filter by Product Type",
+          "info": "Leave Collection empty and enter a Product Type (e.g. 'Body Kits') to pull products automatically."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Main Catalog SDS",
+      "blocks": [
+        {
+          "type": "category",
+          "settings": {
+            "kicker": "Featured Style",
+            "title": "Body Kits",
+            "description": "Full widebody programmes — Top Secret, Ridox, Tamon, TRD 3000GT, Akuma. Buy complete or shop a single panel."
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "kicker": "Individual Pieces",
+            "title": "Aero & Body Panels",
+            "description": "Front bumpers, rear bumpers, fenders, side skirts, diffusers, canards, wings, spoilers, lips — each available in your finish."
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "kicker": "Atelier Plugs",
+            "title": "Interior",
+            "description": "Premium carbon fiber steering wheel replacements, interior panel overlay kits, cluster surrounds, and JDM spec shifts."
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "kicker": "Front-End Flow",
+            "title": "Hoods, Trunks & Cowls",
+            "description": "Lightweight autoclave-cured vented hood panels, trunk lids, wing extensions, and scuttle replacements."
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "kicker": "Bay Dress Up",
+            "title": "Engine Bay",
+            "description": "Dry carbon spark plug covers, engine covers, radiator air cooling guides, and fuse covers."
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "kicker": "Exotic Metals",
+            "title": "Titanium",
+            "description": "Exotic burnt titanium turbo manifolds, hardware accessories, wheel bolts, and exhaust systems."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

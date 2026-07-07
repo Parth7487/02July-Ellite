@@ -1,11 +1,52 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "hero": {
+    "hero_resources_sds_xCYxCJ": {
       "type": "hero-resources-sds",
+      "name": "Hero Resources SDS",
       "settings": {
-        "subtitle": "ETI RESOURCES — KNOWLEDGE BASE",
+        "kicker": "ETI RESOURCES — KNOWLEDGE BASE",
         "title": "RESOURCES",
-        "description": "FAQ · GUIDES · BLOG POSTS · QUICK LINKS — EVERYTHING YOU NEED"
+        "force_one_line": true,
+        "description": "FAQ · GUIDES · BLOG POSTS · QUICK LINKS — EVERYTHING YOU NEED",
+        "heading_size_desktop": 72,
+        "heading_size_mobile": 28,
+        "heading_letter_spacing": 15,
+        "kicker_font_size": 8,
+        "kicker_letter_spacing": 30,
+        "kicker_margin_bottom": 16,
+        "description_font_size": 11,
+        "desc_letter_spacing": 10,
+        "description_max_width": 590,
+        "description_color": "#888888",
+        "divider_width": 64,
+        "divider_height": 2,
+        "divider_margin_bottom": 20,
+        "bg_color": "#080809",
+        "accent_color": "#c0f20c",
+        "bg_image_opacity": 50,
+        "grid_opacity": 6,
+        "glow_opacity": 15,
+        "glow_position": "center",
+        "container_max_width": 900,
+        "min_height": 42,
+        "min_height_mobile": 0,
+        "padding_top": 112,
+        "padding_bottom": 112,
+        "padding_left": 0,
+        "padding_right": 0,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "padding_left_mobile": 16,
+        "padding_right_mobile": 16
       }
     },
     "faq": {
@@ -14,81 +55,81 @@
         "faq_1": {
           "type": "faq",
           "settings": {
-            "icon": "globe",
             "question": "Where is Elite Ti based?",
-            "answer": "We're based in Thailand and ship globally — heavy volume goes to the U.S. We have partnerships with logistics hubs in both regions to keep lead times tight and costs predictable."
+            "answer": "We're based in Thailand and ship globally — heavy volume goes to the U.S. We have partnerships with logistics hubs in both regions to keep lead times tight and costs predictable.",
+            "icon": "globe"
           }
         },
         "faq_2": {
           "type": "faq",
           "settings": {
-            "icon": "package",
             "question": "Are your kits real dry carbon?",
-            "answer": "If it says dry carbon, it's pre-preg, autoclave-cured, zero filler. No wet lay. No games. If it's fiberglass or wet carbon, we say so up front. We don't mix materials and call it the same thing."
+            "answer": "If it says dry carbon, it's pre-preg, autoclave-cured, zero filler. No wet lay. No games. If it's fiberglass or wet carbon, we say so up front. We don't mix materials and call it the same thing.",
+            "icon": "package"
           }
         },
         "faq_3": {
           "type": "faq",
           "settings": {
-            "icon": "clock",
             "question": "How long does shipping take to the U.S.?",
-            "answer": "Standard air: 5–8 business days. Express available. We're also migrating large items (kits, fenders, bumpers) to ocean freight for the U.S. — this keeps prices low and reduces the tariff hit. Transit time is longer, but landed cost is cleaner."
+            "answer": "Standard air: 5–8 business days. Express available. We're also migrating large items (kits, fenders, bumpers) to ocean freight for the U.S. — this keeps prices low and reduces the tariff hit. Transit time is longer, but landed cost is cleaner.",
+            "icon": "clock"
           }
         },
         "faq_4": {
           "type": "faq",
           "settings": {
-            "icon": "shield",
             "question": "Are duties or tariffs included?",
-            "answer": "Yes — all U.S. orders include duties and export tariffs. We handle customs clearance on our side. You won't get hit with surprise import fees at the door."
+            "answer": "Yes — all U.S. orders include duties and export tariffs. We handle customs clearance on our side. You won't get hit with surprise import fees at the door.",
+            "icon": "shield"
           }
         },
         "faq_5": {
           "type": "faq",
           "settings": {
-            "icon": "package",
             "question": "How much is shipping?",
-            "answer": "It depends on item size and weight. See our Shipping Rates or Pricing Policy for full breakdowns. We'll give you exact costs before you commit — no checkout surprises."
+            "answer": "It depends on item size and weight. See our Shipping Rates or Pricing Policy for full breakdowns. We'll give you exact costs before you commit — no checkout surprises.",
+            "icon": "package"
           }
         },
         "faq_6": {
           "type": "faq",
           "settings": {
-            "icon": "zap",
             "question": "How do I install your kits?",
-            "answer": "All parts are bolt-on or light prep. If you're not cool with trimming, sanding, or adjusting brackets, take it to a shop that knows JDM installs — not a window tint place. We include fitment notes with every order."
+            "answer": "All parts are bolt-on or light prep. If you're not cool with trimming, sanding, or adjusting brackets, take it to a shop that knows JDM installs — not a window tint place. We include fitment notes with every order.",
+            "icon": "zap"
           }
         },
         "faq_7": {
           "type": "faq",
           "settings": {
-            "icon": "users",
             "question": "Do you offer discounts for shops or bulk orders?",
-            "answer": "Yep. We've got tiered wholesale pricing. If you're a shop or reseller, hit us up to open an account. Volume pricing kicks in fast and the margins are solid."
+            "answer": "Yep. We've got tiered wholesale pricing. If you're a shop or reseller, hit us up to open an account. Volume pricing kicks in fast and the margins are solid.",
+            "icon": "users"
           }
         },
         "faq_8": {
           "type": "faq",
           "settings": {
-            "icon": "shield",
             "question": "Can I return parts if they don't fit?",
-            "answer": "Only if it's our fault. Everything is pre-fit verified before shipping. If your chassis is bent or your shop botches install, we're not covering it. But if we sent the wrong part or there's a defect — we sort it immediately."
+            "answer": "Only if it's our fault. Everything is pre-fit verified before shipping. If your chassis is bent or your shop botches install, we're not covering it. But if we sent the wrong part or there's a defect — we sort it immediately.",
+            "icon": "shield"
           }
         },
         "faq_9": {
           "type": "faq",
           "settings": {
-            "icon": "shield",
             "question": "What's the warranty?",
-            "answer": "We inspect every part before it ships. If it arrives damaged, send photos within 48 hours. We'll sort it fast. Structural issues on titanium hardware carry a lifetime warranty against fatigue cracks and heat failure."
+            "answer": "We inspect every part before it ships. If it arrives damaged, send photos within 48 hours. We'll sort it fast. Structural issues on titanium hardware carry a lifetime warranty against fatigue cracks and heat failure.",
+            "icon": "shield"
           }
         },
         "faq_10": {
           "type": "faq",
           "settings": {
-            "icon": "zap",
             "question": "Can I customize a kit?",
-            "answer": "Yes. We do custom builds, widebody conversions, and one-offs. Send us your specs and let's build something wild. Lead times vary but we've done full bespoke builds in under 10 weeks."
+            "answer": "Yes. We do custom builds, widebody conversions, and one-offs. Send us your specs and let's build something wild. Lead times vary but we've done full bespoke builds in under 10 weeks.",
+            "icon": "zap"
           }
         }
       },
@@ -107,7 +148,30 @@
       "settings": {
         "kicker": "KNOWLEDGE BASE",
         "title_part1": "FREQUENTLY ASKED",
-        "title_part2": "QUESTIONS"
+        "title_part2": "QUESTIONS",
+        "accent_color": "#c0f20c",
+        "cta_title": "Still have questions?",
+        "cta_desc": "Our team responds fast. No chatbots.",
+        "cta_link": "",
+        "cta_btn_label": "CONTACT US",
+        "padding_top_desktop": 96,
+        "padding_bottom_desktop": 96,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 20,
+        "heading_part1_nowrap": false,
+        "kicker_font_size_desktop": 10,
+        "kicker_font_size_mobile": 10,
+        "heading_font_size_desktop": 32,
+        "heading_font_size_mobile": 16,
+        "heading_accent_font_size_desktop": 32,
+        "heading_accent_font_size_mobile": 24,
+        "open_on_hover": true,
+        "accordion_q_font_size_desktop": 22,
+        "accordion_q_font_size_mobile": 14,
+        "accordion_q_color": "#a3a3a3",
+        "accordion_a_font_size_desktop": 20,
+        "accordion_a_font_size_mobile": 12,
+        "accordion_a_color": "#a3a3a3"
       }
     },
     "blogs": {
@@ -115,7 +179,23 @@
       "settings": {
         "kicker": "FROM THE ARCHIVES",
         "title_part1": "BLOG",
-        "title_part2": "POSTS"
+        "title_part2": "POSTS",
+        "blog": "",
+        "view_all_label": "VIEW ALL POSTS",
+        "accent_color": "#c0f20c",
+        "padding_top_desktop": 96,
+        "padding_bottom_desktop": 96,
+        "padding_top_mobile": 96,
+        "padding_bottom_mobile": 96,
+        "remove_overlap": false,
+        "post_limit": 3,
+        "card_img_height_desktop": 175,
+        "card_img_height_mobile": 150,
+        "card_title_font_size": 14,
+        "card_excerpt_font_size": 11,
+        "remove_grayscale": false,
+        "image_default_opacity": 70,
+        "overlay_opacity": 100
       }
     },
     "quick_links": {
@@ -127,7 +207,15 @@
             "icon": "📷",
             "label": "Checkout Our All Images",
             "description": "Showcase & gallery",
-            "url": "/"
+            "url": "/",
+            "emoji_size_desktop": 0,
+            "emoji_size_mobile": 0,
+            "title_size_desktop": 0,
+            "title_size_mobile": 0,
+            "desc_size_desktop": 0,
+            "desc_size_mobile": 0,
+            "tile_bg_override": "",
+            "tile_color_override": ""
           }
         },
         "link_2": {
@@ -136,7 +224,15 @@
             "icon": "📖",
             "label": "Story",
             "description": "About Elite Ti & team",
-            "url": "/pages/about-us"
+            "url": "/pages/about-us",
+            "emoji_size_desktop": 0,
+            "emoji_size_mobile": 0,
+            "title_size_desktop": 0,
+            "title_size_mobile": 0,
+            "desc_size_desktop": 0,
+            "desc_size_mobile": 0,
+            "tile_bg_override": "",
+            "tile_color_override": ""
           }
         },
         "link_3": {
@@ -145,7 +241,15 @@
             "icon": "✍️",
             "label": "Blog",
             "description": "Build guides & aero deep dives",
-            "url": "/blogs/news"
+            "url": "/blogs/news",
+            "emoji_size_desktop": 0,
+            "emoji_size_mobile": 0,
+            "title_size_desktop": 0,
+            "title_size_mobile": 0,
+            "desc_size_desktop": 0,
+            "desc_size_mobile": 0,
+            "tile_bg_override": "",
+            "tile_color_override": ""
           }
         },
         "link_4": {
@@ -154,7 +258,15 @@
             "icon": "📬",
             "label": "Contact",
             "description": "Get in touch or collab",
-            "url": "/pages/contact"
+            "url": "/pages/contact",
+            "emoji_size_desktop": 0,
+            "emoji_size_mobile": 0,
+            "title_size_desktop": 0,
+            "title_size_mobile": 0,
+            "desc_size_desktop": 0,
+            "desc_size_mobile": 0,
+            "tile_bg_override": "",
+            "tile_color_override": ""
           }
         },
         "link_5": {
@@ -163,7 +275,15 @@
             "icon": "🗂️",
             "label": "Catalog",
             "description": "Full carbon & aero catalog",
-            "url": "/collections/all"
+            "url": "/collections/all",
+            "emoji_size_desktop": 0,
+            "emoji_size_mobile": 0,
+            "title_size_desktop": 0,
+            "title_size_mobile": 0,
+            "desc_size_desktop": 0,
+            "desc_size_mobile": 0,
+            "tile_bg_override": "",
+            "tile_color_override": ""
           }
         },
         "link_6": {
@@ -172,7 +292,15 @@
             "icon": "⚙️",
             "label": "Titanium",
             "description": "Titanium hardware range",
-            "url": "/collections/titanium"
+            "url": "/collections/titanium",
+            "emoji_size_desktop": 0,
+            "emoji_size_mobile": 0,
+            "title_size_desktop": 0,
+            "title_size_mobile": 0,
+            "desc_size_desktop": 0,
+            "desc_size_mobile": 0,
+            "tile_bg_override": "",
+            "tile_color_override": ""
           }
         }
       },
@@ -187,7 +315,18 @@
       "settings": {
         "kicker": "NAVIGATE",
         "title_part1": "QUICK",
-        "title_part2": "LINKS"
+        "title_part2": "LINKS",
+        "accent_color": "#c0f20c",
+        "padding_top_desktop": 96,
+        "padding_bottom_desktop": 96,
+        "padding_top_mobile": 96,
+        "padding_bottom_mobile": 96,
+        "tile_emoji_size_desktop": 24,
+        "tile_emoji_size_mobile": 24,
+        "tile_title_size_desktop": 14,
+        "tile_title_size_mobile": 14,
+        "tile_desc_size_desktop": 9,
+        "tile_desc_size_mobile": 9
       }
     },
     "cta": {
@@ -200,12 +339,41 @@
         "primary_btn_label": "GET IN TOUCH",
         "primary_btn_url": "/pages/contact",
         "secondary_btn_label": "ABOUT US",
-        "secondary_btn_url": "/pages/about-us"
+        "secondary_btn_url": "/pages/about-us",
+        "accent_color": "#c0f20c",
+        "padding_top_desktop": 80,
+        "padding_bottom_desktop": 80,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48,
+        "primary_btn_bg": "#c0f20c",
+        "primary_btn_text": "#000000",
+        "primary_btn_bg_hover": "#aacc00",
+        "primary_btn_text_hover": "#000000",
+        "primary_btn_radius": 4,
+        "primary_btn_font_size_desktop": 10,
+        "primary_btn_font_size_mobile": 10,
+        "primary_btn_padding_desktop": "14px 32px",
+        "primary_btn_padding_mobile": "14px 32px",
+        "primary_btn_width_desktop": "auto",
+        "primary_btn_width_mobile": "auto",
+        "secondary_btn_bg": "rgba(0,0,0,0)",
+        "secondary_btn_text": "#a3a3a3",
+        "secondary_btn_border": "#1c1c1f",
+        "secondary_btn_bg_hover": "rgba(0,0,0,0)",
+        "secondary_btn_text_hover": "#ffffff",
+        "secondary_btn_border_hover": "#c0f20c66",
+        "secondary_btn_radius": 4,
+        "secondary_btn_font_size_desktop": 10,
+        "secondary_btn_font_size_mobile": 10,
+        "secondary_btn_padding_desktop": "14px 32px",
+        "secondary_btn_padding_mobile": "14px 32px",
+        "secondary_btn_width_desktop": "auto",
+        "secondary_btn_width_mobile": "auto"
       }
     }
   },
   "order": [
-    "hero",
+    "hero_resources_sds_xCYxCJ",
     "faq",
     "blogs",
     "quick_links",

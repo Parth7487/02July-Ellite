@@ -1,0 +1,999 @@
+{%- comment -%}
+  Material Accordion SDS Section
+  Replicates MaterialVisualizer type="accordion" — OUR CARBON CATALOG
+  5 expandable cards with cross-dissolve image, lens magnifier, specs
+{%- endcomment -%}
+
+<style>
+#eti-matvis-{{ section.id }} {
+  background: {{ section.settings.bg_color }};
+  padding-top: {{ section.settings.padding_top }}px;
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+  font-family: 'IBM Plex Mono', monospace, var(--font-body-family);
+}
+@media (max-width: 767px) {
+  #eti-matvis-{{ section.id }} {
+    {%- if section.settings.padding_top_mobile < 0 -%}
+      margin-top: {{ section.settings.padding_top_mobile }}px !important;
+      padding-top: 0px !important;
+    {%- else -%}
+      padding-top: {{ section.settings.padding_top_mobile | default: section.settings.padding_top }}px !important;
+    {%- endif -%}
+    {%- if section.settings.padding_bottom_mobile < 0 -%}
+      margin-bottom: {{ section.settings.padding_bottom_mobile }}px !important;
+      padding-bottom: 0px !important;
+    {%- else -%}
+      padding-bottom: {{ section.settings.padding_bottom_mobile | default: section.settings.padding_bottom }}px !important;
+    {%- endif -%}
+  }
+}
+#eti-matvis-{{ section.id }} .mv-inner {
+  width: 100%;
+  max-width: {{ section.settings.max_width }}px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 40px);
+}
+
+/* ─── HEADING BLOCK ─── */
+#eti-matvis-{{ section.id }} .mv-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid #1a1a1a;
+  padding-bottom: 20px;
+  margin-bottom: 0;
+  flex-wrap: wrap;
+}
+#eti-matvis-{{ section.id }} .mv-heading {
+  font-size: {{ section.settings.heading_font_size_desktop | default: 36 }}px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 0;
+  font-family: var(--font-heading-family, sans-serif);
+}
+@media (max-width: 767px) {
+  #eti-matvis-{{ section.id }} .mv-heading {
+    font-size: {{ section.settings.heading_font_size_mobile | default: 24 }}px;
+  }
+}
+#eti-matvis-{{ section.id }} .mv-zoom-badge {
+  font-size: 9px;
+  background: rgba(192,242,12,0.1);
+  border: 1px solid rgba(192,242,12,0.2);
+  color: #c0f20c;
+  padding: 4px 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  white-space: nowrap;
+  align-self: center;
+}
+
+/* ─── ACCORDION CONTAINER ─── */
+#eti-matvis-{{ section.id }} .mv-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: {{ section.settings.card_gap }}px;
+  width: 100%;
+  min-height: {{ section.settings.card_height }}px;
+  margin-top: {{ section.settings.card_gap }}px;
+}
+@media (min-width: 768px) {
+  #eti-matvis-{{ section.id }} .mv-accordion {
+    flex-direction: row;
+  }
+}
+
+/* ─── INDIVIDUAL CARD ─── */
+#eti-matvis-{{ section.id }} .mv-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid #1a1a1a;
+  border-radius: {{ section.settings.border_radius }}px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  min-height: 120px;
+  flex-shrink: 0;
+  transition: flex 500ms cubic-bezier(0.25, 0.8, 0.25, 1), border-color 300ms;
+  flex: 1;
+}
+#eti-matvis-{{ section.id }} .mv-card.is-active {
+  flex: 4.5;
+  border-color: #c0f20c;
+  box-shadow: 0 0 25px rgba(192,242,12,0.12);
+}
+#eti-matvis-{{ section.id }} .mv-card:hover { border-color: #333; }
+@media (max-width: 767px) {
+  #eti-matvis-{{ section.id }} .mv-card { flex: unset !important; }
+  #eti-matvis-{{ section.id }} .mv-card.is-active {
+    min-height: auto !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    padding-top: 60px !important;
+    padding-bottom: 24px !important;
+  }
+}
+
+/* Background image */
+#eti-matvis-{{ section.id }} .mv-card__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 1500ms ease-out;
+}
+#eti-matvis-{{ section.id }} .mv-card:hover .mv-card__bg { transform: scale(1.05); }
+
+/* Lens magnifier */
+#eti-matvis-{{ section.id }} .mv-lens {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 2px solid #c0f20c;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0);
+  overflow: hidden;
+  z-index: 50;
+  box-shadow: 0 0 30px rgba(0,0,0,0.9), inset 0 0 20px rgba(0,0,0,0.7), 0 0 20px rgba(192,242,12,0.3);
+  transition: opacity 0.25s, transform 0.25s;
+}
+#eti-matvis-{{ section.id }} .mv-card.is-active:hover .mv-lens { opacity: 1; transform: scale(1); }
+#eti-matvis-{{ section.id }} .mv-lens__bg {
+  position: absolute;
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+}
+
+/* Vignette */
+#eti-matvis-{{ section.id }} .mv-card__vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #000 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Card number */
+#eti-matvis-{{ section.id }} .mv-card__num {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 24px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.1em;
+  z-index: 20;
+  transition: color 300ms;
+}
+#eti-matvis-{{ section.id }} .mv-card.is-active .mv-card__num { color: rgba(192,242,12,0.3); }
+#eti-matvis-{{ section.id }} .mv-card:not(.is-active) .mv-card__num { color: rgba(255,255,255,0.05); }
+
+/* Title row (collapses into vertical when not active) */
+#eti-matvis-{{ section.id }} .mv-card__title-wrap {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  z-index: 20;
+  transform-origin: left bottom;
+  white-space: nowrap;
+  transition: all 500ms ease;
+  transform: translate({{ section.settings.title_offset_x | default: 0 }}px, {{ section.settings.title_offset_y | default: 0 }}px);
+}
+#eti-matvis-{{ section.id }} .mv-card.is-active .mv-card__title-wrap {
+  transform: translate({{ section.settings.title_offset_x | default: 0 }}px, {{ section.settings.title_offset_y | default: -170 }}px);
+}
+@media (min-width: 768px) {
+  #eti-matvis-{{ section.id }} .mv-card:not(.is-active) .mv-card__title-wrap {
+    transform: rotate(-90deg) translate({{ section.settings.title_offset_x | default: 0 }}px, {{ section.settings.title_offset_y | default: 0 }}px);
+    transform-origin: left bottom;
+    bottom: 80px;
+    left: 28px;
+  }
+}
+@media (max-width: 767px) {
+  #eti-matvis-{{ section.id }} .mv-card.is-active .mv-card__title-wrap {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+    margin-bottom: 20px !important;
+    white-space: normal !important;
+    display: block !important;
+  }
+}
+#eti-matvis-{{ section.id }} .mv-card__badge {
+  display: inline-block;
+  font-size: 8px;
+  font-weight: 700;
+  color: #c0f20c;
+  background: rgba(192,242,12,0.1);
+  border: 1px solid rgba(192,242,12,0.2);
+  padding: 2px 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 8px;
+}
+#eti-matvis-{{ section.id }} .mv-card__title {
+  font-size: {{ section.settings.title_font_size_desktop | default: 16 }}px;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 0;
+  line-height: 1;
+  font-family: var(--font-heading-family, sans-serif);
+}
+@media (max-width: 767px) {
+  #eti-matvis-{{ section.id }} .mv-card__title {
+    font-size: {{ section.settings.title_font_size_mobile | default: 14 }}px;
+  }
+}
+
+/* Expanded content */
+#eti-matvis-{{ section.id }} .mv-card__content {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  z-index: 20;
+  opacity: 0;
+  transform: translateY(16px) scale(0.97);
+  transition: all 500ms ease;
+  pointer-events: none;
+}
+#eti-matvis-{{ section.id }} .mv-card.is-active .mv-card__content {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+  transition-delay: 150ms;
+}
+@media (max-width: 767px) {
+  #eti-matvis-{{ section.id }} .mv-card.is-active .mv-card__content {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    display: block !important;
+  }
+}
+#eti-matvis-{{ section.id }} .mv-card__desc {
+  font-size: {{ section.settings.desc_font_size | default: 11 }}px;
+  color: #b0b0b0;
+  line-height: 1.7;
+  margin-bottom: 16px;
+  max-width: 90%;
+  font-family: var(--font-body-family, sans-serif);
+  transform: translate({{ section.settings.desc_offset_x | default: 0 }}px, {{ section.settings.desc_offset_y | default: 0 }}px);
+}
+@media (max-width: 767px) {
+  #eti-matvis-{{ section.id }} .mv-card__desc {
+    transform: none !important;
+    max-width: 100% !important;
+  }
+}
+#eti-matvis-{{ section.id }} .mv-card__specs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  border-top: 1px solid #1a1a1a;
+  padding-top: 12px;
+}
+#eti-matvis-{{ section.id }} .mv-spec__key {
+  display: block;
+  font-size: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #525252;
+  margin-bottom: 2px;
+}
+#eti-matvis-{{ section.id }} .mv-spec__val {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* ─── SPECS MATRIX (global) ─── */
+#eti-matvis-{{ section.id }} .mv-matrix {
+  border: 1px solid #1a1a1a;
+  background: #0d0d0e;
+  padding: 40px;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+#eti-matvis-{{ section.id }} .mv-matrix__kicker {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #c0f20c;
+}
+#eti-matvis-{{ section.id }} .mv-matrix__title {
+  font-size: clamp(16px, 3vw, 22px);
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 4px 0 0;
+  font-family: var(--font-heading-family, sans-serif);
+}
+#eti-matvis-{{ section.id }} .mv-matrix__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 640px) { #eti-matvis-{{ section.id }} .mv-matrix__grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { #eti-matvis-{{ section.id }} .mv-matrix__grid { grid-template-columns: repeat(4, 1fr); } }
+
+#eti-matvis-{{ section.id }} .mv-matrix__item {
+  border: 1px solid #1a1a1a;
+  background: #050505;
+  padding: 16px;
+  transition: border-color 300ms;
+}
+#eti-matvis-{{ section.id }} .mv-matrix__item:hover { border-color: rgba(192,242,12,0.3); }
+#eti-matvis-{{ section.id }} .mv-matrix__item-num {
+  font-size: 8px;
+  font-weight: 700;
+  color: #c0f20c;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 6px;
+}
+#eti-matvis-{{ section.id }} .mv-matrix__item-h {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fff;
+  margin: 0 0 8px;
+  font-family: var(--font-heading-family, sans-serif);
+}
+#eti-matvis-{{ section.id }} .mv-matrix__item-p {
+  font-size: 11px;
+  color: #525252;
+  line-height: 1.6;
+  margin: 0;
+  font-family: var(--font-body-family, sans-serif);
+  transition: color 300ms;
+}
+#eti-matvis-{{ section.id }} .mv-matrix__item:hover .mv-matrix__item-p { color: #737373; }
+</style>
+
+<div id="eti-matvis-{{ section.id }}" aria-label="{{ section.settings.heading }}">
+  <div class="mv-inner">
+
+    {%- comment -%} Wrapper card {%- endcomment -%}
+    <div style="background:#0d0d0e;border:1px solid #1a1a1a;border-radius:16px;padding:24px 32px 32px;box-shadow:0 25px 50px rgba(0,0,0,0.5);">
+
+      {%- comment -%} Header {%- endcomment -%}
+      <div class="mv-header">
+        <h2 class="mv-heading">{{ section.settings.heading }}</h2>
+        <span class="mv-zoom-badge">🔍 Zoom Details</span>
+      </div>
+
+      {%- comment -%} Accordion cards {%- endcomment -%}
+      <div class="mv-accordion" id="mv-accordion-{{ section.id }}">
+        {%- assign card_idx = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'material' -%}
+            {%- assign card_num = card_idx | plus: 1 -%}
+            {%- assign num_str = card_num | prepend: '0' -%}
+            {%- assign num_display = num_str | slice: -2, 2 -%}
+
+            {%- liquid
+              if block.settings.image != blank
+                assign img_src = block.settings.image | img_url: '1400x'
+              elsif block.settings.image_url != blank
+                assign img_src = block.settings.image_url
+              else
+                assign img_src = ''
+              endif
+            -%}
+
+            <div
+              class="mv-card{% if card_idx == 0 %} is-active{% endif %}"
+              data-mv-idx="{{ card_idx }}"
+              data-img="{{ img_src }}"
+              style="border-radius:{{ section.settings.border_radius }}px;"
+              {{ block.shopify_attributes }}
+            >
+              {%- if img_src != blank -%}
+                <div class="mv-card__bg" style="background-image:url('{{ img_src }}');"></div>
+              {%- else -%}
+                <div class="mv-card__bg" style="background:#111113;"></div>
+              {%- endif -%}
+
+              {%- comment -%} Lens magnifier — positioned by JS {%- endcomment -%}
+              <div class="mv-lens">
+                <div class="mv-lens__bg" style="background-image:url('{{ img_src }}');"></div>
+              </div>
+
+              <div class="mv-card__vignette"></div>
+              <div class="mv-card__num">{{ num_display }}</div>
+
+              {%- comment -%} Title row {%- endcomment -%}
+              <div class="mv-card__title-wrap">
+                {%- if block.settings.badge != blank -%}
+                  <span class="mv-card__badge">{{ block.settings.badge }}</span>
+                {%- endif -%}
+                <h3 class="mv-card__title">{{ block.settings.title }}</h3>
+              </div>
+
+              {%- comment -%} Expanded content {%- endcomment -%}
+              <div class="mv-card__content">
+                {%- if block.settings.description != blank -%}
+                  <p class="mv-card__desc">{{ block.settings.description }}</p>
+                {%- endif -%}
+
+                <div class="mv-card__specs">
+                  {%- if block.settings.spec_weight != blank -%}
+                    <div>
+                      <span class="mv-spec__key">Weight</span>
+                      <span class="mv-spec__val">{{ block.settings.spec_weight }}</span>
+                    </div>
+                  {%- endif -%}
+                  {%- if block.settings.spec_weave != blank -%}
+                    <div>
+                      <span class="mv-spec__key">Weave Code</span>
+                      <span class="mv-spec__val">{{ block.settings.spec_weave }}</span>
+                    </div>
+                  {%- endif -%}
+                  {%- if block.settings.spec_finish != blank -%}
+                    <div>
+                      <span class="mv-spec__key">Finish Spec</span>
+                      <span class="mv-spec__val">{{ block.settings.spec_finish }}</span>
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+            </div>
+
+            {%- assign card_idx = card_idx | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+    </div>{%- comment -%} /wrapper card {%- endcomment -%}
+
+    {%- comment -%} Global specs matrix {%- endcomment -%}
+    {%- if section.settings.show_matrix -%}
+    <div class="mv-matrix">
+      <div>
+        <div class="mv-matrix__kicker">SYS.SPECIFICATION_MATRIX</div>
+        <h3 class="mv-matrix__title">{{ section.settings.matrix_heading }}</h3>
+      </div>
+      <div class="mv-matrix__grid">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'matrix_item' -%}
+          <div class="mv-matrix__item" {{ block.shopify_attributes }}>
+            <span class="mv-matrix__item-num">[{{ forloop.index | prepend: '0' | slice: -2, 2 }}] {{ block.settings.tag }}</span>
+            <h4 class="mv-matrix__item-h">{{ block.settings.title }}</h4>
+            <p class="mv-matrix__item-p">{{ block.settings.description }}</p>
+          </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+    {%- endif -%}
+
+  </div>
+</div>
+
+<script>
+(function(){
+  var sid = '{{ section.id }}';
+  var accordion = document.getElementById('mv-accordion-' + sid);
+  if (!accordion) return;
+
+  var cards = accordion.querySelectorAll('.mv-card');
+  var currentIdx = 0;
+
+  function expandCard(idx) {
+    cards.forEach(function(c, i) {
+      c.classList.toggle('is-active', i === idx);
+    });
+    currentIdx = idx;
+  }
+
+  cards.forEach(function(card, idx) {
+    card.addEventListener('click', function() {
+      expandCard(idx);
+    });
+  });
+
+  // Lens magnifier per card
+  cards.forEach(function(card) {
+    var lens    = card.querySelector('.mv-lens');
+    var lensBg  = card.querySelector('.mv-lens__bg');
+    if (!lens || !lensBg) return;
+
+    var coords = { x: 0, y: 0 };
+    var zoomFactor = 2.0;
+
+    card.addEventListener('mouseenter', function(e) {
+      if (!card.classList.contains('is-active')) return;
+      var rect = card.getBoundingClientRect();
+      lensBg.style.width  = rect.width  + 'px';
+      lensBg.style.height = rect.height + 'px';
+      coords.x = e.clientX - rect.left;
+      coords.y = e.clientY - rect.top;
+      lens.style.opacity   = '1';
+      lens.style.transform = 'scale(1)';
+    });
+
+    card.addEventListener('mousemove', function(e) {
+      if (!card.classList.contains('is-active')) {
+        lens.style.opacity   = '0';
+        lens.style.transform = 'scale(0)';
+        return;
+      }
+      var rect = card.getBoundingClientRect();
+      var x = e.clientX - rect.left;
+      var y = e.clientY - rect.top;
+      var halfLens = 90;
+      var px = x - halfLens;
+      var py = y - halfLens;
+
+      lens.style.left = px + 'px';
+      lens.style.top  = py + 'px';
+      lensBg.style.left            = (-px) + 'px';
+      lensBg.style.top             = (-py) + 'px';
+      lensBg.style.transform       = 'scale(' + zoomFactor + ')';
+      lensBg.style.transformOrigin = x + 'px ' + y + 'px';
+    });
+
+    card.addEventListener('mouseleave', function() {
+      lens.style.opacity   = '0';
+      lens.style.transform = 'scale(0)';
+    });
+  });
+
+  // Initialize
+  expandCard(0);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Material Accordion SDS",
+  "settings": [
+
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "OUR CARBON CATALOG"
+    },
+    {
+      "type": "header",
+      "content": "Cards Layout"
+    },
+    {
+      "type": "range",
+      "id": "card_height",
+      "label": "Accordion min-height (desktop, px)",
+      "min": 400,
+      "max": 1000,
+      "step": 20,
+      "default": 800,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_gap",
+      "label": "Gap between cards (px)",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 4,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "label": "Card corner radius (px)",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "default": 4,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Specs Matrix"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_matrix",
+      "label": "Show global specs matrix below accordion",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "matrix_heading",
+      "label": "Matrix heading",
+      "default": "Precision. Power. Performance — Carbon for the Driven"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Style"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max content width (px)",
+      "min": 800,
+      "max": 2000,
+      "step": 20,
+      "default": 1800,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Section background",
+      "default": "#0a0a0c"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding — Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top — Mobile (px)",
+      "min": -100,
+      "max": 120,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom — Mobile (px)",
+      "min": -100,
+      "max": 120,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Typography & Sizes"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_desktop",
+      "label": "Section Heading Size — Desktop (px)",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "default": 36,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_mobile",
+      "label": "Section Heading Size — Mobile (px)",
+      "min": 16,
+      "max": 50,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_desktop",
+      "label": "Card Title Size — Desktop (px)",
+      "min": 14,
+      "max": 40,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_mobile",
+      "label": "Card Title Size — Mobile (px)",
+      "min": 12,
+      "max": 30,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desc_font_size",
+      "label": "Card Description Size (px)",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 11,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Translation Offsets"
+    },
+    {
+      "type": "range",
+      "id": "title_offset_x",
+      "label": "Card Title X Offset (px)",
+      "min": -200,
+      "max": 200,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "title_offset_y",
+      "label": "Card Title Y Offset (px)",
+      "min": -200,
+      "max": 200,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desc_offset_x",
+      "label": "Card Description X Offset (px)",
+      "min": -100,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desc_offset_y",
+      "label": "Card Description Y Offset (px)",
+      "min": -100,
+      "max": 100,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "material",
+      "name": "Material Card",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Material Info"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Material name",
+          "default": "Gloss Carbon"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge label (e.g. Dry Carbon)",
+          "default": "Wet Carbon"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Wet-lay carbon look protected by a high-gloss, UV-resistant gel coat."
+        },
+        {
+          "type": "header",
+          "content": "Specs"
+        },
+        {
+          "type": "text",
+          "id": "spec_weight",
+          "label": "Weight stat",
+          "default": "-55% vs stock"
+        },
+        {
+          "type": "text",
+          "id": "spec_weave",
+          "label": "Weave code",
+          "default": "3K Twill Weave"
+        },
+        {
+          "type": "text",
+          "id": "spec_finish",
+          "label": "Finish spec",
+          "default": "High-Gloss UV"
+        },
+        {
+          "type": "header",
+          "content": "Card Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Card image (upload)",
+          "info": "Recommended: wide landscape image, min 1200px. If blank, uses URL below."
+        },
+        {
+          "type": "url",
+          "id": "image_url",
+          "label": "Card image URL (fallback)"
+        }
+      ]
+    },
+    {
+      "type": "matrix_item",
+      "name": "Matrix Spec Item",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag (e.g. ACCELERATION)",
+          "default": "ACCELERATION"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Item heading",
+          "default": "Lightweight Strength"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Item description",
+          "default": "Carbon cuts weight while keeping serious rigidity. Better speed and sharper handling."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Material Accordion SDS",
+      "category": "Elite TI — Custom",
+      "blocks": [
+        {
+          "type": "material",
+          "settings": {
+            "title": "Fiberglass",
+            "badge": "OEM Prime",
+            "description": "White primer-coated aerodynamic hood. Represents the baseline composite body structure before carbon weaving. Ideal for custom body paint applications.",
+            "spec_weight": "Stock Equivalent",
+            "spec_weave": "GFRP Composite",
+            "spec_finish": "Base Primer",
+            "image_url": "https://cdn.shopify.com/s/files/1/0842/8362/1657/files/Fiberglass_Hood_202606250419.jpeg"
+          }
+        },
+        {
+          "type": "material",
+          "settings": {
+            "title": "Matte Carbon",
+            "badge": "Dry Carbon",
+            "description": "Dry carbon look with an autoclave-cured 2x2 twill weave. The matte clear coat reduces glare and reflections, focusing strictly on the raw carbon texture.",
+            "spec_weight": "-65% vs stock",
+            "spec_weave": "Pre-preg 2x2",
+            "spec_finish": "Satin Matte",
+            "image_url": "https://cdn.shopify.com/s/files/1/0842/8362/1657/files/Matte_Carbon_Hood_202606250419.jpeg"
+          }
+        },
+        {
+          "type": "material",
+          "settings": {
+            "title": "Gloss Carbon",
+            "badge": "Wet Carbon",
+            "description": "Wet-lay carbon look protected by a high-gloss, UV-resistant gel coat. Reflects the garage spotlights and horizon lines sharply for a deep, metallic shimmer.",
+            "spec_weight": "-55% vs stock",
+            "spec_weave": "3K Twill Weave",
+            "spec_finish": "High-Gloss UV",
+            "image_url": "https://cdn.shopify.com/s/files/1/0842/8362/1657/files/Gloss_Carbon_Hood_202606250419.jpeg"
+          }
+        },
+        {
+          "type": "material",
+          "settings": {
+            "title": "Forged Carbon",
+            "badge": "Compounded",
+            "description": "Constructed using chopped carbon fibers mixed with resin. Gives a randomized, marbled metallic flake aesthetic. Stronger than traditional weaves in complex curves.",
+            "spec_weight": "-70% vs stock",
+            "spec_weave": "Chopped Filament",
+            "spec_finish": "Marbled Polish",
+            "image_url": "https://cdn.shopify.com/s/files/1/0842/8362/1657/files/Forged_Carbon_Hood_202606250419.jpeg"
+          }
+        },
+        {
+          "type": "material",
+          "settings": {
+            "title": "Carbon Kevlar",
+            "badge": "Aramid Weave",
+            "description": "Aramid-infused fiber hybrid woven with carbon. The distinctive yellow basket-weave pattern adds extreme impact resistance and high heat protection.",
+            "spec_weight": "-60% vs stock",
+            "spec_weave": "Aramid-Carbon",
+            "spec_finish": "Yellow Hybrid",
+            "image_url": "https://cdn.shopify.com/s/files/1/0842/8362/1657/files/Kevlar_Carbon_Hood_202606250419.jpeg"
+          }
+        },
+        {
+          "type": "matrix_item",
+          "settings": {
+            "tag": "ACCELERATION",
+            "title": "Lightweight Strength",
+            "description": "Carbon cuts weight while keeping serious rigidity. Better speed and sharper handling."
+          }
+        },
+        {
+          "type": "matrix_item",
+          "settings": {
+            "tag": "TELEMETRY",
+            "title": "Enhanced Aerodynamics",
+            "description": "Shaped to move air clean. Less drag, more downforce, more stability at speed."
+          }
+        },
+        {
+          "type": "matrix_item",
+          "settings": {
+            "tag": "CHASSIS",
+            "title": "Long Lasting Durability",
+            "description": "Carbon stands up to UV, heat, moisture, and daily abuse. Built to hold its finish and performance."
+          }
+        },
+        {
+          "type": "matrix_item",
+          "settings": {
+            "tag": "FITMENT",
+            "title": "Easy Installation",
+            "description": "Designed for true fitment. Install ready upgrades that improve both function and style."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

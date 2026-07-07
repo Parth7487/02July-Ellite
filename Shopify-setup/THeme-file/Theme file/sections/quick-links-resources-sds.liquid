@@ -1,0 +1,405 @@
+{%- comment -%}
+  Quick Links Resources SDS Section
+{%- endcomment -%}
+
+{{ 'component-resources-sds.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sds-scroll-reveal.js' | asset_url }}" defer></script>
+
+<style>
+  #QuickLinksResources-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top_mobile | default: 96 }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile | default: 96 }}px;
+  }
+  #QuickLinksResources-{{ section.id }} .resources-sds-quick__tile-emoji {
+    font-size: var(--tile-emoji-m, {{ section.settings.tile_emoji_size_mobile | default: 24 }}px);
+  }
+  #QuickLinksResources-{{ section.id }} .resources-sds-quick__tile-label {
+    font-size: var(--tile-title-m, {{ section.settings.tile_title_size_mobile | default: 14 }}px);
+    color: var(--tile-color, #ffffff);
+  }
+  #QuickLinksResources-{{ section.id }} .resources-sds-quick__tile-desc {
+    font-size: var(--tile-desc-m, {{ section.settings.tile_desc_size_mobile | default: 9 }}px);
+    color: var(--tile-color, #525252);
+  }
+
+  @media screen and (min-width: 768px) {
+    #QuickLinksResources-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_desktop | default: 96 }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop | default: 96 }}px;
+    }
+    #QuickLinksResources-{{ section.id }} .resources-sds-quick__tile-emoji {
+      font-size: var(--tile-emoji-d, {{ section.settings.tile_emoji_size_desktop | default: 24 }}px);
+    }
+    #QuickLinksResources-{{ section.id }} .resources-sds-quick__tile-label {
+      font-size: var(--tile-title-d, {{ section.settings.tile_title_size_desktop | default: 14 }}px);
+    }
+    #QuickLinksResources-{{ section.id }} .resources-sds-quick__tile-desc {
+      font-size: var(--tile-desc-d, {{ section.settings.tile_desc_size_desktop | default: 9 }}px);
+    }
+  }
+</style>
+
+<quick-links-resources-sds 
+  id="QuickLinksResources-{{ section.id }}" 
+  class="resources-sds-quick-wrapper"
+  style="
+    --accent-color: {{ section.settings.accent_color }};
+  "
+>
+  <!-- Grid background -->
+  <div class="resources-sds-grid-bg"></div>
+
+  <div class="resources-sds-quick__container">
+    
+    <!-- Header -->
+    <div class="resources-sds-quick__header sds-reveal">
+      <p>{{ section.settings.kicker | escape }}</p>
+      <h2>{{ section.settings.title_part1 }} <span>{{ section.settings.title_part2 }}</span></h2>
+    </div>
+
+    <!-- Links Grid -->
+    <div class="resources-sds-quick__grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'link' -%}
+          {%- if block.settings.emoji_size_desktop > 0 -%}
+            {%- assign emoji_size_d = block.settings.emoji_size_desktop -%}
+          {%- else -%}
+            {%- assign emoji_size_d = section.settings.tile_emoji_size_desktop | default: 24 -%}
+          {%- endif -%}
+
+          {%- if block.settings.emoji_size_mobile > 0 -%}
+            {%- assign emoji_size_m = block.settings.emoji_size_mobile -%}
+          {%- else -%}
+            {%- assign emoji_size_m = section.settings.tile_emoji_size_mobile | default: 24 -%}
+          {%- endif -%}
+
+          {%- if block.settings.title_size_desktop > 0 -%}
+            {%- assign title_size_d = block.settings.title_size_desktop -%}
+          {%- else -%}
+            {%- assign title_size_d = section.settings.tile_title_size_desktop | default: 14 -%}
+          {%- endif -%}
+
+          {%- if block.settings.title_size_mobile > 0 -%}
+            {%- assign title_size_m = block.settings.title_size_mobile -%}
+          {%- else -%}
+            {%- assign title_size_m = section.settings.tile_title_size_mobile | default: 14 -%}
+          {%- endif -%}
+
+          {%- if block.settings.desc_size_desktop > 0 -%}
+            {%- assign desc_size_d = block.settings.desc_size_desktop -%}
+          {%- else -%}
+            {%- assign desc_size_d = section.settings.tile_desc_size_desktop | default: 9 -%}
+          {%- endif -%}
+
+          {%- if block.settings.desc_size_mobile > 0 -%}
+            {%- assign desc_size_m = block.settings.desc_size_mobile -%}
+          {%- else -%}
+            {%- assign desc_size_m = section.settings.tile_desc_size_mobile | default: 9 -%}
+          {%- endif -%}
+
+          <a href="{{ block.settings.url }}" 
+             class="resources-sds-quick__tile sds-reveal sds-reveal--scale" 
+             style="
+               --tile-emoji-d: {{ emoji_size_d }}px;
+               --tile-emoji-m: {{ emoji_size_m }}px;
+               --tile-title-d: {{ title_size_d }}px;
+               --tile-title-m: {{ title_size_m }}px;
+               --tile-desc-d: {{ desc_size_d }}px;
+               --tile-desc-m: {{ desc_size_m }}px;
+               {% if block.settings.tile_bg_override != blank and block.settings.tile_bg_override != 'rgba(0,0,0,0)' %}
+                 background-color: {{ block.settings.tile_bg_override }} !important;
+               {% endif %}
+               {% if block.settings.tile_color_override != blank and block.settings.tile_color_override != 'rgba(0,0,0,0)' %}
+                 --tile-color: {{ block.settings.tile_color_override }} !important;
+               {% endif %}
+             "
+             {{ block.shopify_attributes }}
+          >
+            <!-- Left accent bar -->
+            <div class="resources-sds-quick__accent-bar"></div>
+            
+            <div class="resources-sds-quick__tile-content">
+              <span class="resources-sds-quick__tile-emoji">{{ block.settings.icon | escape }}</span>
+              <div>
+                <h3 class="resources-sds-quick__tile-label">{{ block.settings.label | escape }}</h3>
+                <p class="resources-sds-quick__tile-desc">{{ block.settings.description | escape }}</p>
+              </div>
+              <span class="resources-sds-quick__tile-go">
+                GO
+                <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+              </span>
+            </div>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+  </div>
+</quick-links-resources-sds>
+
+{% schema %}
+{
+  "name": "Quick Links Resources SDS",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Section Kicker",
+      "default": "NAVIGATE"
+    },
+    {
+      "type": "text",
+      "id": "title_part1",
+      "label": "Heading Part 1",
+      "default": "QUICK"
+    },
+    {
+      "type": "text",
+      "id": "title_part2",
+      "label": "Heading Part 2 (Accent)",
+      "default": "LINKS"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#c0f20c"
+    },
+    {
+      "type": "header",
+      "content": "Section Layout Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding (Desktop)",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding (Desktop)",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "label": "Top Padding (Mobile)",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "label": "Bottom Padding (Mobile)",
+      "default": 96
+    },
+    {
+      "type": "header",
+      "content": "Universal Link Tile Sizing"
+    },
+    {
+      "type": "range",
+      "id": "tile_emoji_size_desktop",
+      "min": 10,
+      "max": 80,
+      "step": 1,
+      "unit": "px",
+      "label": "Universal Emoji Size (Desktop)",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "tile_emoji_size_mobile",
+      "min": 10,
+      "max": 60,
+      "step": 1,
+      "unit": "px",
+      "label": "Universal Emoji Size (Mobile)",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "tile_title_size_desktop",
+      "min": 8,
+      "max": 36,
+      "step": 1,
+      "unit": "px",
+      "label": "Universal Title Font Size (Desktop)",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "tile_title_size_mobile",
+      "min": 8,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Universal Title Font Size (Mobile)",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "tile_desc_size_desktop",
+      "min": 6,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Universal Description Font Size (Desktop)",
+      "default": 9
+    },
+    {
+      "type": "range",
+      "id": "tile_desc_size_mobile",
+      "min": 6,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Universal Description Font Size (Mobile)",
+      "default": 9
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Quick Link Tile",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Emoji / Symbol",
+          "default": "📷"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Link Label",
+          "default": "Gallery"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Subtext Description",
+          "default": "Showcase & gallery"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link Destination"
+        },
+        {
+          "type": "header",
+          "content": "Individual Tile Sizing overrides"
+        },
+        {
+          "type": "range",
+          "id": "emoji_size_desktop",
+          "min": 0,
+          "max": 80,
+          "step": 1,
+          "unit": "px",
+          "label": "Emoji Size (Desktop)",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "emoji_size_mobile",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "unit": "px",
+          "label": "Emoji Size (Mobile)",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "title_size_desktop",
+          "min": 0,
+          "max": 36,
+          "step": 1,
+          "unit": "px",
+          "label": "Title Font Size (Desktop)",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "title_size_mobile",
+          "min": 0,
+          "max": 28,
+          "step": 1,
+          "unit": "px",
+          "label": "Title Font Size (Mobile)",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "desc_size_desktop",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "unit": "px",
+          "label": "Description Font Size (Desktop)",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "desc_size_mobile",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "unit": "px",
+          "label": "Description Font Size (Mobile)",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "Individual Tile Colors"
+        },
+        {
+          "type": "color",
+          "id": "tile_bg_override",
+          "label": "Background Override"
+        },
+        {
+          "type": "color",
+          "id": "tile_color_override",
+          "label": "Text Override"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Quick Links Resources SDS",
+      "blocks": [
+        { "type": "link", "settings": { "icon": "📷", "label": "Checkout Our All Images", "description": "Showcase & gallery", "url": "/" } },
+        { "type": "link", "settings": { "icon": "📖", "label": "Story", "description": "About Elite Ti & team", "url": "/pages/about-us" } },
+        { "type": "link", "settings": { "icon": "✍️", "label": "Blog", "description": "Build guides & aero deep dives", "url": "/blogs/news" } },
+        { "type": "link", "settings": { "icon": "📬", "label": "Contact", "description": "Get in touch or collab", "url": "/pages/contact" } },
+        { "type": "link", "settings": { "icon": "🗂️", "label": "Catalog", "description": "Full carbon & aero catalog", "url": "/collections/all" } },
+        { "type": "link", "settings": { "icon": "⚙️", "label": "Titanium", "description": "Titanium hardware range", "url": "/collections/titanium" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

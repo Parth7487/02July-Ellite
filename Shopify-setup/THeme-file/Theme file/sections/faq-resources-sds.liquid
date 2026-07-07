@@ -1,0 +1,473 @@
+{%- comment -%}
+  FAQ Resources SDS Section
+{%- endcomment -%}
+
+{{ 'component-resources-sds.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sds-scroll-reveal.js' | asset_url }}" defer></script>
+
+<style>
+  #FAQResources-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top_mobile | default: 48 }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile | default: 48 }}px;
+  }
+  #FAQResources-{{ section.id }} .resources-sds__kicker {
+    font-size: {{ section.settings.kicker_font_size_mobile | default: 10 }}px;
+  }
+  #FAQResources-{{ section.id }} .resources-sds-faq__header-row h2 {
+    font-size: {{ section.settings.heading_font_size_mobile | default: 24 }}px;
+    {% if section.settings.heading_part1_nowrap %}
+      white-space: nowrap;
+    {% endif %}
+  }
+  #FAQResources-{{ section.id }} .resources-sds-faq__header-row h2 span {
+    font-size: {{ section.settings.heading_accent_font_size_mobile | default: 24 }}px;
+  }
+  #FAQResources-{{ section.id }} .resources-sds-faq__question {
+    font-size: {{ section.settings.accordion_q_font_size_mobile | default: 14 }}px;
+    color: {{ section.settings.accordion_q_color | default: '#a3a3a3' }};
+  }
+  #FAQResources-{{ section.id }} .resources-sds-faq__answer {
+    font-size: {{ section.settings.accordion_a_font_size_mobile | default: 13 }}px;
+    color: {{ section.settings.accordion_a_color | default: '#a3a3a3' }};
+  }
+
+  @media screen and (min-width: 768px) {
+    #FAQResources-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_desktop | default: 96 }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop | default: 96 }}px;
+    }
+    #FAQResources-{{ section.id }} .resources-sds__kicker {
+      font-size: {{ section.settings.kicker_font_size_desktop | default: 10 }}px;
+    }
+    #FAQResources-{{ section.id }} .resources-sds-faq__header-row h2 {
+      font-size: {{ section.settings.heading_font_size_desktop | default: 32 }}px;
+    }
+    #FAQResources-{{ section.id }} .resources-sds-faq__header-row h2 span {
+      font-size: {{ section.settings.heading_accent_font_size_desktop | default: 32 }}px;
+    }
+    #FAQResources-{{ section.id }} .resources-sds-faq__question {
+      font-size: {{ section.settings.accordion_q_font_size_desktop | default: 14 }}px;
+    }
+    #FAQResources-{{ section.id }} .resources-sds-faq__answer {
+      font-size: {{ section.settings.accordion_a_font_size_desktop | default: 13 }}px;
+    }
+  }
+</style>
+
+<faq-resources-sds 
+  id="FAQResources-{{ section.id }}" 
+  class="resources-sds-faq-wrapper"
+  style="
+    --accent-color: {{ section.settings.accent_color }};
+  "
+>
+  <!-- Grid background -->
+  <div class="resources-sds-grid-bg"></div>
+  <!-- Blur Glow -->
+  <div class="resources-sds-glow-bg"></div>
+
+  <div class="resources-sds-faq__container">
+    
+    <!-- FAQ Header -->
+    <div class="resources-sds-faq__header-row sds-reveal">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <div>
+        <span class="resources-sds__kicker">{{ section.settings.kicker | escape }}</span>
+        <h2 class="resources-sds__heading">{{ section.settings.title_part1 }} <span>{{ section.settings.title_part2 }}</span></h2>
+      </div>
+    </div>
+
+    <!-- Accordion Rows -->
+    <div class="resources-sds-faq__list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'faq' -%}
+        <div class="resources-sds-faq__item sds-reveal" {{ block.shopify_attributes }}>
+            <button type="button" class="resources-sds-faq__trigger">
+              <div class="resources-sds-faq__q-wrap">
+                <span class="resources-sds-faq__icon">
+                  {%- case block.settings.icon -%}
+                    {%- when 'globe' -%}
+                      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                    {%- when 'package' -%}
+                      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                    {%- when 'clock' -%}
+                      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    {%- when 'shield' -%}
+                      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    {%- when 'zap' -%}
+                      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    {%- when 'users' -%}
+                      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    {%- else -%}
+                      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  {%- endcase -%}
+                </span>
+                <span class="resources-sds-faq__question">{{ block.settings.question | escape }}</span>
+              </div>
+              <svg class="resources-sds-faq__chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div class="resources-sds-faq__content">
+              <div class="resources-sds-faq__content-inner">
+                <div class="resources-sds-faq__accent-border">
+                  <p class="resources-sds-faq__answer">{{ block.settings.answer | escape }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <!-- CTA card below FAQs -->
+    <div class="resources-sds-faq__cta">
+      <div class="resources-sds-faq__cta-left">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+        </svg>
+        <div>
+          <p class="resources-sds-faq__cta-title">{{ section.settings.cta_title | escape }}</p>
+          <p class="resources-sds-faq__cta-desc">{{ section.settings.cta_desc | escape }}</p>
+        </div>
+      </div>
+      <a href="{{ section.settings.cta_link }}" class="resources-sds-faq__cta-btn">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+        {{ section.settings.cta_btn_label | escape }}
+      </a>
+    </div>
+
+  </div>
+</faq-resources-sds>
+
+<script>
+  if (!customElements.get('faq-resources-sds')) {
+    class FAQResourcesSDS extends HTMLElement {
+      connectedCallback() {
+        const items = this.querySelectorAll('.resources-sds-faq__item');
+        const hoverEnabled = {{ section.settings.open_on_hover | default: false | json }};
+
+        items.forEach(item => {
+          const trigger = item.querySelector('.resources-sds-faq__trigger');
+          const content = item.querySelector('.resources-sds-faq__content');
+          if (trigger && content) {
+            if (hoverEnabled) {
+              item.addEventListener('mouseenter', () => {
+                items.forEach(i => {
+                  i.classList.remove('open');
+                  const c = i.querySelector('.resources-sds-faq__content');
+                  if (c) c.style.maxHeight = '0px';
+                });
+                item.classList.add('open');
+                content.style.maxHeight = content.scrollHeight + 'px';
+              });
+              item.addEventListener('mouseleave', () => {
+                item.classList.remove('open');
+                content.style.maxHeight = '0px';
+              });
+            } else {
+              trigger.addEventListener('click', () => {
+                const isOpen = item.classList.contains('open');
+                items.forEach(i => {
+                  i.classList.remove('open');
+                  const c = i.querySelector('.resources-sds-faq__content');
+                  if (c) c.style.maxHeight = '0px';
+                });
+                if (!isOpen) {
+                  item.classList.add('open');
+                  content.style.maxHeight = content.scrollHeight + 'px';
+                }
+              });
+            }
+          }
+        });
+      }
+    }
+    customElements.define('faq-resources-sds', FAQResourcesSDS);
+  }
+</script>
+
+{% schema %}
+{
+  "name": "FAQ Resources SDS",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Section Kicker",
+      "default": "KNOWLEDGE BASE"
+    },
+    {
+      "type": "text",
+      "id": "title_part1",
+      "label": "Heading Part 1",
+      "default": "FREQUENTLY ASKED"
+    },
+    {
+      "type": "text",
+      "id": "title_part2",
+      "label": "Heading Part 2 (Accent)",
+      "default": "QUESTIONS"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#c0f20c"
+    },
+    {
+      "type": "header",
+      "content": "CTA Banner Settings"
+    },
+    {
+      "type": "text",
+      "id": "cta_title",
+      "label": "CTA Title",
+      "default": "Still have questions?"
+    },
+    {
+      "type": "text",
+      "id": "cta_desc",
+      "label": "CTA Subtext",
+      "default": "Our team responds fast. No chatbots."
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA Link"
+    },
+    {
+      "type": "text",
+      "id": "cta_btn_label",
+      "label": "CTA Button Label",
+      "default": "CONTACT US"
+    },
+    {
+      "type": "header",
+      "content": "Section Layout Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Top Padding (Desktop)",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom Padding (Desktop)",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "label": "Top Padding (Mobile)",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px",
+      "label": "Bottom Padding (Mobile)",
+      "default": 48
+    },
+    {
+      "type": "header",
+      "content": "Typography & Heading Alignment"
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_part1_nowrap",
+      "label": "Force Heading Part 1 in one line",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "kicker_font_size_desktop",
+      "min": 8,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Kicker Font Size (Desktop)",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "kicker_font_size_mobile",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Kicker Font Size (Mobile)",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_desktop",
+      "min": 16,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading Font Size (Desktop)",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_mobile",
+      "min": 12,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading Font Size (Mobile)",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "heading_accent_font_size_desktop",
+      "min": 16,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading Accent Font Size (Desktop)",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "heading_accent_font_size_mobile",
+      "min": 12,
+      "max": 48,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading Accent Font Size (Mobile)",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Accordion Customization"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_on_hover",
+      "label": "Open Accordion on Hover smoothly",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "accordion_q_font_size_desktop",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Question Font Size (Desktop)",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "accordion_q_font_size_mobile",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Question Font Size (Mobile)",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "accordion_q_color",
+      "label": "Question Color",
+      "default": "#a3a3a3"
+    },
+    {
+      "type": "range",
+      "id": "accordion_a_font_size_desktop",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Answer Font Size (Desktop)",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "accordion_a_font_size_mobile",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Answer Font Size (Mobile)",
+      "default": 13
+    },
+    {
+      "type": "color",
+      "id": "accordion_a_color",
+      "label": "Answer Color",
+      "default": "#a3a3a3"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "FAQ Accordion",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question Label",
+          "default": "Where is Elite Ti based?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer Content",
+          "default": "We are based in Thailand..."
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Question Icon",
+          "options": [
+            { "value": "globe", "label": "Globe" },
+            { "value": "package", "label": "Package" },
+            { "value": "clock", "label": "Clock" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "zap", "label": "Zap" },
+            { "value": "users", "label": "Users" }
+          ],
+          "default": "globe"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Resources SDS",
+      "blocks": [
+        { "type": "faq", "settings": { "icon": "globe", "question": "Where is Elite Ti based?", "answer": "We're based in Thailand and ship globally — heavy volume goes to the U.S. We have partnerships with logistics hubs in both regions to keep lead times tight and costs predictable." } },
+        { "type": "faq", "settings": { "icon": "package", "question": "Are your kits real dry carbon?", "answer": "If it says dry carbon, it's pre-preg, autoclave-cured, zero filler. No wet lay. No games. If it's fiberglass or wet carbon, we say so up front. We don't mix materials and call it the same thing." } },
+        { "type": "faq", "settings": { "icon": "clock", "question": "How long does shipping take to the U.S.?", "answer": "Standard air: 5–8 business days. Express available. We're also migrating large items (kits, fenders, bumpers) to ocean freight for the U.S. — this keeps prices low and reduces the tariff hit. Transit time is longer, but landed cost is cleaner." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,1151 @@
+{%- comment -%}
+  Sponsorship Form SDS Section
+{%- endcomment -%}
+
+<style>
+.sds-form-wrapper {
+  padding: 96px 0;
+  background-color: #080809;
+  position: relative;
+  overflow: hidden;
+}
+.sds-form-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.02;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 30px, #fff 30px, #fff 31px), 
+                    repeating-linear-gradient(90deg, transparent, transparent 30px, #fff 30px, #fff 31px);
+}
+.sds-form-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 10;
+}
+.sds-form-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+.sds-form-kicker {
+  font-family: monospace;
+  font-size: 9px;
+  color: var(--accent-color, #c0f20c);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 12px;
+}
+.sds-form-heading {
+  font-family: 'Sakana-Regular', sans-serif !important;
+  font-style: italic !important;
+  font-weight: bold;
+  font-size: 20px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0 0 16px 0;
+  line-height: 1.2;
+}
+@media screen and (min-width: 768px) {
+  .sds-form-heading {
+    font-size: 32px;
+  }
+}
+.sds-form-desc {
+  color: #a3a3a3;
+  font-family: monospace;
+  font-size: 10.5px;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* LAYOUT */
+.sds-form-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+@media screen and (min-width: 1024px) {
+  .sds-form-layout {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+/* FORM BOX */
+.sds-form-box {
+  border: 1px solid #141416;
+  background-color: rgba(10, 10, 11, 0.8);
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 0 30px rgba(192, 242, 12, 0.02);
+  position: relative;
+  width: 100%;
+}
+@media screen and (min-width: 768px) {
+  .sds-form-box {
+    padding: 48px;
+  }
+}
+
+/* Neon Corners */
+.sds-form-corner-tl-v, .sds-form-corner-tl-h,
+.sds-form-corner-br-v, .sds-form-corner-br-h {
+  position: absolute;
+  background-color: var(--accent-color, #c0f20c);
+}
+.sds-form-corner-tl-v { top: 0; left: 0; width: 1px; height: 24px; }
+.sds-form-corner-tl-h { top: 0; left: 0; width: 24px; height: 1px; }
+.sds-form-corner-br-v { bottom: 0; right: 0; width: 1px; height: 24px; }
+.sds-form-corner-br-h { bottom: 0; right: 0; width: 24px; height: 1px; }
+
+/* INPUTS */
+.sds-form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+@media screen and (min-width: 768px) {
+  .sds-form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.sds-tech-input-group {
+  position: relative;
+}
+.sds-tech-label {
+  font-family: monospace;
+  font-size: 9px;
+  color: #737373;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  transition: color 0.3s ease;
+}
+.sds-tech-input-group.is-focused .sds-tech-label {
+  color: var(--accent-color, #c0f20c);
+}
+
+.sds-tech-input {
+  width: 100%;
+  background-color: #0a0a0b;
+  border: 1px solid #262626;
+  border-radius: 4px;
+  color: #ffffff;
+  font-family: monospace;
+  font-size: 12px;
+  padding: 12px 16px;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+.sds-tech-input:focus {
+  outline: none;
+  border-color: var(--accent-color, #c0f20c);
+  background-color: rgba(192, 242, 12, 0.05);
+}
+textarea.sds-tech-input {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* CHECKBOXES */
+.sds-checkbox-group-title {
+  font-family: monospace;
+  font-size: 9px;
+  color: #737373;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: bold;
+  margin-bottom: 12px;
+  display: block;
+}
+.sds-checkbox-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.sds-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  font-family: monospace;
+  font-size: 10px;
+  color: #a3a3a3;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  background-color: #0f0f11;
+  border: 1px solid #262626;
+  padding: 8px 12px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+.sds-checkbox-label:hover {
+  border-color: #525252;
+}
+.sds-checkbox-input {
+  display: none;
+}
+.sds-checkbox-input:checked + .sds-checkbox-label {
+  background-color: rgba(192, 242, 12, 0.1);
+  border-color: var(--accent-color, #c0f20c);
+  color: #ffffff;
+}
+
+/* SUBMIT BUTTON */
+.sds-submit-btn {
+  width: 100%;
+  background-color: var(--accent-color, #c0f20c);
+  color: #000000;
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  margin-top: 16px;
+}
+.sds-submit-btn:hover {
+  background-color: #aacc00;
+}
+.sds-submit-btn:active {
+  transform: translateY(2px);
+}
+
+/* SIDEBAR MFD */
+.sds-sidebar {
+  border: 1px solid #141416;
+  background-color: #0b0b0d;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.9);
+}
+.sds-sidebar-header {
+  padding: 12px 16px;
+  background-color: rgba(0,0,0,0.5);
+  border-bottom: 1px solid #141416;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sds-sidebar-header-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: monospace;
+  font-size: 9px;
+  color: #a3a3a3;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: bold;
+}
+.sds-sidebar-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-color, #c0f20c);
+  animation: sdsPulse 2s infinite;
+}
+@keyframes sdsPulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+.sds-sidebar-tabs {
+  display: flex;
+  border: 1px solid #141416;
+  border-radius: 2px;
+  background-color: #050505;
+  padding: 2px;
+}
+.sds-sidebar-tab {
+  padding: 4px 8px;
+  font-family: monospace;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #737373;
+}
+.sds-sidebar-tab.active {
+  background-color: var(--accent-color, #c0f20c);
+  color: #000;
+  font-weight: bold;
+}
+
+.sds-sidebar-content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex-grow: 1;
+}
+
+/* Progress Ring */
+.sds-progress-card {
+  border: 1px solid #141416;
+  background-color: rgba(0,0,0,0.3);
+  border-radius: 2px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.sds-progress-ring {
+  position: relative;
+  width: 56px;
+  height: 56px;
+}
+.sds-progress-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.sds-progress-ring circle.bg {
+  stroke: #1a1a1e;
+  fill: none;
+  stroke-width: 5;
+}
+.sds-progress-ring circle.fg {
+  stroke: var(--accent-color, #c0f20c);
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 150.8;
+  stroke-dashoffset: 150.8;
+  transition: stroke-dashoffset 0.5s ease;
+  filter: drop-shadow(0 0 4px rgba(192, 242, 12, 0.5));
+}
+.sds-progress-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  color: #ffffff;
+}
+.sds-progress-info {
+  flex: 1;
+}
+.sds-progress-label {
+  font-family: monospace;
+  font-size: 9px;
+  color: #737373;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+.sds-progress-status {
+  font-family: sans-serif;
+  font-size: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #737373;
+  margin-bottom: 6px;
+}
+.sds-progress-bar-bg {
+  height: 4px;
+  background-color: #141416;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+.sds-progress-bar-fg {
+  height: 100%;
+  background-color: var(--accent-color, #c0f20c);
+  width: 0%;
+  transition: width 0.5s ease;
+}
+.sds-progress-count {
+  font-family: monospace;
+  font-size: 8px;
+  color: #525252;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+/* Field Checklist */
+.sds-checklist {
+  border: 1px solid #141416;
+  background-color: rgba(0,0,0,0.3);
+  border-radius: 2px;
+}
+.sds-checklist-header {
+  padding: 10px 12px;
+  border-bottom: 1px solid #141416;
+  font-family: monospace;
+  font-size: 9px;
+  color: #a3a3a3;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: bold;
+}
+.sds-checklist-items {
+  display: flex;
+  flex-direction: column;
+}
+.sds-checklist-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(20,20,22,0.4);
+  transition: all 0.2s ease;
+}
+.sds-checklist-item:last-child {
+  border-bottom: none;
+}
+.sds-checklist-item-label {
+  font-family: sans-serif;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  color: #525252;
+}
+.sds-checklist-item-status {
+  font-family: monospace;
+  font-size: 8px;
+  color: #525252;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.sds-checklist-item.filled .sds-checklist-item-label {
+  color: #d4d4d4;
+}
+.sds-checklist-item.filled .sds-checklist-item-status {
+  color: var(--accent-color, #c0f20c);
+  font-weight: bold;
+}
+.sds-checklist-item.active {
+  background-color: rgba(192, 242, 12, 0.05);
+  border-left: 2px solid var(--accent-color, #c0f20c);
+  padding-left: 10px;
+}
+.sds-checklist-item.active .sds-checklist-item-label {
+  color: var(--accent-color, #c0f20c);
+  font-weight: bold;
+}
+
+/* Pilot Pass — GlareCard exact replication */
+.sds-pilot-pass {
+  margin-top: auto;
+  position: relative;
+  isolation: isolate;
+  border-radius: 24px;
+  border: 1px solid #262626;
+  overflow: hidden;
+  font-family: monospace;
+  contain: layout style;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  will-change: transform, filter;
+  transform: perspective(800px) rotateX(var(--gc-rx, 0deg)) rotateY(var(--gc-ry, 0deg));
+}
+.sds-pilot-pass:hover {
+  box-shadow: 0 30px 60px -15px rgba(255,255,255,0.1), 0 20px 40px -20px rgba(0,0,0,0.8), inset 0 -2px 15px 0 rgba(255,255,255,0.15);
+}
+/* Layer 1: Brushed metal base */
+.sds-pass-layer-base {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(135deg, #101114 0%, #2c3035 25%, #59616a 50%, #2c3035 75%, #101114 100%);
+}
+/* Layer 2: Dynamic reflective sheen following mouse */
+.sds-pass-layer-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: 0.8;
+  background-image: radial-gradient(circle at var(--gc-mx, 50%) var(--gc-my, 50%), rgba(255,255,255,0.45) 0%, rgba(180,190,200,0.15) 30%, transparent 65%);
+}
+/* Layer 3: Brushed metal horizontal grain */
+.sds-pass-layer-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: 0.04;
+  background: repeating-linear-gradient(0deg, #fff, #fff 1px, transparent 1px, transparent 2px);
+}
+/* Layer 4: Glossy highlight line */
+.sds-pass-layer-gloss {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: color-dodge;
+  opacity: 0.2;
+  transition: opacity 0.5s ease;
+  background-image: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.5) 45%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0.5) 55%, transparent 65%);
+  background-position: calc(var(--gc-mx, 50%) * 1.5) calc(var(--gc-my, 50%) * 1.5);
+}
+/* Layer 5: Iridescent burned-titanium color-dodge overlay */
+.sds-pass-layer-iridescent {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: color-dodge;
+  transition: opacity 0.5s ease;
+  opacity: var(--gc-opacity, 0);
+  background-image: radial-gradient(circle at var(--gc-mx, 50%) var(--gc-my, 50%), rgba(255,255,255,0.35) 0%, rgba(147,197,253,0.22) 20%, rgba(167,139,250,0.15) 40%, transparent 75%);
+  z-index: 50;
+}
+/* Pass content */
+.sds-pass-content {
+  position: relative;
+  z-index: 10;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  background-color: rgba(10,10,15,0.25);
+}
+.sds-pass-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid #262626;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+.sds-pass-title {
+  font-family: 'Sakana-Regular', sans-serif !important;
+  font-style: italic !important;
+  font-size: 14px;
+  color: var(--accent-color, #c0f20c);
+  letter-spacing: 0.1em;
+  margin: 0 0 4px 0;
+}
+.sds-pass-subtitle {
+  font-size: 8px;
+  color: #737373;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+.sds-pass-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.sds-pass-label {
+  font-size: 7px;
+  color: #737373;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 4px;
+}
+.sds-pass-value {
+  font-size: 10px;
+  color: #ffffff;
+  font-weight: bold;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sds-pass-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.sds-pass-serial {
+  font-size: 8px;
+  color: #525252;
+  letter-spacing: 0.1em;
+}
+.sds-pass-barcode {
+  width: 40px;
+  height: 12px;
+  background: repeating-linear-gradient(90deg, #fff, #fff 1px, transparent 1px, transparent 3px, #fff 3px, #fff 5px, transparent 5px, transparent 6px);
+  opacity: 0.5;
+}
+
+/* SUCCESS MESSAGE */
+.sds-success-box {
+  border: 1px solid rgba(192, 242, 12, 0.4);
+  background-color: rgba(10, 10, 11, 0.9);
+  padding: 48px;
+  text-align: center;
+  border-radius: 8px;
+  position: relative;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.sds-success-accent-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(to right, #3d2a4f, #2a4f6b, #6b4f8a, #b89254, #c66a3a);
+}
+.sds-success-icon-wrap {
+  width: 56px;
+  height: 56px;
+  background-color: rgba(192, 242, 12, 0.1);
+  border: 1px solid rgba(192, 242, 12, 0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px auto;
+  box-shadow: 0 0 20px rgba(192, 242, 12, 0.15);
+}
+.sds-success-icon-wrap svg {
+  width: 28px;
+  height: 28px;
+  stroke: var(--accent-color, #c0f20c);
+}
+.sds-success-title {
+  font-family: 'Sakana-Regular', sans-serif !important;
+  font-style: italic !important;
+  font-weight: bold;
+  font-size: 24px;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin: 0 0 16px 0;
+}
+.sds-success-desc {
+  font-family: monospace;
+  font-size: 11px;
+  color: #a3a3a3;
+  line-height: 1.6;
+  max-width: 400px;
+  margin: 0 auto;
+}
+.sds-success-desc span {
+  color: #ffffff;
+  font-weight: bold;
+}
+</style>
+
+<div class="sds-form-wrapper" style="--accent-color: {{ section.settings.accent_color }};">
+  <div class="sds-form-grid"></div>
+
+  <div class="sds-form-container">
+    <div class="sds-form-header">
+      <span class="sds-form-kicker">{{ section.settings.kicker | escape }}</span>
+      <h2 class="sds-form-heading">{{ section.settings.title | escape }}</h2>
+      <p class="sds-form-desc">{{ section.settings.description | escape }}</p>
+    </div>
+
+    {%- form 'contact', id: 'SponsorshipForm' -%}
+      {%- if form.posted_successfully? -%}
+        <div class="sds-success-box">
+          <div class="sds-success-accent-line"></div>
+          <div class="sds-success-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
+          </div>
+          <h3 class="sds-success-title">Collab Contract Issued</h3>
+          <p class="sds-success-desc">
+            ALLOCATION REF: <span>#ETI-{{ 'now' | date: "%s" | slice: -6, 6 }}</span><br><br>
+            YOUR BUILD PROFILE HAS BEEN TRANSMITTED TO THE SPONSORED ALLOCATIONS TEAM. A RESPONSE WILL BE SENT TO YOUR EMAIL WITHIN 72 HOURS.
+          </p>
+        </div>
+      {%- else -%}
+
+        {%- if form.errors -%}
+          <div class="sds-success-box" style="margin-bottom: 32px; padding: 24px; border-color: #ff3333;">
+            <p class="sds-success-desc" style="color: #ff3333;">Please adjust the following fields:</p>
+            {{ form.errors | default_errors }}
+          </div>
+        {%- endif -%}
+
+        <div class="sds-form-layout">
+          <!-- LEFT: FORM -->
+          <div class="sds-form-box">
+            <div class="sds-form-corner-tl-v"></div><div class="sds-form-corner-tl-h"></div>
+            <div class="sds-form-corner-br-v"></div><div class="sds-form-corner-br-h"></div>
+
+            <!-- Row 1: Name -->
+            <div class="sds-form-row">
+              <div class="sds-tech-input-group" data-field="firstName">
+                <label class="sds-tech-label" for="ContactFormFirstName">FIRST NAME [VAL: STRING]</label>
+                <input class="sds-tech-input" type="text" id="ContactFormFirstName" name="contact[First Name]" required placeholder="_">
+              </div>
+              <div class="sds-tech-input-group" data-field="lastName">
+                <label class="sds-tech-label" for="ContactFormLastName">LAST NAME [VAL: STRING]</label>
+                <input class="sds-tech-input" type="text" id="ContactFormLastName" name="contact[Last Name]" required placeholder="_">
+              </div>
+            </div>
+
+            <!-- Row 2: Email & Social -->
+            <div class="sds-form-row">
+              <div class="sds-tech-input-group" data-field="email">
+                <label class="sds-tech-label" for="ContactFormEmail">EMAIL ADDRESS [NET: SMTP]*</label>
+                <input class="sds-tech-input" type="email" id="ContactFormEmail" name="contact[email]" required placeholder="_">
+              </div>
+              <div class="sds-tech-input-group" data-field="socialLink">
+                <label class="sds-tech-label" for="ContactFormSocial">SOCIAL MEDIA LINK [NET: URL]*</label>
+                <input class="sds-tech-input" type="url" id="ContactFormSocial" name="contact[Social Link]" required placeholder="https://">
+              </div>
+            </div>
+
+            <!-- Row 3: Followers & Vehicle -->
+            <div class="sds-form-row">
+              <div class="sds-tech-input-group" data-field="followers">
+                <label class="sds-tech-label" for="ContactFormFollowers">TOTAL FOLLOWERS [VAL: INT]*</label>
+                <input class="sds-tech-input" type="number" id="ContactFormFollowers" name="contact[Followers]" required placeholder="_">
+              </div>
+              <div class="sds-tech-input-group" data-field="vehicle">
+                <label class="sds-tech-label" for="ContactFormVehicle">CHASSIS SPEC [VAL: VEHICLE]*</label>
+                <input class="sds-tech-input" type="text" id="ContactFormVehicle" name="contact[Vehicle]" required placeholder="_">
+              </div>
+            </div>
+
+            <!-- Content Types -->
+            <div class="sds-tech-input-group" data-field="contentTypes">
+              <span class="sds-checkbox-group-title">WHAT KIND OF CONTENT DO YOU CREATE?</span>
+              <div class="sds-checkbox-grid">
+                <input type="checkbox" id="ContentType1" name="contact[Content - Youtube Vlogs]" value="Yes" class="sds-checkbox-input sds-track-check-content">
+                <label for="ContentType1" class="sds-checkbox-label">Youtube Vlogs</label>
+
+                <input type="checkbox" id="ContentType2" name="contact[Content - Shorts/Reels]" value="Yes" class="sds-checkbox-input sds-track-check-content">
+                <label for="ContentType2" class="sds-checkbox-label">Shorts / Reels</label>
+
+                <input type="checkbox" id="ContentType3" name="contact[Content - Build and Install]" value="Yes" class="sds-checkbox-input sds-track-check-content">
+                <label for="ContentType3" class="sds-checkbox-label">Build and Install</label>
+
+                <input type="checkbox" id="ContentType4" name="contact[Content - Product Reviews]" value="Yes" class="sds-checkbox-input sds-track-check-content">
+                <label for="ContentType4" class="sds-checkbox-label">Product Reviews</label>
+
+                <input type="checkbox" id="ContentType5" name="contact[Content - Show/Car Meets]" value="Yes" class="sds-checkbox-input sds-track-check-content">
+                <label for="ContentType5" class="sds-checkbox-label">Show / Car Meets</label>
+
+                <input type="checkbox" id="ContentType6" name="contact[Content - Others]" value="Yes" class="sds-checkbox-input sds-track-check-content">
+                <label for="ContentType6" class="sds-checkbox-label">Others</label>
+              </div>
+            </div>
+
+            <!-- Platforms -->
+            <div class="sds-tech-input-group" data-field="platforms">
+              <span class="sds-checkbox-group-title">WHERE DO YOU USUALLY POST YOUR CONTENT?*</span>
+              <div class="sds-checkbox-grid">
+                <input type="checkbox" id="Platform1" name="contact[Platform - Youtube]" value="Yes" class="sds-checkbox-input sds-track-check-platform">
+                <label for="Platform1" class="sds-checkbox-label">Youtube</label>
+
+                <input type="checkbox" id="Platform2" name="contact[Platform - Facebook]" value="Yes" class="sds-checkbox-input sds-track-check-platform">
+                <label for="Platform2" class="sds-checkbox-label">Facebook</label>
+
+                <input type="checkbox" id="Platform3" name="contact[Platform - Instagram]" value="Yes" class="sds-checkbox-input sds-track-check-platform">
+                <label for="Platform3" class="sds-checkbox-label">Instagram</label>
+
+                <input type="checkbox" id="Platform4" name="contact[Platform - Tiktok]" value="Yes" class="sds-checkbox-input sds-track-check-platform">
+                <label for="Platform4" class="sds-checkbox-label">Tiktok</label>
+
+                <input type="checkbox" id="Platform5" name="contact[Platform - Threads]" value="Yes" class="sds-checkbox-input sds-track-check-platform">
+                <label for="Platform5" class="sds-checkbox-label">Threads</label>
+              </div>
+            </div>
+
+            <!-- Textarea -->
+            <div class="sds-tech-input-group" data-field="statement" style="margin-bottom: 24px;">
+              <label class="sds-tech-label" for="ContactFormMessage">TELL US BRIEFLY WHY YOU WANT TO COLLAB WITH ELITE TI*</label>
+              <textarea class="sds-tech-input" id="ContactFormMessage" name="contact[body]" required placeholder="Enter transmission..."></textarea>
+            </div>
+
+            <button type="submit" class="sds-submit-btn">INITIATE COLLAB REQUEST</button>
+
+          </div>
+
+          <!-- RIGHT: MFD SIDEBAR -->
+          <div class="sds-sidebar">
+            <div class="sds-sidebar-header">
+              <div class="sds-sidebar-header-title">
+                <div class="sds-sidebar-dot"></div>
+                ETI COLLAB SYSTEM
+              </div>
+              <div class="sds-sidebar-tabs">
+                <div class="sds-sidebar-tab active">APP</div>
+                <div class="sds-sidebar-tab">TIER</div>
+                <div class="sds-sidebar-tab">NET</div>
+              </div>
+            </div>
+
+            <div class="sds-sidebar-content">
+              <!-- Progress Ring -->
+              <div class="sds-progress-card">
+                <div class="sds-progress-ring">
+                  <svg viewBox="0 0 60 60">
+                    <circle class="bg" cx="30" cy="30" r="24"></circle>
+                    <circle class="fg" cx="30" cy="30" r="24" id="SdsProgressRing"></circle>
+                  </svg>
+                  <div class="sds-progress-text" id="SdsProgressText">0%</div>
+                </div>
+                <div class="sds-progress-info">
+                  <div class="sds-progress-label">APPLICATION COMPLETION</div>
+                  <div class="sds-progress-status" id="SdsProgressStatus">○ IN PROGRESS</div>
+                  <div class="sds-progress-bar-bg">
+                    <div class="sds-progress-bar-fg" id="SdsProgressBar"></div>
+                  </div>
+                  <div class="sds-progress-count"><span id="SdsProgressCount">0</span>/9 FIELDS VERIFIED</div>
+                </div>
+              </div>
+
+              <!-- Checklist -->
+              <div class="sds-checklist">
+                <div class="sds-checklist-header">FIELD VERIFICATION</div>
+                <div class="sds-checklist-items">
+                  <div class="sds-checklist-item" data-check="firstName">
+                    <span class="sds-checklist-item-label">FIRST NAME</span>
+                    <span class="sds-checklist-item-status">PENDING</span>
+                  </div>
+                  <div class="sds-checklist-item" data-check="lastName">
+                    <span class="sds-checklist-item-label">LAST NAME</span>
+                    <span class="sds-checklist-item-status">PENDING</span>
+                  </div>
+                  <div class="sds-checklist-item" data-check="email">
+                    <span class="sds-checklist-item-label">EMAIL ADDRESS</span>
+                    <span class="sds-checklist-item-status">PENDING</span>
+                  </div>
+                  <div class="sds-checklist-item" data-check="socialLink">
+                    <span class="sds-checklist-item-label">SOCIAL LINK</span>
+                    <span class="sds-checklist-item-status">PENDING</span>
+                  </div>
+                  <div class="sds-checklist-item" data-check="followers">
+                    <span class="sds-checklist-item-label">FOLLOWERS</span>
+                    <span class="sds-checklist-item-status">PENDING</span>
+                  </div>
+                  <div class="sds-checklist-item" data-check="vehicle">
+                    <span class="sds-checklist-item-label">CHASSIS</span>
+                    <span class="sds-checklist-item-status">PENDING</span>
+                  </div>
+                  <div class="sds-checklist-item" data-check="platforms">
+                    <span class="sds-checklist-item-label">PLATFORMS</span>
+                    <span class="sds-checklist-item-status">PENDING</span>
+                  </div>
+                  <div class="sds-checklist-item" data-check="contentTypes">
+                    <span class="sds-checklist-item-label">CONTENT TYPES</span>
+                    <span class="sds-checklist-item-status">PENDING</span>
+                  </div>
+                  <div class="sds-checklist-item" data-check="statement">
+                    <span class="sds-checklist-item-label">STATEMENT</span>
+                    <span class="sds-checklist-item-status">PENDING</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pilot Pass (GlareCard exact replica) -->
+              <div class="sds-pilot-pass" id="SdsPilotPass">
+                <!-- Layer 1: Metal base -->
+                <div class="sds-pass-layer-base"></div>
+                <!-- Layer 2: Dynamic sheen -->
+                <div class="sds-pass-layer-sheen"></div>
+                <!-- Layer 3: Grain -->
+                <div class="sds-pass-layer-grain"></div>
+                <!-- Layer 4: Gloss line -->
+                <div class="sds-pass-layer-gloss"></div>
+                <!-- Layer 5: Iridescent titanium overlay -->
+                <div class="sds-pass-layer-iridescent"></div>
+
+                <!-- Card content -->
+                <div class="sds-pass-content">
+                  <div class="sds-pass-header">
+                    <div>
+                      <h4 class="sds-pass-title">ELITE TI // ATELIER</h4>
+                      <span class="sds-pass-subtitle">PILOT MEMBERSHIP PASS</span>
+                    </div>
+                    <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><path d="M20 0L24 4L20 8M4 12L0 8L4 4" stroke="#c0f20c"/></svg>
+                  </div>
+                  <div class="sds-pass-grid">
+                    <div>
+                      <div class="sds-pass-label">MEMBER IDENT</div>
+                      <div class="sds-pass-value" id="PassName">PENDING IDENT</div>
+                    </div>
+                    <div>
+                      <div class="sds-pass-label">VEHICLE CLASS</div>
+                      <div class="sds-pass-value" id="PassVehicle">PENDING ASSIGN</div>
+                    </div>
+                    <div>
+                      <div class="sds-pass-label">COLLAB TIER</div>
+                      <div class="sds-pass-value" id="PassTier" style="color: #6b7280;">PENDING EVAL</div>
+                    </div>
+                    <div>
+                      <div class="sds-pass-label">NETWORK ACCESS</div>
+                      <div class="sds-pass-value">PENDING</div>
+                    </div>
+                  </div>
+                  <div class="sds-pass-footer">
+                    <div class="sds-pass-serial">PASS-SECUR<br>#ETI-PILOT-10000</div>
+                    <div class="sds-pass-barcode"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const formBox = document.querySelector('.sds-form-box');
+  if (!formBox) return;
+
+  const totalFields = 9;
+  const fieldsState = {
+    firstName: false,
+    lastName: false,
+    email: false,
+    socialLink: false,
+    followers: false,
+    vehicle: false,
+    platforms: false,
+    contentTypes: false,
+    statement: false
+  };
+
+  const inputs = {
+    firstName: document.getElementById('ContactFormFirstName'),
+    lastName: document.getElementById('ContactFormLastName'),
+    email: document.getElementById('ContactFormEmail'),
+    socialLink: document.getElementById('ContactFormSocial'),
+    followers: document.getElementById('ContactFormFollowers'),
+    vehicle: document.getElementById('ContactFormVehicle'),
+    statement: document.getElementById('ContactFormMessage'),
+  };
+
+  const checkPlatforms = document.querySelectorAll('.sds-track-check-platform');
+  const checkContents = document.querySelectorAll('.sds-track-check-content');
+
+  // Side Panel Elements
+  const ring = document.getElementById('SdsProgressRing');
+  const progressText = document.getElementById('SdsProgressText');
+  const progressBar = document.getElementById('SdsProgressBar');
+  const progressStatus = document.getElementById('SdsProgressStatus');
+  const progressCount = document.getElementById('SdsProgressCount');
+  
+  const passName = document.getElementById('PassName');
+  const passVehicle = document.getElementById('PassVehicle');
+  const passTier = document.getElementById('PassTier');
+
+  function updateSidebar() {
+    let completed = 0;
+    for (const key in fieldsState) {
+      if (fieldsState[key]) completed++;
+      
+      const checkRow = document.querySelector(`.sds-checklist-item[data-check="${key}"]`);
+      if (checkRow) {
+        if (fieldsState[key]) {
+          checkRow.classList.add('filled');
+          checkRow.querySelector('.sds-checklist-item-status').innerHTML = '✓';
+        } else {
+          checkRow.classList.remove('filled');
+          checkRow.querySelector('.sds-checklist-item-status').innerHTML = 'PENDING';
+        }
+      }
+    }
+
+    // Update progress numbers
+    const percent = Math.round((completed / totalFields) * 100);
+    progressText.innerText = `${percent}%`;
+    progressCount.innerText = completed;
+    progressBar.style.width = `${percent}%`;
+
+    // SVG Circle is 150.8 circumference
+    const offset = 150.8 - (150.8 * percent / 100);
+    ring.style.strokeDashoffset = offset;
+
+    // Colors
+    if (percent === 100) {
+      progressStatus.innerText = '✓ READY TO SUBMIT';
+      progressStatus.style.color = 'var(--accent-color)';
+      progressBar.style.backgroundColor = 'var(--accent-color)';
+    } else if (percent >= 60) {
+      progressStatus.innerText = '⚠ REVIEW NEEDED';
+      progressStatus.style.color = '#fbbf24';
+      progressBar.style.backgroundColor = '#fbbf24';
+    } else {
+      progressStatus.innerText = '○ IN PROGRESS';
+      progressStatus.style.color = '#737373';
+      progressBar.style.backgroundColor = 'var(--accent-color)';
+    }
+
+    // Update Pass Text
+    const fName = inputs.firstName.value.trim();
+    const lName = inputs.lastName.value.trim();
+    if (fName || lName) {
+      passName.innerText = `${fName} ${lName}`.trim();
+    } else {
+      passName.innerText = 'PENDING IDENT';
+    }
+
+    const veh = inputs.vehicle.value.trim();
+    if (veh) {
+      passVehicle.innerText = veh;
+    } else {
+      passVehicle.innerText = 'PENDING ASSIGN';
+    }
+
+    const fCount = parseInt(inputs.followers.value) || 0;
+    if (fCount > 0) {
+      if (fCount >= 200000) {
+        passTier.innerText = 'ELITE';
+        passTier.style.color = '#c0f20c';
+      } else if (fCount >= 50000) {
+        passTier.innerText = 'PARTNER';
+        passTier.style.color = '#a855f7';
+      } else if (fCount >= 10000) {
+        passTier.innerText = 'CREATOR';
+        passTier.style.color = '#3b82f6';
+      } else {
+        passTier.innerText = 'AMBASSADOR';
+        passTier.style.color = '#a3a3a3';
+      }
+    } else {
+      passTier.innerText = 'PENDING EVAL';
+      passTier.style.color = '#6b7280';
+    }
+  }
+
+  // Active state handlers
+  function setActiveRow(fieldName) {
+    document.querySelectorAll('.sds-checklist-item').forEach(el => el.classList.remove('active'));
+    if (fieldName) {
+      const row = document.querySelector(`.sds-checklist-item[data-check="${fieldName}"]`);
+      if (row) row.classList.add('active');
+    }
+  }
+
+  // Bind Text Inputs
+  for (const key in inputs) {
+    if (inputs[key]) {
+      inputs[key].addEventListener('input', () => {
+        fieldsState[key] = inputs[key].value.trim().length > 0;
+        updateSidebar();
+      });
+      inputs[key].addEventListener('focus', () => setActiveRow(key));
+      inputs[key].addEventListener('blur', () => setActiveRow(null));
+    }
+  }
+
+  // Bind Checkboxes
+  function checkCheckboxes(nodelist, stateKey) {
+    let anyChecked = false;
+    nodelist.forEach(cb => {
+      if (cb.checked) anyChecked = true;
+    });
+    fieldsState[stateKey] = anyChecked;
+    updateSidebar();
+  }
+
+  checkPlatforms.forEach(cb => {
+    cb.addEventListener('change', () => checkCheckboxes(checkPlatforms, 'platforms'));
+  });
+  checkContents.forEach(cb => {
+    cb.addEventListener('change', () => checkCheckboxes(checkContents, 'contentTypes'));
+  });
+
+  // ── GlareCard exact replica (matches GlareCard.tsx) ──
+  const passCard = document.getElementById('SdsPilotPass');
+  if (passCard) {
+    const setProps = (rx, ry, mx, my, opacity) => {
+      passCard.style.setProperty('--gc-rx', rx + 'deg');
+      passCard.style.setProperty('--gc-ry', ry + 'deg');
+      passCard.style.setProperty('--gc-mx', mx + '%');
+      passCard.style.setProperty('--gc-my', my + '%');
+      passCard.style.setProperty('--gc-opacity', opacity);
+    };
+
+    passCard.addEventListener('pointermove', (e) => {
+      const rect = passCard.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const px = (x / rect.width) * 100;
+      const py = (y / rect.height) * 100;
+      // Exact formulas from GlareCard.tsx lines 40-41
+      const rotX = (py - 50) * 0.12;
+      const rotY = (px - 50) * -0.12;
+      setProps(rotX, rotY, px, py, 0.65);
+      passCard.style.transition = 'none';
+    });
+
+    passCard.addEventListener('pointerenter', () => {
+      passCard.style.setProperty('--gc-opacity', '0.65');
+      passCard.style.transition = 'none';
+    });
+
+    passCard.addEventListener('pointerleave', () => {
+      setProps(0, 0, 50, 50, 0);
+      passCard.style.transition = 'transform 0.5s ease, box-shadow 0.5s ease';
+    });
+  }
+
+  // Focus highlighting for Tech Inputs
+  document.querySelectorAll('.sds-tech-input').forEach(input => {
+    input.addEventListener('focus', () => {
+      input.closest('.sds-tech-input-group').classList.add('is-focused');
+    });
+    input.addEventListener('blur', () => {
+      input.closest('.sds-tech-input-group').classList.remove('is-focused');
+    });
+  });
+
+});
+</script>
+
+{% schema %}
+{
+  "name": "Sponsorship Form SDS",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "COLLABORATION PROGRAM"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "ELITE TI SPONSORSHIP / COLLABORATION FORM"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "WE'RE EXCITED TO WORK WITH PASSIONATE CREATORS, RACERS, AND BUILDERS WHO LIVE AND BREATHE CAR CULTURE. IF YOU'VE GOT A STRONG FAN BASE AND WANT TO REP ELITE TI, FILL OUT THIS FORM TO GET A 30% DISCOUNT AS PART OF OUR COLLAB PROGRAM."
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#c0f20c"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sponsorship Form SDS"
+    }
+  ]
+}
+{% endschema %}

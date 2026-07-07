@@ -1,0 +1,453 @@
+{%- comment -%}
+  Official Dealers Grid SDS — Standalone section for dealers list
+{%- endcomment -%}
+
+{{ 'component-contact-sds.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sds-scroll-reveal.js' | asset_url }}" defer></script>
+
+<style>
+  #DealersGrid-{{ section.id }} {
+    padding-top: {{ section.settings.section_padding_top }}px;
+    padding-bottom: {{ section.settings.section_padding_bottom }}px;
+  }
+  #DealersGrid-{{ section.id }} .contact-sds__header {
+    margin-bottom: {{ section.settings.header_margin_bottom_desktop }}px;
+  }
+  #DealersGrid-{{ section.id }} .contact-sds__subtitle {
+    font-size: {{ section.settings.subtitle_font_size }}px;
+    color: {{ section.settings.subtitle_color }};
+  }
+  #DealersGrid-{{ section.id }} .contact-sds__title {
+    font-size: {{ section.settings.heading_font_size_desktop }}px;
+    color: {{ section.settings.heading_color }};
+    margin: 0 0 12px 0;
+  }
+  #DealersGrid-{{ section.id }} .contact-sds__description {
+    font-size: {{ section.settings.description_font_size }}px;
+    color: {{ section.settings.description_color }};
+  }
+  #DealersGrid-{{ section.id }} .contact-sds__dealers-grid {
+    gap: {{ section.settings.grid_gap_desktop }}px;
+  }
+  #DealersGrid-{{ section.id }} .contact-sds__dealer-card {
+    padding: {{ section.settings.card_padding_desktop }}px !important;
+  }
+  #DealersGrid-{{ section.id }} .contact-sds__dealer-region {
+    font-size: {{ section.settings.region_font_size }}px;
+    color: {{ section.settings.region_color }};
+  }
+  #DealersGrid-{{ section.id }} .contact-sds__dealer-name {
+    font-size: {{ section.settings.dealer_name_font_size }}px;
+    color: {{ section.settings.dealer_name_color }};
+  }
+  #DealersGrid-{{ section.id }} .contact-sds__dealer-loc {
+    font-size: {{ section.settings.location_font_size }}px;
+    color: {{ section.settings.location_color }};
+  }
+  #DealersGrid-{{ section.id }} .contact-sds__dealer-link {
+    font-size: {{ section.settings.link_font_size }}px;
+  }
+
+  @media (max-width: 767px) {
+    #DealersGrid-{{ section.id }} {
+      padding-top: {{ section.settings.section_padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.section_padding_bottom_mobile }}px;
+    }
+    #DealersGrid-{{ section.id }} .contact-sds__header {
+      margin-bottom: {{ section.settings.header_margin_bottom_mobile }}px;
+    }
+    #DealersGrid-{{ section.id }} .contact-sds__title {
+      font-size: {{ section.settings.heading_font_size_mobile }}px;
+    }
+    {%- if section.settings.heading_one_line_mobile -%}
+      #DealersGrid-{{ section.id }} .contact-sds__title.one-line-mobile {
+        white-space: nowrap !important;
+        font-size: clamp(14px, 5.8vw, {{ section.settings.heading_font_size_mobile }}px) !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    {%- endif -%}
+    #DealersGrid-{{ section.id }} .contact-sds__dealers-grid {
+      gap: {{ section.settings.grid_gap_mobile }}px;
+    }
+    #DealersGrid-{{ section.id }} .contact-sds__dealer-card {
+      padding: {{ section.settings.card_padding_mobile }}px !important;
+    }
+  }
+</style>
+
+<div class="contact-sds-wrapper" id="DealersGrid-{{ section.id }}" style="--bg-color: {{ section.settings.bg_color }}; --accent-color: {{ section.settings.accent_color }};">
+  <div class="contact-sds-container">
+    
+    <div class="contact-sds__dealers-section sds-reveal" style="margin-top: 0; padding-top: 0; border-top: none;">
+      <div class="contact-sds__header" style="text-align: {{ section.settings.text_align }};">
+        <span class="contact-sds__subtitle">{{ section.settings.subtitle }}</span>
+        <h2 class="contact-sds__title {% if section.settings.heading_one_line_mobile %}one-line-mobile{% endif %}">{{ section.settings.title }}</h2>
+        <p class="contact-sds__description" style="margin: 0; max-width: 650px; {% if section.settings.text_align == 'center' %}margin: 0 auto;{% endif %}">{{ section.settings.description }}</p>
+      </div>
+
+      <div class="contact-sds__dealers-grid" style="margin-top: 0;">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'dealer' -%}
+            <div class="contact-sds__dealer-card" {{ block.shopify_attributes }}>
+              <div class="contact-sds__dealer-region">{{ block.settings.region }}</div>
+              <h3 class="contact-sds__dealer-name">{{ block.settings.name }}</h3>
+              <p class="contact-sds__dealer-loc">{{ block.settings.location }}</p>
+              <a href="https://{{ block.settings.url }}" target="_blank" rel="noopener noreferrer" class="contact-sds__dealer-link">
+                {{ block.settings.url }}
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </a>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      
+      {%- if section.blocks.size == 0 -%}
+        <div style="text-align: center; color: #555; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; padding: 40px 0;">
+          No dealers added yet. Add blocks in customizer.
+        </div>
+      {%- endif -%}
+    </div>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Dealers Grid SDS",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "AUTHORIZED PARTNERS",
+      "label": "Subtitle Tag"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "default": "OFFICIAL DEALERS",
+      "label": "Heading Title"
+    },
+    {
+      "type": "checkbox",
+      "id": "heading_one_line_mobile",
+      "label": "Force Heading on One Line (Mobile)",
+      "default": true,
+      "info": "Automatically scales font size so OFFICIAL DEALERS stays on a single line on mobile phones."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "default": "Purchase authentic Elite Ti components through our trusted global network of authorized tuning shops and distributors.",
+      "label": "Subtext Description"
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Header Alignment",
+      "default": "center",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Section Padding — Desktop"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Padding Top — Desktop (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Padding Bottom — Desktop (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding — Mobile"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top_mobile",
+      "label": "Padding Top — Mobile (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom_mobile",
+      "label": "Padding Bottom — Mobile (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Spacing & Gaps — Desktop & Mobile"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap_desktop",
+      "label": "Grid Gap — Desktop (px)",
+      "min": 8,
+      "max": 64,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap_mobile",
+      "label": "Grid Gap — Mobile (px)",
+      "min": 4,
+      "max": 40,
+      "step": 2,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "header_margin_bottom_desktop",
+      "label": "Header Bottom Margin — Desktop (px)",
+      "min": 8,
+      "max": 64,
+      "step": 2,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "header_margin_bottom_mobile",
+      "label": "Header Bottom Margin — Mobile (px)",
+      "min": 4,
+      "max": 40,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_padding_desktop",
+      "label": "Card Inner Padding — Desktop (px)",
+      "min": 12,
+      "max": 40,
+      "step": 2,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_padding_mobile",
+      "label": "Card Inner Padding — Mobile (px)",
+      "min": 8,
+      "max": 32,
+      "step": 2,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Typography — Sizes"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_desktop",
+      "label": "Heading Font Size — Desktop (px)",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "default": 36,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size_mobile",
+      "label": "Heading Font Size — Mobile (px)",
+      "min": 16,
+      "max": 54,
+      "step": 2,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_font_size",
+      "label": "Subtitle Tag Font Size (px)",
+      "min": 8,
+      "max": 18,
+      "step": 1,
+      "default": 11,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "description_font_size",
+      "label": "Description Font Size (px)",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "default": 13,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "region_font_size",
+      "label": "Dealer Region Font Size (px)",
+      "min": 8,
+      "max": 16,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "dealer_name_font_size",
+      "label": "Dealer Name Font Size (px)",
+      "min": 12,
+      "max": 36,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "location_font_size",
+      "label": "Location Font Size (px)",
+      "min": 8,
+      "max": 16,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "link_font_size",
+      "label": "Website Link Font Size (px)",
+      "min": 8,
+      "max": 16,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Typography — Colors"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#faf7ed"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle Tag Color",
+      "default": "#00f0ff"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description Text Color",
+      "default": "#a3a3a3"
+    },
+    {
+      "type": "color",
+      "id": "region_color",
+      "label": "Dealer Region Color",
+      "default": "#00f0ff"
+    },
+    {
+      "type": "color",
+      "id": "dealer_name_color",
+      "label": "Dealer Name Color",
+      "default": "#faf7ed"
+    },
+    {
+      "type": "color",
+      "id": "location_color",
+      "label": "Location Text Color",
+      "default": "#a3a3a3"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#030303"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#00f0ff"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "dealer",
+      "name": "Official Dealer",
+      "settings": [
+        {
+          "type": "text",
+          "id": "region",
+          "default": "NORTH AMERICA",
+          "label": "Region"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "default": "Evasive Motorsports",
+          "label": "Dealer Name"
+        },
+        {
+          "type": "text",
+          "id": "location",
+          "default": "Cerritos, CA",
+          "label": "Location Details"
+        },
+        {
+          "type": "text",
+          "id": "url",
+          "default": "evasivemotorsports.com",
+          "label": "Website Domain Only"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dealers Grid SDS",
+      "blocks": [
+        { "type": "dealer", "settings": { "region": "NORTH AMERICA", "name": "Evasive Motorsports", "location": "Cerritos, CA", "url": "evasivemotorsports.com" } },
+        { "type": "dealer", "settings": { "region": "EUROPE", "name": "JDM Distro", "location": "Dublin, Ireland", "url": "jdmdistro.com" } },
+        { "type": "dealer", "settings": { "region": "JAPAN", "name": "Top Secret", "location": "Chiba, Japan", "url": "topsecret-jpn.com" } },
+        { "type": "dealer", "settings": { "region": "AUSTRALIA", "name": "JDMYard", "location": "Sydney, NSW", "url": "jdmyard.com" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -5,7 +14,16 @@
       "settings": {
         "kicker": "MADE TO ORDER · BESPOKE CARBON · TITANIUM",
         "heading": "ALL PRODUCTS",
-        "subheading": "Precision fit. Real carbon & exotic titanium. Built for high performance standards."
+        "subheading": "Precision fit. Real carbon & exotic titanium. Built for high performance standards.",
+        "quick_add": "standard",
+        "max_width": 1400,
+        "padding_top": 64,
+        "padding_bottom": 96,
+        "bg_color": "#0a0a0c",
+        "accent_color": "#c0f20c",
+        "image_ratio": "square",
+        "image_fit": "cover",
+        "products_limit": 48
       }
     }
   },

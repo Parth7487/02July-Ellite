@@ -1,0 +1,446 @@
+{%- comment -%}
+  Global Hubs & Timezones SDS — Standalone section for Hub clocks & autoclave schedules
+{%- endcomment -%}
+
+{{ 'component-contact-sds.css' | asset_url | stylesheet_tag }}
+
+<style>
+  #HubsTimezones-{{ section.id }} {
+    padding-top: {{ section.settings.section_padding_top }}px;
+    padding-bottom: {{ section.settings.section_padding_bottom }}px;
+  }
+  @media (max-width: 767px) {
+    #HubsTimezones-{{ section.id }} {
+      padding-top: {{ section.settings.section_padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.section_padding_bottom_mobile }}px;
+    }
+  }
+</style>
+
+<div class="contact-sds-wrapper" id="HubsTimezones-{{ section.id }}" style="--bg-color: {{ section.settings.bg_color }}; --accent-color: {{ section.settings.accent_color }};">
+  <div class="contact-sds-container">
+    
+    {%- if section.settings.show_header -%}
+      <div class="contact-sds__header sds-reveal" style="text-align: {{ section.settings.text_align }}; margin-bottom: 32px;">
+        {%- if section.settings.subtitle != blank -%}
+          <span class="contact-sds__subtitle">{{ section.settings.subtitle }}</span>
+        {%- endif -%}
+        {%- if section.settings.title != blank -%}
+          <h2 class="contact-sds__title">{{ section.settings.title }}</h2>
+        {%- endif -%}
+        {%- if section.settings.description != blank -%}
+          <p class="contact-sds__description" style="margin: 0; max-width: 650px; {% if section.settings.text_align == 'center' %}margin: 0 auto;{% endif %}">{{ section.settings.description }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="contact-sds__grid sds-reveal" style="grid-template-columns: 1fr 1fr; gap: 24px; max-width: 900px; margin: 0 auto;">
+      
+      <!-- Live Hub Timezone Clocks Card -->
+      <div class="contact-sds__card">
+        <h3 class="contact-sds__card-title">GLOBAL HUBS & TIMEZONES</h3>
+        <div class="contact-sds__hub-list">
+          
+          <!-- Hub 1: HK -->
+          <button 
+            type="button" 
+            class="contact-sds__hub-btn active" 
+            data-hub="HK"
+            data-address="{{ section.settings.hk_address }}"
+            data-email="{{ section.settings.hk_email }}"
+            data-phone="{{ section.settings.hk_phone }}"
+          >
+            <div class="contact-sds__hub-meta">
+              <span class="contact-sds__hub-name">{{ section.settings.hk_name }}</span>
+              <span class="contact-sds__hub-tz">{{ section.settings.hk_gmt }}</span>
+            </div>
+            <div class="contact-sds__hub-time" data-clock="HK" data-tz="{{ section.settings.hk_timezone }}">--:--:--</div>
+          </button>
+
+          <!-- Hub 2: USA -->
+          <button 
+            type="button" 
+            class="contact-sds__hub-btn" 
+            data-hub="USA"
+            data-address="{{ section.settings.usa_address }}"
+            data-email="{{ section.settings.usa_email }}"
+            data-phone="{{ section.settings.usa_phone }}"
+          >
+            <div class="contact-sds__hub-meta">
+              <span class="contact-sds__hub-name">{{ section.settings.usa_name }}</span>
+              <span class="contact-sds__hub-tz">{{ section.settings.usa_gmt }}</span>
+            </div>
+            <div class="contact-sds__hub-time" data-clock="USA" data-tz="{{ section.settings.usa_timezone }}">--:--:--</div>
+          </button>
+
+          <!-- Hub 3: TH -->
+          <button 
+            type="button" 
+            class="contact-sds__hub-btn" 
+            data-hub="TH"
+            data-address="{{ section.settings.th_address }}"
+            data-email="{{ section.settings.th_email }}"
+            data-phone="{{ section.settings.th_phone }}"
+          >
+            <div class="contact-sds__hub-meta">
+              <span class="contact-sds__hub-name">{{ section.settings.th_name }}</span>
+              <span class="contact-sds__hub-tz">{{ section.settings.th_gmt }}</span>
+            </div>
+            <div class="contact-sds__hub-time" data-clock="TH" data-tz="{{ section.settings.th_timezone }}">--:--:--</div>
+          </button>
+
+        </div>
+
+        <!-- Dynamic Info Display Panel -->
+        <div class="contact-sds__hub-details">
+          <div>
+            <span class="contact-sds__details-label">STATION ADDRESS</span>
+            <p class="contact-sds__details-text" id="HubAddress-{{ section.id }}">{{ section.settings.hk_address }}</p>
+          </div>
+          <div>
+            <span class="contact-sds__details-label">COMMUNICATION</span>
+            <a href="mailto:{{ section.settings.hk_email }}" class="contact-sds__details-link" id="HubEmail-{{ section.id }}">{{ section.settings.hk_email }}</a>
+            <a href="tel:{{ section.settings.hk_phone }}" class="contact-sds__details-link" id="HubPhone-{{ section.id }}">{{ section.settings.hk_phone }}</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Autoclave & Logistics Schedules Card -->
+      <div class="contact-sds__card">
+        <h3 class="contact-sds__card-title">AUTOCLAVE SCHEDULES & LOGISTICS</h3>
+        <ul class="contact-sds__value-list">
+          <li class="contact-sds__value-item">
+            <svg class="contact-sds__value-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            <div>
+              <h4 class="contact-sds__value-title">{{ section.settings.value1_title }}</h4>
+              <p class="contact-sds__value-desc">{{ section.settings.value1_desc }}</p>
+            </div>
+          </li>
+          <li class="contact-sds__value-item">
+            <svg class="contact-sds__value-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+            <div>
+              <h4 class="contact-sds__value-title">{{ section.settings.value2_title }}</h4>
+              <p class="contact-sds__value-desc">{{ section.settings.value2_desc }}</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+  (function() {
+    var SID = "{{ section.id }}";
+    var wrapper = document.getElementById('HubsTimezones-' + SID);
+    if (!wrapper) return;
+
+    var clocks = wrapper.querySelectorAll('[data-clock]');
+    var updateClocks = function() {
+      clocks.forEach(function(clock) {
+        var tz = clock.getAttribute('data-tz');
+        if (!tz) return;
+        try {
+          var now = new Date();
+          var timeStr = now.toLocaleTimeString('en-US', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false,
+            timeZone: tz
+          });
+          clock.textContent = timeStr;
+        } catch(e) {
+          clock.textContent = '--:--:--';
+        }
+      });
+    };
+    updateClocks();
+    setInterval(updateClocks, 1000);
+
+    var hubBtns = wrapper.querySelectorAll('.contact-sds__hub-btn');
+    var addressText = wrapper.querySelector('#HubAddress-' + SID);
+    var emailLink = wrapper.querySelector('#HubEmail-' + SID);
+    var phoneLink = wrapper.querySelector('#HubPhone-' + SID);
+
+    hubBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        hubBtns.forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+
+        var addr = btn.getAttribute('data-address');
+        var email = btn.getAttribute('data-email');
+        var phone = btn.getAttribute('data-phone');
+
+        if (addressText) addressText.textContent = addr;
+        if (emailLink) {
+          emailLink.textContent = email;
+          emailLink.href = 'mailto:' + email;
+        }
+        if (phoneLink) {
+          phoneLink.textContent = phone;
+          phoneLink.href = 'tel:' + phone;
+        }
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Global Hubs SDS",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_header",
+      "label": "Show Header",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "default": "GLOBAL LOGISTICS & STATIONS",
+      "label": "Subtitle Tag"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "default": "WORLDWIDE HUBS & TIMEZONES",
+      "label": "Heading Title"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "default": "Real-time operating status and communication channels across our global facility stations.",
+      "label": "Description Text"
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Header Alignment",
+      "default": "center",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Hub 1 (Hong Kong)"
+    },
+    {
+      "type": "text",
+      "id": "hk_name",
+      "default": "Hong Kong",
+      "label": "Hub Name"
+    },
+    {
+      "type": "text",
+      "id": "hk_gmt",
+      "default": "GMT+8",
+      "label": "GMT Label"
+    },
+    {
+      "type": "text",
+      "id": "hk_timezone",
+      "default": "Asia/Hong_Kong",
+      "label": "IANA Timezone ID"
+    },
+    {
+      "type": "textarea",
+      "id": "hk_address",
+      "default": "Unit 402, Kwai Chung Logistics Hub, N.T., Hong Kong SAR",
+      "label": "Station Address"
+    },
+    {
+      "type": "text",
+      "id": "hk_email",
+      "default": "hk-dispatch@elitetiracing.com",
+      "label": "Email Address"
+    },
+    {
+      "type": "text",
+      "id": "hk_phone",
+      "default": "+852 3901 8820",
+      "label": "Phone Number"
+    },
+    {
+      "type": "header",
+      "content": "Hub 2 (USA / Los Angeles)"
+    },
+    {
+      "type": "text",
+      "id": "usa_name",
+      "default": "Los Angeles",
+      "label": "Hub Name"
+    },
+    {
+      "type": "text",
+      "id": "usa_gmt",
+      "default": "GMT-7",
+      "label": "GMT Label"
+    },
+    {
+      "type": "text",
+      "id": "usa_timezone",
+      "default": "America/Los_Angeles",
+      "label": "IANA Timezone ID"
+    },
+    {
+      "type": "textarea",
+      "id": "usa_address",
+      "default": "1840 S Wilmington Ave, Compton, CA 90220, USA",
+      "label": "Station Address"
+    },
+    {
+      "type": "text",
+      "id": "usa_email",
+      "default": "usa-orders@elitetiracing.com",
+      "label": "Email Address"
+    },
+    {
+      "type": "text",
+      "id": "usa_phone",
+      "default": "+1 (310) 555-0194",
+      "label": "Phone Number"
+    },
+    {
+      "type": "header",
+      "content": "Hub 3 (Thailand / Bangkok)"
+    },
+    {
+      "type": "text",
+      "id": "th_name",
+      "default": "Bangkok, TH",
+      "label": "Hub Name"
+    },
+    {
+      "type": "text",
+      "id": "th_gmt",
+      "default": "GMT+7",
+      "label": "GMT Label"
+    },
+    {
+      "type": "text",
+      "id": "th_timezone",
+      "default": "Asia/Bangkok",
+      "label": "IANA Timezone ID"
+    },
+    {
+      "type": "textarea",
+      "id": "th_address",
+      "default": "88/12 Bang Na Industrial Park, Samut Prakan 10540, Thailand",
+      "label": "Station Address"
+    },
+    {
+      "type": "text",
+      "id": "th_email",
+      "default": "th-factory@elitetiracing.com",
+      "label": "Email Address"
+    },
+    {
+      "type": "text",
+      "id": "th_phone",
+      "default": "+66 2 714 8920",
+      "label": "Phone Number"
+    },
+    {
+      "type": "header",
+      "content": "Schedules & Logistics Card"
+    },
+    {
+      "type": "text",
+      "id": "value1_title",
+      "default": "AUTOCLAVE BATCHING & QUEUE",
+      "label": "Item 1 Title"
+    },
+    {
+      "type": "textarea",
+      "id": "value1_desc",
+      "default": "Carbon prepreg cures run every Tuesday and Friday at 04:00 UTC. Custom 1-of-1 molds require +7 business days lead time.",
+      "label": "Item 1 Description"
+    },
+    {
+      "type": "text",
+      "id": "value2_title",
+      "default": "GLOBAL PRIORITY COURIERS",
+      "label": "Item 2 Title"
+    },
+    {
+      "type": "textarea",
+      "id": "value2_desc",
+      "default": "Titanium exhausts and aero kits are dispatched via DHL Express with signature required and insured transit telemetry.",
+      "label": "Item 2 Description"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top",
+      "label": "Padding Top — Desktop (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom",
+      "label": "Padding Bottom — Desktop (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_top_mobile",
+      "label": "Padding Top — Mobile (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "section_padding_bottom_mobile",
+      "label": "Padding Bottom — Mobile (px)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent Color",
+      "default": "#c0f20c"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Global Hubs SDS"
+    }
+  ]
+}
+{% endschema %}
