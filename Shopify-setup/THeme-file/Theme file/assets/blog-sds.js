@@ -42,9 +42,16 @@
         }
       }
       
-      if (fill) fill.style.width = pct + '%';
-      if (sidebarFill) sidebarFill.style.width = pct + '%';
-      if (pctEl) pctEl.textContent = Math.round(pct) + '%';
+      if (fill) {
+        fill.style.setProperty('width', pct + '%', 'important');
+      }
+      if (sidebarFill) {
+        sidebarFill.style.setProperty('width', pct + '%', 'important');
+        sidebarFill.style.setProperty('background-color', 'var(--accent, #c0f20c)', 'important');
+      }
+      if (pctEl) {
+        pctEl.textContent = Math.round(pct) + '%';
+      }
 
       // 2. Table of Contents (TOC) Active Indicator Update
       var currentTocItems = page.querySelectorAll('.blog-sidebar-toc-item');
