@@ -24,6 +24,17 @@
   border-bottom: 1px solid {{ section.settings.header_border_color | default: '#141416' }};
   font-family: 'IBM Plex Mono', monospace, var(--font-body-family);
   transition: transform 300ms ease, background-color 300ms ease;
+  {%- if section.settings.mobile_hamburger_position == 'right' -%}
+    --hamburger-col: 3;
+    --hamburger-align: end;
+    --utils-col: 1;
+    --utils-align: start;
+  {%- else -%}
+    --hamburger-col: 1;
+    --hamburger-align: start;
+    --utils-col: 3;
+    --utils-align: end;
+  {%- endif -%}
 }
 
 /* Sticky Header states */
@@ -252,17 +263,20 @@
     grid-template-columns: 1fr auto 1fr !important;
   }
   .header-sds-hamburger {
-    grid-column: 1;
-    justify-self: start;
+    grid-column: var(--hamburger-col, 1) !important;
+    justify-self: var(--hamburger-align, start) !important;
     display: flex !important;
   }
   .header-sds-logo-col {
-    grid-column: 2;
-    justify-self: center;
+    grid-column: 2 !important;
+    justify-self: center !important;
+    {%- unless section.settings.show_logo_mobile -%}
+      display: none !important;
+    {%- endunless -%}
   }
   .header-sds-utils-col {
-    grid-column: 3;
-    justify-self: end;
+    grid-column: var(--utils-col, 3) !important;
+    justify-self: var(--utils-align, end) !important;
   }
   .header-sds-nav-col {
     display: none !important;
@@ -363,13 +377,22 @@ predictive-search {
   border: 1px solid #141416 !important;
   border-top: none !important;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.8) !important;
-  max-height: 400px !important;
+  max-height: 520px !important;
   width: 100% !important;
-  left: 0 !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
   top: 100% !important;
   border-radius: 0 0 8px 8px !important;
   z-index: 300 !important;
+  padding: 24px !important;
+  box-sizing: border-box !important;
+  overflow-y: auto !important;
   display: none;
+  {%- if section.settings.full_width -%}
+    max-width: 100% !important;
+  {%- else -%}
+    max-width: {{ section.settings.header_max_width | default: 1400 }}px !important;
+  {%- endif -%};
 }
 predictive-search[open] .predictive-search,
 predictive-search[loading] .predictive-search {
@@ -383,16 +406,17 @@ predictive-search[loading] .predictive-search {
   letter-spacing: 0.15em !important;
   text-transform: uppercase !important;
   border-bottom: 1px solid #141416 !important;
-  padding: 10px 16px !important;
-  margin: 0 !important;
+  padding-bottom: 8px !important;
+  margin: 0 0 12px 0 !important;
 }
 .header-sds-search-bar .predictive-search__item {
-  padding: 10px 16px !important;
+  padding: 8px 12px !important;
   display: flex !important;
   align-items: center !important;
   gap: 12px !important;
   text-decoration: none !important;
   color: #a3a3a3 !important;
+  border-radius: 4px !important;
   transition: background-color 200ms ease, color 200ms ease !important;
 }
 .header-sds-search-bar .predictive-search__item:hover,
@@ -400,15 +424,43 @@ predictive-search[loading] .predictive-search {
   background-color: #111112 !important;
   color: #fff !important;
 }
+.header-sds-search-bar .predictive-search__item--link-with-thumbnail {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
 .header-sds-search-bar .predictive-search__item-heading {
-  font-size: 11px !important;
-  color: inherit !important;
   margin: 0 !important;
+}
+.header-sds-search-bar .predictive-search__item-query-result,
+.header-sds-search-bar .predictive-search__item-query-result mark,
+.header-sds-search-bar .predictive-search__item-query-result *:not(mark) {
+  color: #ffffff !important;
   font-weight: bold !important;
+  font-size: 11px !important;
   text-transform: uppercase !important;
   letter-spacing: 0.05em !important;
+  background: transparent !important;
+}
+.header-sds-search-bar .predictive-search__item-query-result mark {
+  color: #c0f20c !important;
+}
+.header-sds-search-bar .predictive-search__item-vendor {
+  color: #525252 !important;
+  font-size: 8px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.1em !important;
+}
+.header-sds-search-bar .predictive-search__item .price {
+  color: #c0f20c !important;
+  font-family: inherit !important;
+  font-size: 10px !important;
+  font-weight: bold !important;
+  margin-top: 4px !important;
 }
 .header-sds-search-bar .predictive-search__image {
+  width: 48px !important;
+  height: 48px !important;
   border-radius: 4px !important;
   border: 1px solid #141416 !important;
   object-fit: cover !important;
@@ -422,11 +474,22 @@ predictive-search[loading] .predictive-search {
 .header-sds-search-bar .predictive-search__results-groups-wrapper {
   border-bottom: none !important;
   padding-bottom: 0 !important;
-  display: flex;
-  flex-direction: column;
+  display: flex !important;
+  flex-direction: column !important;
+}
+@media screen and (min-width: 750px) {
+  .header-sds-search-bar .predictive-search__results-groups-wrapper {
+    flex-direction: row !important;
+    gap: 32px !important;
+  }
+  .header-sds-search-bar .predictive-search__result-group {
+    flex: 1 1 50% !important;
+  }
 }
 .header-sds-search-bar .predictive-search__search-for-button {
   border-top: 1px solid #141416 !important;
+  margin-top: 16px !important;
+  padding-top: 12px !important;
 }
 .header-sds-search-bar .predictive-search__search-for-button button {
   width: 100% !important;
@@ -434,6 +497,16 @@ predictive-search[loading] .predictive-search {
   border: none !important;
   text-align: left !important;
   cursor: pointer !important;
+  color: #a3a3a3 !important;
+  font-size: 10px !important;
+  text-transform: uppercase !important;
+  font-weight: bold !important;
+  letter-spacing: 0.1em !important;
+  padding: 8px 12px !important;
+  transition: color 200ms ease !important;
+}
+.header-sds-search-bar .predictive-search__search-for-button button:hover {
+  color: #fff !important;
 }
 .header-sds-search-bar .predictive-search__loading-state {
   padding: 16px !important;
@@ -707,6 +780,15 @@ predictive-search[loading] .predictive-search {
   data-sticky-type="{{ section.settings.sticky_header_type }}"
 >
   <div class="header-sds-container">
+    <!-- Hamburger Menu (Mobile/Tablet) -->
+    <button type="button" class="header-sds-hamburger" aria-label="Menu" id="HeaderSDSHamburger">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+
     <!-- Left Column: Logo -->
     <div class="header-sds-logo-col">
       <a href="{{ routes.root_url }}" class="header-sds-logo-link">
@@ -756,15 +838,6 @@ predictive-search[loading] .predictive-search {
 
     <!-- Right Column: Utility Icons -->
     <div class="header-sds-utils-col">
-      <!-- Hamburger Menu (Mobile/Tablet) -->
-      <button type="button" class="header-sds-hamburger" aria-label="Menu" id="HeaderSDSHamburger">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
-
       <!-- Shop by Car trigger -->
       {%- if section.settings.enable_shop_by_car and section.settings.shop_by_car_menu != blank -%}
         <div class="header__shop-by-car-wrapper">
@@ -831,15 +904,17 @@ predictive-search[loading] .predictive-search {
       {%- endif -%}
 
       <!-- Search modal trigger -->
-      <button type="button" class="header-sds-util-btn" id="HeaderSDSSearchTrigger" aria-label="Search">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-      </button>
+      {%- if section.settings.show_search_icon -%}
+        <button type="button" class="header-sds-util-btn" id="HeaderSDSSearchTrigger" aria-label="Search">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      {%- endif -%}
 
       <!-- Account link -->
-      {%- if shop.customer_accounts_enabled -%}
+      {%- if shop.customer_accounts_enabled and section.settings.show_account_icon -%}
         <a 
           href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" 
           class="header-sds-util-btn" 
@@ -863,28 +938,30 @@ predictive-search[loading] .predictive-search {
       {%- endif -%}
 
       <!-- Cart link -->
-      <a href="{{ routes.cart_url }}" class="header-sds-util-btn header-sds-cart-icon" id="cart-icon-bubble">
-        {%- if section.settings.icon_style == 'jdm' -%}
-          <!-- Toolbox / Drawer Case Icon -->
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="8" width="18" height="12" rx="1" />
-            <path d="M9 8V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" />
-            <path d="M3 14h18" />
-            <path d="M8 11h2M14 11h2M11 17h2" />
-          </svg>
-        {%- else -%}
-          <!-- Standard Shopping Bag / Dawn Cart Icon -->
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="8" width="18" height="12" rx="1" />
-            <path d="M9 8V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" />
-            <path d="M3 14h18" />
-          </svg>
-        {%- endif -%}
-        <span class="visually-hidden">Cart</span>
-        <div class="cart-count-bubble" style="{% if cart.item_count == 0 %}display: none;{% endif %}">
-          <span aria-hidden="true" id="CartCount">{{ cart.item_count }}</span>
-        </div>
-      </a>
+      {%- if section.settings.show_cart_icon -%}
+        <a href="{{ routes.cart_url }}" class="header-sds-util-btn header-sds-cart-icon" id="cart-icon-bubble">
+          {%- if section.settings.icon_style == 'jdm' -%}
+            <!-- Toolbox / Drawer Case Icon -->
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="8" width="18" height="12" rx="1" />
+              <path d="M9 8V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" />
+              <path d="M3 14h18" />
+              <path d="M8 11h2M14 11h2M11 17h2" />
+            </svg>
+          {%- else -%}
+            <!-- Standard Shopping Bag / Dawn Cart Icon -->
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="8" width="18" height="12" rx="1" />
+              <path d="M9 8V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3" />
+              <path d="M3 14h18" />
+            </svg>
+          {%- endif -%}
+          <span class="visually-hidden">Cart</span>
+          <div class="cart-count-bubble" style="{% if cart.item_count == 0 %}display: none;{% endif %}">
+            <span aria-hidden="true" id="CartCount">{{ cart.item_count }}</span>
+          </div>
+        </a>
+      {%- endif -%}
     </div>
   </div>
 
@@ -1234,6 +1311,44 @@ document.addEventListener('DOMContentLoaded', () => {
         { "value": "jdm", "label": "Mockup / JDM Style (Visor Helmet & Toolbox)" },
         { "value": "dawn", "label": "Standard Dawn Style (User Circle & Shopping Bag)" }
       ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search_icon",
+      "label": "Show Search Icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account_icon",
+      "label": "Show Account Icon",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart_icon",
+      "label": "Show Cart Icon",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Mobile Layout Settings"
+    },
+    {
+      "type": "select",
+      "id": "mobile_hamburger_position",
+      "label": "Hamburger Mobile Position",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "Left Corner" },
+        { "value": "right", "label": "Right Corner" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_logo_mobile",
+      "label": "Show Logo on Mobile",
+      "default": true
     },
     {
       "type": "header",
