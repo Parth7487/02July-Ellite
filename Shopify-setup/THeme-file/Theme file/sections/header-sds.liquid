@@ -313,7 +313,7 @@
 }
 @media screen and (max-width: 480px) {
   .header-sds-logo {
-    width: 80px !important;
+    width: {{ section.settings.mobile_logo_width | default: 80 }}px !important;
   }
   .header-sds-container {
     padding: 0 12px !important;
@@ -769,6 +769,39 @@ predictive-search[loading] .predictive-search {
   display: flex;
   justify-content: flex-start;
 }
+
+/* Parent Sticky Header Target */
+{%- if section.settings.sticky_header_type != 'none' -%}
+  #shopify-section-{{ section.id }} {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 250 !important;
+  }
+{%- endif -%}
+
+/* Mobile-only Icon Display Overrides */
+@media screen and (max-width: {{ bp | minus: 1 }}px) {
+  {%- unless section.settings.show_hamburger_mobile -%}
+    .header-sds-hamburger {
+      display: none !important;
+    }
+  {%- endunless -%}
+  {%- unless section.settings.show_search_mobile -%}
+    #HeaderSDSSearchTrigger {
+      display: none !important;
+    }
+  {%- endunless -%}
+  {%- unless section.settings.show_account_mobile -%}
+    .header-sds-utils-col a[aria-label="Account"] {
+      display: none !important;
+    }
+  {%- endunless -%}
+  {%- unless section.settings.show_cart_mobile -%}
+    #cart-icon-bubble {
+      display: none !important;
+    }
+  {%- endunless -%}
+}
 </style>
 
 <script src="{{ 'localization-form.js' | asset_url }}" defer="defer"></script>
@@ -1098,7 +1131,7 @@ predictive-search[loading] .predictive-search {
 {%- endif -%}
 
 <script>
-document.addEventListener('DOMContentLoaded', () => {
+function initHeaderSDS() {
   // Mobile drawer controls
   const hamburger = document.getElementById('HeaderSDSHamburger');
   const drawer = document.getElementById('HeaderSDSDrawer');
@@ -1106,7 +1139,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const overlay = document.getElementById('HeaderSDSOverlay');
 
   if (hamburger && drawer && drawerClose && overlay) {
-    hamburger.addEventListener('click', () => {
+    // Clone and replace to prevent duplicate listeners if re-initialised
+    const newHamburger = hamburger.cloneNode(true);
+    hamburger.parentNode.replaceChild(newHamburger, hamburger);
+    
+    newHamburger.addEventListener('click', () => {
       drawer.classList.add('is-open');
       overlay.classList.add('is-visible');
       document.body.style.overflow = 'hidden';
@@ -1118,8 +1155,13 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.style.overflow = '';
     };
 
-    drawerClose.addEventListener('click', closeDrawer);
-    overlay.addEventListener('click', closeDrawer);
+    const newDrawerClose = drawerClose.cloneNode(true);
+    drawerClose.parentNode.replaceChild(newDrawerClose, drawerClose);
+    newDrawerClose.addEventListener('click', closeDrawer);
+
+    const newOverlay = overlay.cloneNode(true);
+    overlay.parentNode.replaceChild(newOverlay, overlay);
+    newOverlay.addEventListener('click', closeDrawer);
   }
 
   // Search overlay modal controls
@@ -1129,14 +1171,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const searchInput = document.getElementById('SearchInputSDS');
 
   if (searchTrigger && searchModal && searchClose) {
-    searchTrigger.addEventListener('click', () => {
+    const newSearchTrigger = searchTrigger.cloneNode(true);
+    searchTrigger.parentNode.replaceChild(newSearchTrigger, searchTrigger);
+    newSearchTrigger.addEventListener('click', () => {
       searchModal.classList.add('is-open');
       if (searchInput) {
         setTimeout(() => searchInput.focus(), 150);
       }
     });
 
-    searchClose.addEventListener('click', () => {
+    const newSearchClose = searchClose.cloneNode(true);
+    searchClose.parentNode.replaceChild(newSearchClose, searchClose);
+    newSearchClose.addEventListener('click', () => {
       searchModal.classList.remove('is-open');
     });
   }
@@ -1145,7 +1191,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const headerWrapper = document.querySelector('.header-sds-wrapper');
   if (headerWrapper && headerWrapper.getAttribute('data-sticky-type') === 'on-scroll-up') {
     let lastScrollY = window.pageYOffset || document.documentElement.scrollTop;
-    window.addEventListener('scroll', () => {
+    // Remove existing event listener if any
+    if (window.headerScrollHandler) {
+      window.removeEventListener('scroll', window.headerScrollHandler);
+    }
+    window.headerScrollHandler = () => {
       const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
       if (currentScrollY > 120) {
         if (currentScrollY > lastScrollY) {
@@ -1157,7 +1207,22 @@ document.addEventListener('DOMContentLoaded', () => {
         headerWrapper.classList.remove('is-hidden');
       }
       lastScrollY = currentScrollY;
-    });
+    };
+    window.addEventListener('scroll', window.headerScrollHandler);
+  }
+}
+
+// Run header initialization
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initHeaderSDS);
+} else {
+  initHeaderSDS();
+}
+
+// Re-init on Shopify section updates in theme editor preview
+document.addEventListener('shopify:section:load', (event) => {
+  if (event.detail.sectionId.includes('header_sds') || event.target.querySelector('header-sds')) {
+    initHeaderSDS();
   }
 });
 </script>
@@ -1348,6 +1413,30 @@ document.addEventListener('DOMContentLoaded', () => {
       "type": "checkbox",
       "id": "show_logo_mobile",
       "label": "Show Logo on Mobile",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_hamburger_mobile",
+      "label": "Show Hamburger Menu on Mobile",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search_mobile",
+      "label": "Show Search Icon on Mobile",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account_mobile",
+      "label": "Show Account Icon on Mobile",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart_mobile",
+      "label": "Show Cart Icon on Mobile",
       "default": true
     },
     {
