@@ -732,8 +732,19 @@
     var inner = document.getElementById('lgsds-inner-' + SID);
     if (!canvas || !inner) return;
 
+    // Check parent wrapping box width to determine size
     var size = inner.getBoundingClientRect().width;
-    if (size === 0) { setTimeout(initGlobe, 100); return; }
+    if (size === 0) {
+      // If layout has collapsed to 0, use size from mobile/desktop max settings as backup
+      var isMobile = window.innerWidth < 768;
+      size = isMobile ? {{ section.settings.globe_size_mobile | default: 280 }} : {{ section.settings.globe_size_desktop | default: 360 }};
+    }
+
+    // Force explicit sizes to prevent circular height/width collapses on mobile
+    canvas.style.width = size + 'px';
+    canvas.style.height = size + 'px';
+    inner.style.width = size + 'px';
+    inner.style.height = size + 'px';
 
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
 
@@ -752,9 +763,13 @@
       return [r, g, b];
     };
 
-    var baseCol = parseColor('{{ section.settings.globe_base_color | default: "#ffffff" }}');
+    var isDarkTheme = {% if section.settings.globe_color_theme == 'black' %}true{% else %}false{% endif %};
+    // If white theme, land dots can be black or white (we fallback to white/gray dots on light atmosphere).
+    var baseCol = parseColor(isDarkTheme ? '{{ section.settings.globe_base_color | default: "#ffffff" }}' : '{{ section.settings.globe_base_color | default: "#3a3a3a" }}');
     var markerCol = parseColor('{{ section.settings.atelier_color | default: "#c0f20c" }}');
-    var glowCol = parseColor('{{ section.settings.globe_glow_color | default: "#18181b" }}');
+    // For white theme, glow should be bright off-white; for black theme, it should be dark charcoal/black
+    var glowCol = parseColor(isDarkTheme ? '{{ section.settings.globe_glow_color | default: "#18181b" }}' : '#f4f4f6');
+    var darkParam = isDarkTheme ? 1 : 0;
 
     globe = window.createGlobe(canvas, {
       devicePixelRatio: dpr,
@@ -762,7 +777,7 @@
       height: size * dpr,
       phi: phi + phiOffset,
       theta: thetaBase + thetaOffset,
-      dark: {% if section.settings.globe_dark_mode %}1{% else %}0{% endif %},
+      dark: darkParam,
       diffuse: 1.5,
       mapSamples: 16000,
       mapBrightness: 10,
@@ -876,10 +891,14 @@
       "content": "Globe Controls"
     },
     {
-      "type": "checkbox",
-      "id": "globe_dark_mode",
-      "label": "Use Globe Dark Mode (Light dots on dark bg)",
-      "default": true
+      "type": "select",
+      "id": "globe_color_theme",
+      "label": "Globe Theme Style",
+      "default": "white",
+      "options": [
+        { "value": "white", "label": "Glowing White (Light Theme)" },
+        { "value": "black", "label": "Dark/Black (Dark Theme)" }
+      ]
     },
     {
       "type": "color",
