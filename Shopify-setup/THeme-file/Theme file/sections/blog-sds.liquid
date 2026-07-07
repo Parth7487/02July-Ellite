@@ -89,7 +89,10 @@
 </style>
 
 {%- comment -%} Gather all unique tags for filter buttons {%- endcomment -%}
-{%- assign all_cats = 'MOTORSPORTS,TECH GUIDES,DESIGN STUDIES' | split: ',' -%}
+{%- assign raw_cats = section.settings.filter_categories | default: 'MOTORSPORTS,TECH GUIDES,DESIGN STUDIES' -%}
+{%- assign temp_cats = raw_cats | split: ',' -%}
+{%- capture clean_cats_str -%}{%- for cat in temp_cats -%}{{ cat | strip | upcase }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}{%- endcapture -%}
+{%- assign all_cats = clean_cats_str | split: ',' -%}
 
 {%- comment -%} Accent colours map — kept in Liquid for data-* attributes {%- endcomment -%}
 
@@ -147,7 +150,7 @@
       {%- assign feat_accent = '#c0f20c' -%}
       {%- for tag in featured_article.tags -%}
         {%- assign tag_up = tag | upcase -%}
-        {%- if tag_up == 'MOTORSPORTS' or tag_up == 'TECH GUIDES' or tag_up == 'DESIGN STUDIES' -%}
+        {%- if all_cats contains tag_up -%}
           {%- assign feat_cat = tag_up -%}
           {%- if tag_up == 'MOTORSPORTS' -%}{%- assign feat_accent = '#c0f20c' -%}{%- endif -%}
           {%- if tag_up == 'TECH GUIDES' -%}{%- assign feat_accent = '#00f0ff' -%}{%- endif -%}
@@ -236,7 +239,7 @@
           {%- assign card_accent = '#c0f20c' -%}
           {%- for tag in article.tags -%}
             {%- assign tag_up = tag | upcase -%}
-            {%- if tag_up == 'MOTORSPORTS' or tag_up == 'TECH GUIDES' or tag_up == 'DESIGN STUDIES' -%}
+            {%- if all_cats contains tag_up -%}
               {%- assign card_cat = tag_up -%}
               {%- if tag_up == 'MOTORSPORTS' -%}{%- assign card_accent = '#c0f20c' -%}{%- endif -%}
               {%- if tag_up == 'TECH GUIDES' -%}{%- assign card_accent = '#00f0ff' -%}{%- endif -%}
@@ -330,6 +333,13 @@
       "label": "Blog Handle",
       "info": "The URL handle of your Shopify blog (e.g. 'eti-archive' for /blogs/eti-archive). Create the blog in Shopify Admin → Blog Posts first.",
       "default": "eti-archive"
+    },
+    {
+      "type": "text",
+      "id": "filter_categories",
+      "label": "Filter Categories (comma-separated)",
+      "info": "List the tag categories for filtering (e.g. MOTORSPORTS, TECH GUIDES, DESIGN STUDIES). Articles must have these exact tags to be filtered.",
+      "default": "MOTORSPORTS, TECH GUIDES, DESIGN STUDIES"
     },
     {
       "type": "header",
