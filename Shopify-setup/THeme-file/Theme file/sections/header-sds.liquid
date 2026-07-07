@@ -864,12 +864,12 @@ predictive-search[loading] .predictive-search {
   align-items: center;
   gap: 8px;
   height: {{ section.settings.disclosure_button_height | default: 36 }}px;
-  padding: 0 16px;
+  padding: 0 {{ section.settings.disclosure_padding_horizontal | default: 16 }}px;
   background-color: #111112;
   border: 1px solid #262626;
   border-radius: 9999px;
   font-family: inherit;
-  font-size: 9px;
+  font-size: {{ section.settings.disclosure_font_size | default: 9 }}px;
   font-weight: bold;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -947,6 +947,13 @@ predictive-search[loading] .predictive-search {
 }
 .disclosure-sds__item a[aria-current="true"] {
   color: #c0f20c !important;
+}
+
+/* ─── SHOP BY CAR TRIGGER OVERRIDES ─── */
+.header__shop-by-car-trigger {
+  height: {{ section.settings.shop_by_car_height | default: 36 }}px !important;
+  padding: 0 {{ section.settings.shop_by_car_padding_horizontal | default: 16 }}px !important;
+  font-size: {{ section.settings.shop_by_car_font_size | default: 9 }}px !important;
 }
 
 .menu-drawer__localization {
@@ -1611,6 +1618,26 @@ document.addEventListener('shopify:section:load', (event) => {
       "unit": "px"
     },
     {
+      "type": "range",
+      "id": "disclosure_font_size",
+      "label": "Currency Switcher Font Size (px)",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "default": 9,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "disclosure_padding_horizontal",
+      "label": "Currency Switcher Horizontal Padding (px)",
+      "min": 8,
+      "max": 36,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
       "type": "header",
       "content": "Header Height Adjustments"
     },
@@ -1732,6 +1759,36 @@ document.addEventListener('shopify:section:load', (event) => {
       "default": "shop-by-car",
       "label": "Shop By Car Menu Handle",
       "info": "Enter the handle of the navigation menu to use for the chassis selector (e.g., 'shop-by-car')."
+    },
+    {
+      "type": "range",
+      "id": "shop_by_car_height",
+      "label": "Shop By Car Height (px)",
+      "min": 24,
+      "max": 50,
+      "step": 1,
+      "default": 36,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "shop_by_car_font_size",
+      "label": "Shop By Car Font Size (px)",
+      "min": 8,
+      "max": 20,
+      "step": 1,
+      "default": 9,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "shop_by_car_padding_horizontal",
+      "label": "Shop By Car Horizontal Padding (px)",
+      "min": 8,
+      "max": 36,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
     },
     {
       "type": "header",

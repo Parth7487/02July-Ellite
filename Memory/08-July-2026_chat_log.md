@@ -27,7 +27,15 @@
 ### 4. Split Reveal SDS
 *   Added desktop/mobile column heights, text sizes, letter spacing, and overlay color gradients.
 
+### 5. Header SDS Polishing & Sizing Controls
+*   **Customizer Controls**: Added range sliders to [header-sds.liquid](file:///Users/parth/Downloads/Projects/Elite%20ti/latesh-elite0ti/Shopify-setup/THeme-file/Theme%20file/sections/header-sds.liquid) schema settings to control sizing of the **Shop By Car** trigger button and the **Currency Switcher** disclosure button individually:
+    *   **Shop By Car settings**: Height (`shop_by_car_height`), Font Size (`shop_by_car_font_size`), and Horizontal Padding (`shop_by_car_padding_horizontal`).
+    *   **Currency Switcher settings**: Font Size (`disclosure_font_size`) and Horizontal Padding (`disclosure_padding_horizontal`).
+*   **CSS Style Overrides**: Connected CSS style overrides inside the `<style>` block using these Customizer settings.
+*   **Shopify Push**: Pushed the updated `header-sds.liquid` file successfully to Shopify Theme ID `189773447449`.
+
 ---
 
 ## 🚀 Next Steps in New Chat
 Read this memory file to understand current theme changes. When beginning, prompt the user for the next section to customize or modify.
+
