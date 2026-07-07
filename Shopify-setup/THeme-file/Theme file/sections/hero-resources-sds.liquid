@@ -1,0 +1,526 @@
+{%- comment -%}
+  Hero Resources SDS — Matches Resources.tsx hero exactly
+  Features: grid texture · lime glow · kicker / h1 / divider / description
+  Schema: padding desktop+mobile, heading size d+m, grid opacity, glow, 
+          kicker/heading/desc typography, force-one-line toggle, bg colour
+{%- endcomment -%}
+
+{{ 'component-resources-sds.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign pad_top_d    = section.settings.padding_top    | default: 112
+  assign pad_bottom_d = section.settings.padding_bottom | default: 112
+  assign pad_left_d   = section.settings.padding_left   | default: 0
+  assign pad_right_d  = section.settings.padding_right  | default: 0
+  assign pad_top_m    = section.settings.padding_top_mobile    | default: 80
+  assign pad_bottom_m = section.settings.padding_bottom_mobile | default: 80
+  assign pad_left_m   = section.settings.padding_left_mobile   | default: 16
+  assign pad_right_m  = section.settings.padding_right_mobile  | default: 16
+
+  assign heading_d    = section.settings.heading_size_desktop | default: 72
+  assign heading_m    = section.settings.heading_size_mobile  | default: 52
+  assign kicker_size  = section.settings.kicker_font_size   | default: 10
+  assign desc_size    = section.settings.description_font_size | default: 11
+  assign desc_max     = section.settings.description_max_width | default: 520
+  assign divider_w    = section.settings.divider_width  | default: 64
+  assign divider_h    = section.settings.divider_height | default: 2
+  assign container_w  = section.settings.container_max_width | default: 900
+  assign min_h        = section.settings.min_height     | default: 42
+  assign force_one    = section.settings.force_one_line
+
+  # Opacities with strict fallbacks for un-saved customizer settings
+  assign glow_opacity_setting = section.settings.glow_opacity | default: 15
+  assign glow_op = glow_opacity_setting | times: 0.01
+
+  assign grid_opacity_setting = section.settings.grid_opacity | default: 6
+  assign grid_op = grid_opacity_setting | times: 0.01
+
+  assign bg_image_opacity_setting = section.settings.bg_image_opacity | default: 50
+  assign bg_img_op = bg_image_opacity_setting | times: 0.01
+
+  # Letter spacing with fallback
+  assign heading_ls_setting = section.settings.heading_letter_spacing | default: 15
+  assign heading_ls = heading_ls_setting | times: 0.01
+
+  assign kicker_ls_setting = section.settings.kicker_letter_spacing | default: 30
+  assign kicker_ls = kicker_ls_setting | times: 0.01
+
+  assign desc_ls_setting = section.settings.desc_letter_spacing | default: 20
+  assign desc_ls = desc_ls_setting | times: 0.01
+
+  # Content strings with fallback for old schema settings
+  assign kicker_text  = section.settings.kicker | default: section.settings.subtitle | default: 'ETI RESOURCES — KNOWLEDGE BASE'
+  assign title_text   = section.settings.title | default: 'RESOURCES'
+  assign desc_text    = section.settings.description | default: 'FAQ · GUIDES · BLOG POSTS · QUICK LINKS — EVERYTHING YOU NEED'
+-%}
+
+<style>
+  /* ══ Scoped overrides for this section instance ══ */
+  #HeroResources-{{ section.id }} {
+    background-color: {{ section.settings.bg_color | default: '#080809' }};
+    min-height:       {{ min_h }}vh;
+    padding-top:      {{ pad_top_d }}px;
+    padding-bottom:   {{ pad_bottom_d }}px;
+    padding-left:     {{ pad_left_d }}px;
+    padding-right:    {{ pad_right_d }}px;
+  }
+  #HeroResources-{{ section.id }} .hr-glow {
+    background-color: {{ section.settings.accent_color | default: '#c0f20c' }};
+    opacity: {{ glow_op }};
+    {%- if section.settings.glow_position == 'center' %}
+    top: 50%; transform: translate(-50%, -50%);
+    {%- else %}
+    top: 0; transform: translateX(-50%);
+    {%- endif %}
+  }
+  #HeroResources-{{ section.id }} .hr-kicker {
+    color:       {{ section.settings.accent_color | default: '#c0f20c' }};
+    font-size:   {{ kicker_size }}px;
+    letter-spacing: {{ kicker_ls }}em;
+    margin-bottom: {{ section.settings.kicker_margin_bottom | default: 20 }}px;
+  }
+  #HeroResources-{{ section.id }} .hr-title {
+    font-size: {{ heading_d }}px;
+    letter-spacing: {{ heading_ls }}em;
+    {%- if force_one %}
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: clip;
+    {%- endif %}
+  }
+  #HeroResources-{{ section.id }} .hr-divider {
+    width: {{ divider_w }}px;
+    height: {{ divider_h }}px;
+    background-color: {{ section.settings.accent_color | default: '#c0f20c' }};
+    margin-bottom: {{ section.settings.divider_margin_bottom | default: 32 }}px;
+  }
+  #HeroResources-{{ section.id }} .hr-description {
+    font-size: {{ desc_size }}px;
+    max-width: {{ desc_max }}px;
+    color: {{ section.settings.description_color | default: '#888888' }};
+    letter-spacing: {{ desc_ls }}em;
+  }
+  #HeroResources-{{ section.id }} .hr-container {
+    max-width: {{ container_w }}px;
+  }
+  #HeroResources-{{ section.id }} .hr-bg-image img {
+    opacity: {{ bg_img_op }};
+  }
+
+  /* ── Mobile overrides ── */
+  @media (max-width: 767px) {
+    #HeroResources-{{ section.id }} {
+      padding-top:    {{ pad_top_m }}px;
+      padding-bottom: {{ pad_bottom_m }}px;
+      padding-left:   {{ pad_left_m }}px;
+      padding-right:  {{ pad_right_m }}px;
+      min-height:     {{ section.settings.min_height_mobile | default: 0 }}vh;
+    }
+    #HeroResources-{{ section.id }} .hr-title {
+      font-size: {{ heading_m }}px;
+      {%- if force_one %}
+      white-space: nowrap;
+      overflow: visible;
+      {%- endif %}
+    }
+  }
+</style>
+
+<section
+  id="HeroResources-{{ section.id }}"
+  class="hr-wrapper"
+  aria-label="{{ title_text | escape }}"
+>
+
+  {%- comment -%} ── Optional background image ── {%- endcomment -%}
+  {%- if section.settings.bg_image != blank -%}
+    <div class="hr-bg-image" aria-hidden="true">
+      <img
+        src="{{ section.settings.bg_image | img_url: '2400x' }}"
+        alt=""
+        loading="eager"
+        width="2400"
+        height="1200"
+        fetchpriority="high"
+      >
+      <div class="hr-bg-image__overlay"></div>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} ── Grid texture (matching Resources.tsx exactly) ── {%- endcomment -%}
+  <div class="hr-grid" style="opacity: {{ grid_op }} !important;" aria-hidden="true"></div>
+
+  {%- comment -%} ── Radial lime glow ── {%- endcomment -%}
+  <div class="hr-glow" aria-hidden="true"></div>
+
+  {%- comment -%} ── Content column ── {%- endcomment -%}
+  <div class="hr-container">
+
+    {%- if kicker_text != blank -%}
+      <span class="hr-kicker sds-reveal">{{ kicker_text | escape }}</span>
+    {%- endif -%}
+
+    <h1 class="hr-title sds-reveal">{{ title_text | escape }}</h1>
+
+    <div class="hr-divider" aria-hidden="true"></div>
+
+    {%- if desc_text != blank -%}
+      <p class="hr-description sds-reveal">{{ desc_text | escape }}</p>
+    {%- endif -%}
+
+  </div>
+</section>
+
+<script src="{{ 'sds-scroll-reveal.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Hero Resources SDS",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+
+    { "type": "header", "content": "Content" },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker label",
+      "default": "ETI RESOURCES — KNOWLEDGE BASE"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "RESOURCES"
+    },
+    {
+      "type": "checkbox",
+      "id": "force_one_line",
+      "label": "Force heading to one line (nowrap)",
+      "default": false
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description text",
+      "default": "FAQ · GUIDES · BLOG POSTS · QUICK LINKS — EVERYTHING YOU NEED"
+    },
+
+    { "type": "header", "content": "Typography — Heading" },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Heading size — Desktop (px)",
+      "min": 28,
+      "max": 140,
+      "step": 2,
+      "default": 72,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size — Mobile (px)",
+      "min": 20,
+      "max": 80,
+      "step": 2,
+      "default": 52,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "label": "Heading letter-spacing (e.g. 15 = 0.15em)",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "default": 15,
+      "unit": "%"
+    },
+
+    { "type": "header", "content": "Typography — Kicker" },
+    {
+      "type": "range",
+      "id": "kicker_font_size",
+      "label": "Kicker font size (px)",
+      "min": 7,
+      "max": 18,
+      "step": 1,
+      "default": 10,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "kicker_letter_spacing",
+      "label": "Kicker letter-spacing (e.g. 30 = 0.30em)",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "default": 30,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "kicker_margin_bottom",
+      "label": "Kicker gap below (px)",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "default": 20,
+      "unit": "px"
+    },
+
+    { "type": "header", "content": "Typography — Description" },
+    {
+      "type": "range",
+      "id": "description_font_size",
+      "label": "Description font size (px)",
+      "min": 8,
+      "max": 18,
+      "step": 1,
+      "default": 11,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "desc_letter_spacing",
+      "label": "Description letter-spacing (e.g. 20 = 0.20em)",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "default": 20,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "description_max_width",
+      "label": "Description max-width (px)",
+      "min": 200,
+      "max": 900,
+      "step": 10,
+      "default": 520,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Description text color",
+      "default": "#888888"
+    },
+
+    { "type": "header", "content": "Divider" },
+    {
+      "type": "range",
+      "id": "divider_width",
+      "label": "Divider width (px)",
+      "min": 16,
+      "max": 200,
+      "step": 4,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "divider_height",
+      "label": "Divider height / thickness (px)",
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "default": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "divider_margin_bottom",
+      "label": "Divider gap below (px)",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+
+    { "type": "header", "content": "Background & Colors" },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#080809"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent / lime color",
+      "default": "#c0f20c"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background image (optional)"
+    },
+    {
+      "type": "range",
+      "id": "bg_image_opacity",
+      "label": "Background image opacity (%)",
+      "min": 5,
+      "max": 100,
+      "step": 5,
+      "default": 50,
+      "unit": "%"
+    },
+
+    { "type": "header", "content": "Grid Texture" },
+    {
+      "type": "range",
+      "id": "grid_opacity",
+      "label": "Grid opacity (%)",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 6,
+      "unit": "%"
+    },
+
+    { "type": "header", "content": "Glow Effect" },
+    {
+      "type": "range",
+      "id": "glow_opacity",
+      "label": "Glow intensity (%)",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 15,
+      "unit": "%"
+    },
+    {
+      "type": "select",
+      "id": "glow_position",
+      "label": "Glow position",
+      "options": [
+        { "value": "top", "label": "Top-center" },
+        { "value": "center", "label": "Dead-center" }
+      ],
+      "default": "center"
+    },
+
+    { "type": "header", "content": "Layout" },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "label": "Content column max-width (px)",
+      "min": 400,
+      "max": 1400,
+      "step": 20,
+      "default": 900,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "Min height — Desktop (vh)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 42,
+      "unit": "vh"
+    },
+    {
+      "type": "range",
+      "id": "min_height_mobile",
+      "label": "Min height — Mobile (vh)",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0,
+      "unit": "vh"
+    },
+
+    { "type": "header", "content": "Section Padding — Desktop" },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top — Desktop (px)",
+      "min": 0,
+      "max": 280,
+      "step": 4,
+      "default": 112,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom — Desktop (px)",
+      "min": 0,
+      "max": 280,
+      "step": 4,
+      "default": 112,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_left",
+      "label": "Padding left — Desktop (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_right",
+      "label": "Padding right — Desktop (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 0,
+      "unit": "px"
+    },
+
+    { "type": "header", "content": "Section Padding — Mobile" },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top — Mobile (px)",
+      "min": 0,
+      "max": 180,
+      "step": 4,
+      "default": 80,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom — Mobile (px)",
+      "min": 0,
+      "max": 180,
+      "step": 4,
+      "default": 80,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_left_mobile",
+      "label": "Padding left — Mobile (px)",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_right_mobile",
+      "label": "Padding right — Mobile (px)",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "default": 16,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    { "name": "Hero Resources SDS" }
+  ]
+}
+{% endschema %}
