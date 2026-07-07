@@ -14,9 +14,16 @@
       var page = document.querySelector('.blog-article-sds-page');
       if (!page) return;
 
-      var fill = page.querySelector('.blog-article-progress-bar__fill');
-      var sidebarFill = page.querySelector('.blog-sidebar-progress-bar-fill');
-      var pctEl = page.querySelector('.blog-sidebar-progress-pct');
+      var fill = document.querySelector('.blog-article-progress-bar__fill');
+      var sidebarFill = document.querySelector('.blog-sidebar-progress-bar-fill');
+      var pctEl = document.querySelector('.blog-sidebar-progress-pct');
+
+      // Debug log to trace progress bar updates
+      console.log('[Blog Progress Debug]', {
+        fillElement: fill,
+        sidebarFillElement: sidebarFill,
+        pctElement: pctEl
+      });
 
       var pct = 0;
       var cards = page.querySelectorAll('.blog-stacked-card');
@@ -52,6 +59,12 @@
       if (pctEl) {
         pctEl.textContent = Math.round(pct) + '%';
       }
+
+      console.log('[Blog Progress Applied]', {
+        pctValue: pct,
+        fillWidth: fill ? fill.style.width : 'N/A',
+        sidebarWidth: sidebarFill ? sidebarFill.style.width : 'N/A'
+      });
 
       // 2. Table of Contents (TOC) Active Indicator Update
       var currentTocItems = page.querySelectorAll('.blog-sidebar-toc-item');
