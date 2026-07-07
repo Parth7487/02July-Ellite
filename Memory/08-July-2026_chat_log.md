@@ -34,8 +34,16 @@
 *   **CSS Style Overrides**: Connected CSS style overrides inside the `<style>` block using these Customizer settings.
 *   **Shopify Push**: Pushed the updated `header-sds.liquid` file successfully to Shopify Theme ID `189773447449`.
 
+### 6. Newsletter SDS Spacing Updates & Shopify Form Verification
+*   **Shopify Customer Integration**: Verified that the newsletter form uses `{% form 'customer' %}` with a hidden input tagging subscribers as `"newsletter"`. This natively routes all form submissions straight to the Shopify Customers dashboard without requiring external apps.
+*   **Mobile Spacing Controls**: Added two new customizer range sliders to [newsletter-sds.liquid](file:///Users/parth/Downloads/Projects/Elite%20ti/latesh-elite0ti/Shopify-setup/THeme-file/Theme%20file/sections/newsletter-sds.liquid):
+    *   `mobile_container_gap` — Gap between Left Column (Heading) and Right Column (Description/Form) on mobile devices (default `32px`).
+    *   `mobile_desc_padding_top` — Fine-tune spacing/padding on top of the Description Text on mobile (supports negative values to pull description closer to the heading, default `0px`).
+*   **Shopify Push**: Successfully pushed `newsletter-sds.liquid` updates to the Shopify theme.
+
 ---
 
 ## 🚀 Next Steps in New Chat
 Read this memory file to understand current theme changes. When beginning, prompt the user for the next section to customize or modify.
+
 
