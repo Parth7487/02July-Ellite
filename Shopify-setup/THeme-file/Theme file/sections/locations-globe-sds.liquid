@@ -264,15 +264,15 @@
 }
 .lgsds__marker:hover .lgsds__marker-pill,
 .lgsds__marker.act .lgsds__marker-pill {
-  background: rgba(255,255,255,0.08);
-  border-color: var(--marker-custom-color, var(--atelier-color)) !important;
-  color: var(--marker-custom-color, var(--atelier-color)) !important;
+  background: {{ section.settings.marker_active_bg_color | default: 'rgba(6,6,6,0.9)' }} !important;
+  border-color: {% if section.settings.marker_active_border_color != '#c0f20c' %}{{ section.settings.marker_active_border_color }}{% else %}var(--marker-custom-color, var(--atelier-color)){% endif %} !important;
+  color: {% if section.settings.marker_active_text_color != '#c0f20c' %}{{ section.settings.marker_active_text_color }}{% else %}var(--marker-custom-color, var(--atelier-color)){% endif %} !important;
 }
 .lgsds__marker--dealer:hover .lgsds__marker-pill,
 .lgsds__marker--dealer.act .lgsds__marker-pill {
-  background: rgba(255,255,255,0.08);
-  border-color: var(--marker-custom-color, var(--dealer-color)) !important;
-  color: var(--marker-custom-color, var(--dealer-color)) !important;
+  background: {{ section.settings.marker_active_bg_color | default: 'rgba(6,6,6,0.9)' }} !important;
+  border-color: {% if section.settings.marker_active_border_color != '#c0f20c' %}{{ section.settings.marker_active_border_color }}{% else %}var(--marker-custom-color, var(--dealer-color)){% endif %} !important;
+  color: {% if section.settings.marker_active_text_color != '#c0f20c' %}{{ section.settings.marker_active_text_color }}{% else %}var(--marker-custom-color, var(--dealer-color)){% endif %} !important;
 }
 .lgsds__marker-dot {
   width: 8px;
@@ -1099,6 +1099,28 @@
       "id": "dealer_color",
       "label": "Official Dealer Color",
       "default": "#00f0ff"
+    },
+    {
+      "type": "header",
+      "content": "Active/Hovered Marker Label Styles"
+    },
+    {
+      "type": "color",
+      "id": "marker_active_bg_color",
+      "label": "Active Marker Pill Background Color",
+      "default": "rgba(6,6,6,0.9)"
+    },
+    {
+      "type": "color",
+      "id": "marker_active_text_color",
+      "label": "Active Marker Pill Text Color (Atelier default is Lime #c0f20c)",
+      "default": "#c0f20c"
+    },
+    {
+      "type": "color",
+      "id": "marker_active_border_color",
+      "label": "Active Marker Pill Border Color (Atelier default is Lime #c0f20c)",
+      "default": "#c0f20c"
     },
     {
       "type": "header",
