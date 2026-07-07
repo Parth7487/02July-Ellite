@@ -1,0 +1,521 @@
+{%- comment -%}
+  Blog List SDS Section
+  — Featured card (first article), category filter, 3-col grid
+  — Connected to a real Shopify blog (set handle in schema)
+{%- endcomment -%}
+
+{{ 'component-blog-sds.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'sds-scroll-reveal.js' | asset_url }}" defer></script>
+<script src="{{ 'blog-sds.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign blog_handle = section.settings.blog_handle | default: 'news'
+
+  assign pad_top_d    = section.settings.padding_top    | default: 40
+  assign pad_bottom_d = section.settings.padding_bottom | default: 96
+  assign pad_top_m    = section.settings.padding_top_mobile    | default: 32
+  assign pad_bottom_m = section.settings.padding_bottom_mobile | default: 64
+
+  assign heading_d    = section.settings.heading_size_desktop | default: 48
+  assign heading_m    = section.settings.heading_size_mobile  | default: 36
+  assign kicker_size  = section.settings.kicker_font_size   | default: 8
+  assign sub_size     = section.settings.subheading_font_size | default: 11
+  assign force_one    = section.settings.force_one_line
+
+  assign heading_ls_setting = section.settings.heading_letter_spacing | default: 15
+  assign heading_ls = heading_ls_setting | times: 0.01
+
+  assign kicker_ls_setting = section.settings.kicker_letter_spacing | default: 30
+  assign kicker_ls = kicker_ls_setting | times: 0.01
+
+  assign sub_ls_setting = section.settings.subheading_letter_spacing | default: 10
+  assign sub_ls = sub_ls_setting | times: 0.01
+
+  assign grid_opacity_setting = section.settings.grid_opacity | default: 2
+  assign grid_op = grid_opacity_setting | times: 0.01
+-%}
+
+{%- assign blog_obj = blogs[blog_handle] -%}
+{%- assign all_articles = blog_obj.articles -%}
+
+<style>
+  #BlogListSDS-{{ section.id }} {
+    background-color: {{ section.settings.bg_color | default: '#070708' }} !important;
+  }
+  #BlogListSDS-{{ section.id }} .blog-sds-grid {
+    opacity: {{ grid_op }} !important;
+  }
+  #BlogListSDS-{{ section.id }} .blog-sds-inner {
+    padding-top: {{ pad_top_d }}px;
+    padding-bottom: {{ pad_bottom_d }}px;
+  }
+  #BlogListSDS-{{ section.id }} .blog-sds-header__kicker {
+    font-size: {{ kicker_size }}px !important;
+    letter-spacing: {{ kicker_ls }}em !important;
+  }
+  #BlogListSDS-{{ section.id }} .blog-sds-header__title {
+    font-size: {{ heading_m }}px !important;
+    letter-spacing: {{ heading_ls }}em !important;
+    {%- if force_one %}
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+    {%- endif %}
+  }
+  #BlogListSDS-{{ section.id }} .blog-sds-header__sub {
+    font-size: {{ sub_size }}px !important;
+    letter-spacing: {{ sub_ls }}em !important;
+    color: {{ section.settings.subheading_color | default: '#525252' }} !important;
+  }
+
+  @media (min-width: 768px) {
+    #BlogListSDS-{{ section.id }} .blog-sds-header__title {
+      font-size: {{ heading_d }}px !important;
+    }
+  }
+
+  @media (max-width: 767px) {
+    #BlogListSDS-{{ section.id }} .blog-sds-inner {
+      padding-top: {{ pad_top_m }}px !important;
+      padding-bottom: {{ pad_bottom_m }}px !important;
+    }
+    #BlogListSDS-{{ section.id }} .blog-sds-header__title {
+      {%- if force_one %}
+      white-space: nowrap !important;
+      overflow: visible !important;
+      {%- endif %}
+    }
+  }
+</style>
+
+{%- comment -%} Gather all unique tags for filter buttons {%- endcomment -%}
+{%- assign all_cats = 'MOTORSPORTS,TECH GUIDES,DESIGN STUDIES' | split: ',' -%}
+
+{%- comment -%} Accent colours map — kept in Liquid for data-* attributes {%- endcomment -%}
+
+<blog-list-sds id="BlogListSDS-{{ section.id }}" class="blog-sds-page">
+
+  <!-- Ambient grid -->
+  <div class="blog-sds-grid" aria-hidden="true"></div>
+  <!-- Nav line -->
+  <div class="blog-sds-nav-line" aria-hidden="true"></div>
+
+  <div class="blog-sds-inner">
+
+    <!-- ── PAGE HEADER ── -->
+    <header class="blog-sds-header">
+      <div>
+        <span class="blog-sds-header__kicker">{{ section.settings.kicker | default: 'ETI ARCHIVE · TECHNICAL BULLETINS' }}</span>
+        <h1 class="blog-sds-header__title">{{ section.settings.heading | default: 'ELITE TI CATALOG' }}</h1>
+        <p class="blog-sds-header__sub">{{ section.settings.subheading | default: 'Composite reports, aero data, and vehicle restoration diaries.' }}</p>
+      </div>
+
+      <!-- Status widget -->
+      <div class="blog-sds-status" aria-label="System status">
+        <div class="blog-sds-status__col">
+          <span class="blog-sds-status__line">
+            <span class="blog-sds-status__dot" aria-hidden="true"></span>
+            STREAMS: <span class="blog-sds-status__val">ONLINE</span>
+          </span>
+          <span class="blog-sds-status__line">
+            ARCHIVES: <span class="blog-sds-status__val--white">{{ all_articles.size }}</span>
+          </span>
+        </div>
+        <div class="blog-sds-status__divider" aria-hidden="true"></div>
+        <div class="blog-sds-status__col">
+          <span class="blog-sds-status__line">SYS: <span class="blog-sds-status__val--cyan">STABLE</span></span>
+          <span class="blog-sds-status__line">FREQ: <span class="blog-sds-status__val--white">5.82 GHz</span></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── CATEGORY FILTERS ── -->
+    <nav class="blog-sds-filters" aria-label="Article categories">
+      <button class="blog-sds-filter-btn active" data-category="ALL" type="button">ALL</button>
+      {%- for cat in all_cats -%}
+        <button class="blog-sds-filter-btn" data-category="{{ cat }}" type="button">{{ cat }}</button>
+      {%- endfor -%}
+    </nav>
+
+    {%- if all_articles.size > 0 -%}
+
+      {%- assign featured_article = all_articles.first -%}
+      {%- assign grid_articles = all_articles | except_first -%}
+
+      {%- comment -%} Determine category from first tag that matches our list {%- endcomment -%}
+      {%- assign feat_cat = '' -%}
+      {%- assign feat_accent = '#c0f20c' -%}
+      {%- for tag in featured_article.tags -%}
+        {%- assign tag_up = tag | upcase -%}
+        {%- if tag_up == 'MOTORSPORTS' or tag_up == 'TECH GUIDES' or tag_up == 'DESIGN STUDIES' -%}
+          {%- assign feat_cat = tag_up -%}
+          {%- if tag_up == 'MOTORSPORTS' -%}{%- assign feat_accent = '#c0f20c' -%}{%- endif -%}
+          {%- if tag_up == 'TECH GUIDES' -%}{%- assign feat_accent = '#00f0ff' -%}{%- endif -%}
+          {%- if tag_up == 'DESIGN STUDIES' -%}{%- assign feat_accent = '#ff6b35' -%}{%- endif -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      <!-- ── FEATURED CARD ── -->
+      <div class="blog-sds-featured" data-category="{{ feat_cat | default: 'ALL' }}">
+        <a href="{{ featured_article.url }}" class="blog-sds-featured__wrap" style="--accent: {{ feat_accent }}" aria-label="{{ featured_article.title }}">
+
+          <!-- Cover image -->
+          <div class="blog-sds-featured__img-box">
+            {%- if featured_article.image -%}
+              <img
+                src="{{ featured_article.image | img_url: '1400x' }}"
+                alt="{{ featured_article.image.alt | default: featured_article.title | escape }}"
+                class="blog-sds-featured__img"
+                loading="eager"
+                width="1400"
+                height="500"
+              >
+            {%- else -%}
+              <div class="blog-sds-featured__img" style="background: linear-gradient(135deg,#0c0c0d,#141416);"></div>
+            {%- endif -%}
+            <div class="blog-sds-featured__gradient" aria-hidden="true"></div>
+
+            <!-- Corner brackets -->
+            <div class="blog-sds-featured__bracket blog-sds-featured__bracket--tl" aria-hidden="true"></div>
+            <div class="blog-sds-featured__bracket blog-sds-featured__bracket--tr" aria-hidden="true"></div>
+            <div class="blog-sds-featured__bracket blog-sds-featured__bracket--bl" aria-hidden="true"></div>
+            <div class="blog-sds-featured__bracket blog-sds-featured__bracket--br" aria-hidden="true"></div>
+
+            <!-- Top badges -->
+            <div class="blog-sds-featured__top-left">
+              {%- if feat_cat != '' -%}
+                <span class="blog-sds-cat-badge" style="background:{{ feat_accent }}18;color:{{ feat_accent }};border-color:{{ feat_accent }}40;">{{ feat_cat }}</span>
+              {%- endif -%}
+              {%- for tag in featured_article.tags -%}
+                {%- assign tag_up = tag | upcase -%}
+                {%- unless tag_up == feat_cat -%}
+                  <span class="blog-sds-featured__tag-label">{{ tag }}</span>
+                  {%- break -%}
+                {%- endunless -%}
+              {%- endfor -%}
+            </div>
+            <div class="blog-sds-featured__top-right">
+              <span class="blog-sds-featured__live-dot" style="background:{{ feat_accent }}" aria-hidden="true"></span>
+              <span class="blog-sds-featured__live-label">FEATURED</span>
+            </div>
+
+            <!-- Bottom content -->
+            <div class="blog-sds-featured__bottom">
+              <div class="blog-sds-featured__meta">
+                <span class="blog-sds-featured__meta-item">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <span style="color:{{ feat_accent }}">{{ featured_article.published_at | date: '%B %Y' | upcase }}</span>
+                </span>
+                <span class="blog-sds-featured__meta-item">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  {{ featured_article.metafields.custom.read_time | default: '5 MIN' }} READ
+                </span>
+                {%- if feat_cat != '' -%}
+                  <span>·</span>
+                  <span style="color:{{ feat_accent }}">{{ feat_cat }}</span>
+                {%- endif -%}
+              </div>
+              <h2 class="blog-sds-featured__title">{{ featured_article.title }}</h2>
+              <p class="blog-sds-featured__excerpt">{{ featured_article.excerpt_or_content | strip_html | truncate: 180 }}</p>
+              <span class="blog-sds-featured__cta" style="color:{{ feat_accent }}">
+                READ FULL ARTICLE
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </span>
+            </div>
+          </div>
+
+        </a>
+      </div><!-- /featured -->
+
+      <!-- ── ARTICLE GRID ── -->
+      <div class="blog-sds-grid-wrap" id="blog-sds-grid">
+        {%- for article in all_articles offset: 1 -%}
+
+          {%- assign card_cat = '' -%}
+          {%- assign card_accent = '#c0f20c' -%}
+          {%- for tag in article.tags -%}
+            {%- assign tag_up = tag | upcase -%}
+            {%- if tag_up == 'MOTORSPORTS' or tag_up == 'TECH GUIDES' or tag_up == 'DESIGN STUDIES' -%}
+              {%- assign card_cat = tag_up -%}
+              {%- if tag_up == 'MOTORSPORTS' -%}{%- assign card_accent = '#c0f20c' -%}{%- endif -%}
+              {%- if tag_up == 'TECH GUIDES' -%}{%- assign card_accent = '#00f0ff' -%}{%- endif -%}
+              {%- if tag_up == 'DESIGN STUDIES' -%}{%- assign card_accent = '#ff6b35' -%}{%- endif -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+
+          <a
+            href="{{ article.url }}"
+            class="blog-sds-card"
+            data-category="{{ card_cat | default: 'ALL' }}"
+            aria-label="{{ article.title }}"
+          >
+            <!-- Cover image -->
+            <div class="blog-sds-card__img-box">
+              {%- if article.image -%}
+                <img
+                  src="{{ article.image | img_url: '800x' }}"
+                  alt="{{ article.image.alt | default: article.title | escape }}"
+                  class="blog-sds-card__img"
+                  loading="lazy"
+                  width="800"
+                  height="208"
+                >
+              {%- else -%}
+                <div style="width:100%;height:100%;background:linear-gradient(135deg,#0c0c0d,#1a1a1d);"></div>
+              {%- endif -%}
+              <div class="blog-sds-card__gradient" aria-hidden="true"></div>
+              {%- if card_cat != '' -%}
+                <div class="blog-sds-card__cat-badge">
+                  <span class="blog-sds-cat-badge" style="background:{{ card_accent }}18;color:{{ card_accent }};border-color:{{ card_accent }}35;">{{ card_cat }}</span>
+                </div>
+              {%- endif -%}
+            </div>
+
+            <!-- Body -->
+            <div class="blog-sds-card__body">
+              <div class="blog-sds-card__meta">
+                <span class="blog-sds-card__meta-item" style="color:{{ card_accent }}">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  {{ article.published_at | date: '%b %Y' | upcase }}
+                </span>
+                <span class="blog-sds-card__meta-item">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  {{ article.metafields.custom.read_time | default: '5 MIN' }}
+                </span>
+              </div>
+
+              <h2 class="blog-sds-card__title">{{ article.title }}</h2>
+              <p class="blog-sds-card__excerpt">{{ article.excerpt_or_content | strip_html | truncate: 120 }}</p>
+
+              <div class="blog-sds-card__footer">
+                <span class="blog-sds-card__author">
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  {{ article.author }}
+                </span>
+                <span class="blog-sds-card__read-link" style="color:{{ card_accent }}">
+                  READ
+                  <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- Bottom accent bar -->
+            <div class="blog-sds-card__bar" style="background:linear-gradient(to right, {{ card_accent }}, transparent);" aria-hidden="true"></div>
+          </a>
+
+        {%- endfor -%}
+      </div><!-- /grid -->
+
+    {%- else -%}
+      <div class="blog-sds-empty">
+        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.111 16.404a5.5 5.5 0 0 1 7.778 7.778M5.5 12.5 2 15l3.5 2.5m16-5L25 15l-3.5 2.5" clip-rule="evenodd"/></svg>
+        NO ARCHIVES ONLINE · CHECK BACK SOON
+      </div>
+    {%- endif -%}
+
+  </div><!-- /inner -->
+</blog-list-sds>
+
+{% schema %}
+{
+  "name": "Blog List SDS",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "blog_handle",
+      "label": "Blog Handle",
+      "info": "The URL handle of your Shopify blog (e.g. 'eti-archive' for /blogs/eti-archive). Create the blog in Shopify Admin → Blog Posts first.",
+      "default": "eti-archive"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker Line",
+      "default": "ETI ARCHIVE · TECHNICAL BULLETINS"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Page Title",
+      "default": "ELITE TI CATALOG"
+    },
+    {
+      "type": "checkbox",
+      "id": "force_one_line",
+      "label": "Force Heading to One Line (nowrap)",
+      "default": false
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subtitle",
+      "default": "Composite reports, aero data, and vehicle restoration diaries."
+    },
+    {
+      "type": "header",
+      "content": "Typography — Heading"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Heading size — Desktop (px)",
+      "min": 20,
+      "max": 100,
+      "step": 2,
+      "default": 48,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size — Mobile (px)",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "default": 36,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "label": "Heading letter-spacing (e.g. 15 = 0.15em)",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "default": 15,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Typography — Kicker"
+    },
+    {
+      "type": "range",
+      "id": "kicker_font_size",
+      "label": "Kicker font size (px)",
+      "min": 6,
+      "max": 18,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "kicker_letter_spacing",
+      "label": "Kicker letter-spacing (e.g. 30 = 0.30em)",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "default": 30,
+      "unit": "%"
+    },
+    {
+      "type": "header",
+      "content": "Typography — Subheading"
+    },
+    {
+      "type": "range",
+      "id": "subheading_font_size",
+      "label": "Subheading font size (px)",
+      "min": 8,
+      "max": 24,
+      "step": 1,
+      "default": 11,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "subheading_letter_spacing",
+      "label": "Subheading letter-spacing (e.g. 10 = 0.10em)",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 10,
+      "unit": "%"
+    },
+    {
+      "type": "color",
+      "id": "subheading_color",
+      "label": "Subheading color",
+      "default": "#525252"
+    },
+    {
+      "type": "header",
+      "content": "Spacing & Layout"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top — Desktop (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom — Desktop (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 96,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top — Mobile (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 32,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom — Mobile (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Background & Grid"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#070708"
+    },
+    {
+      "type": "range",
+      "id": "grid_opacity",
+      "label": "Grid texture opacity (%)",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 2,
+      "unit": "%"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blog List SDS"
+    }
+  ]
+}
+{% endschema %}
