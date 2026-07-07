@@ -38,6 +38,13 @@
   assign header_pad_bottom_d = section.settings.header_padding_bottom | default: 32
   assign header_pad_top_m    = section.settings.header_padding_top_mobile | default: 24
   assign header_pad_bottom_m = section.settings.header_padding_bottom_mobile | default: 20
+
+  assign filter_size_d       = section.settings.filter_font_size | default: 8
+  assign filter_size_m       = section.settings.filter_font_size_mobile | default: 7
+  assign filter_mar_top_d    = section.settings.filter_margin_top | default: 0
+  assign filter_mar_bottom_d = section.settings.filter_margin_bottom | default: 40
+  assign filter_mar_top_m    = section.settings.filter_margin_top_mobile | default: 0
+  assign filter_mar_bottom_m = section.settings.filter_margin_bottom_mobile | default: 32
 -%}
 
 {%- assign blog_obj = blogs[blog_handle] -%}
@@ -112,6 +119,24 @@
       opacity: {{ section.settings.overlay_opacity | default: 100 | times: 0.01 }} !important;
     }
   {%- endif -%}
+
+  #BlogListSDS-{{ section.id }} .blog-sds-filters {
+    margin-top: {{ filter_mar_top_d }}px !important;
+    margin-bottom: {{ filter_mar_bottom_d }}px !important;
+  }
+  #BlogListSDS-{{ section.id }} .blog-sds-filter-btn {
+    font-size: {{ filter_size_d }}px !important;
+  }
+
+  @media (max-width: 767px) {
+    #BlogListSDS-{{ section.id }} .blog-sds-filters {
+      margin-top: {{ filter_mar_top_m }}px !important;
+      margin-bottom: {{ filter_mar_bottom_m }}px !important;
+    }
+    #BlogListSDS-{{ section.id }} .blog-sds-filter-btn {
+      font-size: {{ filter_size_m }}px !important;
+    }
+  }
 </style>
 
 {%- comment -%} Gather all unique tags for filter buttons {%- endcomment -%}
@@ -621,6 +646,70 @@
       "max": 120,
       "step": 4,
       "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Category Filters"
+    },
+    {
+      "type": "range",
+      "id": "filter_font_size",
+      "label": "Filter Button Font Size — Desktop (px)",
+      "min": 6,
+      "max": 18,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "filter_font_size_mobile",
+      "label": "Filter Button Font Size — Mobile (px)",
+      "min": 6,
+      "max": 18,
+      "step": 1,
+      "default": 7,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "filter_margin_top",
+      "label": "Filter Spacing Top — Desktop (px)",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "filter_margin_bottom",
+      "label": "Filter Spacing Bottom — Desktop (px)",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "filter_margin_top_mobile",
+      "label": "Filter Spacing Top — Mobile (px)",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "filter_margin_bottom_mobile",
+      "label": "Filter Spacing Bottom — Mobile (px)",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "default": 32,
       "unit": "px"
     }
   ],
